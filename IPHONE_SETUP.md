@@ -1,6 +1,13 @@
 # Getting PatrolAssist AI on your iPhone (Windows PC, no Mac needed)
 
-There are two ways. Start with **A** today; switch to **B** when you want a real installed app.
+## Main way: development install with Sideloadly (same as the Alice app)
+
+1. Every push to `main` that changes `mobile/` runs **iOS build (unsigned IPA)** on GitHub's Mac runners (`.github/workflows/ios-build.yml`). It takes about 15–25 minutes.
+2. Download the `PatrolAssist-AI-unsigned-ipa` artifact from the run. It contains `PatrolAssist-AI-<version>-unsigned.ipa`.
+3. Plug in the iPhone, open **Sideloadly**, drag in the `.ipa`, sign in with your Apple ID and click **Start**.
+4. Free Apple ID installs expire after 7 days. Re-run Sideloadly to refresh.
+
+The other options are below.
 
 ## A. Test it now with Expo Go (free, about 10 minutes)
 

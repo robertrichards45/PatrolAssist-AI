@@ -1,0 +1,47 @@
+# Builds PatrolAssist AI for iPhone on GitHub's Mac runners (no Mac needed).
+# Output: an UNSIGNED .ipa artifact. Sign + install it from Windows with
+# Sideloadly (free Apple ID, re-sign every 7 days), same as the Alice app.
+name: iOS build (unsigned IPA)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["mobile/**", ".github/workflows/ios-build.yml"]
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - name: Generate native iOS project
+        run: npx expo prebuild --platform ios --clean
+        env: { CI: 1 }
+      - run: xcodebuild -version
+      - name: Build (Release, unsigned)
+        run: |
+          set -o pipefail
+          WS=$(ls -d ios/*.xcworkspace | head -n1); SCHEME=$(basename "$WS" .xcworkspace)
+          echo "Workspace $WS  scheme $SCHEME"
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            | tail -n 80
+      - name: Package .ipa
+        run: |
+          VER=$(node -p "require('./app.json').expo.version")
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -qry "PatrolAssist-AI-$VER-unsigned.ipa" Payload
+          ls -lh *.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PatrolAssist-AI-unsigned-ipa
+          path: mobile/*.ipa
+          retention-days: 30
