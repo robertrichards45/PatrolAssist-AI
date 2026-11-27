@@ -20,3 +20,11 @@
 **Blocked on owner**
 - Commercialisation and IP clearance for any MCPD-derived code (see protection doc).
 - Choice of auth provider; approval of Railway spend for staging.
+
+## Session 1b — 2026-11-27 (iPhone build setup)
+
+- iOS config: bundle ID `ai.patrolassist.app`, version 0.1.0 (build 1), app icon and splash, iPad support, export-compliance flag.
+- `eas.json` profiles (preview, production with TestFlight auto-submit). npm scripts `build:ios:preview` and `build:ios:testflight`.
+- Verified: `tsc` clean; iOS Hermes bundle (2.4 MB) and Android bundle export; `expo prebuild --platform ios` generates the Xcode project (native folders not committed, EAS regenerates them).
+- Windows launchers `START_ON_IPHONE.cmd` and `START_ON_IPHONE_TUNNEL.cmd` for Expo Go testing. Guide: `IPHONE_SETUP.md`.
+- **Needs owner:** Apple Developer Program ($99/yr) and an Expo account before the first TestFlight build.

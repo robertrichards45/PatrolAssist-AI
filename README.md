@@ -4,6 +4,10 @@
 
 > Status: Phase 0 (audit and protection) complete; Phase 1 foundation in progress. See `DEVELOPMENT_PROGRESS.md`, `FEATURE_MATRIX.md` and `KNOWN_LIMITATIONS.md`.
 
+## Get it on your iPhone
+
+See **`IPHONE_SETUP.md`**. For a quick test, double-click `START_ON_IPHONE.cmd` and scan the QR code with Expo Go.
+
 ## Put this on GitHub (one time, from your Windows PC)
 
 1. On github.com create a **private** repository named `PatrolAssist-AI`. Leave it empty: no README and no licence.

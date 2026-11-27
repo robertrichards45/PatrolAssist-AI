@@ -6,6 +6,6 @@
 - No authentication. The API is development-only and must not be exposed publicly.
 - The schema uses `create_all`. Alembic migrations must be added before any shared database exists.
 - The mobile app is not connected to the API yet. Onboarding is stored on-device only.
-- Not yet run on a physical iPhone or Android device. Only the TypeScript check and Android bundle export were verified. Building for iPhone without a Mac needs EAS Build (cloud).
+- Not yet run on a physical iPhone. Verified: TypeScript check, iOS and Android release bundles, and iOS native project generation (`expo prebuild`). A TestFlight build needs your Apple Developer account (see `IPHONE_SETUP.md`).
 - All tool screens except onboarding and Profile are labelled "In development" and are not interactive.
 - No CJIS, accreditation or government-approval claims are made or implied.
