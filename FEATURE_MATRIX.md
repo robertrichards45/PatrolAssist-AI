@@ -1,4 +1,4 @@
-# Feature Matrix (v0.4.0)
+# Feature Matrix (v0.5.0)
 
 ✅ means built and covered by automated tests or a successful build. 🟡 means built but needs owner setup or content before it does anything. ⬜ means not built.
 
@@ -10,6 +10,8 @@
 | On-device learning | ✅ | Writing style, review checks, training mastery, spaced repetition, usage ranking |
 | Versioned legal records, effective dates, law on an incident date (§6, §10) | ✅ | Server and phone |
 | **Law library that changes as the law changes (§8–11)** | ✅ engine / 🟡 content | Monitors, adapters, change detection, review queue (with bulk publish for first imports), auto-publish for verified sources, backoff/stale, dependency flagging, phone auto-sync and notifications. **Federal and military monitors are pre-loaded**: U.S. Code Title 18, Title 21 (Controlled Substances Act) and Title 10 ch. 47 (UCMJ), from the current official release point. The first import needs your review. **State sources still have to be added.** |
+| Built-in law pack | ✅ | Every iPhone/Android build downloads official U.S. Code text (Title 18, Controlled Substances Act §§ 801–971, UCMJ) from uscode.house.gov at the current release point and ships it inside the app — works offline with no server. Federal law always searchable. State law not yet included. |
+| Visual design | ✅ | Icon tab bar, gradient Home with stats and quick tiles, tool tiles grouped by purpose, accent cards, badges, branded onboarding |
 | Law Lookup (§6) | ✅ | Ranked search (BM25 + plain-language synonyms like "DUI" and "lying"), offline library, changes tab, version history, as-of-date, officer's own references |
 | Report Writer + 5W (§16, §18) | ✅ | Attributed facts, deterministic narrative, agency wording, AI polish (server), fabrication guard, officer confirmation, PDF |
 | Report Quality Inspector (§17) | ✅ | 6 categories; no legal-sufficiency scoring; learns dismissals and required items |

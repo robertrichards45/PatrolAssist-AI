@@ -7,14 +7,16 @@ import { useAgency } from "../src/context";
 import { applyUpdates, emptyLibrary, LawEntry, LawLibrary, searchLocal, staleDays, UserReference, versionOn } from "../src/core/lawSync";
 import { JURISDICTIONS } from "../src/jurisdictions";
 import { K, uid, useStored } from "../src/store";
-import { Button, Card, Chips, Empty, Field, H, Item, P, Screen, TwoPane, useLayout } from "../src/ui";
+import { PACK_KEY, PackInfo, seedLawPack } from "../src/lawPack";
+import { Button, Card, Chips, Empty, Field, H, Item, P, Row, Screen, TwoPane, useLayout } from "../src/ui";
 
 const TABS = ["Search", "Changes", "My references"] as const;
 const jName = (code: string) => JURISDICTIONS.find((j) => j.code === code)?.name ?? code;
 
 export default function Law() {
   const { profile } = useAgency();
-  const juris = profile?.jurisdictions ?? [];
+  // Federal law applies everywhere in the U.S., so it's always searchable.
+  const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED"])];
   const [lib, setLib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
   const [refs, setRefs] = useStored<UserReference[]>(K.userRefs, []);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Search");
@@ -25,6 +27,9 @@ export default function Law() {
   const [syncing, setSyncing] = useState(false);
   const [draft, setDraft] = useState({ jurisdiction: juris[0] ?? "", citation: "", title: "", notes: "", sourceUrl: "" });
   const stale = staleDays(lib);
+  const [pack] = useStored<PackInfo | null>(PACK_KEY, null);
+  const count = Object.values(lib.entries).filter((e) => juris.includes(e.current.jurisdiction)).length;
+  const missing = juris.filter((j) => !Object.values(lib.entries).some((e) => e.current.jurisdiction === j));
   const results = q.trim() ? searchLocal(lib, q, juris) : [];
   const myHits = q.trim() ? refs.filter((r) => `${r.citation} ${r.title} ${r.notes}`.toLowerCase().includes(q.toLowerCase())) : [];
   const changes = Object.values(lib.entries).filter((e) => e.changedAt).sort((a, b) => (b.changedAt ?? "").localeCompare(a.changedAt ?? ""));
@@ -69,10 +74,17 @@ export default function Law() {
   const list = (
     <>
       <Stack.Screen options={{ title: "Law Lookup" }} />
-      <Card tone={stale === null || stale > 7 ? "warn" : undefined}
-        title={stale === null ? "Law library not downloaded yet" : `Updated ${stale === 0 ? "today" : `${stale} day(s) ago`}`}
-        body={`${Object.keys(lib.entries).length} verified provisions on this phone for ${juris.map(jName).join(", ") || "no jurisdictions"}. The library updates automatically when laws change; older versions are kept for past incident dates.`}>
-        <Button small label={syncing ? "Updating…" : "Check for law updates"} disabled={syncing} onPress={sync} />
+      <Card icon="library" tone={count === 0 ? "warn" : "accent"}
+        title={count ? `${count.toLocaleString()} laws on this phone` : "No laws loaded yet"}
+        body={[
+          pack ? `Built-in: official U.S. Code text (${pack.sources.map((x) => x.title.split(" — ")[0]).join(", ")}), release ${pack.sources[0]?.release_point ?? "—"}, packaged ${pack.builtAt.slice(0, 10)}.` : "The built-in law pack is still loading or isn't in this build.",
+          lib.lastSync ? `Server updates: last checked ${stale === 0 ? "today" : `${stale} day(s) ago`}.` : "Server updates: not connected — laws update with each new app build until a server is set up.",
+          missing.length ? `Not available yet for: ${missing.map(jName).join(", ")}.` : "",
+        ].filter(Boolean).join("\n")}>
+        <Row wrap>
+          <Button small label={syncing ? "Updating…" : "Check for law updates"} disabled={syncing} onPress={sync} />
+          {count === 0 && <Button small kind="ghost" label="Load built-in laws" onPress={() => seedLawPack()} />}
+        </Row>
       </Card>
       <Chips options={TABS} value={tab} onChange={setTab} labels={{ Changes: `Changes${changes.filter((c) => !c.reviewed).length ? ` (${changes.filter((c) => !c.reviewed).length})` : ""}` }} />
 

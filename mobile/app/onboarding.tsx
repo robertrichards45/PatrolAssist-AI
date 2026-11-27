@@ -1,10 +1,11 @@
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { JURISDICTIONS } from "../src/jurisdictions";
 import { AGENCY_TYPES, ROLES, OfficerProfile, saveProfile } from "../src/profile";
 import { Palette, usePalette } from "../src/theme";
+import { Icon, IconName } from "../src/ui";
 
 type Step = 0 | 1 | 2;
 
@@ -35,7 +36,17 @@ export default function Onboarding() {
 
   return (
     <SafeAreaView style={s.screen}>
-      <Text style={s.kicker}>Set up PatrolAssist · Step {step + 1} of 3</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12 }}>
+        <Image source={require("../assets/icon.png")} style={{ width: 44, height: 44, borderRadius: 12 }} />
+        <View>
+          <Text style={{ color: c.text, fontSize: 18, fontWeight: "800" }}>PatrolAssist AI</Text>
+          <Text style={{ color: c.muted, fontSize: 13 }}>Your Partner on Every Shift.</Text>
+        </View>
+      </View>
+      <View style={{ flexDirection: "row", gap: 6, marginTop: 18 }}>
+        {[0, 1, 2].map((i) => <View key={i} style={{ flex: 1, height: 5, borderRadius: 3, backgroundColor: i <= step ? c.accent : c.border }} />)}
+      </View>
+      <Text style={s.kicker}>Step {step + 1} of 3</Text>
       <Text style={s.h1}>
         {step === 0 ? "What kind of agency?" : step === 1 ? "Which laws do you reference?" : "Your position"}
       </Text>
@@ -57,7 +68,7 @@ export default function Onboarding() {
       )}
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         {step === 0 &&
-          AGENCY_TYPES.map((a) => <Option key={a} label={a} selected={agencyType === a} onPress={() => setAgency(a)} c={c} />)}
+          AGENCY_TYPES.map((a) => <Option key={a} label={a} icon={AGENCY_ICONS[a]} selected={agencyType === a} onPress={() => setAgency(a)} c={c} />)}
         {step === 1 &&
           visible.map((j) => {
             const idx = jurisdictions.indexOf(j.code);
@@ -94,7 +105,13 @@ export default function Onboarding() {
   );
 }
 
-function Option(props: { label: string; detail?: string; selected: boolean; onPress: () => void; c: Palette }) {
+const AGENCY_ICONS: Record<(typeof AGENCY_TYPES)[number], IconName> = {
+  "Municipal police": "business", "Sheriff's department": "star", "State police": "car-sport", "Highway patrol": "speedometer",
+  "Federal law enforcement": "flag", "Military police": "shield", "DoD civilian police": "shield-half", "Tribal law enforcement": "people",
+  "Campus police": "school", "Conservation law enforcement": "leaf", "Other law enforcement": "ellipsis-horizontal-circle",
+};
+
+function Option(props: { label: string; detail?: string; selected: boolean; onPress: () => void; c: Palette; icon?: IconName }) {
   const { c } = props;
   return (
     <Pressable
@@ -102,12 +119,15 @@ function Option(props: { label: string; detail?: string; selected: boolean; onPr
       accessibilityRole="checkbox"
       accessibilityState={{ checked: props.selected }}
       style={{
-        minHeight: 52, borderRadius: 12, borderWidth: 1, paddingHorizontal: 16, marginBottom: 8,
+        minHeight: 54, borderRadius: 14, borderWidth: props.selected ? 2 : 1, paddingHorizontal: 16, marginBottom: 8,
         flexDirection: "row", alignItems: "center", justifyContent: "space-between",
-        borderColor: props.selected ? c.accent : c.border, backgroundColor: c.card,
+        borderColor: props.selected ? c.accent : c.border, backgroundColor: props.selected ? c.accentSoft : c.card,
       }}
     >
-      <Text style={{ color: c.text, fontSize: 16 }}>{props.label}</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, flexShrink: 1 }}>
+        {props.icon ? <Icon name={props.icon} size={20} color={props.selected ? c.accent : c.muted} /> : null}
+        <Text style={{ color: c.text, fontSize: 16, fontWeight: props.selected ? "700" : "500" }}>{props.label}</Text>
+      </View>
       {props.detail ? <Text style={{ color: c.accent, fontSize: 13 }}>{props.detail}</Text> : null}
     </Pressable>
   );
@@ -117,11 +137,11 @@ const styles = (c: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: c.bg, paddingHorizontal: 20, width: "100%", maxWidth: 760, alignSelf: "center" },
     kicker: { color: c.muted, fontSize: 13, marginTop: 12 },
-    h1: { color: c.text, fontSize: 26, fontWeight: "700", marginVertical: 12 },
+    h1: { color: c.text, fontSize: 28, fontWeight: "800", marginVertical: 10 },
     help: { color: c.muted, fontSize: 14, marginBottom: 10, lineHeight: 20 },
     input: { backgroundColor: c.card, color: c.text, borderRadius: 12, borderWidth: 1, borderColor: c.border, padding: 14, marginBottom: 12, fontSize: 16 },
     footer: { flexDirection: "row", gap: 10, paddingVertical: 12 },
-    btn: { minHeight: 52, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },
+    btn: { minHeight: 54, borderRadius: 14, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },
     btnGhost: { borderWidth: 1, borderColor: c.border },
     btnText: { color: "#fff", fontSize: 17, fontWeight: "600" },
   });

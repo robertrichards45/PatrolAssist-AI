@@ -59,3 +59,10 @@ Owner asked to build everything, make it versatile for every agency type and abl
 - Rotation unlocked (`orientation: default`). Android `resizeableActivity` defaults to on.
 - Android APK workflow. Version 0.4.0 (iOS build 4, Android versionCode 4).
 - Not verified on a physical foldable yet: first test is on an iPhone Duo.
+
+## Session 5 — 2026-11-27 (v0.5.0: built-in laws and visual redesign)
+
+- `backend/scripts/build_lawpack.py` runs in both app builds. It downloads the official U.S. Code (current release point) and writes `mobile/assets/law/us-code.lawpack`. The phone loads it on first launch (`src/lawPack.ts`). Placeholder pack committed; the CI step is `continue-on-error` so a site outage doesn't block the app build (check the step log).
+- Federal law (US-FED) is always included in Law Lookup and assistant searches.
+- Visual redesign: new palette, Ionicons, `Hero`/`Tile`/`Grid`/`Section`/`Badge` components, icon tab bar, Home dashboard, grouped tool tiles, branded onboarding.
+- Next: state law sources (start with Georgia); confirm the real law pack size and loading time on a device.

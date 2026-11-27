@@ -18,10 +18,10 @@ export default function Training() {
   return (
     <Screen>
       <Stack.Screen options={{ title: "Training" }} />
-      <Card title="Recommended next" body={`${next.title}: ${next.summary}`} badge={`Builds ${next.competencies.slice(0, 2).join(", ")}`} tone="accent">
+      <Card icon="flash" title="Recommended next" body={`${next.title}: ${next.summary}`} badge={`Builds ${next.competencies.slice(0, 2).join(", ")}`} tone="accent">
         <Button label="Start scenario" onPress={() => router.push({ pathname: "/training/[id]", params: { id: next.id } })} />
       </Card>
-      <Card title={`Lesson review: ${due} card${due === 1 ? "" : "s"} due`} body="Short cards on Supreme Court decisions and report writing. Cards you miss come back sooner; cards you know come back later.">
+      <Card icon="layers" title={`Lesson review: ${due} card${due === 1 ? "" : "s"} due`} body="Short cards on Supreme Court decisions and report writing. Cards you miss come back sooner; cards you know come back later.">
         <Button kind="ghost" label="Review now" onPress={() => router.push("/training/lessons")} />
       </Card>
       <H>Your progress</H>

@@ -1,4 +1,4 @@
-﻿# Getting PatrolAssist AI on your iPhone (Windows PC, no Mac needed)
+# Getting PatrolAssist AI on your iPhone (Windows PC, no Mac needed)
 
 ## Main way: development install with Sideloadly (same as the Alice app)
 

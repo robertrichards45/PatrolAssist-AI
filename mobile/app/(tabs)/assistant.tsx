@@ -28,7 +28,8 @@ function route(q: string): Msg | null {
 
 export default function Assistant() {
   const { profile, pack } = useAgency();
-  const juris = profile?.jurisdictions ?? [];
+  // Federal law applies everywhere in the U.S., so it's always searchable.
+  const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED"])];
   const [lib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
   const [msgs, setMsgs] = useStored<Msg[]>(K.assistant, []);
   const [q, setQ] = useState("");
