@@ -1,0 +1,11 @@
+#!/bin/sh
+# Blocks any push whose destination is the original MCPD repository.
+# Enable once per clone:  git config core.hooksPath .githooks
+remote_url="$2"
+case "$(printf '%s' "$remote_url" | tr '[:upper:]' '[:lower:]')" in
+  *robertrichards45/mcpd|*robertrichards45/mcpd.git|*robertrichards45/mcpd/)
+    echo "BLOCKED: refusing to push PatrolAssist AI to the original MCPD repository ($remote_url)." >&2
+    echo "See ORIGINAL_MCPD_PROTECTION.md" >&2
+    exit 1 ;;
+esac
+exit 0

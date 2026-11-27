@@ -1,0 +1,408 @@
+[
+ {
+  "code": "US-AL",
+  "name": "Alabama",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-AK",
+  "name": "Alaska",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-AZ",
+  "name": "Arizona",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-AR",
+  "name": "Arkansas",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-CA",
+  "name": "California",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-CO",
+  "name": "Colorado",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-CT",
+  "name": "Connecticut",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-DE",
+  "name": "Delaware",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-FL",
+  "name": "Florida",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-GA",
+  "name": "Georgia",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-HI",
+  "name": "Hawaii",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-ID",
+  "name": "Idaho",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-IL",
+  "name": "Illinois",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-IN",
+  "name": "Indiana",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-IA",
+  "name": "Iowa",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-KS",
+  "name": "Kansas",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-KY",
+  "name": "Kentucky",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-LA",
+  "name": "Louisiana",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-ME",
+  "name": "Maine",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-MD",
+  "name": "Maryland",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-MA",
+  "name": "Massachusetts",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-MI",
+  "name": "Michigan",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-MN",
+  "name": "Minnesota",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-MS",
+  "name": "Mississippi",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-MO",
+  "name": "Missouri",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-MT",
+  "name": "Montana",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-NE",
+  "name": "Nebraska",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-NV",
+  "name": "Nevada",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-NH",
+  "name": "New Hampshire",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-NJ",
+  "name": "New Jersey",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-NM",
+  "name": "New Mexico",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-NY",
+  "name": "New York",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-NC",
+  "name": "North Carolina",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-ND",
+  "name": "North Dakota",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-OH",
+  "name": "Ohio",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-OK",
+  "name": "Oklahoma",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-OR",
+  "name": "Oregon",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-PA",
+  "name": "Pennsylvania",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-RI",
+  "name": "Rhode Island",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-SC",
+  "name": "South Carolina",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-SD",
+  "name": "South Dakota",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-TN",
+  "name": "Tennessee",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-TX",
+  "name": "Texas",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-UT",
+  "name": "Utah",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-VT",
+  "name": "Vermont",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-VA",
+  "name": "Virginia",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-WA",
+  "name": "Washington",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-WV",
+  "name": "West Virginia",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-WI",
+  "name": "Wisconsin",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-WY",
+  "name": "Wyoming",
+  "kind": "state",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-DC",
+  "name": "District of Columbia",
+  "kind": "district",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-PR",
+  "name": "Puerto Rico",
+  "kind": "territory",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-GU",
+  "name": "Guam",
+  "kind": "territory",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-VI",
+  "name": "U.S. Virgin Islands",
+  "kind": "territory",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-AS",
+  "name": "American Samoa",
+  "kind": "territory",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-MP",
+  "name": "Northern Mariana Islands",
+  "kind": "territory",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-FED",
+  "name": "United States (Federal)",
+  "kind": "federal",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ },
+ {
+  "code": "US-MIL",
+  "name": "U.S. Military (UCMJ / MCM)",
+  "kind": "military",
+  "coverage_status": "not_yet_integrated",
+  "coverage_categories": []
+ }
+]

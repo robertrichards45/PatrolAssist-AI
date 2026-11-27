@@ -1,0 +1,20 @@
+# Never commit secrets, sessions, databases or logs (lessons from the MCPD repo)
+.env
+.env.*
+!.env.example
+*cookie*.txt
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.pem
+*.key
+# Build / deps
+node_modules/
+.expo/
+dist/
+web-build/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/

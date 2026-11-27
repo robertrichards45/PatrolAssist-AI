@@ -1,0 +1,127 @@
+import { router } from "expo-router";
+import { useMemo, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { JURISDICTIONS } from "../src/jurisdictions";
+import { AGENCY_TYPES, ROLES, OfficerProfile, saveProfile } from "../src/profile";
+import { Palette, usePalette } from "../src/theme";
+
+type Step = 0 | 1 | 2;
+
+export default function Onboarding() {
+  const c = usePalette();
+  const s = styles(c);
+  const [step, setStep] = useState<Step>(0);
+  const [agencyType, setAgency] = useState<OfficerProfile["agencyType"] | null>(null);
+  const [jurisdictions, setJurisdictions] = useState<string[]>([]);
+  const [role, setRole] = useState<OfficerProfile["role"] | null>(null);
+  const [filter, setFilter] = useState("");
+
+  const visible = useMemo(
+    () => JURISDICTIONS.filter((j) => j.name.toLowerCase().includes(filter.trim().toLowerCase())),
+    [filter],
+  );
+
+  const toggle = (code: string) =>
+    setJurisdictions((cur) => (cur.includes(code) ? cur.filter((x) => x !== code) : [...cur, code]));
+
+  const canNext = step === 0 ? !!agencyType : step === 1 ? jurisdictions.length > 0 : !!role;
+
+  async function next() {
+    if (step < 2) return setStep((step + 1) as Step);
+    await saveProfile({ agencyType: agencyType!, jurisdictions, role: role! });
+    router.replace("/home");
+  }
+
+  return (
+    <SafeAreaView style={s.screen}>
+      <Text style={s.kicker}>Set up PatrolAssist · Step {step + 1} of 3</Text>
+      <Text style={s.h1}>
+        {step === 0 ? "What kind of agency?" : step === 1 ? "Which laws do you reference?" : "Your position"}
+      </Text>
+      {step === 1 && (
+        <>
+          <Text style={s.help}>
+            Pick your primary jurisdiction first, then any others (for example Federal or Military).
+            This tailors references only — it does not determine your enforcement authority.
+          </Text>
+          <TextInput
+            placeholder="Search states and territories"
+            placeholderTextColor={c.muted}
+            value={filter}
+            onChangeText={setFilter}
+            style={s.input}
+            accessibilityLabel="Search jurisdictions"
+          />
+        </>
+      )}
+      <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+        {step === 0 &&
+          AGENCY_TYPES.map((a) => <Option key={a} label={a} selected={agencyType === a} onPress={() => setAgency(a)} c={c} />)}
+        {step === 1 &&
+          visible.map((j) => {
+            const idx = jurisdictions.indexOf(j.code);
+            return (
+              <Option
+                key={j.code}
+                label={j.name}
+                detail={idx === 0 ? "Primary" : idx > 0 ? `Additional #${idx}` : undefined}
+                selected={idx >= 0}
+                onPress={() => toggle(j.code)}
+                c={c}
+              />
+            );
+          })}
+        {step === 2 && ROLES.map((r) => <Option key={r} label={r} selected={role === r} onPress={() => setRole(r)} c={c} />)}
+      </ScrollView>
+      <View style={s.footer}>
+        {step > 0 && (
+          <Pressable style={[s.btn, s.btnGhost]} onPress={() => setStep((step - 1) as Step)} accessibilityRole="button">
+            <Text style={[s.btnText, { color: c.text }]}>Back</Text>
+          </Pressable>
+        )}
+        <Pressable
+          style={[s.btn, { backgroundColor: canNext ? c.accent : c.border, flex: 1 }]}
+          disabled={!canNext}
+          onPress={next}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !canNext }}
+        >
+          <Text style={s.btnText}>{step === 2 ? "Finish" : "Continue"}</Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+function Option(props: { label: string; detail?: string; selected: boolean; onPress: () => void; c: Palette }) {
+  const { c } = props;
+  return (
+    <Pressable
+      onPress={props.onPress}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: props.selected }}
+      style={{
+        minHeight: 52, borderRadius: 12, borderWidth: 1, paddingHorizontal: 16, marginBottom: 8,
+        flexDirection: "row", alignItems: "center", justifyContent: "space-between",
+        borderColor: props.selected ? c.accent : c.border, backgroundColor: c.card,
+      }}
+    >
+      <Text style={{ color: c.text, fontSize: 16 }}>{props.label}</Text>
+      {props.detail ? <Text style={{ color: c.accent, fontSize: 13 }}>{props.detail}</Text> : null}
+    </Pressable>
+  );
+}
+
+const styles = (c: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: c.bg, paddingHorizontal: 20 },
+    kicker: { color: c.muted, fontSize: 13, marginTop: 12 },
+    h1: { color: c.text, fontSize: 26, fontWeight: "700", marginVertical: 12 },
+    help: { color: c.muted, fontSize: 14, marginBottom: 10, lineHeight: 20 },
+    input: { backgroundColor: c.card, color: c.text, borderRadius: 12, borderWidth: 1, borderColor: c.border, padding: 14, marginBottom: 12, fontSize: 16 },
+    footer: { flexDirection: "row", gap: 10, paddingVertical: 12 },
+    btn: { minHeight: 52, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },
+    btnGhost: { borderWidth: 1, borderColor: c.border },
+    btnText: { color: "#fff", fontSize: 17, fontWeight: "600" },
+  });

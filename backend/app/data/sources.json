@@ -1,0 +1,122 @@
+[
+ {
+  "id": "govinfo",
+  "name": "GovInfo",
+  "url": "https://www.govinfo.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "official_publication",
+  "access_methods": [
+   "api",
+   "bulk",
+   "rss"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "govinfo-dev",
+  "name": "GovInfo Developer Hub",
+  "url": "https://www.govinfo.gov/developers",
+  "jurisdiction": "US-FED",
+  "source_type": "official_publication",
+  "access_methods": [
+   "api"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "congress",
+  "name": "Congress.gov",
+  "url": "https://www.congress.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "legislative_tracking",
+  "access_methods": [
+   "api"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "uscode",
+  "name": "United States Code (OLRC)",
+  "url": "https://uscode.house.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "statutory_code",
+  "access_methods": [
+   "bulk"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "fedreg",
+  "name": "Federal Register",
+  "url": "https://www.federalregister.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "regulatory_register",
+  "access_methods": [
+   "api",
+   "rss"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "ecfr",
+  "name": "Electronic Code of Federal Regulations",
+  "url": "https://www.ecfr.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "regulatory_code",
+  "access_methods": [
+   "api"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "scotus",
+  "name": "Supreme Court of the United States",
+  "url": "https://www.supremecourt.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "court",
+  "access_methods": [
+   "website"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "uscourts",
+  "name": "United States Courts",
+  "url": "https://www.uscourts.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "court",
+  "access_methods": [
+   "website"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "doj",
+  "name": "Department of Justice",
+  "url": "https://www.justice.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "agency_publication",
+  "access_methods": [
+   "website"
+  ],
+  "status": "candidate",
+  "reliability_tier": 2,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ }
+]
