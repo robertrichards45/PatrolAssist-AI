@@ -6,7 +6,8 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from .models import Jurisdiction, SourceAuthority
+from .models import ContentDependency, Jurisdiction, SourceAuthority
+from sqlalchemy import select
 
 DATA_DIR = Path(__file__).parent / "data"
 
@@ -27,4 +28,13 @@ def seed_registries(session: Session) -> None:
                 source_type=row["source_type"], access_methods=row["access_methods"], status=row["status"],
                 reliability_tier=row["reliability_tier"], notes=row["notes"],
             ))
+    session.flush()
+    # Links between app content and the laws it relies on (drives update propagation).
+    for row in load_json("dependencies.json"):
+        exists = session.scalar(select(ContentDependency).where(
+            ContentDependency.content_key == row["content_key"],
+            ContentDependency.jurisdiction_code == row["jurisdiction_code"],
+            ContentDependency.citation == row["citation"]))
+        if exists is None:
+            session.add(ContentDependency(**row))
     session.flush()

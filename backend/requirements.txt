@@ -3,4 +3,5 @@ sqlalchemy>=2.0
 pydantic>=2
 uvicorn[standard]
 httpx
+python-multipart
 pytest

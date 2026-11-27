@@ -108,3 +108,115 @@ class AuditLog(Base):
     action: Mapped[str] = mapped_column(String(60))
     subject: Mapped[str] = mapped_column(String(200))
     detail: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+# ---------------------------------------------------------------------------
+# Accounts, subscriptions, AI usage
+# ---------------------------------------------------------------------------
+TIERS = {"free": 5, "officer_pro": 100, "professional": 300, "department": 1000}  # AI requests per day
+
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    email: Mapped[str] = mapped_column(String(200), unique=True, index=True)
+    password_hash: Mapped[str] = mapped_column(String(200))
+    role: Mapped[str] = mapped_column(String(20), default="officer")  # officer | reviewer | admin
+    tier: Mapped[str] = mapped_column(String(20), default="free")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SessionToken(Base):
+    __tablename__ = "session_tokens"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class AIUsage(Base):
+    __tablename__ = "ai_usage"
+    __table_args__ = (UniqueConstraint("user_id", "day"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    day: Mapped[date] = mapped_column(Date)
+    count: Mapped[int] = mapped_column(Integer, default=0)
+
+
+# ---------------------------------------------------------------------------
+# Continuous Intelligence Engine
+# ---------------------------------------------------------------------------
+class MonitorJob(Base):
+    """One monitored official publication (a code section, title XML, forms page, court feed...)."""
+    __tablename__ = "monitor_jobs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    source_id: Mapped[str] = mapped_column(ForeignKey("source_authorities.id"))
+    jurisdiction_code: Mapped[str] = mapped_column(ForeignKey("jurisdictions.code"))
+    url: Mapped[str] = mapped_column(String(500))
+    adapter: Mapped[str] = mapped_column(String(40), default="plain_text")  # how to parse the publication
+    category: Mapped[str] = mapped_column(String(40), default="Legal update")
+    citation_hint: Mapped[str] = mapped_column(String(120), default="")      # for single-provision adapters
+    title_hint: Mapped[str] = mapped_column(String(300), default="")
+    interval_minutes: Mapped[int] = mapped_column(Integer, default=1440)
+    enabled: Mapped[bool] = mapped_column(default=True)
+    last_attempt: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_success: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    next_run: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_checksum: Mapped[str] = mapped_column(String(64), default="")
+    failures: Mapped[int] = mapped_column(Integer, default=0)
+    last_error: Mapped[str] = mapped_column(Text, default="")
+
+
+class DetectedChange(Base):
+    """A change found by a monitor, waiting for verification/review before publication."""
+    __tablename__ = "detected_changes"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    job_id: Mapped[int] = mapped_column(ForeignKey("monitor_jobs.id"), index=True)
+    jurisdiction_code: Mapped[str] = mapped_column(String(16))
+    citation: Mapped[str] = mapped_column(String(120))
+    title: Mapped[str] = mapped_column(String(400))
+    official_text: Mapped[str] = mapped_column(Text)
+    previous_text: Mapped[str] = mapped_column(Text, default="")
+    effective_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    legal_status: Mapped[str] = mapped_column(String(20), default="in_effect")
+    source_url: Mapped[str] = mapped_column(String(500))
+    detected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    change_kind: Mapped[str] = mapped_column(String(20), default="substantive")  # new | substantive | editorial
+    risk: Mapped[str] = mapped_column(String(20), default="authoritative")       # low | authoritative | interpretive
+    status: Mapped[str] = mapped_column(String(20), default="pending")           # pending | published | rejected
+    reviewer: Mapped[str] = mapped_column(String(80), default="")
+    review_note: Mapped[str] = mapped_column(Text, default="")
+
+
+class ContentDependency(Base):
+    """Links app content (lessons, scenarios, checklists, templates) to the legal records it relies on."""
+    __tablename__ = "content_dependencies"
+    __table_args__ = (UniqueConstraint("content_key", "jurisdiction_code", "citation"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    content_key: Mapped[str] = mapped_column(String(120), index=True)  # e.g. "lesson:miranda", "scenario:silent_suspect"
+    jurisdiction_code: Mapped[str] = mapped_column(String(16))
+    citation: Mapped[str] = mapped_column(String(120))
+    status: Mapped[str] = mapped_column(String(30), default="current")  # current | update_available | under_review | stale
+
+
+class UpdateItem(Base):
+    """An item in the officer-facing Intelligence Center feed."""
+    __tablename__ = "update_items"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    headline: Mapped[str] = mapped_column(String(300))
+    category: Mapped[str] = mapped_column(String(40))
+    jurisdiction_code: Mapped[str] = mapped_column(String(16), index=True)
+    published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    effective_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    summary: Mapped[str] = mapped_column(Text)
+    source_url: Mapped[str] = mapped_column(String(500))
+    verification: Mapped[str] = mapped_column(String(40), default="Verified source text")
+
+
+class Feedback(Base):
+    __tablename__ = "feedback"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    category: Mapped[str] = mapped_column(String(60))
+    message: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    status: Mapped[str] = mapped_column(String(20), default="new")

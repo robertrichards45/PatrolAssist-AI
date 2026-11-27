@@ -1,13 +1,51 @@
-import { Planned, Screen } from "../../src/ui";
+import { router } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
+import { Linking, RefreshControl, ScrollView } from "react-native";
+import { api } from "../../src/api";
+import { useAgency } from "../../src/context";
+import { emptyLibrary, LawLibrary } from "../../src/core/lawSync";
+import { JURISDICTIONS } from "../../src/jurisdictions";
+import { K, useStored } from "../../src/store";
+import { usePalette } from "../../src/theme";
+import { Button, Card, Chips, Empty, P } from "../../src/ui";
+
+type Update = Awaited<ReturnType<typeof api.updates>>["updates"][number];
+const CATS = ["All", "Legal update", "Court decision", "Training", "Certification", "Forms", "Standards", "App"] as const;
+const jName = (c: string) => JURISDICTIONS.find((j) => j.code === c)?.name ?? c;
 
 export default function Updates() {
+  const c = usePalette();
+  const { profile } = useAgency();
+  const juris = profile?.jurisdictions ?? [];
+  const [lib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
+  const [cached, setCached] = useStored<Update[]>("updates_cache", []);
+  const [reviewed, setReviewed] = useStored<number[]>("updates_reviewed", []);
+  const [cat, setCat] = useState<(typeof CATS)[number]>("All");
+  const [err, setErr] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const lawChanges = Object.values(lib.entries).filter((e) => e.changedAt && !e.reviewed);
+
+  const load = useCallback(async () => {
+    setLoading(true); setErr(null);
+    try { setCached((await api.updates(juris)).updates); } catch (e) { setErr((e as Error).message); } finally { setLoading(false); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [juris.join(",")]);
+  useEffect(() => { void load(); }, [load]);
+
+  const shown = cached.filter((u) => cat === "All" || u.category === cat);
   return (
-    <Screen>
-      <Planned
-        title="Law Enforcement Intelligence Center"
-        body="Verified changes to laws, court decisions, forms and certification requirements for your jurisdictions, each linked to its official source."
-        phase="Phase 3"
-      />
-    </Screen>
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, gap: 12 }} refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}>
+      <P muted small>Verified changes for {juris.map(jName).join(", ") || "your jurisdictions"}. Each links to its official source. Pull down to refresh.</P>
+      {lawChanges.length > 0 && <Card tone="warn" title={`${lawChanges.length} law change(s) in your library`} body={lawChanges.slice(0, 5).map((e) => `${e.current.citation} → v${e.current.version}`).join("\n")}><Button small label="Review in Law Lookup" onPress={() => router.push("/law")} /></Card>}
+      {err && <Card title="Couldn't refresh" body={err} />}
+      <Chips options={CATS} value={cat} onChange={setCat} />
+      {shown.length === 0 ? <Empty text="No updates yet." /> : shown.map((u) => (
+        <Card key={u.id} title={u.headline} badge={reviewed.includes(u.id) ? "Reviewed" : u.verification}
+          body={`${u.category} · ${jName(u.jurisdiction)} · published ${u.published_at.slice(0, 10)}${u.effective_date ? ` · effective ${u.effective_date}` : ""}\n\n${u.summary}`}>
+          <Button small kind="ghost" label="Official source" onPress={() => Linking.openURL(u.source_url)} />
+          {!reviewed.includes(u.id) && <Button small kind="ghost" label="Mark reviewed" onPress={() => setReviewed([...reviewed, u.id])} />}
+        </Card>
+      ))}
+    </ScrollView>
   );
 }

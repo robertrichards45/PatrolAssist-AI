@@ -1,0 +1,133 @@
+import { Stack } from "expo-router";
+import { useMemo, useRef, useState } from "react";
+import { Alert, PanResponder, View } from "react-native";
+import Svg, { G, Line, Polygon, Rect, Text as SvgText } from "react-native-svg";
+import { esc, sharePdf } from "../src/pdf";
+import { K, uid, useStored } from "../src/store";
+import { usePalette } from "../src/theme";
+import { Button, Chips, Empty, Field, Item, P, Row, Screen } from "../src/ui";
+
+type Kind = "car" | "truck" | "road_h" | "road_v" | "arrow" | "label" | "sign" | "north";
+type Shape = { id: string; kind: Kind; x: number; y: number; rot: number; text: string; measured: boolean };
+type Diagram = { id: string; title: string; shapes: Shape[]; scale: string; updatedAt: string };
+
+const W = 340, H = 420;
+const ADD: Kind[] = ["car", "truck", "road_h", "road_v", "arrow", "sign", "label", "north"];
+const ADD_LABEL: Record<Kind, string> = { car: "Vehicle", truck: "Truck", road_h: "Road ↔", road_v: "Road ↕", arrow: "Direction", sign: "Sign / signal", label: "Text / measurement", north: "North" };
+
+function ShapeSvg({ s, selected }: { s: Shape; selected: boolean }) {
+  const stroke = selected ? "#3D8BFD" : "#0B1426";
+  const body = (() => {
+    switch (s.kind) {
+      case "car": return <><Rect x={-14} y={-24} width={28} height={48} rx={6} fill="#cfe0ff" stroke={stroke} strokeWidth={2} /><Rect x={-10} y={-16} width={20} height={10} fill="#fff" stroke={stroke} /></>;
+      case "truck": return <><Rect x={-16} y={-36} width={32} height={72} rx={4} fill="#ffe2b8" stroke={stroke} strokeWidth={2} /><Rect x={-16} y={-36} width={32} height={18} fill="#fff" stroke={stroke} /></>;
+      case "road_h": return <><Rect x={-170} y={-30} width={340} height={60} fill="#d9d9d9" /><Line x1={-170} y1={0} x2={170} y2={0} stroke="#f5c542" strokeWidth={2} strokeDasharray="12,8" /></>;
+      case "road_v": return <><Rect x={-30} y={-210} width={60} height={420} fill="#d9d9d9" /><Line x1={0} y1={-210} x2={0} y2={210} stroke="#f5c542" strokeWidth={2} strokeDasharray="12,8" /></>;
+      case "arrow": return <><Line x1={0} y1={28} x2={0} y2={-18} stroke={stroke} strokeWidth={3} /><Polygon points="0,-30 -9,-14 9,-14" fill={stroke} /></>;
+      case "sign": return <><Polygon points="-10,-4 -4,-10 4,-10 10,-4 10,4 4,10 -4,10 -10,4" fill="#e5484d" stroke={stroke} /></>;
+      case "north": return <><Polygon points="0,-22 -8,6 0,0 8,6" fill={stroke} /><SvgText x={0} y={22} fontSize={14} fill={stroke} textAnchor="middle">N</SvgText></>;
+      case "label": return <SvgText x={0} y={5} fontSize={13} fill={stroke} textAnchor="middle">{s.text || "Label"}{s.measured ? "" : " (est.)"}</SvgText>;
+    }
+  })();
+  return <G transform={`translate(${s.x},${s.y}) rotate(${s.rot})`}>{body}{s.text && s.kind !== "label" ? <SvgText x={0} y={s.kind === "truck" ? 50 : 38} fontSize={12} fill={stroke} textAnchor="middle">{s.text}</SvgText> : null}</G>;
+}
+
+const toSvgString = (d: Diagram) => {
+  // Static SVG for PDF export, mirroring ShapeSvg.
+  const g = (s: Shape, inner: string) => `<g transform="translate(${s.x},${s.y}) rotate(${s.rot})">${inner}${s.text && s.kind !== "label" ? `<text x="0" y="${s.kind === "truck" ? 50 : 38}" font-size="12" text-anchor="middle">${esc(s.text)}</text>` : ""}</g>`;
+  const inner: Record<Kind, (s: Shape) => string> = {
+    car: () => `<rect x="-14" y="-24" width="28" height="48" rx="6" fill="#cfe0ff" stroke="#000" stroke-width="2"/>`,
+    truck: () => `<rect x="-16" y="-36" width="32" height="72" rx="4" fill="#ffe2b8" stroke="#000" stroke-width="2"/>`,
+    road_h: () => `<rect x="-170" y="-30" width="340" height="60" fill="#d9d9d9"/><line x1="-170" y1="0" x2="170" y2="0" stroke="#f5c542" stroke-width="2" stroke-dasharray="12,8"/>`,
+    road_v: () => `<rect x="-30" y="-210" width="60" height="420" fill="#d9d9d9"/><line x1="0" y1="-210" x2="0" y2="210" stroke="#f5c542" stroke-width="2" stroke-dasharray="12,8"/>`,
+    arrow: () => `<line x1="0" y1="28" x2="0" y2="-18" stroke="#000" stroke-width="3"/><polygon points="0,-30 -9,-14 9,-14"/>`,
+    sign: () => `<polygon points="-10,-4 -4,-10 4,-10 10,-4 10,4 4,10 -4,10 -10,4" fill="#e5484d"/>`,
+    north: () => `<polygon points="0,-22 -8,6 0,0 8,6"/><text x="0" y="22" font-size="14" text-anchor="middle">N</text>`,
+    label: (s) => `<text x="0" y="5" font-size="13" text-anchor="middle">${esc(s.text || "Label")}${s.measured ? "" : " (est.)"}</text>`,
+  };
+  const order = (k: Kind) => (k.startsWith("road") ? 0 : 1);
+  return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #999;background:#f4f1e8">${[...d.shapes].sort((a, b) => order(a.kind) - order(b.kind)).map((s) => g(s, inner[s.kind](s))).join("")}</svg>`;
+};
+
+export default function DiagramScreen() {
+  const c = usePalette();
+  const [diagrams, setDiagrams] = useStored<Diagram[]>(K.diagrams, []);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [sel, setSel] = useState<string | null>(null);
+  const [undo, setUndo] = useState<Shape[][]>([]);
+  const [redo, setRedo] = useState<Shape[][]>([]);
+  const d = diagrams.find((x) => x.id === openId);
+  const dRef = useRef(d); dRef.current = d;
+  const selRef = useRef(sel); selRef.current = sel;
+  const drag = useRef<{ id: string; ox: number; oy: number; sx: number; sy: number } | null>(null);
+
+  const commit = (shapes: Shape[], record = true) => {
+    if (!dRef.current) return;
+    if (record) { setUndo((u) => [...u.slice(-30), dRef.current!.shapes]); setRedo([]); }
+    setDiagrams((all) => all.map((x) => (x.id === dRef.current!.id ? { ...x, shapes, updatedAt: new Date().toISOString() } : x)));
+  };
+
+  const pan = useMemo(() => PanResponder.create({
+    onStartShouldSetPanResponder: () => true,
+    onMoveShouldSetPanResponder: () => true,
+    onPanResponderGrant: (e) => {
+      const { locationX: x, locationY: y } = e.nativeEvent;
+      const shapes = dRef.current?.shapes ?? [];
+      const hit = [...shapes].reverse().find((s) => Math.abs(s.x - x) < (s.kind.startsWith("road") ? 30 : 26) && Math.abs(s.y - y) < (s.kind.startsWith("road") ? 30 : 40));
+      setSel(hit?.id ?? null);
+      drag.current = hit ? { id: hit.id, ox: hit.x, oy: hit.y, sx: x, sy: y } : null;
+      if (hit) setUndo((u) => [...u.slice(-30), shapes]);
+    },
+    onPanResponderMove: (_e, g) => {
+      const dr = drag.current; if (!dr || !dRef.current) return;
+      const shapes = dRef.current.shapes.map((s) => (s.id === dr.id ? { ...s, x: Math.max(0, Math.min(W, dr.ox + g.dx)), y: Math.max(0, Math.min(H, dr.oy + g.dy)) } : s));
+      commit(shapes, false);
+    },
+    onPanResponderRelease: () => { drag.current = null; },
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), []);
+
+  if (!d) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: "Diagrams" }} />
+        <P muted small>Simple scene diagrams for reports. They are not engineering reconstructions; label estimates as estimates.</P>
+        <Button label="New diagram" onPress={() => { const n: Diagram = { id: uid(), title: `Diagram ${diagrams.length + 1}`, shapes: [{ id: uid(), kind: "north", x: 310, y: 40, rot: 0, text: "", measured: true }], scale: "Not to scale", updatedAt: new Date().toISOString() }; setDiagrams([n, ...diagrams]); setOpenId(n.id); }} />
+        {diagrams.length === 0 ? <Empty text="No diagrams yet." /> : diagrams.map((x) => <Item key={x.id} title={x.title} sub={`${x.shapes.length} items · ${new Date(x.updatedAt).toLocaleString()}`} onPress={() => setOpenId(x.id)} onLongPress={() => setDiagrams(diagrams.filter((y) => y.id !== x.id))} />)}
+      </Screen>
+    );
+  }
+  const s = d.shapes.find((x) => x.id === sel);
+  const update = (p: Partial<Shape>) => commit(d.shapes.map((x) => (x.id === sel ? { ...x, ...p } : x)));
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: d.title }} />
+      <View {...pan.panHandlers} style={{ width: W, height: H, alignSelf: "center", backgroundColor: "#f4f1e8", borderRadius: 8, borderWidth: 1, borderColor: c.border }}>
+        <Svg width={W} height={H}>
+          {[...d.shapes].sort((a, b) => (a.kind.startsWith("road") ? 0 : 1) - (b.kind.startsWith("road") ? 0 : 1)).map((x) => <ShapeSvg key={x.id} s={x} selected={x.id === sel} />)}
+        </Svg>
+      </View>
+      <P muted small>Tap an item to select it, then drag to move.</P>
+      <Chips options={ADD} value={null} onChange={(k) => { const n: Shape = { id: uid(), kind: k, x: W / 2, y: H / 2, rot: 0, text: k === "car" ? `V${d.shapes.filter((x) => x.kind === "car" || x.kind === "truck").length + 1}` : "", measured: false }; commit([...d.shapes, n]); setSel(n.id); }} labels={ADD_LABEL} />
+      <Row>
+        <Button small kind="ghost" label="Undo" disabled={!undo.length} onPress={() => { setRedo((r) => [...r, d.shapes]); commit(undo[undo.length - 1], false); setUndo(undo.slice(0, -1)); }} />
+        <Button small kind="ghost" label="Redo" disabled={!redo.length} onPress={() => { setUndo((u) => [...u, d.shapes]); commit(redo[redo.length - 1], false); setRedo(redo.slice(0, -1)); }} />
+      </Row>
+      {s && (
+        <>
+          <Row wrap>
+            <Button small kind="ghost" label="Rotate 45°" onPress={() => update({ rot: (s.rot + 45) % 360 })} />
+            <Button small kind="ghost" label={s.measured ? "Mark as estimate" : "Mark as measured"} onPress={() => update({ measured: !s.measured })} />
+            <Button small kind="danger" label="Delete" onPress={() => { commit(d.shapes.filter((x) => x.id !== sel)); setSel(null); }} />
+          </Row>
+          <Field label="Label" value={s.text} onChangeText={(t) => update({ text: t })} placeholder={s.kind === "label" ? "e.g. 42 ft skid" : "e.g. V1"} />
+        </>
+      )}
+      <Field label="Title" value={d.title} onChangeText={(t) => setDiagrams(diagrams.map((x) => (x.id === d.id ? { ...x, title: t } : x)))} />
+      <Field label="Scale note" value={d.scale} onChangeText={(t) => setDiagrams(diagrams.map((x) => (x.id === d.id ? { ...x, scale: t } : x)))} />
+      <Button label="Share as PDF" onPress={() => sharePdf(d.title, `${toSvgString(d)}<p>${esc(d.scale)}. Items marked (est.) are estimates. Not an engineering reconstruction.</p>`).catch((e) => Alert.alert("Export failed", String(e)))} />
+      <Button kind="ghost" label="All diagrams" onPress={() => { setOpenId(null); setSel(null); setUndo([]); setRedo([]); }} />
+    </Screen>
+  );
+}

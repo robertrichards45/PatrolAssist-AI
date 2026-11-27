@@ -1,31 +1,34 @@
-# Feature Matrix
+# Feature Matrix (v0.2.0)
 
-Status is as of the end of the Phase 0/1 bootstrap session. ✅ means built and tested. 🟡 means scaffolded. ⬜ means not started.
+✅ means built and covered by automated tests or a successful build. 🟡 means built but needs owner setup or content before it does anything. ⬜ means not built.
 
-| Feature (directive §) | MCPD maturity (audited) | PatrolAssist status | Phase |
-|---|---|---|---|
-| Original MCPD protection (§2) | — | ✅ Guard, pre-push hook, CI isolation check, tests | 0 |
-| Jurisdiction registry, 50 states + DC + 5 territories + federal + military (§5) | Georgia, federal and UCMJ only | ✅ Backend registry (58 jurisdictions) with API and mobile picker | 1–2 |
-| Authoritative source registry (§7) | Ad hoc URLs | 🟡 9 federal sources registered as `candidate`. **No state sources yet.** Each must be verified before ingestion. | 2 |
-| Versioned legal records with effective dates (§6, §10) | None (unversioned summaries) | ✅ Model, checksum dedupe, verify step, as-of-date lookup, future-effective handling, audit log | 2 |
-| Legal search (§6) | Mature heuristic search (Georgia) | 🟡 Verified-only keyword and citation search. Hybrid full-text and semantic search not started. | 2 |
-| Coverage dashboard (§29) | — | ✅ `/v1/coverage` API (counts only, no invented %). Mobile shows "Not yet integrated". | 2 |
-| Officer onboarding (§15) | MCPD accounts | ✅ Agency type, multiple jurisdictions (primary + additional), role, stored in secure storage | 1 |
-| App shell: Home, Tools, Assistant, Updates, Profile (§30) | Mobile web | ✅ Expo Router, dark/light themes, large touch targets. Unbuilt tools are labelled "In development" and are not tappable. | 1 |
-| Authentication / MFA / biometric lock (§33) | CAC + Flask-Login | ⬜ | 1b |
-| Continuous Intelligence Engine (§8–12) | Manual ingestion | ⬜ | 3 |
-| Intelligence Center and notifications (§13–14) | — | ⬜ | 3 |
-| AI Report Writer (§16) | Narrative Creator | ⬜ | 4 |
-| Report Quality Inspector (§17) | Sentinel inspector (heuristic) | ⬜ | 4 |
-| 5W Builder (§18) | Web tool | ⬜ | 4 |
-| AI Assistant, RAG over verified sources (§19) | OpenAI assistant | ⬜ | 4 |
-| Incident Documentation Navigator (§20) | Paperwork navigator + call-type rules | ⬜ | 4 |
-| Forms Library (§21) | Mature (MCPD forms) | ⬜ | 4 |
-| Qualification tracker (§26) | Basic | ⬜ | 4 |
-| FTO Simulator (§24) | Most mature subsystem | ⬜ | 5 |
-| Accident diagrams (§22) | Canvas editor | ⬜ | 5 |
-| Digital statements, demo mode (§23) | Statement builder | ⬜ | 5 |
-| Offline packs (§28) | — | ⬜ | 5 |
-| Subscriptions (§35) | — | ⬜ | 6 |
-| Owner admin portal (§36) | — | ⬜ | 6 |
-| Software maintenance automation (§31) | — | 🟡 CI workflow only | 7 |
+| Feature (directive §) | Status | Notes |
+|---|---|---|
+| MCPD protection (§2) | ✅ | Guard, pre-push hook, CI isolation check |
+| All 50 states + DC + territories + federal + military registry (§5) | ✅ | 58 jurisdictions; multiple per officer |
+| Agency versatility (§15) | ✅ | 11 built-in agency packs plus importable department packs (`AGENCY_PACKS.md`) |
+| On-device learning | ✅ | Writing style, review checks, training mastery, spaced repetition, usage ranking |
+| Versioned legal records, effective dates, law on an incident date (§6, §10) | ✅ | Server and phone |
+| **Law library that changes as the law changes (§8–11)** | ✅ engine / 🟡 content | Monitors, adapters, change detection, review queue, auto-publish for verified sources, backoff and stale detection, dependency flagging, phone auto-sync and notifications. **Each state's sources still have to be registered** (see below). |
+| Law Lookup (§6) | ✅ | Offline library, changes tab, version history, as-of-date, officer's own references |
+| Report Writer + 5W (§16, §18) | ✅ | Attributed facts, deterministic narrative, agency wording, AI polish (server), fabrication guard, officer confirmation, PDF |
+| Report Quality Inspector (§17) | ✅ | 6 categories; no legal-sufficiency scoring; learns dismissals and required items |
+| Incident Documentation Navigator (§20) | ✅ | 13 incident types; agency items; learned ordering |
+| AI Assistant (§19) | ✅ | Offline tool routing; server RAG over verified law with citations; read-aloud; tap-to-talk via keyboard dictation |
+| FTO Simulator (§24) | ✅ | 8 fictional branching scenarios, 7 competencies, adaptive selection, after-action review |
+| Professional Education (§25) | ✅ | 23 cards (Supreme Court + report writing) with spaced repetition; marked pending expert review |
+| Qualifications (§26) | ✅ | Reminders at 90/60/30/14/7 days; renewal history |
+| Forms Library (§21) | ✅ | 5 generic templates, form builder, JSON import, signatures, PDF, version notice |
+| Accident diagrams (§22) | ✅ | Drag, rotate, labels, measured vs estimate, undo/redo, PDF |
+| Digital statements (§23) | ✅ demo | Verbatim vs summary, signatures, locked plus amendments, PDF; demo mode only |
+| Shift notebook, calendar reminders, activity tracker, calculators (§27) | ✅ | |
+| Intelligence Center / Updates (§13) | ✅ | Server feed plus law-change alerts |
+| Notifications (§14) | ✅ local | Law changes, qualifications, dated notes. Remote push (APNs) is not wired. |
+| Security (§33) | ✅ partial | Face ID lock, scrypt passwords, tokens, rate limiting, data export/delete, AI keys server-only. ⬜ MFA, encrypted on-device database |
+| Owner administration portal (§36) | ✅ | Dashboard, coverage, monitors, review queue, sources, feedback, audit log |
+| Feedback engine (§32) | ✅ | In-app → portal triage |
+| Subscriptions (§35) | 🟡 | Tiers and AI limits enforced. ⬜ Apple/Google billing (RevenueCat) |
+| Offline packs (§28) | ✅ | Library cached on the phone with a freshness warning |
+| Software maintenance (§31) | 🟡 | CI tests, typecheck, isolation check, iOS build. ⬜ dependency bot, error monitoring |
+| Document scanner / OCR (§27) | ⬜ | |
+| Policy library for departments (§27) | ⬜ | Officers can add their own references in Law Lookup meanwhile |

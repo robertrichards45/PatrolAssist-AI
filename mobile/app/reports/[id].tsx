@@ -1,0 +1,190 @@
+import * as Clipboard from "expo-clipboard";
+import * as Print from "expo-print";
+import * as Sharing from "expo-sharing";
+import { Stack, useLocalSearchParams } from "expo-router";
+import { useMemo, useState } from "react";
+import { Alert, Pressable, Text, View } from "react-native";
+import { api } from "../../src/api";
+import { useAgency, useSettings } from "../../src/context";
+import { unsupportedTokens } from "../../src/core/fabrication";
+import { guideFor, incidentLabel } from "../../src/core/incidents";
+import { Category, inspect } from "../../src/core/inspector";
+import { dismissRule, emptyRuleFeedback, emptyStyle, learnFromEdit, RuleFeedback, StyleProfile } from "../../src/core/learning";
+import { Attribution, buildNarrative, Fact, missingFields } from "../../src/core/narrative";
+import { recordActivity } from "../../src/activity";
+import { Report, sourceText } from "../../src/reports";
+import { K, uid, useStored } from "../../src/store";
+import { usePalette } from "../../src/theme";
+import { Bar, Button, Card, Chips, Empty, Field, H, P, Row, Screen } from "../../src/ui";
+
+const TABS = ["Facts", "Narrative", "Review", "Export"] as const;
+const ATTR: Attribution[] = ["observed", "reported", "document", "estimate", "unknown"];
+const ATTR_LABEL: Record<Attribution, string> = { observed: "I saw it", reported: "Someone told me", document: "From a document", estimate: "Estimate", unknown: "Unknown" };
+
+export default function ReportEditor() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const c = usePalette();
+  const { pack } = useAgency();
+  const [settings] = useSettings();
+  const [reports, setReports] = useStored<Report[]>(K.reports, []);
+  const [style, setStyle] = useStored<StyleProfile>(K.style, emptyStyle());
+  const [feedback, setFeedback] = useStored<RuleFeedback>(K.ruleFeedback, emptyRuleFeedback());
+  const [tab, setTab] = useState<(typeof TABS)[number]>("Facts");
+  const [busy, setBusy] = useState(false);
+  const [aiFlags, setAiFlags] = useState<string[]>([]);
+  const [newFact, setNewFact] = useState<Fact>({ id: "", text: "", attribution: "observed", source: "", time: "" });
+  const [person, setPerson] = useState({ role: "", name: "", details: "" });
+  const [required, setRequired] = useState("");
+  const r = reports.find((x) => x.id === id);
+
+  const save = (patch: Partial<Report> | ((r: Report) => Partial<Report>)) =>
+    setReports((all) => all.map((x) => (x.id === id ? { ...x, ...(typeof patch === "function" ? patch(x) : patch), updatedAt: new Date().toISOString() } : x)));
+  const setW = (p: Partial<Report["w"]>) => save((x) => ({ w: { ...x.w, ...p } }));
+
+  const inspection = useMemo(() => (r ? inspect(r.narrative, feedback) : null), [r?.narrative, feedback]);
+  const flags = useMemo(() => (r ? unsupportedTokens(r.narrative, [sourceText(r)]).filter((t) => t.kind !== "time") : []), [r?.narrative, r?.w]);
+  if (!r) return <Screen><Empty text="Report not found." /></Screen>;
+  const w = r.w;
+  const missing = missingFields(w);
+  const guide = guideFor(w.incidentType);
+  const locked = r.status === "final";
+
+  function build() {
+    const text = buildNarrative(w, { person: settings.person, timeFormat: settings.timeFormat, terms: pack.terms, officerName: settings.officerName, style });
+    save({ narrative: text, appDraft: text, reviewedByOfficer: false });
+    setAiFlags([]);
+  }
+
+  async function improveWithAI() {
+    setBusy(true);
+    try {
+      const res = await api.aiReport(sourceText(r!), r!.narrative, settings.person, pack.terms as unknown as Record<string, string>);
+      save({ narrative: res.text, appDraft: res.text, reviewedByOfficer: false });
+      setAiFlags(res.unsupported.map((u) => u.token));
+    } catch (e) {
+      Alert.alert("AI unavailable", (e as Error).message);
+    } finally { setBusy(false); }
+  }
+
+  function finalize() {
+    if (flags.length) return Alert.alert("Check these details", `These aren't in your facts: ${flags.map((f) => f.token).join(", ")}. Add them to your facts or remove them from the narrative.`);
+    if (!r!.reviewedByOfficer) return Alert.alert("Review required", "Confirm you have read the whole narrative and it is accurate.");
+    if (r!.appDraft && r!.appDraft !== r!.narrative) setStyle(learnFromEdit(style, r!.appDraft, r!.narrative));
+    save({ status: "final" });
+    void recordActivity(`report:${w.incidentType}`);
+  }
+
+  async function sharePdf() {
+    const esc = (s: string) => s.replace(/[&<>]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]!));
+    const html = `<html><body style="font-family:-apple-system,Helvetica;font-size:12pt;padding:24px">
+      <h2>${esc(pack.terms.report)} — ${esc(incidentLabel(w.incidentType))}</h2>
+      <p><b>${esc(pack.terms.caseNumber)}:</b> ${esc(w.caseNumber || "—")} &nbsp; <b>Date:</b> ${esc(w.date)} &nbsp; <b>Location:</b> ${esc(w.location)}</p>
+      <h3>Narrative</h3><p style="white-space:pre-wrap;line-height:1.5">${esc(r!.narrative)}</p>
+      <p style="color:#666;font-size:9pt">Prepared with PatrolAssist AI. Reviewed and confirmed accurate by the reporting ${esc(pack.terms.officer.toLowerCase())}.</p></body></html>`;
+    const { uri } = await Print.printToFileAsync({ html });
+    if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri, { mimeType: "application/pdf", UTI: "com.adobe.pdf" });
+  }
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: incidentLabel(w.incidentType) }} />
+      <Chips options={TABS} value={tab} onChange={setTab} />
+      {locked ? <Card tone="accent" title="Final" body="This report is final. Reopen it to make changes."><Button small kind="ghost" label="Reopen as draft" onPress={() => save({ status: "draft", reviewedByOfficer: false })} /></Card> : null}
+
+      {tab === "Facts" && (
+        <>
+          {missing.length ? <Card tone="warn" title="Still needed" body={missing.join("\n")} /> : <Card tone="accent" title="All key details entered" />}
+          <Field label="Date" value={w.date} onChangeText={(v) => setW({ date: v })} placeholder="YYYY-MM-DD" editable={!locked} />
+          <Field label="Where" value={w.location} onChangeText={(v) => setW({ location: v })} placeholder="Address, intersection or landmark" editable={!locked} />
+          <Field label={pack.terms.caseNumber} value={w.caseNumber} onChangeText={(v) => setW({ caseNumber: v })} editable={!locked} />
+
+          <H>Who</H>
+          {w.who.map((p) => (
+            <Card key={p.id} title={`${p.name || "Unknown"} — ${p.role}`} body={p.details}>
+              {!locked && <Button small kind="ghost" label="Remove" onPress={() => setW({ who: w.who.filter((x) => x.id !== p.id) })} />}
+            </Card>
+          ))}
+          {!locked && (
+            <Card>
+              <Field label="Role" value={person.role} onChangeText={(v) => setPerson({ ...person, role: v })} placeholder="Victim, witness, driver, complainant…" />
+              <Field label="Name" value={person.name} onChangeText={(v) => setPerson({ ...person, name: v })} placeholder="Leave blank if unknown" />
+              <Field label="Details (optional)" value={person.details} onChangeText={(v) => setPerson({ ...person, details: v })} placeholder="Description, contact" />
+              <Button small label="Add person" disabled={!person.role.trim()} onPress={() => { setW({ who: [...w.who, { id: uid(), ...person }] }); setPerson({ role: "", name: "", details: "" }); }} />
+            </Card>
+          )}
+
+          <H>What happened</H>
+          <P muted small>Add each fact separately and say how you know it. Tap the microphone on the keyboard to dictate.</P>
+          {[...w.facts].sort((a, b) => (a.time ?? "").localeCompare(b.time ?? "")).map((f) => (
+            <Card key={f.id} title={`${f.time ? f.time + " · " : ""}${ATTR_LABEL[f.attribution]}${f.source ? ` (${f.source})` : ""}`} body={f.text}>
+              {!locked && <Button small kind="ghost" label="Remove" onPress={() => setW({ facts: w.facts.filter((x) => x.id !== f.id) })} />}
+            </Card>
+          ))}
+          {!locked && (
+            <Card>
+              <Field label="Fact" value={newFact.text} onChangeText={(v) => setNewFact({ ...newFact, text: v })} multiline placeholder="e.g. the rear passenger window was broken" />
+              <Chips options={ATTR} value={newFact.attribution} onChange={(a) => setNewFact({ ...newFact, attribution: a })} labels={ATTR_LABEL} />
+              {(newFact.attribution === "reported" || newFact.attribution === "document") && (
+                <Field label={newFact.attribution === "reported" ? "Who said it" : "Which document"} value={newFact.source} onChangeText={(v) => setNewFact({ ...newFact, source: v })} />
+              )}
+              <Field label="Time (optional, 24-hour HH:MM)" value={newFact.time} onChangeText={(v) => setNewFact({ ...newFact, time: v })} placeholder="14:05" keyboardType="numbers-and-punctuation" />
+              <Button small label="Add fact" disabled={!newFact.text.trim()} onPress={() => { setW({ facts: [...w.facts, { ...newFact, id: uid() }] }); setNewFact({ id: "", text: "", attribution: newFact.attribution, source: "", time: "" }); }} />
+            </Card>
+          )}
+          <Field label="Why (only if known)" value={w.why} onChangeText={(v) => setW({ why: v })} placeholder="Leave blank rather than guess" editable={!locked} />
+          <Field label="Actions you took (one per line)" value={w.actions.join("\n")} onChangeText={(v) => setW({ actions: v.split("\n") })} multiline editable={!locked} />
+          <Field label="Disposition" value={w.disposition} onChangeText={(v) => setW({ disposition: v })} placeholder="Report only, cited, arrested, referred…" editable={!locked} />
+          {guide ? <Card title={`${guide.label}: documentation checklist`} body={guide.items.map((i) => "• " + i.text).join("\n")} badge="Generic" /> : null}
+          {!locked && <Button label="Next: build narrative" onPress={() => { build(); setTab("Narrative"); }} />}
+        </>
+      )}
+
+      {tab === "Narrative" && (
+        <>
+          <P muted small>Built only from your facts, in your agency's wording. Edit freely — the app learns the wording changes you make again and again.</P>
+          {!locked && <Row><View style={{ flex: 1 }}><Button kind="ghost" small label="Rebuild from facts" onPress={build} /></View><View style={{ flex: 1 }}><Button small label={busy ? "Working…" : "Polish with AI"} disabled={busy || !r.narrative} onPress={improveWithAI} /></View></Row>}
+          <Field label="Narrative" value={r.narrative} onChangeText={(v) => save({ narrative: v, reviewedByOfficer: false })} multiline style={{ minHeight: 320 }} editable={!locked} />
+          {(flags.length > 0 || aiFlags.length > 0) && (
+            <Card tone="warn" title="Not found in your facts" body={`${[...new Set([...flags.map((f) => f.token), ...aiFlags])].join(", ")}\n\nThe app never adds details. Remove these or add them to your facts.`} />
+          )}
+        </>
+      )}
+
+      {tab === "Review" && inspection && (
+        <>
+          <Card title={`Quality score: ${inspection.overall}`} body={`Checks completeness, clarity, order of events, consistency and presentation. It does not judge legal sufficiency or probable cause.${inspection.muted ? `\n${inspection.muted} check(s) muted because you've dismissed them before.` : ""}`}>
+            {(Object.keys(inspection.scores) as Category[]).map((k) => <Bar key={k} label={k} value={inspection.scores[k]} />)}
+          </Card>
+          {inspection.findings.length === 0 ? <Empty text="No issues found." /> : inspection.findings.map((f, i) => (
+            <Card key={f.ruleId + i} title={f.message} body={`Fix: ${f.fix}`} badge={f.critical ? "Important" : f.category}>
+              {!f.critical && <Button small kind="ghost" label="Not an issue for my agency" onPress={() => setFeedback(dismissRule(feedback, f.ruleId))} />}
+            </Card>
+          ))}
+          <Card title="Your required items" body={feedback.required.length ? feedback.required.join(", ") : "Add words or phrases your agency requires in every report (for example \"body-worn camera\"). Reviews will check for them."}>
+            <Field label="Add a required item" value={required} onChangeText={setRequired} />
+            <Row wrap>
+              <Button small label="Add" disabled={!required.trim()} onPress={() => { setFeedback({ ...feedback, required: [...feedback.required, required.trim()] }); setRequired(""); }} />
+              {feedback.required.length > 0 && <Button small kind="ghost" label="Clear all" onPress={() => setFeedback({ ...feedback, required: [] })} />}
+            </Row>
+          </Card>
+        </>
+      )}
+
+      {tab === "Export" && (
+        <>
+          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: r.reviewedByOfficer }} disabled={locked}
+            onPress={() => save({ reviewedByOfficer: !r.reviewedByOfficer })}
+            style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 14, borderRadius: 12, borderWidth: 1, borderColor: r.reviewedByOfficer ? c.accent : c.border, backgroundColor: c.card }}>
+            <Text style={{ fontSize: 22, color: c.accent }}>{r.reviewedByOfficer ? "☑" : "☐"}</Text>
+            <Text style={{ color: c.text, flex: 1, fontSize: 15 }}>I have read the entire narrative and it accurately reflects what happened.</Text>
+          </Pressable>
+          {flags.length > 0 && <Card tone="warn" title="Details not in your facts" body={flags.map((f) => f.token).join(", ")} />}
+          {!locked && <Button label="Mark final" onPress={finalize} />}
+          <Button kind="ghost" label="Copy narrative" disabled={!r.narrative} onPress={async () => { await Clipboard.setStringAsync(r.narrative); Alert.alert("Copied"); }} />
+          <Button kind="ghost" label="Share as PDF" disabled={!r.narrative || !r.reviewedByOfficer} onPress={sharePdf} />
+          <P muted small>Only share through channels your agency approves. Don't enter real case information unless your agency has authorized this app.</P>
+        </>
+      )}
+    </Screen>
+  );
+}

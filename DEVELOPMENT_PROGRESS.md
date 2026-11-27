@@ -28,3 +28,14 @@
 - Verified: `tsc` clean; iOS Hermes bundle (2.4 MB) and Android bundle export; `expo prebuild --platform ios` generates the Xcode project (native folders not committed, EAS regenerates them).
 - Windows launchers `START_ON_IPHONE.cmd` and `START_ON_IPHONE_TUNNEL.cmd` for Expo Go testing. Guide: `IPHONE_SETUP.md`.
 - **Needs owner:** Apple Developer Program ($99/yr) and an Expo account before the first TestFlight build.
+
+## Session 2 — 2026-11-27 (v0.2.0: full feature build)
+
+Owner asked to build everything, make it versatile for every agency type and able to learn, and to keep the law library changing as the law changes.
+
+- **Phone:** report writer (5W → narrative → review → export), inspector, incident guide, law lookup with auto-sync and change alerts, assistant, training simulator, lessons with spaced repetition, qualifications, forms, diagrams, statements (demo), notebook, activity, calculators, settings (agency packs, server, Face ID lock, data export/delete, feedback).
+- **Versatility and learning:** 11 agency packs plus importable department packs; on-device learning of writing style, review preferences, competencies, card memory and usage (`AGENCY_PACKS.md`).
+- **Server:** accounts, AI gateway with fabrication guard and tier limits, Continuous Intelligence Engine (monitors, adapters, change detection, review/publish, dependency propagation, freshness), law-changes sync API, updates feed, feedback, owner portal, worker.
+- **Tests:** backend 27/27, phone logic 19/19, typecheck clean, iOS bundle and prebuild OK.
+
+**Next:** push to GitHub to get the IPA (owner). Register the first official sources: U.S. Code via `uslm_xml`, then Georgia. Deploy to Railway (owner approval). RevenueCat billing. Alembic.
