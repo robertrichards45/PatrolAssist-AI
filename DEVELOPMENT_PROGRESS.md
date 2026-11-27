@@ -39,3 +39,15 @@ Owner asked to build everything, make it versatile for every agency type and abl
 - **Tests:** backend 27/27, phone logic 19/19, typecheck clean, iOS bundle and prebuild OK.
 
 **Next:** push to GitHub to get the IPA (owner). Register the first official sources: U.S. Code via `uslm_xml`, then Georgia. Deploy to Railway (owner approval). RevenueCat billing. Alembic.
+
+## Session 3 — 2026-11-27 (v0.3.0)
+
+- **Real law sources:** `uscode_release` adapter reads the official OLRC download page, finds the current release point, downloads the title XML and extracts sections. Pre-loaded monitors: Title 18, Title 21 (§§ 801–971) and Title 10 §§ 801–946 (UCMJ, under US-MIL). Bulk "verify & publish all" for first imports. UCMJ Article 31 lesson and scenario linked to 10 U.S.C. 831.
+- **Search:** BM25 ranking with plain-language synonyms (shared JSON) on the server and the phone; exact citation always wins.
+- **Migrations:** Alembic baseline plus a second revision (with defaults so existing users upgrade cleanly). Runs on deploy; CI checks models match migrations.
+- **Department Edition:** organizations, invite codes, roles, department packs (wording and required report items enforced by the inspector), versioned policy library; phone Department and Policy Library screens, auto-sync and alerts.
+- **Security, push, billing:** two-step sign-in (TOTP, RFC 6238 test vectors), push token registration plus batched Expo push for law and policy changes from the worker, RevenueCat webhook sets plan tier, plan and usage screen.
+- **Scanner:** camera/photos → rotate, trim, reorder → multi-page PDF.
+- **Tests:** backend 36, phone 21, typecheck clean, iOS bundle 3.4 MB, prebuild with camera/photo/Face ID permissions.
+
+**Next:** GitHub repo → IPA (owner); Railway deploy (owner approval); first review of U.S. Code import; first state (Georgia) adapter and sources; RevenueCat SDK plus App Store products; OCR.

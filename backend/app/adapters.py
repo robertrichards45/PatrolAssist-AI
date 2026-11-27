@@ -6,14 +6,21 @@ EXTRACT official text; they never summarize or rewrite it.
 - plain_text: one provision per monitored URL (HTML or text page for a single section)
 - uslm_xml:   United States Legislative Markup (U.S. Code XML from the Office of the Law
               Revision Counsel and GovInfo). One provision per <section>.
+- uscode_release: watches the OLRC download page, finds the CURRENT release point's XML
+              zip for one title, downloads it and parses it with uslm_xml. Optional
+              section range (e.g. Title 10 sections 801-946a = the UCMJ).
 
 Adding a state = writing one adapter here plus registering its sources/jobs.
 """
 from __future__ import annotations
 
 import html
+import io
 import re
 import xml.etree.ElementTree as ET
+import zipfile
+from typing import Callable
+from urllib.parse import urljoin
 from dataclasses import dataclass
 from datetime import date
 
@@ -25,6 +32,8 @@ class Provision:
     text: str
     effective_date: date | None = None
     legal_status: str = "in_effect"
+    release_point: str = ""
+    source_url: str = ""
 
 
 class AdapterError(ValueError):
@@ -87,7 +96,47 @@ def uslm_xml(body: bytes, *, title_hint: str = "", **_) -> list[Provision]:
     return out
 
 
-ADAPTERS = {"plain_text": plain_text, "uslm_xml": uslm_xml}
+def _section_num(citation: str) -> tuple[int, str]:
+    m = re.search(r"U\.S\.C\. (\d+)(\w*)", citation)
+    return (int(m.group(1)), m.group(2)) if m else (-1, "")
+
+
+def uscode_release(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, page_url: str = "", **_) -> list[Provision]:
+    """body = the OLRC download page. options: {"title": "18", "from": 801, "to": 946}."""
+    if fetch is None:
+        raise AdapterError("uscode_release needs a fetcher")
+    opts = options or {}
+    title = str(opts.get("title", "")).strip()
+    if not title:
+        raise AdapterError("uscode_release needs options.title")
+    page = body.decode("utf-8", errors="replace")
+    links = re.findall(r'href="([^"]*xml_usc0*' + re.escape(title) + r'@[^"]+\.zip)"', page, flags=re.I)
+    if not links:
+        raise AdapterError(f"No XML download link for Title {title} found — the download page layout may have changed")
+    zip_url = urljoin(page_url or "https://uscode.house.gov/download/download.shtml", links[0])
+    release = re.search(r"@([\w-]+)\.zip", zip_url)
+    try:
+        z = zipfile.ZipFile(io.BytesIO(fetch(zip_url)))
+    except zipfile.BadZipFile as e:
+        raise AdapterError(f"Downloaded file is not a zip: {e}") from e
+    xml_names = [n for n in z.namelist() if n.lower().endswith(".xml")]
+    if not xml_names:
+        raise AdapterError("Zip contains no XML")
+    provisions = uslm_xml(z.read(xml_names[0]))
+    lo, hi = opts.get("from"), opts.get("to")
+    if lo is not None or hi is not None:
+        provisions = [p for p in provisions if (lo is None or _section_num(p.citation)[0] >= int(lo)) and (hi is None or _section_num(p.citation)[0] <= int(hi))]
+    if not provisions:
+        raise AdapterError("No sections in the requested range")
+    for p in provisions:
+        p.release_point = release.group(1) if release else ""
+        num, suffix = _section_num(p.citation)
+        # Human-readable official page for the section on uscode.house.gov
+        p.source_url = f"https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title{title}-section{num}{suffix}&num=0&edition=prelim"
+    return provisions
+
+
+ADAPTERS = {"plain_text": plain_text, "uslm_xml": uslm_xml, "uscode_release": uscode_release}
 
 
 def parse(adapter: str, body: bytes, **hints) -> list[Provision]:

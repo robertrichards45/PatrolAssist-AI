@@ -110,29 +110,84 @@ def pending_future_version(record: LegalRecord, as_of: date | None = None) -> Le
 
 
 _TOKEN = re.compile(r"[a-z0-9]+")
+_STOP = {"the", "a", "an", "of", "to", "in", "on", "for", "or", "and", "is", "what", "how", "when", "can", "i", "my", "law", "laws", "about", "does", "do", "with", "by", "be", "it"}
+
+
+def _load_synonyms() -> dict[str, list[str]]:
+    import json
+    from pathlib import Path
+    raw = json.loads((Path(__file__).parent / "data" / "search_synonyms.json").read_text(encoding="utf-8"))
+    return {k: v for k, v in raw.items() if not k.startswith("_")}
+
+
+SYNONYMS = _load_synonyms()
+
+
+def expand_query(query: str) -> list[str]:
+    """Query terms plus statute-language synonyms for plain words officers use."""
+    q = query.lower()
+    terms = [t for t in _TOKEN.findall(q) if t not in _STOP]
+    extra: list[str] = []
+    for key, syns in SYNONYMS.items():
+        if re.search(rf"\b{re.escape(key)}\b", q):
+            for phrase in syns:
+                extra.extend(t for t in _TOKEN.findall(phrase) if t not in _STOP)
+    return list(dict.fromkeys(terms + extra))
+
+
+def _stem(t: str) -> str:
+    for suf in ("ing", "ies", "es", "ed", "s"):
+        if len(t) > len(suf) + 3 and t.endswith(suf):
+            return t[: -len(suf)]
+    return t
+
+
+def bm25_rank(query: str, docs: list[tuple[str, str, str]], k1: float = 1.4, b: float = 0.75) -> list[tuple[float, int]]:
+    """docs = (citation, title, text). Title terms count 3x. Exact citation match wins outright."""
+    import math
+    qn = query.strip().lower().replace("§", "").replace("  ", " ")
+    q_terms = [_stem(t) for t in expand_query(query)]
+    if not q_terms and not qn:
+        return []
+    toks = []
+    for cit, title, text in docs:
+        tt = [_stem(x) for x in _TOKEN.findall(title.lower())]
+        bt = [_stem(x) for x in _TOKEN.findall(text.lower())]
+        toks.append(tt * 3 + bt + [_stem(x) for x in _TOKEN.findall(cit.lower())])
+    n = len(docs) or 1
+    avg = sum(len(t) for t in toks) / n or 1
+    df: dict[str, int] = {}
+    for t in toks:
+        for term in set(t):
+            df[term] = df.get(term, 0) + 1
+    out = []
+    for i, (cit, _, _) in enumerate(docs):
+        c = cit.lower().replace("§", "").strip()
+        if qn and (qn == c or qn.replace(" ", "") == c.replace(" ", "")):
+            out.append((1000.0, i))
+            continue
+        tf: dict[str, int] = {}
+        for term in toks[i]:
+            tf[term] = tf.get(term, 0) + 1
+        score = 0.0
+        for term in q_terms:
+            f = tf.get(term, 0)
+            if not f:
+                continue
+            idf = math.log(1 + (n - df[term] + 0.5) / (df[term] + 0.5))
+            score += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * len(toks[i]) / avg))
+        if score > 0:
+            out.append((round(score, 4), i))
+    out.sort(key=lambda x: -x[0])
+    return out
 
 
 def search(session: Session, query: str, jurisdictions: list[str], as_of: date | None = None, limit: int = 20):
-    """Simple keyword + exact-citation search over verified records.
-
-    Placeholder for the hybrid (full-text + semantic) search planned in Phase 2;
-    the contract — verified-only, jurisdiction-filtered, as-of-date aware — is final.
-    """
+    """Ranked (BM25 + synonyms + exact citation) search over VERIFIED versions only,
+    filtered to the officer's jurisdictions and the version in force on `as_of`."""
     if not jurisdictions:
         raise ValueError("At least one jurisdiction is required; there is no default jurisdiction")
-    q_tokens = set(_TOKEN.findall(query.lower()))
     records = session.scalars(select(LegalRecord).where(LegalRecord.jurisdiction_code.in_(jurisdictions))).all()
-    scored = []
-    for rec in records:
-        ver = version_as_of(rec, as_of)
-        if ver is None:
-            continue
-        if query.strip().lower() == rec.citation.lower():
-            score = 1000
-        else:
-            hay = set(_TOKEN.findall(f"{rec.citation} {rec.title} {ver.official_text}".lower()))
-            score = len(q_tokens & hay)
-        if score:
-            scored.append((score, rec, ver))
-    scored.sort(key=lambda t: (-t[0], t[1].citation))
-    return scored[:limit]
+    pairs = [(rec, ver) for rec in records if (ver := version_as_of(rec, as_of)) is not None]
+    ranked = bm25_rank(query, [(r.citation, r.title, v.official_text) for r, v in pairs])
+    return [(score, pairs[i][0], pairs[i][1]) for score, i in ranked[:limit]]

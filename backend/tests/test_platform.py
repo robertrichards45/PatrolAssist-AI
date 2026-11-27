@@ -25,6 +25,9 @@ def app(tmp_path, monkeypatch):
     a = create_app(f"sqlite:///{tmp_path/'p.db'}")
     with TestClient(a) as c:
         a.state.client = c
+        with a.state.session_factory.begin() as s:  # starter monitors would hit the network; tests add their own
+            for j in s.scalars(select(MonitorJob)):
+                j.enabled = False
         yield a
 
 
@@ -66,7 +69,7 @@ def test_plain_text_adapter_and_errors():
 
 # ---------------- continuous intelligence: law changes flow to phones ----------------
 def test_candidate_source_changes_wait_for_review_then_reach_phones(app):
-    add_job(app)
+    jid = add_job(app)
     body = {"v": USLM}
     with app.state.session_factory.begin() as s:
         stats = monitor.run_due_jobs(s, fetch=lambda url: body["v"])
@@ -90,7 +93,7 @@ def test_candidate_source_changes_wait_for_review_then_reach_phones(app):
     # The law is amended at the source -> detected -> published -> phone pulls ONLY the change.
     body["v"] = USLM.replace(b"shall be fined", b"shall be fined or imprisoned not more than 5 years")
     with app.state.session_factory.begin() as s:
-        s.get(MonitorJob, 1).next_run = datetime.now(timezone.utc) - timedelta(minutes=1)
+        s.get(MonitorJob, jid).next_run = datetime.now(timezone.utc) - timedelta(minutes=1)
         s.get(SourceAuthority, "uscode").status = "verified"  # official source verified -> official text auto-publishes
         stats = monitor.run_due_jobs(s, fetch=lambda url: body["v"])
     assert stats["published"] == 1
@@ -104,12 +107,12 @@ def test_candidate_source_changes_wait_for_review_then_reach_phones(app):
 
 
 def test_unchanged_source_creates_nothing_and_editorial_changes_dont_spam(app):
-    add_job(app, source_status="verified")
+    jid = add_job(app, source_status="verified")
     with app.state.session_factory.begin() as s:
         monitor.run_due_jobs(s, fetch=lambda u: USLM)
-        s.get(MonitorJob, 1).next_run = datetime.now(timezone.utc) - timedelta(minutes=1)
+        s.get(MonitorJob, jid).next_run = datetime.now(timezone.utc) - timedelta(minutes=1)
         assert monitor.run_due_jobs(s, fetch=lambda u: USLM)["changes"] == 0
-        s.get(MonitorJob, 1).next_run = datetime.now(timezone.utc) - timedelta(minutes=1)
+        s.get(MonitorJob, jid).next_run = datetime.now(timezone.utc) - timedelta(minutes=1)
         stats = monitor.run_due_jobs(s, fetch=lambda u: USLM.replace(b"shall be fined.", b"shall be fined;"))
         assert stats["changes"] == 1
         ch = s.scalars(select(DetectedChange).order_by(DetectedChange.id.desc())).first()
@@ -126,23 +129,23 @@ def test_dependent_content_is_flagged_when_law_changes(app):
     with app.state.session_factory() as s:
         assert s.scalar(select(ContentDependency).where(ContentDependency.content_key == "lesson:false_statements")).status == "update_available"
         # Seeded links for content that relies on other laws stay current.
-        assert s.scalar(select(ContentDependency).where(ContentDependency.content_key == "lesson:art31")).status == "current"
+        assert s.scalar(select(ContentDependency).where(ContentDependency.content_key == "lesson:art31")).status == "current"  # different law
 
 
 def test_failing_source_backs_off_goes_stale_and_never_looks_current(app):
-    add_job(app, source_status="verified")
+    jid = add_job(app, source_status="verified")
     with app.state.session_factory.begin() as s:
         monitor.run_due_jobs(s, fetch=lambda u: USLM)
         now = datetime.now(timezone.utc)
         for i in range(3):
-            j = s.get(MonitorJob, 1)
+            j = s.get(MonitorJob, jid)
             j.next_run = now - timedelta(minutes=1)
             monitor.run_due_jobs(s, fetch=lambda u: (_ for _ in ()).throw(ConnectionError("site down")), now=now)
-        j = s.get(MonitorJob, 1)
+        j = s.get(MonitorJob, jid)
         assert j.failures == 3 and "site down" in j.last_error
         assert (j.next_run.replace(tzinfo=timezone.utc) - now) >= timedelta(minutes=240)  # exponential backoff
         assert s.get(Jurisdiction, "US-FED").coverage_status == "stale"
-        assert monitor.freshness(s)[0]["state"] == "failing"
+        assert next(f for f in monitor.freshness(s) if f["job_id"] == jid)["state"] == "failing"
 
 
 # ---------------- accounts / AI ----------------
@@ -220,3 +223,61 @@ def test_feedback_and_admin_protection(app):
         assert s.get(Jurisdiction, "US-GA").coverage_status == "source_configured"
     assert c.post("/admin/monitors", data={"source_id": "ga-test", "jurisdiction": "US-GA", "url": "https://example.gov/ga/16-8-2", "citation_hint": "O.C.G.A. 16-8-2"}, follow_redirects=False).status_code == 303
     assert "example.gov/ga/16-8-2" in c.get("/admin/sources").text
+
+
+# ---------------- real federal / military source adapter ----------------
+def _zip(xml: bytes) -> bytes:
+    import io, zipfile
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("usc10.xml", xml)
+    return b.getvalue()
+
+
+UCMJ = b"""<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0"><main><title identifier="/us/usc/t10">
+<section identifier="/us/usc/t10/s101"><num>101.</num><heading>Definitions</heading><content>Not UCMJ.</content></section>
+<section identifier="/us/usc/t10/s831"><num>831.</num><heading>Art. 31. Compulsory self-incrimination prohibited</heading><content>No person subject to this chapter may compel any person to incriminate himself.</content></section>
+<section identifier="/us/usc/t10/s928"><num>928.</num><heading>Art. 128. Assault</heading><content>Any person subject to this chapter who unlawfully attempts or offers to do bodily harm is guilty of assault.</content></section>
+</title></main></uscDoc>"""
+PAGE = b'<html><a href="releasepoints/us/pl/119/80/xml_usc10@119-80.zip">Title 10 XML</a><a href="releasepoints/us/pl/119/80/xml_usc18@119-80.zip">18</a></html>'
+
+
+def test_uscode_release_adapter_finds_current_release_and_filters_ucmj():
+    seen = []
+    def fetch(url):
+        seen.append(url)
+        return _zip(UCMJ)
+    ps = parse("uscode_release", PAGE, fetch=fetch, options={"title": "10", "from": 801, "to": 946}, page_url="https://uscode.house.gov/download/download.shtml")
+    assert seen == ["https://uscode.house.gov/download/releasepoints/us/pl/119/80/xml_usc10@119-80.zip"]
+    assert [p.citation for p in ps] == ["10 U.S.C. 831", "10 U.S.C. 928"]
+    assert ps[0].release_point == "119-80" and "Art. 31" in ps[0].title
+    assert ps[1].source_url.endswith("title10-section928&num=0&edition=prelim")
+    with pytest.raises(AdapterError):
+        parse("uscode_release", b"<html>no links</html>", fetch=fetch, options={"title": "10"})
+
+
+def test_starter_monitors_are_seeded_for_federal_and_military_law(app):
+    with app.state.session_factory() as s:
+        jobs = s.scalars(select(MonitorJob).where(MonitorJob.adapter == "uscode_release")).all()
+    assert {(j.jurisdiction_code, j.options["title"]) for j in jobs} == {("US-FED", "18"), ("US-FED", "21"), ("US-MIL", "10")}
+
+
+def test_ucmj_monitor_end_to_end_with_bulk_publish(app):
+    with app.state.session_factory.begin() as s:
+        job = s.scalar(select(MonitorJob).where(MonitorJob.jurisdiction_code == "US-MIL"))
+        job.enabled = True
+        job.next_run = datetime.now(timezone.utc) - timedelta(minutes=1)
+        jid = job.id
+        stats = monitor.run_due_jobs(s, fetch=lambda u: PAGE if u.endswith("download.shtml") else _zip(UCMJ))
+    assert stats["changes"] == 2 and stats["published"] == 0
+    c = client(app)
+    c.cookies.set("pa_admin", "owner-secret")
+    assert "Verify &amp; publish all 2" in c.get("/admin/review").text or "Verify & publish all 2" in c.get("/admin/review").text
+    c.post(f"/admin/review/bulk/{jid}", data={"reviewer": "R. Richards"})
+    v = c.get("/v1/legal/changes", params={"jurisdiction": "US-MIL"}).json()["versions"]
+    assert sorted(x["citation"] for x in v) == ["10 U.S.C. 831", "10 U.S.C. 928"]
+    assert all("uscode.house.gov/view.xhtml" in x["official_source_url"] for x in v)
+    # The Article 31 lesson depends on 10 U.S.C. 831 and is now flagged for review.
+    with app.state.session_factory() as s:
+        dep = s.scalar(select(ContentDependency).where(ContentDependency.content_key == "lesson:art31"))
+    assert dep.jurisdiction_code == "US-MIL" and dep.status == "update_available"

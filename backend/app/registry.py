@@ -6,7 +6,7 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from .models import ContentDependency, Jurisdiction, SourceAuthority
+from .models import ContentDependency, Jurisdiction, MonitorJob, SourceAuthority
 from sqlalchemy import select
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -37,4 +37,13 @@ def seed_registries(session: Session) -> None:
             ContentDependency.citation == row["citation"]))
         if exists is None:
             session.add(ContentDependency(**row))
+    session.flush()
+    # Starter monitors (official federal and military law). Sources start as "candidate":
+    # the first import lands in the review queue until the owner verifies the source.
+    for row in load_json("monitors.json"):
+        exists = session.scalar(select(MonitorJob).where(MonitorJob.url == row["url"], MonitorJob.jurisdiction_code == row["jurisdiction"], MonitorJob.title_hint == row["title_hint"]))
+        if exists is None:
+            session.add(MonitorJob(source_id=row["source_id"], jurisdiction_code=row["jurisdiction"], url=row["url"], adapter=row["adapter"],
+                                   title_hint=row["title_hint"], options=row.get("options", {}), interval_minutes=row.get("interval_minutes", 1440),
+                                   category=row.get("category", "Legal update")))
     session.flush()

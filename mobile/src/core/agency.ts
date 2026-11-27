@@ -23,6 +23,7 @@ export type AgencyPack = {
   suggestedJurisdictions: string[];   // registry codes; "PRIMARY" = the officer's state
   rightsAdvisement: string;           // which advisement family applies; reference only
   notes: string;
+  requiredItems?: string[];           // department-required report items (enforced by the inspector)
   source: "built-in" | "imported";
 };
 
@@ -111,6 +112,10 @@ export function importPack(base: AgencyPack, raw: unknown): { pack: AgencyPack; 
     else warnings.push(`Ignored ${key}: must be a list of text`);
   }
   if (typeof r.notes === "string") pack.notes = r.notes;
+  if (r.requiredItems !== undefined) {
+    if (Array.isArray(r.requiredItems) && r.requiredItems.every((x) => typeof x === "string")) pack.requiredItems = r.requiredItems as string[];
+    else warnings.push("Ignored requiredItems: must be a list of text");
+  }
   return { pack, warnings };
 }
 

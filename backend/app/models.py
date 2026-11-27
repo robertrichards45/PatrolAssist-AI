@@ -123,6 +123,9 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(200))
     role: Mapped[str] = mapped_column(String(20), default="officer")  # officer | reviewer | admin
     tier: Mapped[str] = mapped_column(String(20), default="free")
+    tier_source: Mapped[str] = mapped_column(String(20), default="")    # "" | appstore | playstore | department | manual
+    totp_secret: Mapped[str] = mapped_column(String(64), default="")
+    mfa_enabled: Mapped[bool] = mapped_column(default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
@@ -156,6 +159,7 @@ class MonitorJob(Base):
     category: Mapped[str] = mapped_column(String(40), default="Legal update")
     citation_hint: Mapped[str] = mapped_column(String(120), default="")      # for single-provision adapters
     title_hint: Mapped[str] = mapped_column(String(300), default="")
+    options: Mapped[dict] = mapped_column(JSON, default=dict)                  # adapter options, e.g. {"title": "18"}
     interval_minutes: Mapped[int] = mapped_column(Integer, default=1440)
     enabled: Mapped[bool] = mapped_column(default=True)
     last_attempt: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -220,3 +224,73 @@ class Feedback(Base):
     message: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     status: Mapped[str] = mapped_column(String(20), default="new")
+
+
+# ---------------------------------------------------------------------------
+# Departments (Department Edition): organizations, membership, policy library
+# ---------------------------------------------------------------------------
+class Organization(Base):
+    __tablename__ = "organizations"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(200))
+    agency_type: Mapped[str] = mapped_column(String(60), default="")
+    pack: Mapped[dict] = mapped_column(JSON, default=dict)          # department agency pack (wording, incident types, required items)
+    invite_code_hash: Mapped[str] = mapped_column(String(64), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Membership(Base):
+    __tablename__ = "memberships"
+    __table_args__ = (UniqueConstraint("user_id", "org_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    role: Mapped[str] = mapped_column(String(20), default="member")  # member | supervisor | org_admin
+
+
+class Policy(Base):
+    __tablename__ = "policies"
+    __table_args__ = (UniqueConstraint("org_id", "number"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    number: Mapped[str] = mapped_column(String(40))
+    title: Mapped[str] = mapped_column(String(300))
+    category: Mapped[str] = mapped_column(String(60), default="General")
+    versions: Mapped[list["PolicyVersion"]] = relationship(order_by="PolicyVersion.version", cascade="save-update, merge")
+
+
+class PolicyVersion(Base):
+    __tablename__ = "policy_versions"
+    __table_args__ = (UniqueConstraint("policy_id", "version"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    policy_id: Mapped[int] = mapped_column(ForeignKey("policies.id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    effective_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    change_note: Mapped[str] = mapped_column(Text, default="")
+    published_by: Mapped[str] = mapped_column(String(200))
+    published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    status: Mapped[str] = mapped_column(String(20), default="active")  # active | rescinded
+
+
+# ---------------------------------------------------------------------------
+# Push notifications (Expo push service)
+# ---------------------------------------------------------------------------
+class PushToken(Base):
+    __tablename__ = "push_tokens"
+    token: Mapped[str] = mapped_column(String(200), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    jurisdictions: Mapped[list] = mapped_column(JSON, default=list)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class PushOutbox(Base):
+    """Queued notifications; the worker batches them per device so officers get one summary, not a flood."""
+    __tablename__ = "push_outbox"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    jurisdiction_code: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    org_id: Mapped[int | None] = mapped_column(ForeignKey("organizations.id"), nullable=True)
+    kind: Mapped[str] = mapped_column(String(20))           # law | policy
+    text: Mapped[str] = mapped_column(String(300))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    sent: Mapped[bool] = mapped_column(default=False)

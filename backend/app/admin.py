@@ -90,7 +90,13 @@ def review_queue(request: Request, s: Session = Depends(_session)):
     items = s.scalars(select(DetectedChange).where(DetectedChange.status == "pending").order_by(DetectedChange.detected_at)).all()
     if not items:
         return page("Review queue", "<p>No pending changes.</p>")
-    body = ""
+    by_job: dict[int, int] = {}
+    for c in items:
+        by_job[c.job_id] = by_job.get(c.job_id, 0) + 1
+    body = "<div class=card><b>Bulk actions</b><p class=m>For a first import of official text you have spot-checked. Interpretive content is never bulk-published.</p>" + "".join(
+        f"""<form method=post action="/admin/review/bulk/{jid}" style="margin:6px 0">Monitor #{jid} ({e((s.get(MonitorJob, jid).title_hint if s.get(MonitorJob, jid) else ''))}): {n} pending
+<input name=reviewer placeholder="Your name" required> <button>Verify & publish all {n}</button></form>""" for jid, n in by_job.items()) + "</div>"
+    items = items[:50]
     for c in items:
         body += f"""<div class=card><b>{e(c.jurisdiction_code)} · {e(c.citation)}</b> — {e(c.title)} <span class=m>({e(c.change_kind)}, risk {e(c.risk)}, detected {e(c.detected_at)})</span>
 <p class=m>Source: <a href="{e(c.source_url)}">{e(c.source_url)}</a></p><div class=grid><div><b>Previous</b><pre>{e(c.previous_text) or '(new)'}</pre></div><div><b>New official text</b><pre>{e(c.official_text)}</pre></div></div>
@@ -113,6 +119,17 @@ def review_action(change_id: int, request: Request, action: str = Form(...), rev
         monitor.publish(s, ch, reviewer=f"reviewer:{reviewer}", note=note)
     else:
         monitor.reject(s, ch, reviewer=f"reviewer:{reviewer}", note=note)
+    s.commit()
+    return RedirectResponse("/admin/review", status_code=303)
+
+
+@router.post("/admin/review/bulk/{job_id}")
+def review_bulk(job_id: int, request: Request, reviewer: str = Form(...), s: Session = Depends(_session)):
+    _check(request)
+    pending = s.scalars(select(DetectedChange).where(DetectedChange.job_id == job_id, DetectedChange.status == "pending")).all()
+    for ch in pending:
+        monitor.publish(s, ch, reviewer=f"reviewer:{reviewer} (bulk)")
+    s.add(AuditLog(actor=f"reviewer:{reviewer}", action="monitor.bulk_published", subject=f"job {job_id}", detail={"count": len(pending)}))
     s.commit()
     return RedirectResponse("/admin/review", status_code=303)
 

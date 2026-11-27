@@ -1,4 +1,4 @@
 [
-  {"content_key": "lesson:art31", "jurisdiction_code": "US-FED", "citation": "10 U.S.C. 831"},
-  {"content_key": "scenario:silent_suspect", "jurisdiction_code": "US-FED", "citation": "10 U.S.C. 831"}
+  {"content_key": "lesson:art31", "jurisdiction_code": "US-MIL", "citation": "10 U.S.C. 831"},
+  {"content_key": "scenario:silent_suspect", "jurisdiction_code": "US-MIL", "citation": "10 U.S.C. 831"}
 ]

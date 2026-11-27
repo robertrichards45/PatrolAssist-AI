@@ -5,6 +5,8 @@
  * changed so the officer sees it. Officers' own references are kept separately and
  * always labeled as user-added.
  */
+import { rank } from "./search";
+
 export type LawVersion = {
   citation: string; jurisdiction: string; title: string; version: number; official_text: string;
   legal_status: string; effective_date: string | null; official_source_url: string; verified_at: string | null;
@@ -45,14 +47,7 @@ export function staleDays(lib: LawLibrary, now = Date.now()): number | null {
 }
 
 export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[]): LawEntry[] {
-  const terms = q.toLowerCase().split(/\W+/).filter((t) => t.length > 1);
-  if (!terms.length) return [];
-  return Object.values(lib.entries)
-    .filter((e) => jurisdictions.includes(e.current.jurisdiction))
-    .map((e) => {
-      const hay = `${e.current.citation} ${e.current.title} ${e.current.official_text}`.toLowerCase();
-      const exact = e.current.citation.toLowerCase() === q.trim().toLowerCase() ? 100 : 0;
-      return { e, s: exact + terms.filter((t) => hay.includes(t)).length };
-    })
-    .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.e);
+  if (!q.trim()) return [];
+  const entries = Object.values(lib.entries).filter((e) => jurisdictions.includes(e.current.jurisdiction) && e.current.legal_status !== "introduced");
+  return rank(q, entries.map((e) => ({ citation: e.current.citation, title: e.current.title, text: e.current.official_text }))).map((r) => entries[r.index]);
 }

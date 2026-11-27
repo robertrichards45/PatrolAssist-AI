@@ -141,3 +141,21 @@ def test_empty_official_text_rejected(client):
     SessionLocal = client.app.state.session_factory
     with SessionLocal.begin() as s, pytest.raises(ValueError):
         _ingest(s, "   ")
+
+
+def test_ranked_search_with_plain_language_synonyms(client):
+    SessionLocal = client.app.state.session_factory
+    with SessionLocal.begin() as s:
+        for cit, title, text in [
+            ("18 U.S.C. 1001", "Statements or entries generally", "Whoever knowingly and willfully falsifies a material fact."),
+            ("18 U.S.C. 2119", "Motor vehicles", "Whoever takes a motor vehicle from the person of another by force and violence."),
+            ("18 U.S.C. 922", "Unlawful acts", "It shall be unlawful for any person to ship a firearm in interstate commerce."),
+        ]:
+            r = ingest_official_text(s, jurisdiction_code="US-FED", citation=cit, title=title, official_text=text,
+                                     source_id="uscode", official_source_url="https://uscode.house.gov/")
+            mark_verified(s, r.version, "reviewer")
+    get = lambda q: client.get("/v1/legal/search", params={"q": q, "jurisdiction": "US-FED"}).json()["results"]
+    assert get("lying to federal agents")[0]["citation"] == "18 U.S.C. 1001"       # synonym: lying -> false statement
+    assert get("carjacking")[0]["citation"] == "18 U.S.C. 2119"
+    assert get("gun shipped across state lines")[0]["citation"] == "18 U.S.C. 922"  # gun -> firearm
+    assert get("18 U.S.C. § 2119")[0]["score"] == 1000                              # exact citation wins

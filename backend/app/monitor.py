@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 
 from .adapters import AdapterError, parse
 from .legal import checksum, ingest_official_text, mark_verified
-from .models import AuditLog, ContentDependency, DetectedChange, Jurisdiction, LegalRecord, MonitorJob, SourceAuthority, UpdateItem
+from .models import AuditLog, ContentDependency, PushOutbox, DetectedChange, Jurisdiction, LegalRecord, MonitorJob, SourceAuthority, UpdateItem
 
 Fetcher = Callable[[str], bytes]
 MAX_BACKOFF = timedelta(hours=24)
@@ -59,7 +59,7 @@ def run_job(s: Session, job: MonitorJob, fetch: Fetcher, now: datetime | None = 
     job.last_attempt = now
     try:
         body = fetch(job.url)
-        provisions = parse(job.adapter, body, citation_hint=job.citation_hint, title_hint=job.title_hint)
+        provisions = parse(job.adapter, body, citation_hint=job.citation_hint, title_hint=job.title_hint, fetch=fetch, options=job.options or {}, page_url=job.url)
     except (AdapterError, Exception) as e:  # noqa: BLE001 - every failure must be recorded, never swallowed
         job.failures += 1
         job.last_error = f"{type(e).__name__}: {e}"[:2000]
@@ -98,7 +98,7 @@ def run_job(s: Session, job: MonitorJob, fetch: Fetcher, now: datetime | None = 
         kind = classify(latest.official_text if latest else "", p.text)
         ch = DetectedChange(job_id=job.id, jurisdiction_code=job.jurisdiction_code, citation=p.citation, title=p.title,
                             official_text=p.text, previous_text=latest.official_text if latest else "", effective_date=p.effective_date,
-                            legal_status=p.legal_status, source_url=job.url, change_kind=kind,
+                            legal_status=p.legal_status, source_url=p.source_url or job.url, change_kind=kind,
                             risk="low" if kind == "editorial" else "authoritative", detected_at=now)
         s.add(ch)
         found.append(ch)
@@ -141,6 +141,7 @@ def publish(s: Session, ch: DetectedChange, reviewer: str, note: str = "") -> No
 
     kind_text = {"new": "added", "substantive": "amended", "editorial": "corrected (editorial)"}.get(ch.change_kind, "updated")
     if ch.change_kind != "editorial":
+        s.add(PushOutbox(jurisdiction_code=ch.jurisdiction_code, kind="law", text=f"{ch.citation} {kind_text}"))
         s.add(UpdateItem(
             headline=f"{ch.citation} {kind_text}" if ch.legal_status != "repealed" else f"{ch.citation} repealed",
             category=job.category, jurisdiction_code=ch.jurisdiction_code, effective_date=ch.effective_date,

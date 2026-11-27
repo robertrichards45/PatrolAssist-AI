@@ -9,6 +9,7 @@ import { useAgency, useSettings } from "../src/context";
 import { BUILT_IN_PACKS, importPack, packForAgencyType } from "../src/core/agency";
 import { emptyRuleFeedback, emptyStyle, RuleFeedback, StyleProfile } from "../src/core/learning";
 import { clearProfile } from "../src/profile";
+import { Directory, File, Paths } from "expo-file-system";
 import { deleteAll, exportAll, K, useStored, writeKey } from "../src/store";
 import { usePalette } from "../src/theme";
 import { Button, Card, Chips, Field, H, P, Row, Screen } from "../src/ui";
@@ -24,7 +25,8 @@ export default function Settings() {
   const [style, setStyle] = useStored<StyleProfile>(K.style, emptyStyle());
   const [rules, setRules] = useStored<RuleFeedback>(K.ruleFeedback, emptyRuleFeedback());
   const [packJson, setPackJson] = useState("");
-  const [creds, setCreds] = useState({ email: "", password: "" });
+  const [creds, setCreds] = useState({ email: "", password: "", code: "" });
+  const [needCode, setNeedCode] = useState(false);
   const [fb, setFb] = useState({ category: "Feature request", message: "" });
   const learned = Object.entries(style.phrases).filter(([, v]) => v.count >= 2);
 
@@ -73,12 +75,14 @@ export default function Settings() {
       <Field label="Server address" value={s.serverUrl} onChangeText={(v) => set({ serverUrl: v.trim() })} placeholder="https://your-patrolassist-server" autoCapitalize="none" keyboardType="url" />
       <Field label="Email" value={creds.email} onChangeText={(v) => setCreds({ ...creds, email: v })} autoCapitalize="none" keyboardType="email-address" />
       <Field label="Password" value={creds.password} onChangeText={(v) => setCreds({ ...creds, password: v })} secureTextEntry />
+      {needCode && <Field label="Authenticator code" value={creds.code} onChangeText={(v) => setCreds({ ...creds, code: v })} keyboardType="number-pad" />}
       <Row wrap>
-        <Button small label="Sign in" disabled={!s.serverUrl || !creds.email || !creds.password} onPress={async () => { try { const r = await api.login(creds.email, creds.password); set({ token: r.token }); setCreds({ email: "", password: "" }); Alert.alert("Signed in"); } catch (e) { Alert.alert("Sign-in failed", (e as Error).message); } }} />
-        <Button small kind="ghost" label="Create account" disabled={!s.serverUrl || !creds.email || creds.password.length < 10} onPress={async () => { try { const r = await api.register(creds.email, creds.password); set({ token: r.token }); setCreds({ email: "", password: "" }); Alert.alert("Account created"); } catch (e) { Alert.alert("Couldn't create account", (e as Error).message); } }} />
+        <Button small label="Sign in" disabled={!s.serverUrl || !creds.email || !creds.password} onPress={async () => { try { const r = await api.login(creds.email, creds.password, creds.code); set({ token: r.token }); setCreds({ email: "", password: "", code: "" }); setNeedCode(false); Alert.alert("Signed in"); } catch (e) { if ((e as Error).message === "mfa_required") { setNeedCode(true); Alert.alert("Enter your authenticator code"); } else Alert.alert("Sign-in failed", (e as Error).message); } }} />
+        <Button small kind="ghost" label="Create account" disabled={!s.serverUrl || !creds.email || creds.password.length < 10} onPress={async () => { try { const r = await api.register(creds.email, creds.password); set({ token: r.token }); setCreds({ email: "", password: "", code: "" }); Alert.alert("Account created"); } catch (e) { Alert.alert("Couldn't create account", (e as Error).message); } }} />
         <Button small kind="ghost" label="Test connection" disabled={!s.serverUrl} onPress={async () => { try { await api.health(); Alert.alert("Connected"); } catch (e) { Alert.alert("No connection", (e as Error).message); } }} />
         {s.token ? <Button small kind="ghost" label="Sign out" onPress={() => set({ token: "" })} /> : null}
       </Row>
+      {s.token ? <Row wrap><Button small kind="ghost" label="Plan & usage" onPress={() => router.push("/plan")} /><Button small kind="ghost" label="Two-step sign-in" onPress={() => router.push("/mfa")} /><Button small kind="ghost" label="Department" onPress={() => router.push("/department")} /></Row> : null}
 
       <H>Feedback</H>
       <Chips options={["Feature request", "Incorrect law reference", "Outdated information", "Broken link", "Training feedback", "Accessibility", "Technical issue"] as const} value={fb.category as "Feature request"} onChange={(v) => setFb({ ...fb, category: v })} />
@@ -94,7 +98,7 @@ export default function Settings() {
       }} />
       <Button kind="danger" label="Delete all data on this phone" onPress={() => Alert.alert("Delete everything?", "Reports, notes, training progress and settings will be removed. This can't be undone.", [
         { text: "Cancel", style: "cancel" },
-        { text: "Delete", style: "destructive", onPress: async () => { await deleteAll(); await clearProfile(); await writeKey(K.settings, {}); router.replace("/onboarding"); } },
+        { text: "Delete", style: "destructive", onPress: async () => { try { for (const f of new Directory(Paths.document).list()) if (f instanceof File && f.name.startsWith("scan-")) f.delete(); } catch { /* no scans */ } await deleteAll(); await clearProfile(); await writeKey(K.settings, {}); router.replace("/onboarding"); } },
       ])} />
       <P muted small>Built-in packs: {BUILT_IN_PACKS.length}. PatrolAssist AI is not affiliated with or endorsed by any government agency.</P>
     </Screen>

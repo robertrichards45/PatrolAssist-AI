@@ -149,3 +149,24 @@ test("law library picks up changes, keeps history, answers 'law on incident date
   assert.equal(searchLocal(r2.library, "statements", ["US-GA"]).length, 0);
   assert.equal(staleDays(emptyLibrary()), null);
 });
+
+import { expandQuery, rank as rankSearch } from "../src/core/search";
+test("phone search ranks with plain-language synonyms like the server", () => {
+  const docs = [
+    { citation: "18 U.S.C. 1001", title: "Statements or entries generally", text: "Whoever knowingly and willfully falsifies a material fact." },
+    { citation: "18 U.S.C. 2119", title: "Motor vehicles", text: "Whoever takes a motor vehicle from the person of another by force and violence." },
+    { citation: "18 U.S.C. 922", title: "Unlawful acts", text: "It shall be unlawful for any person to ship a firearm in interstate commerce." },
+  ];
+  assert.ok(expandQuery("DUI stop").includes("intoxicated"));
+  assert.equal(docs[rankSearch("lying to federal agents", docs)[0].index].citation, "18 U.S.C. 1001");
+  assert.equal(docs[rankSearch("carjacking", docs)[0].index].citation, "18 U.S.C. 2119");
+  assert.equal(docs[rankSearch("gun", docs)[0].index].citation, "18 U.S.C. 922");
+  assert.equal(rankSearch("18 U.S.C. § 2119", docs)[0].score, 1000);
+});
+
+test("department pack required items are enforced by the inspector", () => {
+  const { pack } = importPack(BUILT_IN_PACKS[0], { requiredItems: ["body-worn camera"] });
+  assert.deepEqual(pack.requiredItems, ["body-worn camera"]);
+  const r = inspect("On March 4, 2026 at 1405 hours I responded to 1200 Main Street. Disposition: report only.", undefined, pack.requiredItems);
+  assert.ok(r.findings.some((f) => f.ruleId === "dept_required_body-worn camera" && f.critical));
+});

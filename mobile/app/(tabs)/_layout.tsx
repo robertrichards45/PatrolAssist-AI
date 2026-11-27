@@ -2,13 +2,15 @@ import { Tabs } from "expo-router";
 import { useEffect } from "react";
 import { AppState } from "react-native";
 import { autoSyncLaw } from "../../src/lawAutoSync";
+import { syncDepartment } from "../../src/department";
+import { registerPush } from "../../src/pushRegister";
 import { usePalette } from "../../src/theme";
 
 export default function TabsLayout() {
   const c = usePalette();
   useEffect(() => {
-    void autoSyncLaw();
-    const sub = AppState.addEventListener("change", (st) => { if (st === "active") void autoSyncLaw(); });
+    void autoSyncLaw(); void syncDepartment(); void registerPush();
+    const sub = AppState.addEventListener("change", (st) => { if (st === "active") { void autoSyncLaw(); void syncDepartment(); } });
     return () => sub.remove();
   }, []);
   return (

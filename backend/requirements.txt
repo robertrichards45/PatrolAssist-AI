@@ -4,4 +4,6 @@ pydantic>=2
 uvicorn[standard]
 httpx
 python-multipart
+alembic
+psycopg[binary]
 pytest

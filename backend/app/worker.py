@@ -13,6 +13,7 @@ import time
 from . import guard
 from .db import Base, make_engine, make_session_factory
 from .monitor import run_due_jobs
+from .push import flush as flush_push
 from .registry import seed_registries
 
 log = logging.getLogger("patrolassist.worker")
@@ -31,7 +32,8 @@ def main(poll_seconds: int = 60) -> None:  # pragma: no cover - long-running loo
         try:
             with Session.begin() as s:
                 stats = run_due_jobs(s)
-            if stats["jobs"]:
+                stats["pushed"] = flush_push(s)
+            if stats["jobs"] or stats["pushed"]:
                 log.info("monitor run: %s", stats)
         except Exception:  # noqa: BLE001 - keep the loop alive; failures are logged and audited per job
             log.exception("monitor run failed")

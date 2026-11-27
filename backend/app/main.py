@@ -10,11 +10,15 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from . import ai, guard
+import hmac
+import os
+
+from . import ai, guard, totp
 from .admin import router as admin_router
+from .orgs import build_router as build_org_router
 from .db import Base, make_engine, make_session_factory
 from .legal import pending_future_version, search, version_as_of
-from .models import TIERS, AIUsage, Feedback, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
+from .models import TIERS, AIUsage, Feedback, Membership, PushToken, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
 from .registry import seed_registries
 from .security import RateLimiter, hash_password, new_token, token_hash, verify_password
 
@@ -28,6 +32,16 @@ PACKS_DIR = Path(__file__).parent / "data" / "packs"
 class Credentials(BaseModel):
     email: str = Field(min_length=3, max_length=200)
     password: str = Field(min_length=10, max_length=200)
+    code: str | None = None  # authenticator code when two-step sign-in is on
+
+
+class CodeReq(BaseModel):
+    code: str
+
+
+class PushReq(BaseModel):
+    token: str = Field(min_length=10, max_length=200)
+    jurisdictions: list[str] = Field(default=[], max_length=20)
 
 
 class ReportReq(BaseModel):
@@ -110,6 +124,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
     def provider():
         return app.state.ai_provider or ai.get_provider()
 
+    app.include_router(build_org_router(get_session, current_user))
+
     # ---------------- health / auth ----------------
     @app.get("/v1/health")
     def health():
@@ -135,6 +151,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
         u = s.scalar(select(User).where(User.email == c.email.strip().lower()))
         if not u or not verify_password(c.password, u.password_hash):
             raise HTTPException(401, "Wrong email or password")
+        if u.mfa_enabled and not totp.verify(u.totp_secret, c.code or ""):
+            raise HTTPException(401, "mfa_required" if not c.code else "Wrong authenticator code")
         t, h, exp = new_token()
         s.add(SessionToken(token_hash=h, user_id=u.id, expires_at=exp))
         s.commit()
@@ -143,7 +161,74 @@ def create_app(database_url: str | None = None) -> FastAPI:
     @app.get("/v1/me")
     def me(user: User = Depends(current_user), s: Session = Depends(get_session)):
         used = s.scalar(select(AIUsage.count).where(AIUsage.user_id == user.id, AIUsage.day == date.today())) or 0
-        return {"email": user.email, "tier": user.tier, "ai_limit_per_day": TIERS.get(user.tier), "ai_used_today": used}
+        return {"id": user.id, "email": user.email, "tier": user.tier, "tier_source": user.tier_source, "mfa_enabled": user.mfa_enabled,
+                "ai_limit_per_day": TIERS.get(user.tier), "ai_used_today": used}
+
+    # ---------------- two-step sign-in (TOTP) ----------------
+    @app.post("/v1/auth/mfa/setup")
+    def mfa_setup(user: User = Depends(current_user), s: Session = Depends(get_session)):
+        if user.mfa_enabled:
+            raise HTTPException(400, "Two-step sign-in is already on")
+        u = s.get(User, user.id)
+        u.totp_secret = totp.new_secret()
+        s.commit()
+        return {"secret": u.totp_secret, "otpauth_uri": totp.uri(u.totp_secret, u.email)}
+
+    @app.post("/v1/auth/mfa/enable")
+    def mfa_enable(req: CodeReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        u = s.get(User, user.id)
+        if not totp.verify(u.totp_secret, req.code):
+            raise HTTPException(400, "That code didn't match — check the time on your phone and try the newest code")
+        u.mfa_enabled = True
+        s.commit()
+        return {"mfa_enabled": True}
+
+    @app.post("/v1/auth/mfa/disable")
+    def mfa_disable(req: CodeReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        u = s.get(User, user.id)
+        if not totp.verify(u.totp_secret, req.code):
+            raise HTTPException(400, "Wrong authenticator code")
+        u.mfa_enabled, u.totp_secret = False, ""
+        s.commit()
+        return {"mfa_enabled": False}
+
+    # ---------------- push ----------------
+    @app.post("/v1/push/register")
+    def push_register(req: PushReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        t = s.get(PushToken, req.token)
+        if t is None:
+            t = PushToken(token=req.token, user_id=user.id)
+            s.add(t)
+        t.user_id, t.jurisdictions, t.updated_at = user.id, req.jurisdictions, datetime.now(timezone.utc)
+        s.commit()
+        return {"ok": True}
+
+    # ---------------- billing (RevenueCat webhook) ----------------
+    PRODUCT_TIERS = {"officer_pro": "officer_pro", "professional": "professional"}
+
+    @app.post("/v1/billing/revenuecat")
+    def revenuecat(event: dict, authorization: str | None = Header(default=None), s: Session = Depends(get_session)):
+        secret = os.environ.get("PATROLASSIST_REVENUECAT_WEBHOOK_SECRET", "")
+        if not secret or not authorization or not hmac.compare_digest(authorization, f"Bearer {secret}"):
+            raise HTTPException(401, "Bad webhook authorization")
+        ev = event.get("event", {})
+        try:
+            user = s.get(User, int(ev.get("app_user_id", "")))
+        except ValueError:
+            user = None
+        if user is None:
+            return {"ignored": "unknown user"}
+        kind = ev.get("type", "")
+        ents = ev.get("entitlement_ids") or []
+        if kind in ("INITIAL_PURCHASE", "RENEWAL", "PRODUCT_CHANGE", "UNCANCELLATION", "SUBSCRIPTION_EXTENDED"):
+            best = "professional" if "professional" in ents else ("officer_pro" if "officer_pro" in ents else None)
+            if best:
+                user.tier, user.tier_source = PRODUCT_TIERS[best], "appstore" if ev.get("store") == "APP_STORE" else "playstore"
+        elif kind == "EXPIRATION":
+            in_dept = s.scalar(select(Membership).where(Membership.user_id == user.id))
+            user.tier, user.tier_source = ("department", "department") if in_dept else ("free", "")
+        s.commit()
+        return {"tier": user.tier}
 
     @app.delete("/v1/me")
     def delete_me(user: User = Depends(current_user), s: Session = Depends(get_session)):

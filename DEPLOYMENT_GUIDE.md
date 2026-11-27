@@ -14,8 +14,12 @@ Never reuse the MCPD project, database or variables. The app refuses to start if
 | `PATROLASSIST_ADMIN_TOKEN` | a long random secret (owner portal sign-in) |
 | `PATROLASSIST_ANTHROPIC_API_KEY` or `PATROLASSIST_OPENAI_API_KEY` | enables AI writing and the assistant (web only) |
 | `PATROLASSIST_ANTHROPIC_MODEL` / `PATROLASSIST_OPENAI_MODEL` | optional model override |
+| `PATROLASSIST_REVENUECAT_WEBHOOK_SECRET` | shared secret for the RevenueCat webhook (`/v1/billing/revenuecat`) |
 
-4. Open `https://<web-domain>/admin/login`, register official sources and monitors (see `CONTINUOUS_INTELLIGENCE_ENGINE.md`), and review the first changes.
-5. In the app: Settings → Server → enter the web URL → Create account.
+Railway runs `python -m alembic upgrade head` (the Procfile `release` step) before each deploy.
 
-Subscriptions: tiers and daily AI limits are enforced server-side (`TIERS` in `models.py`). Apple/Google billing still needs RevenueCat wired to set each user's tier. That is not done yet.
+4. Open `https://<web-domain>/admin/login`. The worker immediately checks the pre-loaded U.S. Code monitors (Titles 18 and 21, and the UCMJ). Review the first import in **Review queue → Verify & publish all**, then mark the `uscode` source **verified** so future changes publish automatically.
+5. Add state sources and monitors one state at a time (see `CONTINUOUS_INTELLIGENCE_ENGINE.md`).
+6. In the app: Settings → Server → enter the web URL → Create account.
+
+Subscriptions: tiers and daily AI limits are enforced server-side (`TIERS` in `models.py`). RevenueCat entitlements `officer_pro` and `professional` set the tier via the webhook. Adding the RevenueCat SDK and App Store products to the app is the remaining step.

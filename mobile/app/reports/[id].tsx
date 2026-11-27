@@ -41,7 +41,7 @@ export default function ReportEditor() {
     setReports((all) => all.map((x) => (x.id === id ? { ...x, ...(typeof patch === "function" ? patch(x) : patch), updatedAt: new Date().toISOString() } : x)));
   const setW = (p: Partial<Report["w"]>) => save((x) => ({ w: { ...x.w, ...p } }));
 
-  const inspection = useMemo(() => (r ? inspect(r.narrative, feedback) : null), [r?.narrative, feedback]);
+  const inspection = useMemo(() => (r ? inspect(r.narrative, feedback, pack.requiredItems ?? []) : null), [r?.narrative, feedback, pack.requiredItems]);
   const flags = useMemo(() => (r ? unsupportedTokens(r.narrative, [sourceText(r)]).filter((t) => t.kind !== "time") : []), [r?.narrative, r?.w]);
   if (!r) return <Screen><Empty text="Report not found." /></Screen>;
   const w = r.w;

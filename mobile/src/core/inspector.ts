@@ -42,7 +42,7 @@ export function extractTimes(text: string): number[] {
   return out;
 }
 
-export function inspect(text: string, feedback?: RuleFeedback): Inspection {
+export function inspect(text: string, feedback?: RuleFeedback, departmentRequired: string[] = []): Inspection {
   const f: Finding[] = [];
   const add = (x: Finding) => f.push(x);
   const t = text.trim();
@@ -88,6 +88,9 @@ export function inspect(text: string, feedback?: RuleFeedback): Inspection {
 
   for (const req of feedback?.required ?? []) {
     if (!t.toLowerCase().includes(req.toLowerCase())) add({ ruleId: `required_${req}`, category: "Completeness", message: `Your required item is missing: "${req}".`, fix: `Add "${req}" (you set this as required).`, critical: true });
+  }
+  for (const req of departmentRequired) {
+    if (!t.toLowerCase().includes(req.toLowerCase())) add({ ruleId: `dept_required_${req}`, category: "Completeness", message: `Department-required item is missing: "${req}".`, fix: `Your department requires "${req}" in every report.`, critical: true });
   }
 
   const visible = feedback ? f.filter((x) => !isMuted(feedback, x.ruleId, x.critical)) : f;

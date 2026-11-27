@@ -25,3 +25,14 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+  migrations:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Migrations apply cleanly and match the models
+        env: { PATROLASSIST_DATABASE_URL: "sqlite:////tmp/ci.db" }
+        run: python -m alembic upgrade head && python -m alembic check

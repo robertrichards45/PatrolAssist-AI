@@ -51,7 +51,7 @@
   ],
   "status": "candidate",
   "reliability_tier": 1,
-  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+  "notes": "Official U.S. Code (OLRC). Monitored via the download page's current release point. Verify terms, then mark verified in the owner portal to auto-publish."
  },
  {
   "id": "fedreg",

@@ -2,14 +2,14 @@
   "expo": {
     "name": "PatrolAssist AI",
     "slug": "patrolassist-ai",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "ai.patrolassist.app",
-      "buildNumber": "2",
+      "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSFaceIDUsageDescription": "PatrolAssist uses Face ID to lock your reports and notes."
@@ -46,6 +46,13 @@
         "expo-local-authentication",
         {
           "faceIDPermission": "PatrolAssist uses Face ID to lock your reports and notes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "PatrolAssist uses the camera to scan documents you choose to capture.",
+          "photosPermission": "PatrolAssist lets you pick photos of documents to scan."
         }
       ]
     ]

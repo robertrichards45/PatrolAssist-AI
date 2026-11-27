@@ -12,9 +12,12 @@ export const TOOLS = [
   { id: "forms", title: "Forms", sub: "Generic, agency and custom templates", href: "/forms" },
   { id: "diagram", title: "Diagrams", sub: "Crash and scene sketches", href: "/diagram" },
   { id: "statements", title: "Statements", sub: "Signed statements (demonstration mode)", href: "/statements" },
+  { id: "scanner", title: "Scanner", sub: "Photograph documents into a PDF", href: "/scanner" },
   { id: "notebook", title: "Shift Notebook", sub: "Notes, court dates, follow-ups", href: "/notebook" },
   { id: "activity", title: "My Activity", sub: "Monthly and yearly counts", href: "/activity" },
   { id: "calc", title: "Calculators", sub: "Shift, overtime, dates, conversions", href: "/calc" },
+  { id: "department", title: "Department", sub: "Join your agency, get its policies and wording", href: "/department" },
+  { id: "policies", title: "Policy Library", sub: "Your department's approved policies", href: "/policies" },
   { id: "settings", title: "Settings", sub: "Agency pack, server, privacy, feedback", href: "/settings" },
 ] as const;
 
