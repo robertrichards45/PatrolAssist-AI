@@ -5,32 +5,32 @@ import { api } from "../src/api";
 import { Department, DEPT_KEY, POLICY_KEY, PolicyLibrary, syncDepartment } from "../src/department";
 import { rank } from "../src/core/search";
 import { useStored } from "../src/store";
-import { Button, Card, Empty, Field, H, Item, P, Screen } from "../src/ui";
+import { Button, Card, Empty, Field, H, Item, P, Screen, TwoPane, useLayout } from "../src/ui";
 
 export default function Policies() {
   const [dept] = useStored<Department>(DEPT_KEY, null);
   const [lib, setLib] = useStored<PolicyLibrary>(POLICY_KEY, { lastSync: null, policies: [] });
   const [q, setQ] = useState("");
+  const { wide } = useLayout();
   const [open, setOpen] = useState<string | null>(null);
   const [draft, setDraft] = useState({ number: "", title: "", category: "General", text: "", effective_date: "", change_note: "" });
   const canPublish = dept && (dept.role === "supervisor" || dept.role === "org_admin");
   const list = q.trim() ? rank(q, lib.policies.map((p) => ({ citation: p.number, title: p.title, text: p.text }))).map((r) => lib.policies[r.index]) : lib.policies;
   const p = lib.policies.find((x) => x.number === open);
 
-  if (p) {
-    return (
-      <Screen>
-        <Stack.Screen options={{ title: `${p.number}` }} />
+  const detail = (p: (typeof lib.policies)[number]) => (
+    <>
         <Card title={`${p.number} — ${p.title}`} badge={p.status === "rescinded" ? "Rescinded" : `Version ${p.version}`} body={`${p.category}${p.effective_date ? ` · effective ${p.effective_date}` : ""} · published ${p.published_at.slice(0, 10)}${p.change_note ? `\nWhat changed: ${p.change_note}` : ""}`} />
         <Card body={p.text} />
         {p.history.length > 1 && <Card title="History" body={p.history.map((h) => `v${h.version} · ${h.published_at.slice(0, 10)}${h.change_note ? ` · ${h.change_note}` : ""}`).join("\n")} />}
-        <Button kind="ghost" label="Back" onPress={() => { setLib({ ...lib, policies: lib.policies.map((x) => (x.number === p.number ? { ...x, unread: false } : x)) }); setOpen(null); }} />
-      </Screen>
-    );
-  }
+      <Button kind="ghost" label={wide ? "Mark read" : "Back"} onPress={() => { setLib({ ...lib, policies: lib.policies.map((x) => (x.number === p.number ? { ...x, unread: false } : x)) }); if (!wide) setOpen(null); }} />
+    </>
+  );
 
-  return (
-    <Screen>
+  if (p && !wide) return <Screen><Stack.Screen options={{ title: `${p.number}` }} />{detail(p)}</Screen>;
+
+  const listPane = (
+    <>
       <Stack.Screen options={{ title: dept ? `${dept.name} policies` : "Policies" }} />
       {!dept ? <Empty text="Join a department to see its policies." /> : (
         <>
@@ -55,6 +55,9 @@ export default function Policies() {
           )}
         </>
       )}
-    </Screen>
+    </>
   );
+  // Unfolded / tablet: policy list on the left, the open policy on the right.
+  if (wide) return <TwoPane left={listPane} right={p ? detail(p) : <Card title="Select a policy" body="Its full text, what changed and its version history appear here." />} />;
+  return <Screen>{listPane}</Screen>;
 }

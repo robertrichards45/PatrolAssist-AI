@@ -115,7 +115,7 @@ function Option(props: { label: string; detail?: string; selected: boolean; onPr
 
 const styles = (c: Palette) =>
   StyleSheet.create({
-    screen: { flex: 1, backgroundColor: c.bg, paddingHorizontal: 20 },
+    screen: { flex: 1, backgroundColor: c.bg, paddingHorizontal: 20, width: "100%", maxWidth: 760, alignSelf: "center" },
     kicker: { color: c.muted, fontSize: 13, marginTop: 12 },
     h1: { color: c.text, fontSize: 26, fontWeight: "700", marginVertical: 12 },
     help: { color: c.muted, fontSize: 14, marginBottom: 10, lineHeight: 20 },

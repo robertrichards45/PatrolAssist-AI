@@ -15,7 +15,7 @@ import { recordActivity } from "../../src/activity";
 import { Report, sourceText } from "../../src/reports";
 import { K, uid, useStored } from "../../src/store";
 import { usePalette } from "../../src/theme";
-import { Bar, Button, Card, Chips, Empty, Field, H, P, Row, Screen } from "../../src/ui";
+import { Bar, Button, Card, Chips, Empty, Field, H, P, Row, Screen, TwoPane, useLayout } from "../../src/ui";
 
 const TABS = ["Facts", "Narrative", "Review", "Export"] as const;
 const ATTR: Attribution[] = ["observed", "reported", "document", "estimate", "unknown"];
@@ -30,6 +30,7 @@ export default function ReportEditor() {
   const [style, setStyle] = useStored<StyleProfile>(K.style, emptyStyle());
   const [feedback, setFeedback] = useStored<RuleFeedback>(K.ruleFeedback, emptyRuleFeedback());
   const [tab, setTab] = useState<(typeof TABS)[number]>("Facts");
+  const { wide } = useLayout();
   const [busy, setBusy] = useState(false);
   const [aiFlags, setAiFlags] = useState<string[]>([]);
   const [newFact, setNewFact] = useState<Fact>({ id: "", text: "", attribution: "observed", source: "", time: "" });
@@ -85,13 +86,18 @@ export default function ReportEditor() {
     if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri, { mimeType: "application/pdf", UTI: "com.adobe.pdf" });
   }
 
-  return (
-    <Screen>
+  const showFacts = wide || tab === "Facts";
+  const rightTab = wide && tab === "Facts" ? "Narrative" : tab;
+  const header = (
+    <>
       <Stack.Screen options={{ title: incidentLabel(w.incidentType) }} />
-      <Chips options={TABS} value={tab} onChange={setTab} />
+      <Chips options={wide ? (["Narrative", "Review", "Export"] as const) : TABS} value={rightTab} onChange={setTab} />
       {locked ? <Card tone="accent" title="Final" body="This report is final. Reopen it to make changes."><Button small kind="ghost" label="Reopen as draft" onPress={() => save({ status: "draft", reviewedByOfficer: false })} /></Card> : null}
-
-      {tab === "Facts" && (
+    </>
+  );
+  const factsPane = (
+    <>
+      {(showFacts) && (
         <>
           {missing.length ? <Card tone="warn" title="Still needed" body={missing.join("\n")} /> : <Card tone="accent" title="All key details entered" />}
           <Field label="Date" value={w.date} onChangeText={(v) => setW({ date: v })} placeholder="YYYY-MM-DD" editable={!locked} />
@@ -139,7 +145,11 @@ export default function ReportEditor() {
         </>
       )}
 
-      {tab === "Narrative" && (
+    </>
+  );
+  const rightPane = (
+    <>
+      {rightTab === "Narrative" && (
         <>
           <P muted small>Built only from your facts, in your agency's wording. Edit freely — the app learns the wording changes you make again and again.</P>
           {!locked && <Row><View style={{ flex: 1 }}><Button kind="ghost" small label="Rebuild from facts" onPress={build} /></View><View style={{ flex: 1 }}><Button small label={busy ? "Working…" : "Polish with AI"} disabled={busy || !r.narrative} onPress={improveWithAI} /></View></Row>}
@@ -150,7 +160,7 @@ export default function ReportEditor() {
         </>
       )}
 
-      {tab === "Review" && inspection && (
+      {rightTab === "Review" && inspection && (
         <>
           <Card title={`Quality score: ${inspection.overall}`} body={`Checks completeness, clarity, order of events, consistency and presentation. It does not judge legal sufficiency or probable cause.${inspection.muted ? `\n${inspection.muted} check(s) muted because you've dismissed them before.` : ""}`}>
             {(Object.keys(inspection.scores) as Category[]).map((k) => <Bar key={k} label={k} value={inspection.scores[k]} />)}
@@ -170,7 +180,7 @@ export default function ReportEditor() {
         </>
       )}
 
-      {tab === "Export" && (
+      {rightTab === "Export" && (
         <>
           <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: r.reviewedByOfficer }} disabled={locked}
             onPress={() => save({ reviewedByOfficer: !r.reviewedByOfficer })}
@@ -185,6 +195,15 @@ export default function ReportEditor() {
           <P muted small>Only share through channels your agency approves. Don't enter real case information unless your agency has authorized this app.</P>
         </>
       )}
+    </>
+  );
+  // Unfolded / tablet: facts on the left, narrative / review / export on the right, split at the fold.
+  if (wide) return <TwoPane left={<><H>Facts</H>{factsPane}</>} right={<>{header}{rightPane}</>} />;
+  return (
+    <Screen>
+      {header}
+      {factsPane}
+      {rightPane}
     </Screen>
   );
 }

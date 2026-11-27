@@ -1,4 +1,4 @@
-# Feature Matrix (v0.3.0)
+# Feature Matrix (v0.4.0)
 
 ✅ means built and covered by automated tests or a successful build. 🟡 means built but needs owner setup or content before it does anything. ⬜ means not built.
 
@@ -32,4 +32,6 @@
 | Software maintenance (§31) | 🟡 | CI tests, typecheck, isolation check, migration check, iOS build. ⬜ dependency bot, error monitoring |
 | Database migrations | ✅ | Alembic, run automatically on deploy (`release` step) |
 | Department Edition (§35, §27 policy library) | ✅ | Departments with invite codes, roles (member/supervisor/admin), department wording pack and required report items pushed to members, versioned policy library with change notes and rescind |
+| Foldables, tablets & landscape | ✅ | iPhone Duo, Galaxy Z Fold, iPad: two-pane layouts when unfolded (Report Writer facts \| narrative/review/export; Law Lookup list \| official text; Policies list \| policy; Training scenario \| FTO feedback; Diagram canvas \| tools), split at the center with a 32-pt gutter so nothing sits on the hinge; live fold/unfold without losing work; rotation enabled; diagram canvas scales to the screen |
+| Android build | ✅ | GitHub Actions APK build (`ANDROID_SETUP.md`) |
 | Document scanner (§27) | ✅ | Camera or photos, rotate, trim, reorder, multi-page PDF. ⬜ OCR text extraction |

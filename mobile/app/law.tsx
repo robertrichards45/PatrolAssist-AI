@@ -7,7 +7,7 @@ import { useAgency } from "../src/context";
 import { applyUpdates, emptyLibrary, LawEntry, LawLibrary, searchLocal, staleDays, UserReference, versionOn } from "../src/core/lawSync";
 import { JURISDICTIONS } from "../src/jurisdictions";
 import { K, uid, useStored } from "../src/store";
-import { Button, Card, Chips, Empty, Field, H, Item, P, Screen } from "../src/ui";
+import { Button, Card, Chips, Empty, Field, H, Item, P, Screen, TwoPane, useLayout } from "../src/ui";
 
 const TABS = ["Search", "Changes", "My references"] as const;
 const jName = (code: string) => JURISDICTIONS.find((j) => j.code === code)?.name ?? code;
@@ -18,6 +18,7 @@ export default function Law() {
   const [lib, setLib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
   const [refs, setRefs] = useStored<UserReference[]>(K.userRefs, []);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Search");
+  const { wide } = useLayout();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<LawEntry | null>(null);
   const [asOf, setAsOf] = useState("");
@@ -39,11 +40,10 @@ export default function Law() {
     finally { setSyncing(false); }
   }
 
-  if (open) {
+  const detail = (open: LawEntry) => {
     const v = asOf && /^\d{4}-\d{2}-\d{2}$/.test(asOf) ? versionOn(open, asOf) : open.current;
     return (
-      <Screen>
-        <Stack.Screen options={{ title: open.current.citation }} />
+      <>
         <Card title={`${open.current.citation} — ${open.current.title}`} body={`${jName(open.current.jurisdiction)} · ${open.current.legal_status.replace(/_/g, " ")}${open.current.effective_date ? ` · effective ${open.current.effective_date}` : ""}\nLast verified: ${open.current.verified_at?.slice(0, 10) ?? "—"}`} />
         <Field label="Law as of a date (e.g. incident date)" value={asOf} onChangeText={setAsOf} placeholder="YYYY-MM-DD" />
         {v ? <Card title={`Official text — version ${v.version}`} body={v.official_text} /> : <Card tone="warn" title="No verified version in effect on that date" />}
@@ -51,14 +51,23 @@ export default function Law() {
         {open.history.length > 1 && <Card title="Version history" body={open.history.map((h) => `v${h.version} · ${h.legal_status.replace(/_/g, " ")} · effective ${h.effective_date ?? "—"}`).join("\n")} />}
         <Button kind="ghost" label="Open official source" onPress={() => Linking.openURL(open.current.official_source_url)} />
         {open.changedAt && !open.reviewed && <Button label="Mark change as reviewed" onPress={() => { const k = `${open.current.jurisdiction}|${open.current.citation}`; setLib({ ...lib, entries: { ...lib.entries, [k]: { ...open, reviewed: true } } }); setOpen({ ...open, reviewed: true }); }} />}
-        <Button kind="ghost" label="Back" onPress={() => setOpen(null)} />
+        {!wide && <Button kind="ghost" label="Back" onPress={() => setOpen(null)} />}
         <P muted small>Reference only. Not legal advice and not a determination of your enforcement authority.</P>
+      </>
+    );
+  };
+
+  if (open && !wide) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: open.current.citation }} />
+        {detail(open)}
       </Screen>
     );
   }
 
-  return (
-    <Screen>
+  const list = (
+    <>
       <Stack.Screen options={{ title: "Law Lookup" }} />
       <Card tone={stale === null || stale > 7 ? "warn" : undefined}
         title={stale === null ? "Law library not downloaded yet" : `Updated ${stale === 0 ? "today" : `${stale} day(s) ago`}`}
@@ -98,6 +107,10 @@ export default function Law() {
           <Button label="Save reference" disabled={!draft.citation.trim() || !draft.jurisdiction} onPress={() => { setRefs([{ id: uid(), addedAt: new Date().toISOString(), ...draft }, ...refs]); setDraft({ ...draft, citation: "", title: "", notes: "", sourceUrl: "" }); }} />
         </>
       )}
-    </Screen>
+    </>
   );
+
+  // Unfolded / tablet: search and lists on the left, the selected law's official text on the right.
+  if (wide) return <TwoPane left={list} right={open ? detail(open) : <Card title="Select a law" body="Search or pick a change on the left. The official text, version history and law-as-of-date appear here." />} />;
+  return <Screen>{list}</Screen>;
 }

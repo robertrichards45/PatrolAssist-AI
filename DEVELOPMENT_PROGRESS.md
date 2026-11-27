@@ -51,3 +51,11 @@ Owner asked to build everything, make it versatile for every agency type and abl
 - **Tests:** backend 36, phone 21, typecheck clean, iOS bundle 3.4 MB, prebuild with camera/photo/Face ID permissions.
 
 **Next:** GitHub repo → IPA (owner); Railway deploy (owner approval); first review of U.S. Code import; first state (Georgia) adapter and sources; RevenueCat SDK plus App Store products; OCR.
+
+## Session 4 — 2026-11-27 (v0.4.0: foldables and Android)
+
+- `useLayout()` and `TwoPane` in `mobile/src/ui.tsx`. Two panes when the window is at least 600 pt wide (unfolded iPhone Duo or Z Fold, iPad, landscape), split at the center with a fold-safe gutter. Single-column screens are capped at a 760 pt reading width.
+- Two-pane screens: Report Writer, Law Lookup, Policy Library, Training scenario, Diagram editor (the canvas scales; drawing coordinates are unchanged, so diagrams and PDFs are identical folded or unfolded).
+- Rotation unlocked (`orientation: default`). Android `resizeableActivity` defaults to on.
+- Android APK workflow. Version 0.4.0 (iOS build 4, Android versionCode 4).
+- Not verified on a physical foldable yet: first test is on an iPhone Duo.

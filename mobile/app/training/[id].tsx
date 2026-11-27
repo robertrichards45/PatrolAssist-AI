@@ -4,7 +4,7 @@ import { recordActivity } from "../../src/activity";
 import { Mastery } from "../../src/core/learning";
 import { choose, isFinished, RunState, SCENARIOS, scoreRun, startRun } from "../../src/core/scenarios";
 import { K, useStored } from "../../src/store";
-import { Bar, Button, Card, Empty, H, Screen } from "../../src/ui";
+import { Bar, Button, Card, Empty, H, Screen, TwoPane, useLayout } from "../../src/ui";
 
 type LogEntry = { scenario: string; at: string; results: Record<string, number> };
 
@@ -16,6 +16,7 @@ export default function ScenarioRun() {
   const [, setLog] = useStored<LogEntry[]>(K.trainingLog, []);
   const [st, setSt] = useState<RunState | null>(s ? startRun(s) : null);
   const [results, setResults] = useState<Record<string, number> | null>(null);
+  const { wide } = useLayout();
   if (!s || !st) return <Screen><Empty text="Scenario not found." /></Screen>;
   const node = s.nodes[st.nodeId];
   const last = st.log[st.log.length - 1];
@@ -32,12 +33,17 @@ export default function ScenarioRun() {
     }
   }
 
-  return (
-    <Screen>
+  const scene = (
+    <>
       <Stack.Screen options={{ title: s.title }} />
-      {last && <Card title="Feedback" body={last.feedback} tone="accent" />}
+      {!wide && last && <Card title="Feedback" body={last.feedback} tone="accent" />}
       <Card title={isFinished(s, st) ? "Outcome" : "Situation"} body={node.text} />
       {node.choices?.map((c, i) => <Button key={i} kind="ghost" label={c.text} onPress={() => pick(i)} />)}
+    </>
+  );
+  const review = (
+    <>
+      {wide && (last ? <Card title="Feedback" body={last.feedback} tone="accent" /> : <Card title="Feedback" body="Your FTO's feedback on each decision appears here." />)}
       {results && (
         <>
           <H>After-action review</H>
@@ -47,6 +53,8 @@ export default function ScenarioRun() {
           <Button kind="ghost" label="Back to training" onPress={() => router.back()} />
         </>
       )}
-    </Screen>
+    </>
   );
+  // Unfolded / tablet: the call on the left, FTO feedback and after-action review on the right.
+  return wide ? <TwoPane left={scene} right={review} /> : <Screen>{scene}{review}</Screen>;
 }

@@ -5,7 +5,7 @@ import Svg, { G, Line, Polygon, Rect, Text as SvgText } from "react-native-svg";
 import { esc, sharePdf } from "../src/pdf";
 import { K, uid, useStored } from "../src/store";
 import { usePalette } from "../src/theme";
-import { Button, Chips, Empty, Field, Item, P, Row, Screen } from "../src/ui";
+import { Button, Chips, Empty, Field, Item, P, READ_MAX, Row, Screen, TwoPane, useLayout } from "../src/ui";
 
 type Kind = "car" | "truck" | "road_h" | "road_v" | "arrow" | "label" | "sign" | "north";
 type Shape = { id: string; kind: Kind; x: number; y: number; rot: number; text: string; measured: boolean };
@@ -60,6 +60,12 @@ export default function DiagramScreen() {
   const dRef = useRef(d); dRef.current = d;
   const selRef = useRef(sel); selRef.current = sel;
   const drag = useRef<{ id: string; ox: number; oy: number; sx: number; sy: number } | null>(null);
+  // Canvas scales to the screen (phone, unfolded foldable, tablet). Shapes keep 340x420 drawing
+  // coordinates, so a diagram looks the same folded or unfolded and in the PDF.
+  const { width, height, wide } = useLayout();
+  const avail = wide ? width / 2 - 48 : Math.min(width - 32, READ_MAX - 32);
+  const k = Math.max(0.5, Math.min(avail / W, (height - 170) / H));
+  const kRef = useRef(k); kRef.current = k;
 
   const commit = (shapes: Shape[], record = true) => {
     if (!dRef.current) return;
@@ -71,7 +77,7 @@ export default function DiagramScreen() {
     onStartShouldSetPanResponder: () => true,
     onMoveShouldSetPanResponder: () => true,
     onPanResponderGrant: (e) => {
-      const { locationX: x, locationY: y } = e.nativeEvent;
+      const x = e.nativeEvent.locationX / kRef.current, y = e.nativeEvent.locationY / kRef.current;
       const shapes = dRef.current?.shapes ?? [];
       const hit = [...shapes].reverse().find((s) => Math.abs(s.x - x) < (s.kind.startsWith("road") ? 30 : 26) && Math.abs(s.y - y) < (s.kind.startsWith("road") ? 30 : 40));
       setSel(hit?.id ?? null);
@@ -80,7 +86,7 @@ export default function DiagramScreen() {
     },
     onPanResponderMove: (_e, g) => {
       const dr = drag.current; if (!dr || !dRef.current) return;
-      const shapes = dRef.current.shapes.map((s) => (s.id === dr.id ? { ...s, x: Math.max(0, Math.min(W, dr.ox + g.dx)), y: Math.max(0, Math.min(H, dr.oy + g.dy)) } : s));
+      const shapes = dRef.current.shapes.map((s) => (s.id === dr.id ? { ...s, x: Math.max(0, Math.min(W, dr.ox + g.dx / kRef.current)), y: Math.max(0, Math.min(H, dr.oy + g.dy / kRef.current)) } : s));
       commit(shapes, false);
     },
     onPanResponderRelease: () => { drag.current = null; },
@@ -100,15 +106,19 @@ export default function DiagramScreen() {
   const s = d.shapes.find((x) => x.id === sel);
   const update = (p: Partial<Shape>) => commit(d.shapes.map((x) => (x.id === sel ? { ...x, ...p } : x)));
 
-  return (
-    <Screen>
+  const canvas = (
+    <>
       <Stack.Screen options={{ title: d.title }} />
-      <View {...pan.panHandlers} style={{ width: W, height: H, alignSelf: "center", backgroundColor: "#f4f1e8", borderRadius: 8, borderWidth: 1, borderColor: c.border }}>
-        <Svg width={W} height={H}>
+      <View {...pan.panHandlers} style={{ width: W * k, height: H * k, alignSelf: "center", backgroundColor: "#f4f1e8", borderRadius: 8, borderWidth: 1, borderColor: c.border }}>
+        <Svg width={W * k} height={H * k} viewBox={`0 0 ${W} ${H}`}>
           {[...d.shapes].sort((a, b) => (a.kind.startsWith("road") ? 0 : 1) - (b.kind.startsWith("road") ? 0 : 1)).map((x) => <ShapeSvg key={x.id} s={x} selected={x.id === sel} />)}
         </Svg>
       </View>
       <P muted small>Tap an item to select it, then drag to move.</P>
+    </>
+  );
+  const tools = (
+    <>
       <Chips options={ADD} value={null} onChange={(k) => { const n: Shape = { id: uid(), kind: k, x: W / 2, y: H / 2, rot: 0, text: k === "car" ? `V${d.shapes.filter((x) => x.kind === "car" || x.kind === "truck").length + 1}` : "", measured: false }; commit([...d.shapes, n]); setSel(n.id); }} labels={ADD_LABEL} />
       <Row>
         <Button small kind="ghost" label="Undo" disabled={!undo.length} onPress={() => { setRedo((r) => [...r, d.shapes]); commit(undo[undo.length - 1], false); setUndo(undo.slice(0, -1)); }} />
@@ -128,6 +138,8 @@ export default function DiagramScreen() {
       <Field label="Scale note" value={d.scale} onChangeText={(t) => setDiagrams(diagrams.map((x) => (x.id === d.id ? { ...x, scale: t } : x)))} />
       <Button label="Share as PDF" onPress={() => sharePdf(d.title, `${toSvgString(d)}<p>${esc(d.scale)}. Items marked (est.) are estimates. Not an engineering reconstruction.</p>`).catch((e) => Alert.alert("Export failed", String(e)))} />
       <Button kind="ghost" label="All diagrams" onPress={() => { setOpenId(null); setSel(null); setUndo([]); setRedo([]); }} />
-    </Screen>
+    </>
   );
+  // Unfolded / tablet: drawing on one half, tools on the other — nothing sits on the fold.
+  return wide ? <TwoPane left={canvas} right={tools} /> : <Screen>{canvas}{tools}</Screen>;
 }

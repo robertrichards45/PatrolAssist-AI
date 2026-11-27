@@ -1,14 +1,29 @@
 import { ReactNode } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, TextInputProps, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, TextInputProps, useWindowDimensions, View } from "react-native";
 import { usePalette } from "./theme";
+
+/**
+ * Screen-size awareness for foldables (iPhone Duo, Galaxy Z Fold), tablets and landscape.
+ * "wide" = enough room for two panes (unfolded inner screen, iPad, landscape).
+ * Updates live when the phone is folded/unfolded or rotated; screen state lives in
+ * the screen components, so nothing is lost on a fold.
+ */
+export const WIDE_MIN = 600;
+export const READ_MAX = 760; // comfortable reading width for single-column screens on big displays
+export function useLayout() {
+  const { width, height } = useWindowDimensions();
+  return { width, height, wide: width >= WIDE_MIN, landscape: width > height };
+}
 
 export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
   const c = usePalette();
+  const { wide } = useLayout();
+  const center = wide ? { width: "100%" as const, maxWidth: READ_MAX, alignSelf: "center" as const } : null;
   const body = scroll ? (
-    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={[{ padding: 16, gap: 12, paddingBottom: 48 }, center]} keyboardShouldPersistTaps="handled">
       {children}
     </ScrollView>
-  ) : <View style={{ flex: 1, backgroundColor: c.bg, padding: 16, gap: 12 }}>{children}</View>;
+  ) : <View style={[{ flex: 1, backgroundColor: c.bg, padding: 16, gap: 12 }, center]}>{children}</View>;
   return <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>{body}</KeyboardAvoidingView>;
 }
 
@@ -118,5 +133,29 @@ export function Bar({ label, value }: { label: string; value: number }) {
         <View style={{ height: 8, width: `${Math.max(2, Math.min(100, value))}%`, backgroundColor: color, borderRadius: 4 }} />
       </View>
     </View>
+  );
+}
+
+/**
+ * Two independently scrolling panes split exactly at the middle of the screen, with a
+ * 32-pt gutter so no text or button ever sits on a foldable's hinge/crease.
+ * On narrow screens it falls back to one scrolling column (left, then right).
+ */
+export function TwoPane({ left, right }: { left: ReactNode; right: ReactNode }) {
+  const c = usePalette();
+  const { wide } = useLayout();
+  if (!wide) return <Screen>{left}{right}</Screen>;
+  const pane = { flex: 1, backgroundColor: c.bg } as const;
+  const inner = { padding: 16, gap: 12, paddingBottom: 48 } as const;
+  return (
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <View style={{ flex: 1, flexDirection: "row" }}>
+        <ScrollView style={pane} contentContainerStyle={inner} keyboardShouldPersistTaps="handled">{left}</ScrollView>
+        <View style={{ width: 32, alignItems: "center" }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <View style={{ width: 1, flex: 1, backgroundColor: c.border, marginVertical: 16 }} />
+        </View>
+        <ScrollView style={pane} contentContainerStyle={inner} keyboardShouldPersistTaps="handled">{right}</ScrollView>
+      </View>
+    </KeyboardAvoidingView>
   );
 }
