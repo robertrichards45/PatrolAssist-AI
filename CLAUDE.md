@@ -39,3 +39,8 @@ sh scripts/sync_jurisdictions.sh                   # after editing backend/app/d
 - `backend/app/data/`: `jurisdictions.json` (58), `sources.json` (federal candidates)
 - `mobile/app/`: Expo Router screens (`onboarding`, `(tabs)/home|tools|assistant|updates|profile`)
 - `mobile/src/`: theme, profile (SecureStore), generated jurisdictions, UI primitives
+
+## Where builds go
+
+Every app build goes in the owner's **App Builds** folder: `Desktop\App Builds\PatrolAssist AI (iPhone)\PatrolAssist-AI-<version>.ipa` (one subfolder per app, e.g. `Alice (iPhone)`; installers in `App Builds\Installers`). Download the IPA from the GitHub Actions run with `gh run download` straight into that folder. Don't use Documents.
+
