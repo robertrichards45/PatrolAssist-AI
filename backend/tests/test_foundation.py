@@ -66,7 +66,7 @@ def test_coverage_is_honest_when_empty(client):
     assert len(data["jurisdictions"]) == 58
     for j in data["jurisdictions"]:
         assert j["verified_records"] == 0
-        assert j["coverage_status"] == "not_yet_integrated"
+        assert j["coverage_status"] in ("not_yet_integrated", "source_configured")  # configured source, nothing ingested yet
         assert "percent" not in str(j).lower()
 
 

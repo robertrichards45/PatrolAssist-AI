@@ -5,7 +5,7 @@
  * changed so the officer sees it. Officers' own references are kept separately and
  * always labeled as user-added.
  */
-import { rank } from "./search";
+import { buildIndex, rankIndexed, SearchIndex } from "./search";
 
 export type LawVersion = {
   citation: string; jurisdiction: string; title: string; version: number; official_text: string;
@@ -46,8 +46,16 @@ export function staleDays(lib: LawLibrary, now = Date.now()): number | null {
   return lib.lastSync ? Math.floor((now - Date.parse(lib.lastSync)) / 86400000) : null;
 }
 
+let cached: { lib: LawLibrary; juris: string; entries: LawEntry[]; index: SearchIndex } | null = null;
+
 export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[]): LawEntry[] {
   if (!q.trim()) return [];
-  const entries = Object.values(lib.entries).filter((e) => jurisdictions.includes(e.current.jurisdiction) && e.current.legal_status !== "introduced");
-  return rank(q, entries.map((e) => ({ citation: e.current.citation, title: e.current.title, text: e.current.official_text }))).map((r) => entries[r.index]);
+  const juris = [...jurisdictions].sort().join(",");
+  if (!cached || cached.lib !== lib || cached.juris !== juris) {
+    // The library object changes only when laws are added/updated, so the index is built once and reused per query.
+    const entries = Object.values(lib.entries).filter((e) => jurisdictions.includes(e.current.jurisdiction) && e.current.legal_status !== "introduced");
+    cached = { lib, juris, entries, index: buildIndex(entries.map((e) => ({ citation: e.current.citation, title: e.current.title, text: e.current.official_text }))) };
+  }
+  const { entries, index } = cached;
+  return rankIndexed(q, index).map((r) => entries[r.index]);
 }

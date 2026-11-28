@@ -18,27 +18,51 @@ export function expandQuery(q: string): string[] {
 
 export type Doc = { citation: string; title: string; text: string };
 
-export function rank(query: string, docs: Doc[], k1 = 1.4, b = 0.75): { score: number; index: number }[] {
-  const qn = query.trim().toLowerCase().replace(/§/g, "").replace(/\s+/g, " ");
-  const q = expandQuery(query).map(stem);
-  const toks = docs.map((d) => [...Array(3).fill(tok(d.title).map(stem)).flat(), ...tok(d.text).map(stem), ...tok(d.citation).map(stem)]);
-  const n = docs.length || 1;
-  const avg = toks.reduce((s, t) => s + t.length, 0) / n || 1;
-  const df = new Map<string, number>();
-  for (const t of toks) for (const term of new Set(t)) df.set(term, (df.get(term) ?? 0) + 1);
-  const out: { score: number; index: number }[] = [];
+/** Inverted index, built once per document set and reused for every query (fast on phones with thousands of sections). */
+export type SearchIndex = {
+  n: number; avg: number; lens: Uint32Array; citations: string[];
+  postings: Map<string, number[]>; // term -> [docIndex, termFrequency, docIndex, termFrequency, ...]
+};
+
+const normCite = (c: string) => c.toLowerCase().replace(/§/g, "").replace(/\s+/g, " ").trim();
+
+export function buildIndex(docs: Doc[]): SearchIndex {
+  const postings = new Map<string, number[]>();
+  const lens = new Uint32Array(docs.length);
+  let total = 0;
   docs.forEach((d, i) => {
-    const c = d.citation.toLowerCase().replace(/§/g, "").trim();
-    if (qn && (qn === c || qn.replace(/ /g, "") === c.replace(/ /g, ""))) return out.push({ score: 1000, index: i });
     const tf = new Map<string, number>();
-    for (const term of toks[i]) tf.set(term, (tf.get(term) ?? 0) + 1);
-    let score = 0;
-    for (const term of q) {
-      const f = tf.get(term) ?? 0; if (!f) continue;
-      const dft = df.get(term)!;
-      score += Math.log(1 + (n - dft + 0.5) / (dft + 0.5)) * (f * (k1 + 1)) / (f + k1 * (1 - b + (b * toks[i].length) / avg));
-    }
-    if (score > 0) out.push({ score, index: i });
+    let len = 0;
+    const add = (t: string, w: number) => { const s = stem(t); tf.set(s, (tf.get(s) ?? 0) + w); len += w; };
+    for (const t of tok(d.title)) add(t, 3); // title words count three times
+    for (const t of tok(d.text)) add(t, 1);
+    for (const t of tok(d.citation)) add(t, 1);
+    lens[i] = len; total += len;
+    for (const [term, f] of tf) { const p = postings.get(term); if (p) p.push(i, f); else postings.set(term, [i, f]); }
   });
-  return out.sort((a, b2) => b2.score - a.score);
+  return { n: docs.length || 1, avg: total / (docs.length || 1) || 1, lens, citations: docs.map((d) => normCite(d.citation)), postings };
+}
+
+export function rankIndexed(query: string, ix: SearchIndex, k1 = 1.4, b = 0.75): { score: number; index: number }[] {
+  const scores = new Map<number, number>();
+  for (const term of new Set(expandQuery(query).map(stem))) {
+    const p = ix.postings.get(term); if (!p) continue;
+    const dft = p.length / 2;
+    const idf = Math.log(1 + (ix.n - dft + 0.5) / (dft + 0.5));
+    for (let j = 0; j < p.length; j += 2) {
+      const doc = p[j], f = p[j + 1];
+      scores.set(doc, (scores.get(doc) ?? 0) + idf * (f * (k1 + 1)) / (f + k1 * (1 - b + (b * ix.lens[doc]) / ix.avg)));
+    }
+  }
+  const qn = normCite(query);
+  if (qn) {
+    const exact = ix.citations.findIndex((c) => c === qn || c.replace(/ /g, "") === qn.replace(/ /g, ""));
+    if (exact >= 0) scores.set(exact, 1000); // exact citation always first
+  }
+  return [...scores].map(([index, score]) => ({ score, index })).sort((a, c) => c.score - a.score);
+}
+
+/** One-off ranking (builds a throwaway index). Prefer buildIndex + rankIndexed for repeated searches. */
+export function rank(query: string, docs: Doc[], k1 = 1.4, b = 0.75): { score: number; index: number }[] {
+  return rankIndexed(query, buildIndex(docs), k1, b);
 }

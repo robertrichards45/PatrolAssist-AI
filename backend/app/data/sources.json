@@ -118,5 +118,18 @@
   "status": "candidate",
   "reliability_tier": 2,
   "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "tx-tlc",
+  "name": "Texas Constitution and Statutes (Texas Legislative Council)",
+  "url": "https://statutes.capitol.texas.gov/",
+  "jurisdiction": "US-TX",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "bulk"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Official statutes published by the Texas Legislative Council. Whole-code HTML zips at https://tcss.legis.texas.gov/resources/zips/<CODE>.htm.zip, one file per chapter, updated as new laws take effect. Verified Nov 2026."
  }
 ]

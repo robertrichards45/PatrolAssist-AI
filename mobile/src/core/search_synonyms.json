@@ -1,27 +1,142 @@
 {
-  "_note": "Plain-language words officers use -> words statutes use. Shared by the server (legal.py) and the phone (mobile/src/core/search.ts).",
-  "dui": ["driving under the influence", "intoxicated", "impaired", "alcohol"],
-  "dwi": ["driving while intoxicated", "impaired", "alcohol"],
-  "drunk": ["intoxicated", "alcohol", "influence"],
-  "steal": ["theft", "larceny", "taking"],
-  "stole": ["theft", "larceny", "taking"],
-  "stolen": ["theft", "larceny", "receiving"],
-  "shoplifting": ["theft", "larceny", "merchandise", "retail"],
-  "drugs": ["controlled substance", "narcotic"],
-  "weed": ["marijuana", "marihuana", "cannabis", "controlled substance"],
-  "gun": ["firearm", "weapon"],
-  "knife": ["weapon", "blade"],
-  "lying": ["false statement", "falsifies", "false"],
-  "lie": ["false statement", "falsifies", "false"],
-  "fight": ["assault", "affray", "battery"],
-  "hit": ["assault", "battery", "strike"],
-  "break in": ["burglary", "unlawful entry"],
-  "breaking in": ["burglary", "unlawful entry"],
-  "trespassing": ["trespass", "unlawful entry"],
-  "speeding": ["speed", "exceeding", "limit"],
-  "awol": ["absence without leave", "unauthorized absence"],
-  "domestic": ["family violence", "domestic violence", "household"],
-  "kid": ["child", "minor", "juvenile"],
-  "threat": ["threaten", "terroristic", "intimidation"],
-  "carjacking": ["motor vehicle", "force and violence", "taking"]
+ "_note": "Plain-language words officers use -> words statutes use. Shared by the server (legal.py) and the phone (mobile/src/core/search.ts).",
+ "dui": [
+  "driving under the influence",
+  "intoxicated",
+  "impaired",
+  "alcohol"
+ ],
+ "dwi": [
+  "driving while intoxicated",
+  "impaired",
+  "alcohol"
+ ],
+ "drunk": [
+  "intoxicated",
+  "alcohol",
+  "influence"
+ ],
+ "steal": [
+  "theft",
+  "larceny",
+  "taking"
+ ],
+ "stole": [
+  "theft",
+  "larceny",
+  "taking"
+ ],
+ "stolen": [
+  "theft",
+  "larceny",
+  "receiving"
+ ],
+ "shoplifting": [
+  "theft",
+  "larceny",
+  "merchandise",
+  "retail"
+ ],
+ "drugs": [
+  "controlled substance",
+  "narcotic"
+ ],
+ "weed": [
+  "marijuana",
+  "marihuana",
+  "cannabis",
+  "controlled substance"
+ ],
+ "gun": [
+  "firearm",
+  "weapon"
+ ],
+ "knife": [
+  "weapon",
+  "blade"
+ ],
+ "lying": [
+  "false statement",
+  "falsifies",
+  "false"
+ ],
+ "lie": [
+  "false statement",
+  "falsifies",
+  "false"
+ ],
+ "fight": [
+  "assault",
+  "affray",
+  "battery"
+ ],
+ "hit": [
+  "assault",
+  "battery",
+  "strike"
+ ],
+ "break in": [
+  "burglary",
+  "unlawful entry"
+ ],
+ "breaking in": [
+  "burglary",
+  "unlawful entry"
+ ],
+ "trespassing": [
+  "trespass",
+  "unlawful entry"
+ ],
+ "speeding": [
+  "speed",
+  "exceeding",
+  "limit"
+ ],
+ "awol": [
+  "absence without leave",
+  "unauthorized absence"
+ ],
+ "domestic": [
+  "family violence",
+  "household",
+  "dating violence",
+  "protective order"
+ ],
+ "kid": [
+  "child",
+  "minor",
+  "juvenile"
+ ],
+ "threat": [
+  "threaten",
+  "terroristic",
+  "intimidation"
+ ],
+ "carjacking": [
+  "motor vehicle",
+  "force and violence",
+  "taking"
+ ],
+ "marijuana": [
+  "marihuana",
+  "cannabis"
+ ],
+ "mip": [
+  "minor",
+  "possession",
+  "alcohol"
+ ],
+ "school zone": [
+  "school",
+  "crossing",
+  "zone"
+ ],
+ "warrantless": [
+  "without warrant"
+ ],
+ "family violence": [
+  "family violence",
+  "household",
+  "dating violence"
+ ]
 }

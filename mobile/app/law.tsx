@@ -13,6 +13,18 @@ import { Button, Card, Chips, Empty, Field, H, Item, P, Row, Screen, TwoPane, us
 const TABS = ["Search", "Changes", "My references"] as const;
 const jName = (code: string) => JURISDICTIONS.find((j) => j.code === code)?.name ?? code;
 
+/** "Built-in official text: U.S. Code — Title 18, Title 21, Title 10 (release 119-142). Texas — Penal Code, … (as of 2026-11-12)." */
+function packLines(pack: PackInfo): string {
+  const by = new Map<string, PackInfo["sources"]>();
+  for (const s of pack.sources) { const g = s.jurisdiction === "US-MIL" ? "US-FED" : s.jurisdiction; by.set(g, [...(by.get(g) ?? []), s]); }
+  const parts = [...by.entries()].map(([j, ss]) => {
+    const name = j === "US-FED" ? "U.S. Code" : jName(j);
+    const latest = ss.map((s) => s.release_point).sort().pop() ?? "—";
+    return `${name}: ${ss.map((s) => s.title.split(" — ")[0]).join(", ")} (${j === "US-FED" ? "release" : "current as of"} ${latest.replace(/^TLC /, "")})`;
+  });
+  return `Built-in official text — ${parts.join(". ")}. Packaged ${pack.builtAt.slice(0, 10)}.`;
+}
+
 export default function Law() {
   const { profile } = useAgency();
   // Federal law applies everywhere in the U.S., so it's always searchable.
@@ -77,7 +89,7 @@ export default function Law() {
       <Card icon="library" tone={count === 0 ? "warn" : "accent"}
         title={count ? `${count.toLocaleString()} laws on this phone` : "No laws loaded yet"}
         body={[
-          pack ? `Built-in: official U.S. Code text (${pack.sources.map((x) => x.title.split(" — ")[0]).join(", ")}), release ${pack.sources[0]?.release_point ?? "—"}, packaged ${pack.builtAt.slice(0, 10)}.` : "The built-in law pack is still loading or isn't in this build.",
+          pack ? packLines(pack) : "The built-in law pack is still loading or isn't in this build.",
           lib.lastSync ? `Server updates: last checked ${stale === 0 ? "today" : `${stale} day(s) ago`}.` : "Server updates: not connected — laws update with each new app build until a server is set up.",
           missing.length ? `Not available yet for: ${missing.map(jName).join(", ")}.` : "",
         ].filter(Boolean).join("\n")}>

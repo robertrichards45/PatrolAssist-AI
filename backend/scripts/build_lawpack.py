@@ -1,14 +1,15 @@
-"""Build the offline law pack that ships inside the app.
+"""Build the offline law packs that ship inside the app.
 
-Runs in the GitHub iPhone/Android builds: downloads the CURRENT official U.S. Code
-release from the Office of the Law Revision Counsel (uscode.house.gov) using the same
-adapter as the server's monitors, and writes official section text for the starter
-monitors in app/data/monitors.json (Title 18, Controlled Substances Act, UCMJ).
+Downloads the CURRENT official text from each publisher using the same adapters as the
+server's monitors (app/data/monitors.json), one pack per "pack" id:
+  us-code -> Office of the Law Revision Counsel (Title 18, Controlled Substances Act, UCMJ)
+  tx      -> Texas Legislative Council (Penal Code, Code of Criminal Procedure, traffic, ...)
 
 Only official text is included — no summaries, no AI. The phone shows it as the
 "built-in law pack" and replaces/extends it with server updates once a server exists.
 
-Usage: python -m scripts.build_lawpack --out ../mobile/assets/law/us-code.lawpack
+Usage: python -m scripts.build_lawpack --pack us-code --out ../mobile/assets/law/us-code.lawpack
+       python -m scripts.build_lawpack --pack tx --out ../mobile/assets/law/tx.lawpack
 """
 from __future__ import annotations
 
@@ -31,15 +32,25 @@ def http_fetch(url: str) -> bytes:  # pragma: no cover - network
         return r.read()
 
 
-def build(fetch=http_fetch, monitors_path: Path | None = None) -> dict:
+PUBLISHERS = {
+    "us-code": ("Office of the Law Revision Counsel, U.S. House of Representatives",
+                "Official U.S. Code text from uscode.house.gov at the release point shown. Reference only."),
+    "tx": ("Texas Legislative Council",
+           "Official Texas statutes from statutes.capitol.texas.gov, as published on the date shown. Reference only."),
+}
+
+
+def build(fetch=http_fetch, monitors_path: Path | None = None, pack: str = "us-code") -> dict:
     monitors_path = monitors_path or Path(__file__).resolve().parents[1] / "app" / "data" / "monitors.json"
-    jobs = [j for j in json.loads(monitors_path.read_text(encoding="utf-8")) if j["adapter"] == "uscode_release"]
+    jobs = [j for j in json.loads(monitors_path.read_text(encoding="utf-8")) if j.get("pack", "us-code") == pack]
+    if not jobs:
+        raise SystemExit(f"No monitors for pack '{pack}'")
     built = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     page_cache: dict[str, bytes] = {}
     cached = lambda u: page_cache.setdefault(u, fetch(u))
     versions, sources = [], []
     for job in jobs:
-        provisions = parse("uscode_release", cached(job["url"]), fetch=cached, options=job.get("options", {}), page_url=job["url"])
+        provisions = parse(job["adapter"], cached(job["url"]), fetch=cached, options=job.get("options", {}), page_url=job["url"])
         if not provisions:
             raise SystemExit(f"No sections for {job['title_hint']}")
         sources.append({"jurisdiction": job["jurisdiction"], "title": job["title_hint"], "sections": len(provisions),
@@ -50,16 +61,17 @@ def build(fetch=http_fetch, monitors_path: Path | None = None) -> dict:
                 "official_text": p.text, "legal_status": p.legal_status, "effective_date": None,
                 "official_source_url": p.source_url, "verified_at": built, "summary": None,
             })
-    return {"format": 1, "built_at": built, "publisher": "Office of the Law Revision Counsel, U.S. House of Representatives",
-            "note": "Official U.S. Code text from uscode.house.gov at the release point shown. Reference only.",
+    publisher, note = PUBLISHERS.get(pack, ("", "Official text. Reference only."))
+    return {"format": 1, "pack": pack, "built_at": built, "publisher": publisher, "note": note,
             "sources": sources, "versions": versions}
 
 
 def main() -> None:  # pragma: no cover - CLI
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--pack", default="us-code", choices=sorted(PUBLISHERS))
     args = ap.parse_args()
-    pack = build()
+    pack = build(pack=args.pack)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(pack, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

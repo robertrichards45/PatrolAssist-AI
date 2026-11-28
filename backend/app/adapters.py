@@ -10,6 +10,11 @@ EXTRACT official text; they never summarize or rewrite it.
               zip for one title, downloads it and parses it with uslm_xml. Optional
               section range (e.g. Title 10 sections 801-946a = the UCMJ).
 
+- tx_statutes: Texas Legislative Council code zips (tcss.legis.texas.gov/resources/zips/
+              <CODE>.htm.zip), one HTML file per chapter. One provision per section/article;
+              session-law history notes are dropped; split versions ("Text of section
+              effective ...") are kept together and labeled.
+
 Adding a state = writing one adapter here plus registering its sources/jobs.
 """
 from __future__ import annotations
@@ -172,7 +177,135 @@ def uscode_release(body: bytes, *, fetch: Callable[[str], bytes] | None = None, 
     return provisions
 
 
-ADAPTERS = {"plain_text": plain_text, "uslm_xml": uslm_xml, "uscode_release": uscode_release}
+TX_CODES = {  # TLC code -> (citation prefix, display name). CR uses "art." not "§".
+    "PE": ("Tex. Penal Code §", "Penal Code"),
+    "CR": ("Tex. Code Crim. Proc. art.", "Code of Criminal Procedure"),
+    "TN": ("Tex. Transp. Code §", "Transportation Code"),
+    "HS": ("Tex. Health & Safety Code §", "Health and Safety Code"),
+    "AL": ("Tex. Alco. Bev. Code §", "Alcoholic Beverage Code"),
+    "FA": ("Tex. Fam. Code §", "Family Code"),
+    "GV": ("Tex. Gov't Code §", "Government Code"),
+    "OC": ("Tex. Occ. Code §", "Occupations Code"),
+    "ED": ("Tex. Educ. Code §", "Education Code"),
+    "PR": ("Tex. Parks & Wild. Code §", "Parks and Wildlife Code"),
+}
+_TX_HEAD = re.compile(r'<a[^>]*href="([^"]*#([^"]+))"[^>]*font-weight:bold;?"?[^>]*>((?:Sec|Art)\.\s*(?:[^<]|<a\b[^>]*>[^<]*</a>)*?)</a>', re.I)
+_TX_HISTORY = re.compile(r"^(Acts \d{4}|Added by|Amended by|Redesignated|Renumbered|Transferred|Reenacted|Expired)", re.I)
+_TX_P = re.compile(r"<p\b([^>]*)>(.*?)</p>", re.S | re.I)
+
+
+def _tx_plain(fragment: str) -> str:
+    t = re.sub(r"<[^>]+>", "", fragment)
+    return re.sub(r"[ \t   ]+", " ", html.unescape(t)).strip()
+
+
+def _tx_title(head: str) -> str:
+    # "Sec. 29.02.  ROBBERY." -> "Robbery"; keep short words lower-case, acronyms upper.
+    name = re.sub(r"^(Sec|Art)\.\s*[\w.\-]+?\.\s+", "", head.strip(), flags=re.I).rstrip(". ")
+    small = {"a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with", "without"}
+    words = []
+    for i, w in enumerate(name.split()):
+        lw = w.lower()
+        words.append(w if (len(w) <= 4 and w.isupper() and lw not in small and not w.isalpha()) else (lw if i and lw in small else lw[:1].upper() + lw[1:]))
+    return " ".join(words)
+
+
+def _tx_sections(page: str) -> list[tuple[str, str, str, str, list[str]]]:
+    """-> [(num, heading, source_url, first_line, [lines...])] in document order."""
+    chunks = re.split(r'<p class="left"><a name="', page)
+    out = []
+    for ch in chunks[1:]:
+        m = _TX_HEAD.search(ch)
+        if not m:
+            continue
+        num = m.group(2).strip()
+        lines, note_lines = [], []
+        for pm in _TX_P.finditer(ch):
+            attrs, inner = pm.group(1), pm.group(2)
+            if pm.start() <= m.start() < pm.end():  # the paragraph that holds the heading: keep the text after it
+                body = inner[inner.find(m.group(0)) + len(m.group(0)):] if m.group(0) in inner else ""
+                t = _tx_plain(body)
+                if t:
+                    lines.append(t)
+                continue
+            if pm.end() <= m.start():  # labels before the heading, e.g. "Text of section effective on ..."
+                t = _tx_plain(inner)
+                if t.lower().startswith("text of"):
+                    note_lines.append(f"[{t}]")
+                continue
+            t = _tx_plain(inner)
+            if not t:
+                continue
+            if "center" in attrs:
+                if t.lower().startswith("text of"):
+                    lines.append(f"[{t}]")  # version label, e.g. "Text of subsection as amended by Acts 2025 ..."
+                    continue
+                if t == t.upper():
+                    break  # next CHAPTER / SUBCHAPTER heading
+                lines.append(t)  # in-section heading, e.g. "Article I. Purpose and Policy" in a compact
+                continue
+            if "text-indent" not in attrs and _TX_HISTORY.match(t):
+                break  # session-law history: not part of the operative text
+            lines.append(t)
+        out.append((num, _tx_plain(m.group(3)), m.group(1).replace("&amp;", "&"), "", note_lines + lines))
+    return out
+
+
+def _tx_chapter_of(name: str) -> str:
+    m = re.match(r"[a-z]+\.([0-9a-z]+)(?:\.v\d+)?\.htm$", name.lower())
+    return m.group(1).upper() if m else ""
+
+
+def tx_statutes(body: bytes, *, options: dict | None = None, **_) -> list[Provision]:
+    """body = <CODE>.htm.zip from the Texas Legislative Council file server.
+    options: {"code": "PE", "chapters": ["481"], "chapter_ranges": [[501, 750]]} — both optional (= whole code)."""
+    opts = options or {}
+    code = str(opts.get("code", "")).upper()
+    if code not in TX_CODES:
+        raise AdapterError(f"tx_statutes: unknown or missing options.code '{code}'")
+    prefix, _name = TX_CODES[code]
+    wanted = {str(c).upper() for c in opts.get("chapters", [])}
+    ranges = [(int(a), int(b)) for a, b in opts.get("chapter_ranges", [])]
+
+    def keep(name: str) -> bool:
+        ch = _tx_chapter_of(name)
+        if not wanted and not ranges:
+            return True
+        n = int(re.match(r"\d+", ch).group()) if re.match(r"\d+", ch) else -1
+        return ch in wanted or any(a <= n <= b for a, b in ranges)
+    try:
+        z = zipfile.ZipFile(io.BytesIO(body))
+    except zipfile.BadZipFile as e:
+        raise AdapterError(f"Not a zip: {e}") from e
+    names = [n for n in z.namelist() if n.lower().endswith(".htm") and keep(n)]
+    if not names:
+        raise AdapterError("No chapter files matched")
+    stamp = max(z.getinfo(n).date_time for n in names)
+    release = "TLC %04d-%02d-%02d" % stamp[:3]
+    merged: dict[str, Provision] = {}
+    order: list[str] = []
+    for n in sorted(names, key=lambda x: (len(_tx_chapter_of(x)), _tx_chapter_of(x))):
+        page = z.read(n).decode("utf-8-sig", errors="replace")
+        for num, head, url, _f, lines in _tx_sections(page):
+            text = "\n".join(lines).strip()
+            if not text:
+                continue
+            title = _tx_title(head)
+            low = (title + " " + text[:80]).lower()
+            status = "repealed" if (title.lower().startswith("repealed") or text.lower().startswith("repealed by")) else "in_effect"
+            cit = f"{prefix} {num}"
+            if cit in merged:  # Texas sometimes prints two versions of a section (different effective dates)
+                merged[cit].text += "\n\n— Another version of this section —\n" + text
+                continue
+            merged[cit] = Provision(citation=cit, title=title, text=text, legal_status=status, release_point=release,
+                                    source_url=url or f"https://statutes.capitol.texas.gov/Docs/{code}/htm/{code}.{_tx_chapter_of(n)}.htm#{num}")
+            order.append(cit)
+    if not order:
+        raise AdapterError("No sections parsed — the Texas file layout may have changed")
+    return [merged[c] for c in order]
+
+
+ADAPTERS = {"plain_text": plain_text, "uslm_xml": uslm_xml, "uscode_release": uscode_release, "tx_statutes": tx_statutes}
 
 
 def parse(adapter: str, body: bytes, **hints) -> list[Provision]:

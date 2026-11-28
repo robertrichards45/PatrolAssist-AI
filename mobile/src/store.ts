@@ -4,19 +4,54 @@
  * export it.
  */
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { File, Paths } from "expo-file-system";
 import { useCallback, useEffect, useState } from "react";
 
 const cache = new Map<string, unknown>();
 const listeners = new Map<string, Set<(v: unknown) => void>>();
 const PREFIX = "pa:";
 
+/**
+ * Keys too big for AsyncStorage (the offline law library runs to many MB; Android
+ * AsyncStorage caps a single value at ~2 MB and the whole store at 6 MB). These live
+ * in their own file in the app's document folder instead. Old AsyncStorage copies
+ * are moved over on first read.
+ */
+const FILE_KEYS = new Set<string>(["law_library"]);
+const fileFor = (key: string) => new File(Paths.document, `pa-${key}.json`);
+const writes = new Map<string, Promise<void>>();
+
+/** Law library on disk: each version stored once (current = newest in history, rebuilt on load). */
+type DiskEntry = { history: { version: number }[]; changedAt?: string; reviewed?: boolean; current?: unknown };
+function pack(key: string, v: unknown): unknown {
+  if (key !== "law_library" || !v || typeof v !== "object") return v;
+  const lib = v as { entries?: Record<string, DiskEntry> };
+  const entries: Record<string, DiskEntry> = {};
+  for (const [k, e] of Object.entries(lib.entries ?? {})) { const { current: _c, ...rest } = e; entries[k] = rest; }
+  return { ...lib, entries, _v: 2 };
+}
+function unpack(key: string, v: unknown): unknown {
+  if (key !== "law_library" || !v || typeof v !== "object" || (v as { _v?: number })._v !== 2) return v;
+  const { _v, ...lib } = v as { _v: number; entries: Record<string, DiskEntry> };
+  for (const e of Object.values(lib.entries)) e.current = e.history[e.history.length - 1];
+  return lib;
+}
+
 export async function readKey<T>(key: string, fallback: T): Promise<T> {
   if (cache.has(key)) return cache.get(key) as T;
   try {
-    const raw = await AsyncStorage.getItem(PREFIX + key);
-    const v = raw ? (JSON.parse(raw) as T) : fallback;
-    cache.set(key, v);
-    return v;
+    let raw: string | null = null;
+    if (FILE_KEYS.has(key)) {
+      const f = fileFor(key);
+      if (f.exists) raw = await f.text();
+      else {
+        raw = await AsyncStorage.getItem(PREFIX + key).catch(() => null);
+        if (raw) { await f.write(raw); await AsyncStorage.removeItem(PREFIX + key); }
+      }
+    } else raw = await AsyncStorage.getItem(PREFIX + key);
+    const v = raw ? (unpack(key, JSON.parse(raw)) as T) : fallback;
+    if (!cache.has(key)) cache.set(key, v);
+    return cache.get(key) as T;
   } catch {
     return fallback;
   }
@@ -25,7 +60,12 @@ export async function readKey<T>(key: string, fallback: T): Promise<T> {
 export async function writeKey<T>(key: string, value: T): Promise<void> {
   cache.set(key, value);
   listeners.get(key)?.forEach((l) => l(value));
-  await AsyncStorage.setItem(PREFIX + key, JSON.stringify(value));
+  if (!FILE_KEYS.has(key)) return AsyncStorage.setItem(PREFIX + key, JSON.stringify(value));
+  // Serialize file writes per key so a slow earlier write can't land after a newer one.
+  const prev = writes.get(key) ?? Promise.resolve();
+  const next = prev.catch(() => undefined).then(() => fileFor(key).write(JSON.stringify(pack(key, cache.get(key)))));
+  writes.set(key, next);
+  return next;
 }
 
 export function useStored<T>(key: string, fallback: T): [T, (next: T | ((prev: T) => T)) => void, boolean] {
@@ -59,6 +99,7 @@ export async function exportAll(): Promise<Record<string, unknown>> {
 export async function deleteAll(): Promise<void> {
   const keys = (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith(PREFIX));
   await AsyncStorage.multiRemove(keys);
+  for (const fk of FILE_KEYS) { try { const f = fileFor(fk); if (f.exists) f.delete(); } catch { /* ignore */ } cache.delete(fk); listeners.get(fk)?.forEach((l) => l(undefined)); }
   for (const k of keys) { const key = k.slice(PREFIX.length); cache.delete(key); listeners.get(key)?.forEach((l) => l(undefined)); }
 }
 

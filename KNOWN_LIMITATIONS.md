@@ -15,5 +15,17 @@
 ## Built-in law pack (v0.5.1)
 - The app ships with 1,698 official U.S. Code sections (Title 18, Title 21 ch. 13, and UCMJ Title 10 §§801–946), release point 119-142, current through Public Law 119-142. Newer amendments arrive through the server's change feed once the backend is deployed; until then the pack is what's on the phone.
 - 75 repealed and 5 transferred/renumbered sections are kept and labeled so old citations still resolve.
-- State law, Georgia first, is not in the pack yet.
 - uscode.house.gov moved its download page from /download/download.shtml to /download.html (Nov 2026). Monitors and the builder now use the new page.
+
+## Texas law pack (v0.6.0)
+- 6,148 official Texas sections from the Texas Legislative Council: the full Penal Code and Code of Criminal Procedure, Transportation Code Title 7 (vehicles and traffic), Health & Safety Code chs. 161 and 481–486 (controlled substances, dangerous drugs, inhalants, tobacco), the full Alcoholic Beverage Code, and Family Code chs. 71–88 and 261 (family violence, protective orders, child-abuse reporting). Each code shows the date the Council last updated it.
+- The pack loads only for officers whose profile includes Texas.
+- Sections Texas prints in two versions (different effective dates) are kept together, each labeled with its "Text of section …" note. Session-law history lines are left out.
+- One section, Code of Criminal Procedure art. 38.435, has no heading link in the Council's file and is skipped.
+
+## Georgia
+- Not included. The only free official copy of the Official Code of Georgia (on LexisNexis) forbids reproduction, and the only bulk copy (Public.Resource.Org) dates from 2019, too old to rely on for penalties. Georgia needs a license from LexisNexis or the Georgia Code Revision Commission, or a future official open-data release.
+
+## Phone storage and search
+- The offline law library is kept in its own file on the phone, not in AsyncStorage (Android caps a single entry at about 2 MB). Each version is stored once.
+- Search uses an index built once per library: about 0.5 s on a laptop for 7,800 sections, likely 1–3 s on a phone the first time, then milliseconds per search.
