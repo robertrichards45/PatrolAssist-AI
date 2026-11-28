@@ -30,19 +30,7 @@ from dataclasses import dataclass
 from datetime import date
 
 
-@dataclass
-class Provision:
-    citation: str
-    title: str
-    text: str
-    effective_date: date | None = None
-    legal_status: str = "in_effect"
-    release_point: str = ""
-    source_url: str = ""
-
-
-class AdapterError(ValueError):
-    pass
+from .provisions import AdapterError, Provision  # noqa: E402,F401  (re-exported)
 
 
 def _strip_html(raw: str) -> str:
@@ -313,3 +301,9 @@ def parse(adapter: str, body: bytes, **hints) -> list[Provision]:
     if fn is None:
         raise AdapterError(f"Unknown adapter '{adapter}'")
     return fn(body, **hints)
+
+
+# State adapters live in their own module; registered here so parse() finds them.
+from .adapters_states import fl_statutes, nc_statutes  # noqa: E402
+
+ADAPTERS.update({"fl_statutes": fl_statutes, "nc_statutes": nc_statutes})

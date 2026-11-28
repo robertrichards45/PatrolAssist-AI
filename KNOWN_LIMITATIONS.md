@@ -29,3 +29,9 @@
 ## Phone storage and search
 - The offline law library is kept in its own file on the phone, not in AsyncStorage (Android caps a single entry at about 2 MB). Each version is stored once.
 - Search uses an index built once per library: about 0.5 s on a laptop for 7,800 sections, likely 1–3 s on a phone the first time, then milliseconds per search.
+
+## Florida and North Carolina law packs (v0.7.0)
+- **Florida:** 1,943 sections from the 2026 Florida Statutes (flsenate.gov): Title XLVI (Crimes, chs. 775–896); criminal procedure chs. 900–903, 907, 914, 918, 925, 933, 934, 939; traffic chs. 316, 318, 320, 322, 324; alcohol ch. 562; domestic relations and domestic violence ch. 741. The monitor reads the Senate's edition index, so it moves to the 2027 Statutes when they're published. Only the printed Florida Statutes are official.
+- **North Carolina:** 3,170 sections, current through S.L. 2026-40 (ncleg.gov): Chapter 14 Criminal Law, 15A Criminal Procedure Act, 20 Motor Vehicles, 90 Art. 5 Controlled Substances Act, 18B Alcoholic Beverages, 50B Domestic Violence, 19A Animals. 680 repealed/recodified entries are kept and labeled. The ncleg.gov copy is marked "not official"; the printed General Statutes are.
+- Session-law history is stripped from the text. Two-version sections ("Effective until …" / "Effective …") are kept together, as with Texas.
+- All four packs together are about 25 MB inside the app. Each officer loads only the U.S. Code plus their own states.

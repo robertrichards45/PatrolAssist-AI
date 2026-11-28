@@ -59,8 +59,15 @@
   "code": "US-FL",
   "name": "Florida",
   "kind": "state",
-  "coverage_status": "not_yet_integrated",
-  "coverage_categories": []
+  "coverage_status": "source_configured",
+  "coverage_categories": [
+   "criminal",
+   "criminal_procedure",
+   "traffic",
+   "controlled_substances",
+   "alcohol",
+   "family_violence"
+  ]
  },
  {
   "code": "US-GA",
@@ -227,8 +234,15 @@
   "code": "US-NC",
   "name": "North Carolina",
   "kind": "state",
-  "coverage_status": "not_yet_integrated",
-  "coverage_categories": []
+  "coverage_status": "source_configured",
+  "coverage_categories": [
+   "criminal",
+   "criminal_procedure",
+   "traffic",
+   "controlled_substances",
+   "alcohol",
+   "family_violence"
+  ]
  },
  {
   "code": "US-ND",

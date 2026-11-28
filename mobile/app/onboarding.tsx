@@ -3,6 +3,9 @@ import { useMemo, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { JURISDICTIONS } from "../src/jurisdictions";
+import { STATES_WITH_PACKS } from "../src/lawPack";
+
+const BUILT_IN = new Set(["US-FED", "US-MIL", ...STATES_WITH_PACKS]);
 import { AGENCY_TYPES, ROLES, OfficerProfile, saveProfile } from "../src/profile";
 import { Palette, usePalette } from "../src/theme";
 import { Icon, IconName } from "../src/ui";
@@ -76,7 +79,7 @@ export default function Onboarding() {
               <Option
                 key={j.code}
                 label={j.name}
-                detail={idx === 0 ? "Primary" : idx > 0 ? `Additional #${idx}` : undefined}
+                detail={[idx === 0 ? "Primary" : idx > 0 ? `Additional #${idx}` : "", BUILT_IN.has(j.code) ? "Laws built in" : ""].filter(Boolean).join(" · ") || undefined}
                 selected={idx >= 0}
                 onPress={() => toggle(j.code)}
                 c={c}

@@ -4,6 +4,8 @@ Downloads the CURRENT official text from each publisher using the same adapters 
 server's monitors (app/data/monitors.json), one pack per "pack" id:
   us-code -> Office of the Law Revision Counsel (Title 18, Controlled Substances Act, UCMJ)
   tx      -> Texas Legislative Council (Penal Code, Code of Criminal Procedure, traffic, ...)
+  fl      -> The Florida Senate (Title XLVI crimes, criminal procedure, traffic, alcohol, DV)
+  nc      -> NC General Assembly (Chs. 14, 15A, 20, 90 Art. 5, 18B, 50B, 19A)
 
 Only official text is included — no summaries, no AI. The phone shows it as the
 "built-in law pack" and replaces/extends it with server updates once a server exists.
@@ -16,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,9 +30,18 @@ UA = "PatrolAssistAI-lawpack/1.0 (+official-source download at build time)"
 
 
 def http_fetch(url: str) -> bytes:  # pragma: no cover - network
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return r.read()
+    """Polite fetch: one request at a time with a short pause, 3 tries."""
+    for attempt in range(3):
+        try:
+            time.sleep(0.4)
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return r.read()
+        except Exception:  # noqa: BLE001
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
+    raise RuntimeError("unreachable")
 
 
 PUBLISHERS = {
@@ -37,6 +49,10 @@ PUBLISHERS = {
                 "Official U.S. Code text from uscode.house.gov at the release point shown. Reference only."),
     "tx": ("Texas Legislative Council",
            "Official Texas statutes from statutes.capitol.texas.gov, as published on the date shown. Reference only."),
+    "fl": ("The Florida Legislature (Florida Senate)",
+           "Florida Statutes from flsenate.gov, edition shown. Only the printed Florida Statutes are official. Reference only."),
+    "nc": ("North Carolina General Assembly",
+           "North Carolina General Statutes from ncleg.gov, current through the session law shown. The website copy is not the official printed set. Reference only."),
 }
 
 

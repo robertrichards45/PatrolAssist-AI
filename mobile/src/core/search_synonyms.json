@@ -2,12 +2,16 @@
  "_note": "Plain-language words officers use -> words statutes use. Shared by the server (legal.py) and the phone (mobile/src/core/search.ts).",
  "dui": [
   "driving under the influence",
+  "driving while intoxicated",
+  "impaired driving",
   "intoxicated",
   "impaired",
   "alcohol"
  ],
  "dwi": [
   "driving while intoxicated",
+  "driving under the influence",
+  "impaired driving",
   "impaired",
   "alcohol"
  ],
@@ -119,7 +123,8 @@
  ],
  "marijuana": [
   "marihuana",
-  "cannabis"
+  "cannabis",
+  "controlled substance"
  ],
  "mip": [
   "minor",
@@ -138,5 +143,11 @@
   "family violence",
   "household",
   "dating violence"
+ ],
+ "drunk driving": [
+  "drunken operation",
+  "driving under the influence",
+  "driving while intoxicated",
+  "impaired driving"
  ]
 }

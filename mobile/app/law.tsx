@@ -20,7 +20,8 @@ function packLines(pack: PackInfo): string {
   const parts = [...by.entries()].map(([j, ss]) => {
     const name = j === "US-FED" ? "U.S. Code" : jName(j);
     const latest = ss.map((s) => s.release_point).sort().pop() ?? "—";
-    return `${name}: ${ss.map((s) => s.title.split(" — ")[0]).join(", ")} (${j === "US-FED" ? "release" : "current as of"} ${latest.replace(/^TLC /, "")})`;
+    const when = j === "US-FED" ? `release ${latest}` : latest.startsWith("TLC ") ? `as of ${latest.slice(4)}` : latest; // "2026 Florida Statutes", "through S.L. 2026-40"
+    return `${name}: ${ss.map((s) => s.title.split(" — ")[0]).join(", ")} (${when})`;
   });
   return `Built-in official text — ${parts.join(". ")}. Packaged ${pack.builtAt.slice(0, 10)}.`;
 }

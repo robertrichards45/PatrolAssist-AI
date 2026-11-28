@@ -16,11 +16,23 @@ export function expandQuery(q: string): string[] {
   return [...new Set([...terms, ...extra])];
 }
 
+function phrasesFor(q: string): string[] {
+  const lower = q.toLowerCase();
+  const out: string[] = [];
+  const own = tok(lower).filter((t) => !STOP.has(t));
+  if (own.length >= 2) out.push(` ${own.join(" ")} `);
+  for (const [k, syns] of Object.entries(SYN as Record<string, string[] | string>)) {
+    if (k.startsWith("_") || !Array.isArray(syns)) continue;
+    if (new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(lower)) for (const p of syns) { const t = tok(p); if (t.length >= 2) out.push(` ${t.join(" ")} `); }
+  }
+  return out;
+}
+
 export type Doc = { citation: string; title: string; text: string };
 
 /** Inverted index, built once per document set and reused for every query (fast on phones with thousands of sections). */
 export type SearchIndex = {
-  n: number; avg: number; lens: Uint32Array; citations: string[];
+  n: number; avg: number; lens: Uint32Array; citations: string[]; titles: string[];
   postings: Map<string, number[]>; // term -> [docIndex, termFrequency, docIndex, termFrequency, ...]
 };
 
@@ -40,7 +52,7 @@ export function buildIndex(docs: Doc[]): SearchIndex {
     lens[i] = len; total += len;
     for (const [term, f] of tf) { const p = postings.get(term); if (p) p.push(i, f); else postings.set(term, [i, f]); }
   });
-  return { n: docs.length || 1, avg: total / (docs.length || 1) || 1, lens, citations: docs.map((d) => normCite(d.citation)), postings };
+  return { n: docs.length || 1, avg: total / (docs.length || 1) || 1, lens, citations: docs.map((d) => normCite(d.citation)), titles: docs.map((d) => ` ${tok(d.title).join(" ")} `), postings };
 }
 
 export function rankIndexed(query: string, ix: SearchIndex, k1 = 1.4, b = 0.75): { score: number; index: number }[] {
@@ -54,6 +66,9 @@ export function rankIndexed(query: string, ix: SearchIndex, k1 = 1.4, b = 0.75):
       scores.set(doc, (scores.get(doc) ?? 0) + idf * (f * (k1 + 1)) / (f + k1 * (1 - b + (b * ix.lens[doc]) / ix.avg)));
     }
   }
+  // Phrase boost: the officer's words, or a plain-language synonym phrase ("dui" -> "driving under the influence"), in a section's title.
+  const phrases = phrasesFor(query);
+  if (phrases.length) for (const [doc, sc] of scores) if (phrases.some((p) => ix.titles[doc].includes(p))) scores.set(doc, sc * 1.6 + 2);
   const qn = normCite(query);
   if (qn) {
     const exact = ix.citations.findIndex((c) => c === qn || c.replace(/ /g, "") === qn.replace(/ /g, ""));
