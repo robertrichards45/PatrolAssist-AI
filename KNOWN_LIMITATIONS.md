@@ -11,3 +11,9 @@
 - In-app purchase (the RevenueCat SDK and App Store products) isn't wired. The server side is ready.
 - The scanner doesn't extract text (no OCR).
 - The U.S. Code adapter is tested against sample files in the official format. It hasn't been run against the live site from here (outbound access is blocked in this workspace); its first real run happens on your server.
+
+## Built-in law pack (v0.5.1)
+- The app ships with 1,698 official U.S. Code sections (Title 18, Title 21 ch. 13, and UCMJ Title 10 §§801–946), release point 119-142, current through Public Law 119-142. Newer amendments arrive through the server's change feed once the backend is deployed; until then the pack is what's on the phone.
+- 75 repealed and 5 transferred/renumbered sections are kept and labeled so old citations still resolve.
+- State law, Georgia first, is not in the pack yet.
+- uscode.house.gov moved its download page from /download/download.shtml to /download.html (Nov 2026). Monitors and the builder now use the new page.

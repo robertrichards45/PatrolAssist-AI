@@ -65,6 +65,40 @@ def _local(tag: str) -> str:
     return _NS.sub("", tag)
 
 
+_BLOCK = {"subsection", "paragraph", "subparagraph", "clause", "subclause", "item", "subitem", "chapeau", "continuation", "p", "content"}
+_SKIP = {"num", "heading", "sourceCredit", "notes", "toc"}
+
+
+def _text(el, top: bool = True) -> str:
+    """Readable text of a USLM element: footnotes dropped, each subdivision on its own line
+    with its number and heading, inline references kept as plain text."""
+    out: list[str] = []
+    tag = _local(el.tag)
+    if tag == "note" or (tag == "ref" and "footnoteRef" in (el.get("class") or "")):
+        return ""
+    if not top and tag in _BLOCK and tag not in ("content", "chapeau", "continuation", "p"):
+        num = next((c for c in el if _local(c.tag) == "num"), None)
+        head = next((c for c in el if _local(c.tag) == "heading"), None)
+        label = " ".join(x for x in ["".join(num.itertext()).strip() if num is not None else "", "".join(head.itertext()).strip() if head is not None else ""] if x)
+        out.append("\n" + (label + " " if label else ""))
+    if el.text and tag not in _SKIP:
+        out.append(el.text)
+    for c in el:
+        ct = _local(c.tag)
+        if ct in _SKIP and not (top is False and ct in ("num", "heading")):
+            pass
+        elif ct not in ("num", "heading"):
+            out.append(_text(c, top=False))
+        if c.tail:
+            out.append(c.tail)
+    return "".join(out)
+
+
+def _clean(t: str) -> str:
+    lines = [re.sub(r"[ \t\u00a0\u2009\u202f]+", " ", ln).strip() for ln in t.split("\n")]
+    return "\n".join(ln for ln in lines if ln)
+
+
 def uslm_xml(body: bytes, *, title_hint: str = "", **_) -> list[Provision]:
     try:
         root = ET.fromstring(body)
@@ -78,19 +112,21 @@ def uslm_xml(body: bytes, *, title_hint: str = "", **_) -> list[Provision]:
         m = re.match(r"/us/usc/t(\w+)/s([\w.-]+)$", ident)
         if not m:
             continue
-        num_el = next((c for c in el if _local(c.tag) == "num"), None)
         head_el = next((c for c in el if _local(c.tag) == "heading"), None)
-        parts = []
-        for c in el:
-            if _local(c.tag) in ("num", "heading", "sourceCredit", "notes"):
-                continue
-            parts.append(" ".join("".join(c.itertext()).split()))
-        text = "\n".join(p for p in parts if p)
+        heading = " ".join("".join(head_el.itertext()).split()) if head_el is not None else ""
+        text = _clean(_text(el))
+        status_attr = (el.get("status") or "").lower()
+        if status_attr == "repealed" or heading.lower().startswith("repealed"):
+            status = "repealed"
+        elif status_attr in ("renumbered", "transferred", "omitted"):
+            status = "superseded"
+        else:
+            status = "in_effect"
+        if not text:
+            text = heading or status
         if not text:
             continue
-        heading = " ".join("".join(head_el.itertext()).split()) if head_el is not None else ""
-        status = "repealed" if "repealed" in heading.lower() else "in_effect"
-        out.append(Provision(citation=f"{m.group(1)} U.S.C. {m.group(2)}", title=heading or (num_el.text if num_el is not None else ""), text=text, legal_status=status))
+        out.append(Provision(citation=f"{m.group(1)} U.S.C. {m.group(2)}", title=heading, text=text, legal_status=status))
     if not out:
         raise AdapterError("No sections found in USLM XML")
     return out
@@ -113,7 +149,7 @@ def uscode_release(body: bytes, *, fetch: Callable[[str], bytes] | None = None, 
     links = re.findall(r'href="([^"]*xml_usc0*' + re.escape(title) + r'@[^"]+\.zip)"', page, flags=re.I)
     if not links:
         raise AdapterError(f"No XML download link for Title {title} found — the download page layout may have changed")
-    zip_url = urljoin(page_url or "https://uscode.house.gov/download/download.shtml", links[0])
+    zip_url = urljoin(page_url or "https://uscode.house.gov/download.html", links[0])
     release = re.search(r"@([\w-]+)\.zip", zip_url)
     try:
         z = zipfile.ZipFile(io.BytesIO(fetch(zip_url)))

@@ -1,8 +1,8 @@
 [
-  {"source_id": "uscode", "jurisdiction": "US-FED", "url": "https://uscode.house.gov/download/download.shtml", "adapter": "uscode_release",
+  {"source_id": "uscode", "jurisdiction": "US-FED", "url": "https://uscode.house.gov/download.html", "adapter": "uscode_release",
    "title_hint": "Title 18 — Crimes and Criminal Procedure", "options": {"title": "18"}, "interval_minutes": 1440},
-  {"source_id": "uscode", "jurisdiction": "US-FED", "url": "https://uscode.house.gov/download/download.shtml", "adapter": "uscode_release",
+  {"source_id": "uscode", "jurisdiction": "US-FED", "url": "https://uscode.house.gov/download.html", "adapter": "uscode_release",
    "title_hint": "Title 21 — Food and Drugs (Controlled Substances Act, ch. 13)", "options": {"title": "21", "from": 801, "to": 971}, "interval_minutes": 1440},
-  {"source_id": "uscode", "jurisdiction": "US-MIL", "url": "https://uscode.house.gov/download/download.shtml", "adapter": "uscode_release",
+  {"source_id": "uscode", "jurisdiction": "US-MIL", "url": "https://uscode.house.gov/download.html", "adapter": "uscode_release",
    "title_hint": "Title 10, ch. 47 — Uniform Code of Military Justice", "options": {"title": "10", "from": 801, "to": 946}, "interval_minutes": 1440}
 ]

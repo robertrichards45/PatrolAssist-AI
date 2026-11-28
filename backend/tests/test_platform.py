@@ -268,7 +268,7 @@ def test_ucmj_monitor_end_to_end_with_bulk_publish(app):
         job.enabled = True
         job.next_run = datetime.now(timezone.utc) - timedelta(minutes=1)
         jid = job.id
-        stats = monitor.run_due_jobs(s, fetch=lambda u: PAGE if u.endswith("download.shtml") else _zip(UCMJ))
+        stats = monitor.run_due_jobs(s, fetch=lambda u: PAGE if u.endswith("download.html") else _zip(UCMJ))
     assert stats["changes"] == 2 and stats["published"] == 0
     c = client(app)
     c.cookies.set("pa_admin", "owner-secret")
