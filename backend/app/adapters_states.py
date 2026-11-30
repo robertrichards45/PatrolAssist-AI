@@ -628,3 +628,85 @@ def _mi_finish(out: list[Provision]) -> list[Provision]:
         p_.release_point = f"Michigan Compiled Laws, sections effective through {latest.isoformat()}" if latest else "Michigan Compiled Laws"
     out.sort(key=lambda p_: _mi_key(p_.citation.split("§ ")[1]))
     return out
+
+
+# ── Colorado ────────────────────────────────────────────────────────────────
+# The Office of Legislative Legal Services publishes each title of the Colorado Revised Statutes as one
+# Word-exported HTML file (olls.info/crs/crs<year>-title-<n>.htm). Each section starts with its bold number
+# and catchline, its text follows, and a "Source:" history line closes it; annotations after that are skipped.
+_CO_MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                          "september", "october", "november", "december"], 1)}
+
+
+def _co_text(inner: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner)).replace("\xa0", " ")).strip()
+
+
+def co_statutes(body: bytes, *, options: dict | None = None, page_url: str = "", **_) -> list[Provision]:
+    """body = a whole CRS title (.htm). options: {"articles": ["4"], "sections": ["44-3-901"]} limit what is kept."""
+    from datetime import date as _d
+    opts = options or {}
+    arts = {str(a) for a in opts.get("articles", [])}
+    only = {str(s) for s in opts.get("sections", [])}
+    page = body.decode("cp1252", errors="replace")
+    year = re.search(r"Colorado Revised Statutes (\d{4})", page)
+    out: list[Provision] = []
+    cur: dict | None = None
+
+    def close():
+        if not cur:
+            return
+        num = cur["num"]
+        art = num.split("-")[1]
+        if (arts or only) and art not in arts and num not in only:
+            return
+        text = "\n".join(cur["paras"]).strip()
+        name = cur["name"]
+        repealed = "(repealed)" in name.lower() or bool(re.match(r"\(?repealed", text, re.I))
+        name = re.sub(r"\s*\((repealed|reserved)\)\s*$", "", name, flags=re.I).rstrip(". ") or num
+        dates = []
+        # "L. 2022: (3) amended, ... effective March 1." — the year comes from the session law cited before it.
+        law_year = None
+        for m in re.finditer(r"L\.\s*(\d{2,4})\s*:|effective\s+([A-Z][a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?", cur["source"]):
+            if m.group(1):
+                y = int(m.group(1)); law_year = y + 1900 if y < 100 else y
+                continue
+            mon, day, yr = m.group(2), m.group(3), m.group(4)
+            y = int(yr) if yr else law_year
+            if y and mon.lower() in _CO_MONTHS:
+                try: dates.append(_d(y, _CO_MONTHS[mon.lower()], int(day)))
+                except ValueError: pass
+        out.append(Provision(citation=f"Colo. Rev. Stat. § {num}", title=name, text=text or name,
+                             effective_date=max(dates) if dates else None,
+                             legal_status="repealed" if repealed else "in_effect", release_point="", source_url=page_url))
+
+    for inner in re.findall(r"<p\b[^>]*>(.*?)</p>", page, re.S | re.I):
+        head = re.match(r"\s*<b><span[^>]*>\s*(\d+(?:\.\d+)?-\d+(?:\.\d+)?-\d+(?:\.\d+)?)\.\s*</span></b>(.*)", inner, re.S)
+        if head:
+            close()
+            rest = head.group(2)
+            t = re.search(r"<b>(.*?)</b>", rest, re.S)
+            name = _co_text(t.group(1)) if t else _co_text(rest)
+            after = _co_text(rest[t.end():]) if t else ""
+            cur = {"num": head.group(1), "name": name, "paras": [after] if after else [], "source": "", "open": True}
+            continue
+        if not cur or not cur["open"]:
+            continue
+        txt = _co_text(inner)
+        if not txt:
+            continue
+        if txt.startswith("Source:"):
+            cur["source"] = txt
+            cur["open"] = False
+            continue
+        if txt in ("ANNOTATION",) or txt.startswith(("Editor's note", "Cross references")):
+            cur["open"] = False
+            continue
+        cur["paras"].append(txt)
+    close()
+    if not out:
+        raise AdapterError("No Colorado sections parsed")
+    rp = f"Colorado Revised Statutes {year.group(1)} (OLLS)" if year else "Colorado Revised Statutes (OLLS)"
+    for p_ in out:
+        p_.release_point = rp
+    return out

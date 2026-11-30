@@ -222,5 +222,18 @@
   "status": "active",
   "reliability_tier": 1,
   "notes": "One page per section with the full history line (effective dates per amendment); act and division pages list the sections. Verified Nov 2026."
+ },
+ {
+  "id": "co-olls",
+  "name": "Colorado Revised Statutes (Office of Legislative Legal Services)",
+  "url": "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
+  "jurisdiction": "US-CO",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Uncertified per-title HTML printouts published by OLLS each year (olls.info/crs/crs<year>-title-<n>.htm); section history ('Source:') gives effective dates. Annotations are skipped. The URL changes each year. Verified Nov 2026."
  }
 ]

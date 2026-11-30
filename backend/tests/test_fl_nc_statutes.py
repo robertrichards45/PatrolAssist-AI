@@ -192,3 +192,33 @@ def test_michigan_walks_divisions_and_reads_history_dates():
     assert a.release_point == "Michigan Compiled Laws, sections effective through 2024-03-05"
     direct = parse("mi_statutes", b"", fetch=fetch, options={"sections": ["600.2950"]})
     assert [p.citation for p in direct] == ["Mich. Comp. Laws § 600.2950"]
+
+
+CO_TITLE = """<html><head><title>Title 18 - Criminal Code - Colorado Revised Statutes 2026</title></head><body>
+<p class=MsoNormal style='margin-left:1.25in'><span>18-3-204.</span>&nbsp; <span>Assault in the third degree.</span></p>
+<p class=MsoNormal style='text-indent:.15in'><b><span style='font-family:"Times New Roman"'>18-3-204.</span></b><span>&nbsp;&nbsp; <b>Assault in the third
+degree.</b> </span></p>
+<p class=MsoNormal><span>(1) A person commits the crime of assault in the third degree if:</span></p>
+<p class=MsoNormal><span>(a) The person knowingly or recklessly causes bodily injury to another person.</span></p>
+<p class=MsoNormal>&nbsp;</p>
+<p class=MsoNormal><b><span>Source: L. 71:</span></b><span> R&amp;RE, p. 421. <b>L. 2015:</b> (2) R&amp;RE, effective July 1. L. 2022: (3) amended, effective March 1.</span></p>
+<p class=MsoNormal align=center><b><span>ANNOTATION</span></b></p>
+<p class=MsoNormal><span>Law reviews. For article, see 52 U. Colo. L. Rev. 167.</span></p>
+<p class=MsoNormal><b><span>18-3-205.</span></b><span> <b>Vehicular assault. (Repealed)</b></span></p>
+<p class=MsoNormal><b><span>Source: L. 99:</span></b><span> Entire section repealed, effective July 1, 1999.</span></p>
+</body></html>""".encode("cp1252")
+
+
+def test_colorado_title_printout_sections_dates_and_annotations_skipped():
+    from datetime import date
+    ps = parse("co_statutes", CO_TITLE, page_url="https://olls.info/crs/crs2026-title-18.htm")
+    assert [p.citation for p in ps] == ["Colo. Rev. Stat. § 18-3-204", "Colo. Rev. Stat. § 18-3-205"]
+    a, b = ps
+    assert a.title == "Assault in the third degree"
+    assert a.text.splitlines() == ["(1) A person commits the crime of assault in the third degree if:", "(a) The person knowingly or recklessly causes bodily injury to another person."]
+    assert a.effective_date == date(2022, 3, 1) and a.legal_status == "in_effect"
+    assert "Law reviews" not in a.text
+    assert b.legal_status == "repealed" and b.title == "Vehicular assault"
+    assert a.release_point == "Colorado Revised Statutes 2026 (OLLS)"
+    with pytest.raises(AdapterError):
+        parse("co_statutes", CO_TITLE, options={"articles": ["4"]})
