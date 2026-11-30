@@ -338,3 +338,27 @@ def test_wisconsin_follows_down_links_and_joins_sections_split_across_windows():
     assert [p.citation for p in ps] == ["Wis. Stat. § 946.41", "Wis. Stat. § 946.42"]
     assert ps[0].text.splitlines() == ["(1) Whoever knowingly resists an officer", "(2) In this section:"]
     assert ps[1].text == "(1) Text of 42."
+
+
+MN_PAGE = """<a href="/statutes/">2026 Minnesota Statutes</a>
+<div class="sr" id="stat.609.001"><b>609.001</b> MS 2006 [Renumbered 15.001]</div>
+<div class="section" id="stat.609.2242">
+  <h1 class="shn">609.2242 DOMESTIC ASSAULT.</h1>
+  <div class="subd" id="stat.609.2242.1"><a title="Link" class="permalink" href="#x">§</a>
+    <h2 class="subd_no">Subdivision 1.<span class="headnote">Misdemeanor.</span></h2>
+    <p>Whoever does any of the following against a family or household member as defined in section <a href="/x">518B.01, subdivision 2</a>, commits an assault:</p>
+    <p>(1) commits an act with intent to cause fear;</p>
+  </div>
+</div>
+<div class="history" id="stat.609.2242.history"><h2>History: </h2><p class="first">1995 c 226</p></div>
+<div class="section" id="stat.609.2243"><h1 class="shn">609.2243 SENTENCING; REPEAT DOMESTIC ASSAULT.</h1><p>Text.</p></div>"""
+
+
+def test_minnesota_full_chapter_page():
+    ps = parse("mn_statutes", b"", fetch=lambda u: MN_PAGE.encode(), options={"chapters": ["609"]})
+    assert [p.citation for p in ps] == ["Minn. Stat. § 609.2242", "Minn. Stat. § 609.2243"]
+    a = ps[0]
+    assert a.title == "Domestic assault"
+    assert a.text.splitlines() == ["Subdivision 1. Misdemeanor.", "Whoever does any of the following against a family or household member as defined in section 518B.01, subdivision 2, commits an assault:", "(1) commits an act with intent to cause fear;"]
+    assert "1995 c 226" not in a.text
+    assert a.release_point == "2026 Minnesota Statutes (Office of the Revisor of Statutes)"

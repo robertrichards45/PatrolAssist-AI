@@ -769,7 +769,7 @@ def _pa_effective(history: str):
 
 def _pa_text(inner: str) -> str:
     t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner)).replace("\xa0", " ")).strip()
-    return re.sub(r" ([,;:)])", r"\1", t)
+    return re.sub(r" ([,;:).])(?=\s|$)", r"\1", t)
 
 
 def pa_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, page_url: str = "", **_) -> list[Provision]:
@@ -967,4 +967,53 @@ def wi_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
                              source_url=WI_DOCS + num))
     if not out:
         raise AdapterError("No Wisconsin sections parsed")
+    return out
+
+
+# ── Minnesota ───────────────────────────────────────────────────────────────
+# revisor.mn.gov/statutes/cite/<chapter>/full is the whole chapter: <div class="section" id="stat.609.2242"> with an
+# <h1 class="shn">609.2242 DOMESTIC ASSAULT.</h1>, <div class="subd"> subdivisions, then a "history" div.
+MN_BASE = "https://www.revisor.mn.gov/statutes/cite/"
+
+
+def _mn_title(t: str) -> str:
+    t = t.strip().rstrip(".")
+    return t[:1] + t[1:].lower() if t.isupper() else t
+
+
+def mn_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, page_url: str = "", **_) -> list[Provision]:
+    """options: {"chapters": ["609", "169A"], "sections": ["171.24"]} (sections limits the chapters to those numbers)."""
+    if fetch is None:
+        raise AdapterError("mn_statutes needs a fetcher")
+    opts = options or {}
+    only = set(opts.get("sections", []))
+    out: list[Provision] = []
+    for ch in opts.get("chapters", []):
+        url = f"{MN_BASE}{ch}/full"
+        page = fetch(url).decode("utf-8", errors="replace")
+        year = re.search(r"(\d{4}) Minnesota Statutes", page)
+        parts = re.split(r'<div class="section" id="stat\.', page)[1:]
+        for part in parts:
+            end = part.find('<div class="history"')
+            body_html = part[: end if end > 0 else len(part)]
+            head = re.search(r'<h1 class="shn">\s*([0-9A-Z.]+)\s+(.*?)</h1>', body_html, re.S)
+            if not head:
+                continue
+            num, title = head.group(1).rstrip("."), _mn_title(_pa_text(head.group(2)))
+            if only and num not in only:
+                continue
+            rest = body_html[head.end():]
+            rest = re.sub(r'<a [^>]*class="permalink"[^>]*>.*?</a>', "", rest, flags=re.S)
+            lines = []
+            for blk in re.findall(r'<h2 class="subd_no">(.*?)</h2>|<p\b[^>]*>(.*?)</p>|<div class="sr_by_subd"[^>]*>(.*?)</div>', rest, re.S):
+                t = _pa_text(next(x for x in blk if x) if any(blk) else "")
+                if t:
+                    lines.append(t)
+            repealed = bool(re.match(r"\[?(repealed|renumbered)", title, re.I))
+            out.append(Provision(citation=f"Minn. Stat. § {num}", title=title, text="\n".join(lines) or title,
+                                 effective_date=None, legal_status="repealed" if repealed else "in_effect",
+                                 release_point=f"{year.group(1)} Minnesota Statutes (Office of the Revisor of Statutes)" if year else "Minnesota Statutes",
+                                 source_url=f"{MN_BASE}{num}"))
+    if not out:
+        raise AdapterError("No Minnesota sections parsed")
     return out

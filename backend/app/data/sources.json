@@ -274,5 +274,18 @@
   "status": "active",
   "reliability_tier": 1,
   "notes": "Per-statute pages return a window of structured elements (section, subsections, history, annotations); chapter pages list the sections. Annotations are skipped. Verified Nov 2026."
+ },
+ {
+  "id": "mn-revisor",
+  "name": "Minnesota Statutes (Office of the Revisor of Statutes)",
+  "url": "https://www.revisor.mn.gov/statutes/",
+  "jurisdiction": "US-MN",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Whole chapters at /statutes/cite/<chapter>/full with sections, subdivisions and history. Verified Nov 2026."
  }
 ]
