@@ -163,7 +163,7 @@ export function Tile({ title, sub, icon, onPress, badge }: { title: string; sub?
         {badge ? <Badge text={badge} tone="accent" /> : null}
       </View>
       <View style={{ gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: 16, fontWeight: "600" }} numberOfLines={1}>{title}</Text>
+        <Text style={{ color: c.text, fontSize: 16, fontWeight: "600" }} numberOfLines={2}>{title}</Text>
         {sub ? <Text style={{ color: c.muted, fontSize: 13.5, lineHeight: 18 }} numberOfLines={2}>{sub}</Text> : null}
       </View>
     </Pressable>
@@ -173,8 +173,10 @@ export function Tile({ title, sub, icon, onPress, badge }: { title: string; sub?
 /** Tile grid: columns from the screen width (2 on phones, up to 5 unfolded/tablet); a last odd tile keeps its width. */
 export function Grid({ children }: { children: ReactNode }) {
   const { width } = useLayout();
+  // Larger text needs wider tiles: at the biggest accessibility sizes a phone shows one tile per row.
+  const fontScale = Math.min(useWindowDimensions().fontScale || 1, 1.8);
   const usable = Math.min(width, 1100) - 32;
-  const cols = Math.max(2, Math.min(5, Math.floor((usable + 10) / 170)));
+  const cols = Math.max(fontScale >= 1.3 ? 1 : 2, Math.min(5, Math.floor((usable + 10) / (170 * fontScale))));
   const items = Array.isArray(children) ? children.flat().filter(Boolean) : [children];
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", marginHorizontal: -5 }}>
@@ -206,10 +208,10 @@ export function Button({ label, onPress, kind = "primary", disabled, small, icon
   const fg = disabled ? c.faint : kind === "primary" ? c.onAccent : kind === "danger" ? "#FFFFFF" : c.text;
   return (
     <Pressable onPress={() => { tap(); onPress(); }} disabled={disabled} accessibilityRole="button" accessibilityState={{ disabled }} accessibilityLabel={label}
-      style={({ pressed }) => ({ minHeight: small ? 40 : 52, paddingHorizontal: small ? 14 : 18, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8,
+      style={({ pressed }) => ({ minHeight: small ? 40 : 52, maxWidth: "100%", paddingHorizontal: small ? 14 : 18, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8,
         backgroundColor: bg, borderWidth: kind === "ghost" ? 1 : 0, borderColor: c.border, opacity: pressed ? 0.82 : 1 })}>
       {icon ? <Icon name={icon} size={small ? 16 : 18} color={fg} /> : null}
-      <Text style={{ color: fg, fontSize: small ? 15 : 16.5, fontWeight: "600" }}>{label}</Text>
+      <Text style={{ color: fg, fontSize: small ? 15 : 16.5, fontWeight: "600", flexShrink: 1, textAlign: "center" }}>{label}</Text>
     </Pressable>
   );
 }
@@ -240,7 +242,7 @@ export function Chips<T extends string>({ options, value, onChange, labels }: { 
         const on = o === value;
         return (
           <Pressable key={o} onPress={() => { tap(); onChange(o); }} accessibilityRole="radio" accessibilityState={{ selected: on }} hitSlop={{ top: 4, bottom: 4 }}
-            style={{ paddingHorizontal: 12, minHeight: 36, justifyContent: "center", borderRadius: RADIUS.plate, borderWidth: 1, borderColor: on ? c.text : c.border, backgroundColor: on ? c.text : "transparent" }}>
+            style={{ paddingHorizontal: 12, minHeight: 36, maxWidth: "100%", justifyContent: "center", borderRadius: RADIUS.plate, borderWidth: 1, borderColor: on ? c.text : c.border, backgroundColor: on ? c.text : "transparent" }}>
             <Text style={{ color: on ? c.bg : c.text, fontSize: 14.5, fontWeight: on ? "600" : "400" }}>{labels?.[o] ?? o}</Text>
           </Pressable>
         );

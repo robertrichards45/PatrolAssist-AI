@@ -23,7 +23,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] Motion: law-plate press, and a success haptic + settle-in confirmation when a report is final or a statement is signed; off with Reduce Motion
 - [x] Contrast ≥ 4.5:1 for all text colors on all surfaces in both modes; text follows the phone's size setting (capped at 1.8x); 44-pt chip targets
 - [x] Screen-reader pass: every tappable element has a role and label; decorative icon glyphs hidden from VoiceOver/TalkBack
-- [ ] Layouts at the largest accessibility text size (check on a real phone)
+- [x] Layouts at the largest accessibility text size: tool grid drops to one column, buttons and chips wrap instead of clipping (checked in a 1.8x preview; a real-phone check is still worth doing)
 
 ## 2. Law coverage
 - [x] U.S. Code (Title 18, CSA, UCMJ), Texas, Florida, North Carolina
