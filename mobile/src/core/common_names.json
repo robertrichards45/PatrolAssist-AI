@@ -678,5 +678,73 @@
   "recklessly endangering|reap": [
    "18 Pa.C.S. § 2705"
   ]
+ },
+ "US-MO": {
+  "dwi|dui|drunk driving|driving while intoxicated": [
+   "Mo. Rev. Stat. § 577.010"
+  ],
+  "resisting arrest|interfering with arrest": [
+   "Mo. Rev. Stat. § 575.150"
+  ],
+  "first degree assault": [
+   "Mo. Rev. Stat. § 565.050"
+  ],
+  "second degree assault": [
+   "Mo. Rev. Stat. § 565.052"
+  ],
+  "third degree assault": [
+   "Mo. Rev. Stat. § 565.054"
+  ],
+  "assault|fourth degree assault": [
+   "Mo. Rev. Stat. § 565.056"
+  ],
+  "domestic assault": [
+   "Mo. Rev. Stat. § 565.076"
+  ],
+  "stealing|theft|shoplifting": [
+   "Mo. Rev. Stat. § 570.030"
+  ],
+  "burglary": [
+   "Mo. Rev. Stat. § 569.160",
+   "Mo. Rev. Stat. § 569.170"
+  ],
+  "trespass": [
+   "Mo. Rev. Stat. § 569.140",
+   "Mo. Rev. Stat. § 569.150"
+  ],
+  "property damage|vandalism": [
+   "Mo. Rev. Stat. § 569.100",
+   "Mo. Rev. Stat. § 569.120"
+  ],
+  "peace disturbance|disorderly conduct": [
+   "Mo. Rev. Stat. § 574.010"
+  ],
+  "unlawful use of weapons|concealed weapon|ccw": [
+   "Mo. Rev. Stat. § 571.030"
+  ],
+  "drug possession|possession of controlled substance": [
+   "Mo. Rev. Stat. § 579.015"
+  ],
+  "protection order violation|order of protection": [
+   "Mo. Rev. Stat. § 455.085"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Mo. Rev. Stat. § 544.216"
+  ],
+  "driving while revoked|driving while suspended|dwr": [
+   "Mo. Rev. Stat. § 302.321"
+  ],
+  "no driver's license|driving without a license": [
+   "Mo. Rev. Stat. § 302.020"
+  ],
+  "speeding": [
+   "Mo. Rev. Stat. § 304.010"
+  ],
+  "minor in possession|mip|underage drinking": [
+   "Mo. Rev. Stat. § 311.325"
+  ],
+  "false report": [
+   "Mo. Rev. Stat. § 575.080"
+  ]
  }
 }
