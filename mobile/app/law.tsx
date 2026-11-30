@@ -35,6 +35,7 @@ const SUGGEST: Record<string, string[]> = {
   "US-WA": ["dui", "assault", "obstructing", "resisting arrest", "theft", "criminal trespass", "malicious mischief", "protection order violation", "eluding", "arrest without warrant"],
   "US-VA": ["dwi", "assault and battery", "obstruction of justice", "reckless driving", "larceny", "trespass", "concealed weapon", "protective order", "eluding police", "possession of marijuana"],
   "US-AZ": ["dui", "extreme dui", "assault", "aggravated assault", "resisting arrest", "shoplifting", "criminal trespass", "domestic violence", "unlawful flight", "refusing to provide name"],
+  "US-WI": ["owi", "battery", "disorderly conduct", "resisting or obstructing an officer", "retail theft", "trespass to land", "domestic abuse arrest", "operating while suspended", "fleeing an officer", "underage drinking"],
   "US-MI": ["owi", "assault and battery", "domestic assault", "resisting and obstructing", "retail fraud", "home invasion", "fleeing and eluding", "ppo", "dwls", "minor in possession"],
   "US-MO": ["dwi", "fourth degree assault", "domestic assault", "resisting arrest", "stealing", "trespass", "peace disturbance", "order of protection", "driving while revoked", "unlawful use of weapons"],
   "US-PA": ["dui", "simple assault", "harassment", "disorderly conduct", "resisting arrest", "retail theft", "criminal trespass", "pfa violation", "fleeing or eluding", "public drunkenness"],

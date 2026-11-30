@@ -30,12 +30,13 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] Washington: 1,137 sections (Title 9A Criminal Code + 10 patrol chapters), common names checked
 - [x] Virginia: 3,061 sections (Titles 18.2, 19.2, 46.2 patrol chapters, 4.1 alcohol and cannabis), common names checked
 - [x] Arizona: 1,336 sections (Title 13, Title 28 traffic and DUI, Title 4 alcohol), common names checked
+- [x] Wisconsin: 813 sections (Criminal Code, drugs, arrest, licenses, rules of the road incl. OWI, alcohol, restraining orders), common names checked
 - [x] Michigan: 1,609 sections (Penal Code, Vehicle Code patrol parts incl. OWI, arrest, controlled substances, MIP, PPO), common names checked
 - [x] Missouri: 907 sections (criminal chs. 565–579, protection orders, arrest, licenses, traffic, liquor), version in effect on build date
 - [x] Pennsylvania: 1,036 sections (Title 18, Title 75 patrol chapters, PFA, police jurisdiction), common names checked
 - [x] Colorado: 1,419 sections (Title 18, Title 42 arts. 2 and 4, Title 16 art. 3, 44-3-901), common names checked
 - [x] Ohio: 1,965 sections (Title 29, traffic, licensing, registration, liquor chapters), common names checked
-- [ ] More states with official open sources, about two per session. Next candidates: Indiana (needs an API key), Kentucky, Wisconsin. Georgia and Tennessee are Lexis-only (see KNOWN_LIMITATIONS)
+- [ ] More states with official open sources, about two per session. Next candidates: Indiana (needs an API key), Kentucky, Minnesota, Oregon. Georgia and Tennessee are Lexis-only (see KNOWN_LIMITATIONS)
 - [x] Per-state "common searches" tuned to each state's statute wording
 - [x] Common-name index (e.g. "marijuana possession" -> Fla. Stat. § 893.13), checked against the pack text by a test
 - [x] Assistant answers cite built-in sections (offline retrieval from the law pack, verbatim excerpts, tap to open)

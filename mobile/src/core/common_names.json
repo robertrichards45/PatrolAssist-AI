@@ -821,5 +821,85 @@
   "arrest without warrant|warrantless arrest": [
    "Mich. Comp. Laws § 764.15"
   ]
+ },
+ "US-WI": {
+  "battery|assault": [
+   "Wis. Stat. § 940.60"
+  ],
+  "owi|dui|drunk driving|operating while intoxicated": [
+   "Wis. Stat. § 346.63"
+  ],
+  "resisting|obstructing|resisting or obstructing an officer": [
+   "Wis. Stat. § 946.41"
+  ],
+  "disorderly conduct": [
+   "Wis. Stat. § 947.01"
+  ],
+  "theft": [
+   "Wis. Stat. § 943.20"
+  ],
+  "retail theft|shoplifting": [
+   "Wis. Stat. § 943.50"
+  ],
+  "burglary": [
+   "Wis. Stat. § 943.10"
+  ],
+  "trespass to land|trespass": [
+   "Wis. Stat. § 943.13"
+  ],
+  "criminal trespass to a dwelling": [
+   "Wis. Stat. § 943.14"
+  ],
+  "criminal damage to property|vandalism|damage to property": [
+   "Wis. Stat. § 943.01"
+  ],
+  "drug possession|possession of controlled substance": [
+   "Wis. Stat. § 961.41"
+  ],
+  "carrying concealed weapon|ccw|concealed weapon": [
+   "Wis. Stat. § 941.23"
+  ],
+  "domestic abuse restraining order|restraining order violation": [
+   "Wis. Stat. § 813.12"
+  ],
+  "harassment restraining order": [
+   "Wis. Stat. § 813.125"
+  ],
+  "arrest without warrant|arrest": [
+   "Wis. Stat. § 968.07"
+  ],
+  "domestic abuse arrest|domestic violence": [
+   "Wis. Stat. § 968.075"
+  ],
+  "operating while suspended|operating while revoked|ows|owr": [
+   "Wis. Stat. § 343.44"
+  ],
+  "no driver's license|operating without a license": [
+   "Wis. Stat. § 343.05"
+  ],
+  "speeding": [
+   "Wis. Stat. § 346.57"
+  ],
+  "underage drinking|minor in possession|underage alcohol": [
+   "Wis. Stat. § 125.07"
+  ],
+  "fleeing|eluding|fleeing an officer": [
+   "Wis. Stat. § 346.04"
+  ],
+  "stalking": [
+   "Wis. Stat. § 940.32"
+  ],
+  "harassment": [
+   "Wis. Stat. § 947.013"
+  ],
+  "hit and run|leaving the scene": [
+   "Wis. Stat. § 346.67"
+  ],
+  "inattentive driving": [
+   "Wis. Stat. § 346.89"
+  ],
+  "implied consent|chemical test refusal": [
+   "Wis. Stat. § 343.305"
+  ]
  }
 }

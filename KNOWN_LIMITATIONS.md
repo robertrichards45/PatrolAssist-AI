@@ -78,3 +78,9 @@
 - **Michigan:** 1,609 sections of the Michigan Compiled Laws from legislature.mi.gov: the Penal Code (Act 328 of 1931, 878 sections), the Vehicle Code's definitions, licensing, rules of the road (including OWI, 257.625) and penalties (549), arrest in the Code of Criminal Procedure (57), Public Health Code article 7 controlled substances (118), Liquor Control Code minors and unlawful acts (4), and personal protection orders (3). Each section's effective date comes from its history line.
 - Michigan catchlines can run several hundred characters; the app shows the first clauses and ends with "…". The full text is unchanged.
 - Not included yet: the Michigan Regulation and Taxation of Marihuana Act (Initiated Law 1 of 2018).
+
+## Wisconsin law pack (v0.8.9)
+
+- **Wisconsin:** 813 sections of the Wisconsin Statutes from docs.legis.wisconsin.gov: the Criminal Code (chapters 939–948), controlled substances (961), arrest and search (968), driver licenses (343), rules of the road including OWI (346), alcohol beverages (125) and restraining orders (813).
+- The 2025 recodification (2025 Wis. Act 24) moved the battery offenses, for example battery is now s. 940.60 instead of s. 940.19. The app uses the current numbers.
+- Court annotations are not included, and Wisconsin's pages don't give a per-section effective date, so Wisconsin sections show the date the text was retrieved.
