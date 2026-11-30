@@ -256,11 +256,29 @@ export function Chips<T extends string>({ options, value, onChange, labels, scro
   return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>{items}</View>;
 }
 
+/** Segmented control for switching views (tabs inside a screen): one track, the chosen segment is an ink plate. */
+export function Segmented<T extends string>({ options, value, onChange, labels }: { options: readonly T[]; value: T; onChange: (v: T) => void; labels?: Partial<Record<T, string>> }) {
+  const c = usePalette();
+  return (
+    <View accessibilityRole="tablist" style={{ flexDirection: "row", backgroundColor: c.card, borderRadius: RADIUS.control, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border, padding: 3, gap: 3 }}>
+      {options.map((o) => {
+        const on = o === value;
+        return (
+          <Pressable key={o} onPress={() => { if (!on) { tap(); onChange(o); } }} accessibilityRole="tab" accessibilityState={{ selected: on }}
+            style={{ flex: 1, minHeight: 36, borderRadius: RADIUS.control - 3, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, backgroundColor: on ? c.text : "transparent" }}>
+            <Text style={{ color: on ? c.bg : c.muted, fontSize: 14.5, fontWeight: "600" }} numberOfLines={1}>{labels?.[o] ?? o}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 /**
  * Grouped list, like the inset lists in iOS Settings: one panel, rows divided by hairlines.
  * Use for choices and navigation instead of stacks of separate boxes.
  */
-export function Group({ title, children, footer }: { title?: string; children: ReactNode; footer?: string }) {
+export function Group({ title, children, footer, inset = 56 }: { title?: string; children: ReactNode; footer?: string; inset?: number }) {
   const c = usePalette();
   const rows = (Array.isArray(children) ? children : [children]).flat().filter(Boolean) as ReactNode[];
   return (
@@ -269,7 +287,7 @@ export function Group({ title, children, footer }: { title?: string; children: R
       <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border, overflow: "hidden" }}>
         {rows.map((r, i) => (
           <View key={i}>
-            {i > 0 ? <View style={{ height: StyleSheet.hairlineWidth * 2, backgroundColor: c.border, marginLeft: 56 }} /> : null}
+            {i > 0 ? <View style={{ height: StyleSheet.hairlineWidth * 2, backgroundColor: c.border, marginLeft: inset }} /> : null}
             {r}
           </View>
         ))}
@@ -280,8 +298,8 @@ export function Group({ title, children, footer }: { title?: string; children: R
 }
 
 /** A row inside a Group: icon plate, title, optional detail and value, chevron when it opens something. */
-export function GroupRow({ title, sub, value, icon, onPress, onLongPress, toggle, onToggle, danger, selected }: {
-  title: string; sub?: string; value?: string; icon?: IconName; onPress?: () => void; onLongPress?: () => void;
+export function GroupRow({ title, sub, value, icon, onPress, onLongPress, toggle, onToggle, danger, selected, titleLines }: {
+  title: string; sub?: string; titleLines?: number; value?: string; icon?: IconName; onPress?: () => void; onLongPress?: () => void;
   toggle?: boolean; onToggle?: (v: boolean) => void; danger?: boolean; selected?: boolean;
 }) {
   const c = usePalette();
@@ -293,7 +311,7 @@ export function GroupRow({ title, sub, value, icon, onPress, onLongPress, toggle
         </View>
       ) : null}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: danger ? c.danger : c.text, fontSize: TYPE.body, fontWeight: "500" }}>{title}</Text>
+        <Text style={{ color: danger ? c.danger : c.text, fontSize: TYPE.body, fontWeight: "500" }} numberOfLines={titleLines}>{title}</Text>
         {sub ? <Text style={{ color: c.muted, fontSize: 13.5, lineHeight: 18 }} numberOfLines={2}>{sub}</Text> : null}
       </View>
       {value ? <Text style={{ color: c.muted, fontSize: 15, maxWidth: "45%" }} numberOfLines={1}>{value}</Text> : null}

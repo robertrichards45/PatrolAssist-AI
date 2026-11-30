@@ -17,6 +17,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] App icon, Android adaptive/monochrome icon, splash in the new identity
 - [x] Screen-by-screen pass, round 1 (all 20 screens screenshotted; fixed badge overlap, red zero bars, error-styled "no server" states, meaningless "New" badges, old "→"/"★" glyphs)
 - [x] Unfolded/tablet layouts checked: two-pane Law Lookup, tool grid sizes columns to the screen
+- [x] Premium pass 3: segmented controls for Law Lookup and the report editor; law results as one clean list (title first, citation under it); "Still needed" as a checklist; search ranks crime-defining sections above procedure and fee sections
 - [x] Premium pass 2: grouped lists (iOS-Settings style) for Profile, Settings, incident types, forms, scenarios, saved work; filters as one swipeable row; screen intros cut; no hollow zero figures or empty progress bars on a new install; Settings' technical parts under Advanced
 - [x] Screen pass round 3: no quality score for an empty draft (was 83), Mark final disabled until the narrative is built and read, clearer diagram road buttons
 - [x] Report Writer end-to-end with a realistic incident: fixed lowercased names ("stated hale"), "I observed i arrived", "observed dispatch advised", doubled "I I"; third person converts the officer's own "I"

@@ -8,7 +8,7 @@ import { applyUpdates, emptyLibrary, LawEntry, LawLibrary, searchLocal, staleDay
 import { JURISDICTIONS } from "../src/jurisdictions";
 import { K, uid, useStored } from "../src/store";
 import { PACK_KEY, PackInfo, seedLawPack } from "../src/lawPack";
-import { Button, Card, Chips, Empty, Field, H, Icon, Item, P, Row, Screen, Status, tap, Text, TwoPane, useLayout } from "../src/ui";
+import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Icon, Item, P, Row, Screen, Segmented, Status, tap, Text, TwoPane, useLayout } from "../src/ui";
 import { FONTS, RADIUS, usePalette } from "../src/theme";
 
 const TABS = ["Search", "Changes", "My references"] as const;
@@ -156,12 +156,16 @@ export default function Law() {
           </Row>
         </Card>
       )}
-      <Chips options={TABS} value={tab} onChange={setTab} labels={{ Changes: `Changes${changes.filter((c) => !c.reviewed).length ? ` (${changes.filter((c) => !c.reviewed).length})` : ""}` }} />
+      <Segmented options={TABS} value={tab} onChange={setTab} labels={{ Changes: `Changes${changes.filter((c) => !c.reviewed).length ? ` (${changes.filter((c) => !c.reviewed).length})` : ""}` }} />
 
       {tab === "Search" && (
         <>
-          {results.map((e) => <Item key={e.current.jurisdiction + e.current.citation} title={e.current.citation} sub={`${e.current.title}${juris.length > 2 ? `, ${jName(e.current.jurisdiction)}` : ""}`} right={e.changedAt && !e.reviewed ? "Changed" : undefined} onPress={() => setOpen(e)} />)}
-          {myHits.map((r) => <Item key={r.id} title={`${r.citation} (your reference)`} sub={r.title} onPress={() => setTab("My references")} />)}
+          {results.length + myHits.length > 0 ? (
+            <Group inset={14}>
+              {results.map((e) => <GroupRow key={e.current.jurisdiction + e.current.citation} titleLines={2} title={e.current.title || e.current.citation} sub={`${e.current.citation}${juris.length > 2 ? ` · ${jName(e.current.jurisdiction)}` : ""}`} value={e.changedAt && !e.reviewed ? "Changed" : undefined} onPress={() => setOpen(e)} />)}
+              {myHits.map((r) => <GroupRow key={r.id} icon="bookmark-outline" title={r.title || r.citation} sub={`${r.citation} · your reference`} onPress={() => setTab("My references")} />)}
+            </Group>
+          ) : null}
           {!q.trim() && count > 0 && (
             <View style={{ gap: 8, marginTop: 4 }}>
               <Text style={{ color: c.muted, fontSize: 14 }}>Common searches</Text>

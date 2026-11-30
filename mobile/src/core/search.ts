@@ -33,10 +33,15 @@ export type Doc = { citation: string; title: string; text: string };
 /** Inverted index, built once per document set and reused for every query (fast on phones with thousands of sections). */
 export type SearchIndex = {
   n: number; avg: number; lens: Uint32Array; citations: string[]; titles: string[];
+  offense: Uint8Array; // 1 when the section defines a crime ("commits an offense", "is guilty of")
   postings: Map<string, number[]>; // term -> [docIndex, termFrequency, docIndex, termFrequency, ...]
 };
 
 const normCite = (c: string) => c.toLowerCase().replace(/§/g, "").replace(/\s+/g, " ").trim();
+
+// Wording that marks a section as defining a crime. Officers searching "assault" usually want the offense,
+// not the procedure, fee or license-plate sections that merely mention it.
+const OFFENSE = /\b(commits? (an|the) (offense|crime)|commits? (a|an) (class|misdemeanor|felony)|is guilty of|shall be guilty|guilty of a (misdemeanor|felony|class)|is a (class [a-z0-9]+ )?(misdemeanor|felony) of)\b/i;
 
 export function buildIndex(docs: Doc[]): SearchIndex {
   const postings = new Map<string, number[]>();
@@ -52,7 +57,9 @@ export function buildIndex(docs: Doc[]): SearchIndex {
     lens[i] = len; total += len;
     for (const [term, f] of tf) { const p = postings.get(term); if (p) p.push(i, f); else postings.set(term, [i, f]); }
   });
-  return { n: docs.length || 1, avg: total / (docs.length || 1) || 1, lens, citations: docs.map((d) => normCite(d.citation)), titles: docs.map((d) => ` ${tok(d.title).join(" ")} `), postings };
+  const offense = new Uint8Array(docs.length);
+  docs.forEach((d, i) => { if (OFFENSE.test(d.text.slice(0, 1500))) offense[i] = 1; });
+  return { n: docs.length || 1, avg: total / (docs.length || 1) || 1, lens, citations: docs.map((d) => normCite(d.citation)), titles: docs.map((d) => ` ${tok(d.title).join(" ")} `), postings, offense };
 }
 
 export function rankIndexed(query: string, ix: SearchIndex, k1 = 1.4, b = 0.75): { score: number; index: number }[] {
@@ -69,6 +76,16 @@ export function rankIndexed(query: string, ix: SearchIndex, k1 = 1.4, b = 0.75):
   // Phrase boost: the officer's words, or a plain-language synonym phrase ("dui" -> "driving under the influence"), in a section's title.
   const phrases = phrasesFor(query);
   if (phrases.length) for (const [doc, sc] of scores) if (phrases.some((p) => ix.titles[doc].includes(p))) scores.set(doc, sc * 1.6 + 2);
+  // Crime-defining sections, and short titles that contain every word searched ("Aggravated Assault" for "assault"),
+  // are what an officer usually means.
+  const qWords = tok(query).map(stem);
+  for (const [doc, sc] of scores) {
+    const tw = ix.titles[doc].trim().split(" ").filter(Boolean);
+    const inTitle = qWords.some((w) => tw.map(stem).includes(w));
+    let m = ix.offense[doc] && inTitle ? 1.35 : 1;
+    if (qWords.length && tw.length <= qWords.length + 2 && qWords.every((w) => tw.map(stem).includes(w))) m *= 1.3;
+    if (m > 1) scores.set(doc, sc * m);
+  }
   // A section titled exactly what was searched ("robbery" -> "Robbery") is almost always the one wanted.
   const exactTitle = ` ${tok(query).join(" ")} `;
   if (exactTitle.trim()) for (const [doc, sc] of scores) if (ix.titles[doc] === exactTitle) scores.set(doc, sc * 2 + 4);

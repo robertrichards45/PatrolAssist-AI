@@ -47,3 +47,11 @@ test("every common-name citation exists in the shipped law packs", async () => {
     for (const cites of Object.values(table)) for (const c of cites) assert.ok(have.has(`${j}|${c}`), `${j} ${c} is not in the law pack`);
   }
 });
+
+test("the section that defines the crime outranks procedure sections that mention it more", () => {
+  const l = applyUpdates(emptyLibrary(), [
+    v("US-TX", "Tex. Code Crim. Proc. art. 99.01", "Trespass Warnings and Records", "Trespass warnings. A trespass warning record shall list each trespass warning, trespass notice and trespass location. Trespass trespass."),
+    v("US-TX", "Tex. Penal Code § 30.05", "Criminal Trespass", "A person commits an offense if the person enters or remains on property of another without effective consent."),
+  ]).library;
+  assert.equal(searchLocal(l, "trespass", ["US-TX"])[0].current.citation, "Tex. Penal Code § 30.05");
+});

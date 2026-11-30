@@ -15,7 +15,7 @@ import { recordActivity } from "../../src/activity";
 import { Report, sourceText } from "../../src/reports";
 import { K, uid, useStored } from "../../src/store";
 import { usePalette } from "../../src/theme";
-import { Arrive, Bar, Button, Card, Chips, Empty, Field, H, P, Row, Screen, success, TwoPane, useLayout, Text, Icon } from "../../src/ui";
+import { Arrive, Bar, Button, Card, Chips, Empty, Group, GroupRow, Segmented, Status, Field, H, P, Row, Screen, success, TwoPane, useLayout, Text, Icon } from "../../src/ui";
 
 const TABS = ["Facts", "Narrative", "Review", "Export"] as const;
 const ATTR: Attribution[] = ["observed", "reported", "document", "estimate", "unknown"];
@@ -93,7 +93,7 @@ export default function ReportEditor() {
   const header = (
     <>
       <Stack.Screen options={{ title: incidentLabel(w.incidentType) }} />
-      <Chips options={wide ? (["Narrative", "Review", "Export"] as const) : TABS} value={rightTab} onChange={setTab} />
+      <Segmented options={wide ? (["Narrative", "Review", "Export"] as const) : TABS} value={rightTab} onChange={setTab} />
       {locked ? <Arrive><Card tone="success" icon="checkmark-circle" title="Final" body="This report is final. Reopen it to make changes."><Button small kind="ghost" label="Reopen as draft" onPress={() => save({ status: "draft", reviewedByOfficer: false })} /></Card></Arrive> : null}
     </>
   );
@@ -101,7 +101,9 @@ export default function ReportEditor() {
     <>
       {(showFacts) && (
         <>
-          {missing.length ? <Card tone="warn" title="Still needed" body={missing.join("\n")} /> : <Card tone="accent" title="All key details entered" />}
+          {missing.length
+            ? <Group title={`Still needed · ${missing.length}`}>{missing.map((m) => { const [head, ...rest] = m.split(": "); const d = rest.join(": "); return <GroupRow key={m} icon="ellipse-outline" title={head} sub={d ? d[0].toUpperCase() + d.slice(1) : undefined} />; })}</Group>
+            : <Status text="All key details entered" tone="success" />}
           <Field label="Date" value={w.date} onChangeText={(v) => setW({ date: v })} placeholder="YYYY-MM-DD" editable={!locked} />
           <Field label="Where" value={w.location} onChangeText={(v) => setW({ location: v })} placeholder="Address, intersection or landmark" editable={!locked} />
           <Field label={pack.terms.caseNumber} value={w.caseNumber} onChangeText={(v) => setW({ caseNumber: v })} editable={!locked} />
