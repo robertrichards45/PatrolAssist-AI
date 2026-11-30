@@ -13,15 +13,48 @@ export type Policy = { number: string; title: string; category: string; version:
 
 export class OfflineError extends Error { constructor() { super("No server is connected. This feature turns on when your agency connects one in Settings, then Server."); } }
 
-async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+/** The server couldn't be reached (no signal, server down, or it took too long). */
+export class NetworkError extends Error { constructor(timedOut = false) { super(timedOut ? "The server took too long to answer. Check your signal and try again." : "Can't reach the server. Check your signal and try again. Saved work and the built-in laws still work."); } }
+
+// Reachability, as seen by the last server call. The app shows a banner while it's false.
+let reachable = true;
+const listeners = new Set<(ok: boolean) => void>();
+function setReachable(ok: boolean) { if (ok !== reachable) { reachable = ok; listeners.forEach((f) => f(ok)); } }
+export function onReachability(f: (ok: boolean) => void): () => void { listeners.add(f); f(reachable); return () => { listeners.delete(f); }; }
+
+function detailText(body: unknown, status: number): string {
+  const d = (body as { detail?: unknown })?.detail;
+  if (typeof d === "string") return d;
+  if (Array.isArray(d)) return d.map((x) => (x as { msg?: string })?.msg).filter(Boolean).join("; ") || "The server didn't accept that.";
+  if (status === 401) return "You're signed out. Sign in again in Settings, then Server.";
+  if (status === 403) return "Your account doesn't have access to that.";
+  if (status === 404) return "The server doesn't have that. It may need an update.";
+  if (status === 429) return "Too many requests. Wait a minute and try again.";
+  if (status >= 500) return `The server had a problem (${status}). Try again in a minute.`;
+  return `The server answered with an error (${status}).`;
+}
+
+async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000): Promise<T> {
   const s = { ...DEFAULT_SETTINGS, ...(await readKey<Partial<Settings>>(K.settings, {})) };
   if (!s.serverUrl) throw new OfflineError();
-  const res = await fetch(s.serverUrl.replace(/\/$/, "") + path, {
-    ...init,
-    headers: { "Content-Type": "application/json", ...(s.token ? { Authorization: `Bearer ${s.token}` } : {}), ...(init.headers ?? {}) },
-  });
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  let res: Response;
+  try {
+    res = await fetch(s.serverUrl.replace(/\/$/, "") + path, {
+      ...init,
+      signal: ctl.signal,
+      headers: { "Content-Type": "application/json", ...(s.token ? { Authorization: `Bearer ${s.token}` } : {}), ...(init.headers ?? {}) },
+    });
+  } catch {
+    setReachable(false);
+    throw new NetworkError(ctl.signal.aborted);
+  } finally {
+    clearTimeout(timer);
+  }
+  setReachable(true);
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error((body as { detail?: string }).detail ?? `Server error ${res.status}`);
+  if (!res.ok) throw new Error(detailText(body, res.status));
   return body as T;
 }
 
@@ -39,9 +72,9 @@ export const api = {
   updates: (jurisdictions: string[]) => call<{ updates: { id: number; headline: string; category: string; jurisdiction: string; published_at: string; effective_date: string | null; summary: string; source_url: string; verification: string }[] }>(`/v1/updates?${jurisdictions.map((j) => `jurisdiction=${encodeURIComponent(j)}`).join("&")}`),
   coverage: () => call<{ jurisdictions: { code: string; coverage_status: string; verified_records: number }[] }>("/v1/coverage"),
   aiReport: (facts: string, draft: string, person: string, terms: Record<string, string>) =>
-    call<{ text: string; unsupported: { token: string; kind: string }[] }>("/v1/ai/report", { method: "POST", body: JSON.stringify({ facts, draft, person, terms }) }),
+    call<{ text: string; unsupported: { token: string; kind: string }[] }>("/v1/ai/report", { method: "POST", body: JSON.stringify({ facts, draft, person, terms }) }, 60000),
   aiAssistant: (messages: { role: "user" | "assistant"; content: string }[], jurisdictions: string[], agency: string) =>
-    call<{ text: string; citations: { citation: string; jurisdiction: string; url: string; verified_at: string | null }[] }>("/v1/ai/assistant", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency }) }),
+    call<{ text: string; citations: { citation: string; jurisdiction: string; url: string; verified_at: string | null }[] }>("/v1/ai/assistant", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency }) }, 60000),
   feedback: (category: string, message: string) => call<{ id: number }>("/v1/feedback", { method: "POST", body: JSON.stringify({ category, message }) }),
   orgsMine: () => call<{ orgs: { id: number; name: string; agency_type: string; role: string; pack: Record<string, unknown> }[] }>("/v1/orgs/mine"),
   orgJoin: (code: string) => call<{ id: number; name: string }>("/v1/orgs/join", { method: "POST", body: JSON.stringify({ code }) }),

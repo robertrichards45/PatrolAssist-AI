@@ -29,7 +29,6 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] U.S. Code (Title 18, CSA, UCMJ), Texas, Florida, North Carolina
 - [x] Washington: 1,137 sections (Title 9A Criminal Code + 10 patrol chapters), common names checked
 - [x] Virginia: 3,061 sections (Titles 18.2, 19.2, 46.2 patrol chapters, 4.1 alcohol and cannabis), common names checked
-- [ ] Arizona (adapter, monitors and tests done; pack downloading)
 - [x] Arizona: 1,336 sections (Title 13, Title 28 traffic and DUI, Title 4 alcohol), common names checked
 - [x] Ohio: 1,965 sections (Title 29, traffic, licensing, registration, liquor chapters), common names checked
 - [ ] More states with official open sources, about two per session. Candidates: Pennsylvania, Colorado, Michigan, Tennessee, Indiana, Missouri. Georgia needs a license (see KNOWN_LIMITATIONS)
@@ -41,7 +40,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] Statements: practice mode by default with an explicit "my agency approved it" switch; signing time recorded; PDF marked PRACTICE until approved
 - [x] Training content audit: scenarios and lessons are agency-neutral ("your agency's policy"); military officers get Article 31 alongside Miranda
 - [x] Settings / Profile: change agency, jurisdictions or role with current choices prefilled; new state laws load when saved
-- [ ] Offline banner and graceful errors on every network call
+- [x] Offline banner and graceful errors on every network call (20 s timeout, 60 s for AI; plain-language errors for 401/403/404/429/5xx; "Can't reach the server" banner with Retry above the tab bar)
 
 ## 4. Store readiness
 - [x] iOS privacy manifest (no tracking, no collected data, required-reason APIs declared)

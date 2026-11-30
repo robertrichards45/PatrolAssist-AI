@@ -9,7 +9,7 @@ export default function Mfa() {
   const [on, setOn] = useState<boolean | null>(null);
   const [setup, setSetup] = useState<{ secret: string; otpauth_uri: string } | null>(null);
   const [code, setCode] = useState("");
-  useEffect(() => { api.me().then((m) => setOn(m.mfa_enabled)).catch((e) => Alert.alert("Not signed in", (e as Error).message)); }, []);
+  useEffect(() => { api.me().then((m) => setOn(m.mfa_enabled)).catch((e) => Alert.alert("Couldn't load two-step sign-in", (e as Error).message)); }, []);
   const act = async (f: () => Promise<void>) => { try { await f(); } catch (e) { Alert.alert("Couldn't complete", (e as Error).message); } };
 
   return (

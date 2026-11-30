@@ -2,7 +2,7 @@ import { router } from "expo-router";
 import * as Speech from "expo-speech";
 import { useState } from "react";
 import { Pressable, TextInput, View } from "react-native";
-import { api, OfflineError } from "../../src/api";
+import { api, NetworkError, OfflineError } from "../../src/api";
 import { useAgency } from "../../src/context";
 import { emptyLibrary, LawLibrary, searchLocal } from "../../src/core/lawSync";
 import { K, useStored } from "../../src/store";
@@ -65,7 +65,7 @@ export default function Assistant() {
       const res = await api.aiAssistant(history.slice(-10).map(({ role, content }) => ({ role, content })), juris, pack.label);
       setMsgs([...history, { role: "assistant", content: res.text, cites: res.citations.map((c) => `${c.citation} (${c.jurisdiction}), ${c.url}${c.verified_at ? `, verified ${c.verified_at.slice(0, 10)}` : ""}`) }]);
     } catch (e) {
-      const offline = e instanceof OfflineError;
+      const offline = e instanceof OfflineError || e instanceof NetworkError;
       // No server (or it failed): answer only with official text from the phone's law library. Nothing is paraphrased or invented.
       const content = hits.length
         ? "These sections in your law library match. The excerpts are the official text; open one to read all of it."
