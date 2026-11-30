@@ -30,6 +30,7 @@ const PACKS: { id: string; name: string; jurisdictions: string[]; always?: boole
   { id: "wa", name: "Revised Code of Washington", jurisdictions: ["US-WA"], module: () => require("../assets/law/wa.lawpack") },
   { id: "va", name: "Code of Virginia", jurisdictions: ["US-VA"], module: () => require("../assets/law/va.lawpack") },
   { id: "az", name: "Arizona Revised Statutes", jurisdictions: ["US-AZ"], module: () => require("../assets/law/az.lawpack") },
+  { id: "mn", name: "Minnesota Statutes", jurisdictions: ["US-MN"], module: () => require("../assets/law/mn.lawpack") },
   { id: "wi", name: "Wisconsin Statutes", jurisdictions: ["US-WI"], module: () => require("../assets/law/wi.lawpack") },
   { id: "mi", name: "Michigan Compiled Laws", jurisdictions: ["US-MI"], module: () => require("../assets/law/mi.lawpack") },
   { id: "mo", name: "Revised Statutes of Missouri", jurisdictions: ["US-MO"], module: () => require("../assets/law/mo.lawpack") },

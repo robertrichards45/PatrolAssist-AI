@@ -84,3 +84,7 @@
 - **Wisconsin:** 813 sections of the Wisconsin Statutes from docs.legis.wisconsin.gov: the Criminal Code (chapters 939–948), controlled substances (961), arrest and search (968), driver licenses (343), rules of the road including OWI (346), alcohol beverages (125) and restraining orders (813).
 - The 2025 recodification (2025 Wis. Act 24) moved the battery offenses, for example battery is now s. 940.60 instead of s. 940.19. The app uses the current numbers.
 - Court annotations are not included, and Wisconsin's pages don't give a per-section effective date, so Wisconsin sections show the date the text was retrieved.
+
+## Minnesota law pack (v0.9.0)
+
+- **Minnesota:** 1,026 sections of the 2026 Minnesota Statutes from revisor.mn.gov: the Criminal Code (609), controlled substances (152), weapons (624), arrest (629), the Domestic Abuse Act (518B), DWI (169A), traffic regulations (169), driver licenses (171) and liquor (340A). The site gives the edition year rather than per-section effective dates.

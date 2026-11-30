@@ -901,5 +901,79 @@
   "implied consent|chemical test refusal": [
    "Wis. Stat. § 343.305"
   ]
+ },
+ "US-MN": {
+  "dwi|dui|drunk driving|driving while impaired": [
+   "Minn. Stat. § 169A.20"
+  ],
+  "domestic assault": [
+   "Minn. Stat. § 609.2242"
+  ],
+  "assault|fifth degree assault": [
+   "Minn. Stat. § 609.224"
+  ],
+  "domestic assault by strangulation|strangulation": [
+   "Minn. Stat. § 609.2247"
+  ],
+  "obstructing legal process|obstruction|resisting arrest": [
+   "Minn. Stat. § 609.50"
+  ],
+  "theft|shoplifting": [
+   "Minn. Stat. § 609.52"
+  ],
+  "burglary": [
+   "Minn. Stat. § 609.582"
+  ],
+  "trespass": [
+   "Minn. Stat. § 609.605"
+  ],
+  "damage to property|vandalism": [
+   "Minn. Stat. § 609.595"
+  ],
+  "disorderly conduct": [
+   "Minn. Stat. § 609.72"
+  ],
+  "stalking|harassment": [
+   "Minn. Stat. § 609.749"
+  ],
+  "harassment restraining order|hro": [
+   "Minn. Stat. § 609.748"
+  ],
+  "order for protection|ofp|ofp violation|domestic abuse act": [
+   "Minn. Stat. § 518B.01"
+  ],
+  "drug possession|fifth degree controlled substance": [
+   "Minn. Stat. § 152.025"
+  ],
+  "carrying without a permit|permit to carry": [
+   "Minn. Stat. § 624.714"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Minn. Stat. § 629.34"
+  ],
+  "domestic violence arrest|probable cause arrest domestic": [
+   "Minn. Stat. § 629.341"
+  ],
+  "driving without a license|driving after revocation|driving after suspension|dar|das": [
+   "Minn. Stat. § 171.24"
+  ],
+  "speeding": [
+   "Minn. Stat. § 169.14"
+  ],
+  "reckless driving|careless driving": [
+   "Minn. Stat. § 169.13"
+  ],
+  "hit and run|leaving the scene": [
+   "Minn. Stat. § 169.09"
+  ],
+  "underage drinking|minor consumption|minor in possession": [
+   "Minn. Stat. § 340A.503"
+  ],
+  "fleeing|fleeing a peace officer": [
+   "Minn. Stat. § 609.487"
+  ],
+  "implied consent|chemical test refusal": [
+   "Minn. Stat. § 169A.51"
+  ]
  }
 }
