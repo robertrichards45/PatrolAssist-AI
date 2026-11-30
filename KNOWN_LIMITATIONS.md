@@ -47,3 +47,7 @@
 
 - **Ohio:** 1,965 sections from codes.ohio.gov (Ohio Legislative Service Commission): all of Title 29 Crimes and Procedure (1,154 sections), plus chapters 4511 traffic laws, 4507 driver licenses, 4510 suspensions, 4503 registration, 4549 motor vehicle crimes and 4301 liquor control. Each section carries its own effective date from the Revised Code page. Authenticated PDFs are on codes.ohio.gov; the app's text is for reference.
 - Ohio's adult-use cannabis law (Chapter 3780) is not in the pack yet.
+
+## Arizona law pack (v0.8.5)
+
+- **Arizona:** 1,336 sections from azleg.gov: Title 13 Criminal Code (984 sections, including drug offenses, domestic violence and arrest), Title 28 §§ 28-601 to 28-1599 traffic and DUI (333), and Title 4 §§ 4-241 to 4-251 alcohol unlawful acts and minors (19). Arizona's site gives an update date per section; the release point is the newest of them.

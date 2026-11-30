@@ -409,5 +409,88 @@
   "arrest without warrant|warrantless arrest": [
    "Ohio Rev. Code § 2935.03"
   ]
+ },
+ "US-AZ": {
+  "dui|drunk driving|driving under the influence": [
+   "Ariz. Rev. Stat. § 28-1381"
+  ],
+  "extreme dui": [
+   "Ariz. Rev. Stat. § 28-1382"
+  ],
+  "aggravated dui": [
+   "Ariz. Rev. Stat. § 28-1383"
+  ],
+  "assault": [
+   "Ariz. Rev. Stat. § 13-1203"
+  ],
+  "aggravated assault": [
+   "Ariz. Rev. Stat. § 13-1204"
+  ],
+  "resisting arrest": [
+   "Ariz. Rev. Stat. § 13-2508"
+  ],
+  "theft": [
+   "Ariz. Rev. Stat. § 13-1802"
+  ],
+  "shoplifting": [
+   "Ariz. Rev. Stat. § 13-1805"
+  ],
+  "burglary": [
+   "Ariz. Rev. Stat. § 13-1506",
+   "Ariz. Rev. Stat. § 13-1507"
+  ],
+  "criminal trespass|trespass": [
+   "Ariz. Rev. Stat. § 13-1502",
+   "Ariz. Rev. Stat. § 13-1503",
+   "Ariz. Rev. Stat. § 13-1504"
+  ],
+  "disorderly conduct": [
+   "Ariz. Rev. Stat. § 13-2904"
+  ],
+  "domestic violence": [
+   "Ariz. Rev. Stat. § 13-3601"
+  ],
+  "marijuana possession|possession of marijuana": [
+   "Ariz. Rev. Stat. § 13-3405"
+  ],
+  "drug possession|possession of dangerous drugs": [
+   "Ariz. Rev. Stat. § 13-3407"
+  ],
+  "narcotic drugs|possession of narcotic drugs": [
+   "Ariz. Rev. Stat. § 13-3408"
+  ],
+  "weapons misconduct|misconduct involving weapons": [
+   "Ariz. Rev. Stat. § 13-3102"
+  ],
+  "unlawful flight|fleeing": [
+   "Ariz. Rev. Stat. § 28-622.01"
+  ],
+  "reckless driving": [
+   "Ariz. Rev. Stat. § 28-693"
+  ],
+  "speeding": [
+   "Ariz. Rev. Stat. § 28-701"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Ariz. Rev. Stat. § 13-3883"
+  ],
+  "failure to provide identification|refusing to provide name": [
+   "Ariz. Rev. Stat. § 13-2412"
+  ],
+  "criminal damage|vandalism": [
+   "Ariz. Rev. Stat. § 13-1602"
+  ],
+  "threatening or intimidating": [
+   "Ariz. Rev. Stat. § 13-1202"
+  ],
+  "stalking": [
+   "Ariz. Rev. Stat. § 13-2923"
+  ],
+  "order of protection violation|protective order violation|interfering with judicial proceedings": [
+   "Ariz. Rev. Stat. § 13-2810"
+  ],
+  "minor in possession|underage drinking": [
+   "Ariz. Rev. Stat. § 4-244"
+  ]
  }
 }

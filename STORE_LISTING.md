@@ -16,7 +16,7 @@ Official state and federal law on your phone, searchable with no signal, plus re
 PatrolAssist AI is a field partner for law enforcement officers.
 
 LOOK UP THE LAW, EVEN WITH NO SIGNAL
-Official statute text is built into the app: the U.S. Code's criminal and drug laws, the UCMJ, and state codes for Texas, Florida, North Carolina, Ohio, Virginia and Washington, with more states coming. Search by citation or by the words you use on patrol ("dui", "resisting", "assault on a female") and read the exact text, with its source and date.
+Official statute text is built into the app: the U.S. Code's criminal and drug laws, the UCMJ, and state codes for Arizona, Florida, North Carolina, Ohio, Texas, Virginia and Washington, with more states coming. Search by citation or by the words you use on patrol ("dui", "resisting", "assault on a female") and read the exact text, with its source and date.
 
 WRITE BETTER REPORTS
 Enter the facts. PatrolAssist builds a structured narrative from what you wrote, checks it for missing information and unclear wording, and exports a PDF. It never adds facts you didn't enter.

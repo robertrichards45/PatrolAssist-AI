@@ -30,6 +30,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] Washington: 1,137 sections (Title 9A Criminal Code + 10 patrol chapters), common names checked
 - [x] Virginia: 3,061 sections (Titles 18.2, 19.2, 46.2 patrol chapters, 4.1 alcohol and cannabis), common names checked
 - [ ] Arizona (adapter, monitors and tests done; pack downloading)
+- [x] Arizona: 1,336 sections (Title 13, Title 28 traffic and DUI, Title 4 alcohol), common names checked
 - [x] Ohio: 1,965 sections (Title 29, traffic, licensing, registration, liquor chapters), common names checked
 - [ ] More states with official open sources, about two per session. Candidates: Pennsylvania, Colorado, Michigan, Tennessee, Indiana, Missouri. Georgia needs a license (see KNOWN_LIMITATIONS)
 - [x] Per-state "common searches" tuned to each state's statute wording
