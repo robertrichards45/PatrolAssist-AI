@@ -7,6 +7,7 @@ server's monitors (app/data/monitors.json), one pack per "pack" id:
   fl      -> The Florida Senate (Title XLVI crimes, criminal procedure, traffic, alcohol, DV)
   nc      -> NC General Assembly (Chs. 14, 15A, 20, 90 Art. 5, 18B, 50B, 19A)
   az      -> Arizona Legislature (Title 13, Title 28 chs. 3-4, Title 4 §§ 241-251)
+  oh      -> Ohio LSC (Title 29 + traffic, licensing, liquor chapters)
   wa      -> Washington Legislature (Title 9A + patrol chapters)
   va      -> Virginia General Assembly (Titles 18.2, 19.2, 46.2 selected chapters, 4.1 ch. 3)
 
@@ -60,6 +61,8 @@ PUBLISHERS = {
            "Arizona Revised Statutes from azleg.gov, as updated on the date shown. Reference only."),
     "wa": ("Washington State Legislature (Office of the Code Reviser)",
            "Revised Code of Washington from app.leg.wa.gov, retrieved on the date shown. Reference only."),
+    "oh": ("Ohio Legislative Service Commission",
+           "Ohio Revised Code from codes.ohio.gov, with each section's effective date. Authenticated PDFs are on codes.ohio.gov. Reference only."),
     "nc": ("North Carolina General Assembly",
            "North Carolina General Statutes from ncleg.gov, current through the session law shown. The website copy is not the official printed set. Reference only."),
 }
@@ -83,7 +86,7 @@ def build(fetch=http_fetch, monitors_path: Path | None = None, pack: str = "us-c
         for p in provisions:
             versions.append({
                 "citation": p.citation, "jurisdiction": job["jurisdiction"], "title": p.title, "version": 1,
-                "official_text": p.text, "legal_status": p.legal_status, "effective_date": None,
+                "official_text": p.text, "legal_status": p.legal_status, "effective_date": p.effective_date.isoformat() if p.effective_date else None,
                 "official_source_url": p.source_url, "verified_at": built, "summary": None,
             })
     publisher, note = PUBLISHERS.get(pack, ("", "Official text. Reference only."))

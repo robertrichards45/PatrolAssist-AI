@@ -196,5 +196,18 @@
   "status": "active",
   "reliability_tier": 1,
   "notes": "Full-chapter pages (default.aspx?cite=<chapter>&full=true) from the Office of the Code Reviser. History and notes are dropped. Verified Nov 2026."
+ },
+ {
+  "id": "oh-lsc",
+  "name": "Ohio Revised Code (Ohio Legislative Service Commission)",
+  "url": "https://codes.ohio.gov/ohio-revised-code",
+  "jurisdiction": "US-OH",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Chapter pages with each section's text, effective date and latest legislation; authenticated PDFs are linked per section. Verified Nov 2026."
  }
 ]

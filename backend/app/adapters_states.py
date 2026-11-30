@@ -12,6 +12,9 @@ in CI and on a build machine).
                Legislative Council's creation date, used as the release point.
 - wa_statutes: Revised Code of Washington from the Washington State Legislature
                (app.leg.wa.gov/RCW/default.aspx?cite=<chapter>&full=true): one page per chapter.
+- oh_statutes: Ohio Revised Code from the Legislative Service Commission (codes.ohio.gov):
+               one page per chapter with every section's text, effective date and latest
+               legislation. The latest effective date in a job is its release point.
 - nc_statutes: North Carolina General Assembly's General Statutes, one HTML file per chapter
                (ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_<n>.html).
                The "changes through S.L. ####-##" line is the release point.
@@ -463,4 +466,58 @@ def wa_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
         out += _wa_parse_chapter(fetch(f"{WA_RCW}{ch}&full=true").decode("utf-8", errors="replace"), release)
     if not out:
         raise AdapterError("No Washington sections parsed")
+    return out
+
+
+# ---------------------------------------------------------------- Ohio
+OH_BASE = "https://codes.ohio.gov/ohio-revised-code/"
+
+
+def _oh_parse_chapter(page: str) -> list[Provision]:
+    from datetime import datetime as _dt
+    out: list[Provision] = []
+    blocks = re.split(r'<span id="content-head-\d+" class="content-head">', page)
+    for b in blocks[1:]:
+        head = re.search(r'<span class="content-head-text">\s*<a href="section-([\d.]+[A-Za-z]?)">Section\s+[\d.]+[A-Za-z]?\s*<span[^>]*>\|</span>\s*(.*?)</a>', b, re.S)
+        if not head:
+            continue
+        num, title = head.group(1), _norm(html.unescape(re.sub(r"<[^>]+>", "", head.group(2)))).rstrip(".")
+        eff = None
+        m = re.search(r'<div class="label">Effective:</div>\s*<div class="value">([^<]+)</div>', b)
+        if m:
+            try:
+                eff = _dt.strptime(_norm(m.group(1)), "%B %d, %Y").date()
+            except ValueError:
+                eff = None
+        body = re.search(r'<section class="laws-body">(.*?)</section>', b, re.S)
+        inner = re.sub(r'<div class="laws-notice">.*?</div>', "", body.group(1), flags=re.S) if body else ""
+        lines = [_norm(html.unescape(re.sub(r"<[^>]+>", "", x))) for x in re.findall(r"<p\b[^>]*>(.*?)</p>", inner, re.S)]
+        text = "\n".join(x for x in lines if x) or title
+        status = "repealed" if re.match(r"(repealed|renumbered|expired)\b", title, re.I) else "in_effect"
+        out.append(Provision(citation=f"Ohio Rev. Code § {num}", title=title, text=text, effective_date=eff, legal_status=status,
+                             source_url=f"{OH_BASE}section-{num}"))
+    return out
+
+
+def oh_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, **_) -> list[Provision]:
+    """body = a title page (codes.ohio.gov/ohio-revised-code/title-29). options: {"titles": ["29"], "chapters": ["4511"]}."""
+    if fetch is None:
+        raise AdapterError("oh_statutes needs a fetcher")
+    opts = options or {}
+    chapters: list[str] = []
+    for i, t in enumerate(opts.get("titles", [])):
+        tp = body.decode("utf-8", errors="replace") if i == 0 and body else fetch(f"{OH_BASE}title-{t}").decode("utf-8", errors="replace")
+        found = re.findall(r'href="chapter-(\d+[A-Z]?)"', tp)
+        if not found:
+            raise AdapterError(f"No chapters listed for Ohio title {t}")
+        chapters += found
+    chapters += [str(c) for c in opts.get("chapters", [])]
+    out: list[Provision] = []
+    for ch in dict.fromkeys(chapters):
+        out += _oh_parse_chapter(fetch(f"{OH_BASE}chapter-{ch}").decode("utf-8", errors="replace"))
+    if not out:
+        raise AdapterError("No Ohio sections parsed")
+    latest = max((p.effective_date for p in out if p.effective_date), default=None)
+    for p in out:
+        p.release_point = f"Ohio Revised Code, sections effective through {latest.isoformat()}" if latest else "Ohio Revised Code"
     return out

@@ -129,3 +129,38 @@ def test_washington_full_chapter_pages():
     assert a.release_point == "Revised Code of Washington, retrieved 2026-11-30" and a.source_url.endswith("cite=9A.36.041")
     with pytest.raises(AdapterError):
         parse("wa_statutes", b"<html>no chapters</html>", fetch=fetch, options={"titles": ["9A"]})
+
+
+OH_TITLE = b'<a href="chapter-2903">Chapter 2903</a>'
+OH_CH = """<span id="content-head-1" class="content-head"><span class="content-head-text">
+<a href="section-2903.13">Section 2903.13 <span class='codes-separator'>|</span> Assault.</a></span></span>
+<div class="laws-section-info"><div class="laws-section-info-module"><div class="label">Effective:</div><div class="value">October 3, 2023</div></div></div>
+<section class="laws-body"><span><p>(A) No person shall knowingly cause or attempt to cause physical harm to another. </p><p> (B) No person shall recklessly cause serious physical harm to another. </p></span>
+<div class="laws-notice"><p>Last updated October 20, 2025 at 2:00 PM</p></div></section>
+<span id="content-head-2" class="content-head"><span class="content-head-text">
+<a href="section-2903.14">Section 2903.14 <span class='codes-separator'>|</span> Negligent assault.</a></span></span>
+<div class="laws-section-info"><div class="laws-section-info-module"><div class="label">Effective:</div><div class="value">January 1, 2004</div></div></div>
+<section class="laws-body"><span><p>(A) No person shall negligently, by means of a deadly weapon, cause physical harm to another.</p></span></section>"""
+
+
+def test_ohio_chapter_pages_with_effective_dates():
+    from datetime import date
+    ps = parse("oh_statutes", OH_TITLE, fetch=lambda u: OH_CH.encode(), options={"titles": ["29"]})
+    assert [p.citation for p in ps] == ["Ohio Rev. Code § 2903.13", "Ohio Rev. Code § 2903.14"]
+    a = ps[0]
+    assert a.title == "Assault" and a.effective_date == date(2023, 10, 3)
+    assert a.text.splitlines() == ["(A) No person shall knowingly cause or attempt to cause physical harm to another.", "(B) No person shall recklessly cause serious physical harm to another."]
+    assert "Last updated" not in a.text
+    assert a.release_point == "Ohio Revised Code, sections effective through 2023-10-03"
+    with pytest.raises(AdapterError):
+        parse("oh_statutes", b"<html></html>", fetch=lambda u: OH_CH.encode(), options={"titles": ["29"]})
+
+
+def test_pack_builder_keeps_effective_dates():
+    from scripts.build_lawpack import build
+    import json, tempfile
+    from pathlib import Path
+    jobs = [{"source_id": "oh-lsc", "jurisdiction": "US-OH", "url": "https://codes.ohio.gov/ohio-revised-code/title-29", "adapter": "oh_statutes", "title_hint": "Title 29", "options": {"titles": ["29"]}, "pack": "oh"}]
+    f = Path(tempfile.mkdtemp()) / "m.json"; f.write_text(json.dumps(jobs))
+    pack = build(fetch=lambda u: OH_TITLE if u.endswith("title-29") else OH_CH.encode(), monitors_path=f, pack="oh")
+    assert pack["versions"][0]["effective_date"] == "2023-10-03"

@@ -42,3 +42,8 @@
 - Both packs show the retrieval date because neither publisher gives a "current through" date per download.
 - **Arizona:** the adapter and monitors are done; the pack ships in the next release.
 - GitHub's Mac build machines are sometimes unavailable ("job was not acquired"); the iPhone build then fails without a code problem and the next push rebuilds it.
+
+## Ohio law pack (v0.8.4)
+
+- **Ohio:** 1,965 sections from codes.ohio.gov (Ohio Legislative Service Commission): all of Title 29 Crimes and Procedure (1,154 sections), plus chapters 4511 traffic laws, 4507 driver licenses, 4510 suspensions, 4503 registration, 4549 motor vehicle crimes and 4301 liquor control. Each section carries its own effective date from the Revised Code page. Authenticated PDFs are on codes.ohio.gov; the app's text is for reference.
+- Ohio's adult-use cannabis law (Chapter 3780) is not in the pack yet.

@@ -34,6 +34,7 @@ const SUGGEST: Record<string, string[]> = {
   "US-NC": ["impaired driving", "assault on a female", "resist delay obstruct", "possession of marijuana", "larceny", "trespass", "carrying concealed weapon", "domestic violence protective order", "speeding", "arrest without warrant"],
   "US-WA": ["dui", "assault", "obstructing", "resisting arrest", "theft", "criminal trespass", "malicious mischief", "protection order violation", "eluding", "arrest without warrant"],
   "US-VA": ["dwi", "assault and battery", "obstruction of justice", "reckless driving", "larceny", "trespass", "concealed weapon", "protective order", "eluding police", "possession of marijuana"],
+  "US-OH": ["ovi", "assault", "domestic violence", "resisting arrest", "obstructing official business", "theft", "criminal trespass", "drug possession", "failure to comply", "concealed weapon"],
   default: ["dui", "assault", "resisting arrest", "possession", "theft", "trespass", "arrest without warrant", "protective order", "weapons", "speeding"],
 };
 

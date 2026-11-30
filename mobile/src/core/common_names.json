@@ -323,5 +323,91 @@
   "obstruction of justice|obstructing|resisting arrest|fleeing from officer": [
    "Va. Code § 18.2-460"
   ]
+ },
+ "US-OH": {
+  "ovi|dui|drunk driving|operating while intoxicated|driving under the influence": [
+   "Ohio Rev. Code § 4511.19"
+  ],
+  "assault": [
+   "Ohio Rev. Code § 2903.13"
+  ],
+  "felonious assault": [
+   "Ohio Rev. Code § 2903.11"
+  ],
+  "aggravated assault": [
+   "Ohio Rev. Code § 2903.12"
+  ],
+  "domestic violence": [
+   "Ohio Rev. Code § 2919.25"
+  ],
+  "protection order violation|violating a protection order|protection order": [
+   "Ohio Rev. Code § 2919.27"
+  ],
+  "resisting arrest": [
+   "Ohio Rev. Code § 2921.33"
+  ],
+  "obstructing official business|obstruction": [
+   "Ohio Rev. Code § 2921.31"
+  ],
+  "failure to disclose personal information|refusing to give name": [
+   "Ohio Rev. Code § 2921.29"
+  ],
+  "theft|shoplifting": [
+   "Ohio Rev. Code § 2913.02"
+  ],
+  "burglary": [
+   "Ohio Rev. Code § 2911.12"
+  ],
+  "criminal trespass|trespass": [
+   "Ohio Rev. Code § 2911.21"
+  ],
+  "disorderly conduct": [
+   "Ohio Rev. Code § 2917.11"
+  ],
+  "menacing": [
+   "Ohio Rev. Code § 2903.22"
+  ],
+  "aggravated menacing": [
+   "Ohio Rev. Code § 2903.21"
+  ],
+  "criminal damaging|vandalism": [
+   "Ohio Rev. Code § 2909.06"
+  ],
+  "drug possession|possession of drugs|possession": [
+   "Ohio Rev. Code § 2925.11"
+  ],
+  "carrying concealed weapon|concealed weapon|ccw": [
+   "Ohio Rev. Code § 2923.12"
+  ],
+  "fleeing|failure to comply|eluding police": [
+   "Ohio Rev. Code § 2921.331"
+  ],
+  "reckless operation|reckless driving": [
+   "Ohio Rev. Code § 4511.20"
+  ],
+  "speeding": [
+   "Ohio Rev. Code § 4511.21"
+  ],
+  "driving under suspension|dus": [
+   "Ohio Rev. Code § 4510.11"
+  ],
+  "no operator's license|driving without a license": [
+   "Ohio Rev. Code § 4510.12"
+  ],
+  "open container": [
+   "Ohio Rev. Code § 4301.62"
+  ],
+  "underage drinking|underage alcohol": [
+   "Ohio Rev. Code § 4301.69"
+  ],
+  "hit skip|hit and run|leaving the scene": [
+   "Ohio Rev. Code § 4549.02"
+  ],
+  "vehicular assault": [
+   "Ohio Rev. Code § 2903.08"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Ohio Rev. Code § 2935.03"
+  ]
  }
 }

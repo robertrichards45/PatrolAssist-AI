@@ -39,7 +39,7 @@ test("every common-name citation exists in the shipped law packs", async () => {
   const { readFileSync } = await import("node:fs");
   const COMMON = JSON.parse(readFileSync("src/core/common_names.json", "utf8")) as Record<string, Record<string, string[]> | string>;
   const have = new Set<string>();
-  for (const f of ["tx", "fl", "nc", "va", "wa", "az"]) {
+  for (const f of ["tx", "fl", "nc", "va", "wa", "az", "oh"]) {
     try { for (const v of JSON.parse(readFileSync(`assets/law/${f}.lawpack`, "utf8")).versions) have.add(`${v.jurisdiction}|${v.citation}`); } catch { /* pack not built yet */ }
   }
   for (const [j, table] of Object.entries(COMMON)) {
