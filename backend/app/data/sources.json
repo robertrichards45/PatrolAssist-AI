@@ -235,5 +235,18 @@
   "status": "active",
   "reliability_tier": 1,
   "notes": "Uncertified per-title HTML printouts published by OLLS each year (olls.info/crs/crs<year>-title-<n>.htm); section history ('Source:') gives effective dates. Annotations are skipped. The URL changes each year. Verified Nov 2026."
+ },
+ {
+  "id": "pa-lrb",
+  "name": "Pennsylvania Consolidated Statutes (Legislative Reference Bureau, palegis.us)",
+  "url": "https://www.palegis.us/statutes/consolidated",
+  "jurisdiction": "US-PA",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Title and chapter HTML served in the statute viewer's iframe (view-statute?iFrame=true&txtType=HTM&ttl=N[&chpt=NNN.]); history lines give enactment and effective dates. Unconsolidated acts (Controlled Substance Act, Liquor Code, Vehicle Code is consolidated) are not here. Verified Nov 2026."
  }
 ]

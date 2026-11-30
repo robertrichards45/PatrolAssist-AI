@@ -240,3 +240,38 @@ def test_michigan_division_names_with_punctuation_and_long_titles():
     assert [p.citation for p in ps] == ["Mich. Comp. Laws § 257.625"]
     assert len(ps[0].title) <= 120 and ps[0].title.endswith("…") and ps[0].title.startswith("Operating motor vehicle while intoxicated")
     assert ps[0].release_point == "Michigan Compiled Laws, complete through PA 114 of 2026"
+
+
+PA_PAGE = """<html><head><meta name="revised" content="2026-11-23 04:43:49 PM"></head><body>
+<div class="Comment">18c2701h</div><p><b>Sec.</b></p>
+<div class="Comment">18c2701s</div>
+<p style="x"><b>&#167; 2701. &nbsp;Simple assault.</b></p>
+<p><b>(a) &nbsp;Offense defined.--</b>A person is guilty of assault if he:</p>
+<p>(1) &nbsp;attempts to cause bodily injury to
+   another;</p>
+<div class="Comment">18c2701v</div>
+<p>(Dec. 19, 1988, P.L.1275, No.158, eff. 60 days; Dec. 18, 2013, P.L.1198, No.118, eff. Jan. 1, 2014)</p>
+<p><b>Cross References.</b> Section 2701 is referred to in section 2711.</p>
+<div class="Comment">18c2705s</div>
+<p><b>&#167; 2705. &nbsp;Recklessly endangering another person.</b></p>
+<p>A person commits a misdemeanor of the second degree if he recklessly engages in conduct.</p>
+<div class="Comment">18c2705v</div>
+<p>(Oct. 24, 2018, P.L.659, No.95, eff. 60 days)</p>
+</body></html>"""
+
+
+def test_pennsylvania_iframe_sections_and_effective_dates():
+    from datetime import date
+    ps = parse("pa_statutes", PA_PAGE.encode(), page_url="u")
+    assert [p.citation for p in ps] == ["18 Pa.C.S. § 2701", "18 Pa.C.S. § 2705"]
+    a, b = ps
+    assert a.title == "Simple assault"
+    assert a.text.splitlines() == ["(a) Offense defined.-- A person is guilty of assault if he:", "(1) attempts to cause bodily injury to another;"]
+    assert "Cross References" not in a.text
+    assert a.effective_date == date(2014, 1, 1)
+    assert b.effective_date == date(2018, 12, 23)  # 60 days after Oct. 24, 2018
+    assert a.release_point == "Pennsylvania Consolidated Statutes, as revised 2026-11-23"
+    seen = []
+    ps2 = parse("pa_statutes", b"", fetch=lambda u: (seen.append(u), PA_PAGE.encode())[1], options={"title": "75", "chapters": ["38"]})
+    assert seen == ["https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=75&div=00.&chpt=038."]
+    assert len(ps2) == 2

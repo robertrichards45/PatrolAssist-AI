@@ -304,6 +304,6 @@ def parse(adapter: str, body: bytes, **hints) -> list[Provision]:
 
 
 # State adapters live in their own module; registered here so parse() finds them.
-from .adapters_states import az_statutes, fl_statutes, nc_statutes, co_statutes, mi_statutes, oh_statutes, va_statutes, wa_statutes  # noqa: E402
+from .adapters_states import az_statutes, pa_statutes, fl_statutes, nc_statutes, co_statutes, mi_statutes, oh_statutes, va_statutes, wa_statutes  # noqa: E402
 
-ADAPTERS.update({"fl_statutes": fl_statutes, "nc_statutes": nc_statutes, "va_statutes": va_statutes, "az_statutes": az_statutes, "wa_statutes": wa_statutes, "oh_statutes": oh_statutes, "mi_statutes": mi_statutes, "co_statutes": co_statutes})
+ADAPTERS.update({"fl_statutes": fl_statutes, "nc_statutes": nc_statutes, "va_statutes": va_statutes, "az_statutes": az_statutes, "wa_statutes": wa_statutes, "oh_statutes": oh_statutes, "mi_statutes": mi_statutes, "co_statutes": co_statutes, "pa_statutes": pa_statutes})

@@ -724,3 +724,94 @@ def co_statutes(body: bytes, *, options: dict | None = None, page_url: str = "",
     for p_ in out:
         p_.release_point = rp
     return out
+
+
+# ── Pennsylvania ────────────────────────────────────────────────────────────
+# palegis.us serves the consolidated statutes (Pa.C.S.) as HTML inside an iframe:
+# /statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=18[&div=00.&chpt=027.]
+# Each section is marked <div class="Comment">18c2701s</div> (text) and ...v (history line).
+PA_FRAME = "https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM"
+_PA_MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "june": 6, "jun": 6, "july": 7, "jul": 7, "aug": 8,
+              "sept": 9, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+
+
+def _pa_date(mon: str, day: str, year: str):
+    from datetime import date as _d
+    m = _PA_MONTHS.get(mon.lower().rstrip("."))
+    try:
+        return _d(int(year), m, int(day)) if m else None
+    except ValueError:
+        return None
+
+
+def _pa_effective(history: str):
+    """'(Dec. 18, 2013, P.L.1198, No.118, eff. Jan. 1, 2014; June 22, 2001, ..., eff. 60 days)' -> latest date."""
+    from datetime import timedelta
+    best = None
+    for part in history.strip("() ").split(";"):
+        enacted = re.match(r"\s*([A-Z][a-z]+)\.?\s+(\d{1,2}),\s*(\d{4})", part)
+        eff = re.search(r"eff\.\s*(.+)$", part)
+        if not enacted or not eff:
+            continue
+        base = _pa_date(*enacted.groups())
+        e = eff.group(1).strip().rstrip(")")
+        when = None
+        if m := re.match(r"([A-Z][a-z]+)\.?\s+(\d{1,2}),\s*(\d{4})", e):
+            when = _pa_date(*m.groups())
+        elif (m := re.match(r"(\d+)\s+days", e)) and base:
+            when = base + timedelta(days=int(m.group(1)))
+        elif e.startswith("imd") and base:
+            when = base
+        if when and (best is None or when > best):
+            best = when
+    return best
+
+
+def _pa_text(inner: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner)).replace("\xa0", " ")).strip()
+
+
+def pa_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, page_url: str = "", **_) -> list[Provision]:
+    """body = a title or chapter iframe page. options: {"title": "75", "chapters": ["15", "38"]} fetches those chapters instead."""
+    opts = options or {}
+    pages: list[tuple[str, str]] = []
+    if opts.get("chapters"):
+        if fetch is None:
+            raise AdapterError("pa_statutes needs a fetcher for chapters")
+        for ch in opts["chapters"]:
+            url = f"{PA_FRAME}&ttl={opts['title']}&div=00.&chpt={int(ch):03d}."
+            pages.append((url, fetch(url).decode("utf-8", errors="replace")))
+    else:
+        pages.append((page_url, body.decode("utf-8", errors="replace")))
+    out: list[Provision] = []
+    for url, page in pages:
+        marks = list(re.finditer(r'<div class="Comment">(\d+)c([0-9.]+)([a-z])</div>', page))
+        for i, m in enumerate(marks):
+            if m.group(3) != "s":
+                continue
+            title, num = m.group(1), m.group(2)
+            end = marks[i + 1].start() if i + 1 < len(marks) else len(page)
+            chunk = page[m.end():end]
+            paras = [_pa_text(p_) for p_ in re.findall(r"<p\b[^>]*>(.*?)</p>", chunk, re.S | re.I)]
+            paras = [p_ for p_ in paras if p_]
+            if not paras:
+                continue
+            head = re.match(r"§\s*([0-9.]+)\.\s*(.*)", paras[0])
+            name = head.group(2).strip() if head else paras[0]
+            text_lines = paras[1:]
+            history = ""
+            if i + 1 < len(marks) and marks[i + 1].group(3) == "v" and marks[i + 1].group(2) == num:
+                vend = marks[i + 2].start() if i + 2 < len(marks) else len(page)
+                hp = [_pa_text(p_) for p_ in re.findall(r"<p\b[^>]*>(.*?)</p>", page[marks[i + 1].end():vend], re.S | re.I)]
+                history = next((h for h in hp if h.startswith("(")), "")
+            repealed = bool(re.search(r"\((repealed|expired|reserved)\)", name, re.I)) or (not text_lines and "repealed" in history.lower())
+            name = re.sub(r"\s*\((repealed|expired|reserved)\)\.?\s*$", "", name, flags=re.I).rstrip(". ") or f"Section {num}"
+            out.append(Provision(citation=f"{title} Pa.C.S. § {num}", title=name, text="\n".join(text_lines) or name,
+                                 effective_date=_pa_effective(history), legal_status="repealed" if repealed else "in_effect",
+                                 release_point="", source_url=url))
+    if not out:
+        raise AdapterError("No Pennsylvania sections parsed")
+    revised = re.search(r'<meta name="revised" content="(\d{4}-\d{2}-\d{2})', pages[0][1])
+    for p_ in out:
+        p_.release_point = f"Pennsylvania Consolidated Statutes, as revised {revised.group(1)}" if revised else "Pennsylvania Consolidated Statutes"
+    return list({p_.citation: p_ for p_ in out}.values())
