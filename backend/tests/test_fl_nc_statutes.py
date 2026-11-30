@@ -318,8 +318,25 @@ def test_wisconsin_sections_from_statute_windows_without_annotations():
         return (WI_TOC if u.endswith("/statutes/statutes/940") else WI_PAGE).encode()
     ps = parse("wi_statutes", b"", fetch=fetch, options={"chapters": ["940"]})
     assert [p.citation for p in ps] == ["Wis. Stat. § 940.60", "Wis. Stat. § 940.61"]
-    assert len(seen) == 2  # one window covered both sections
+    assert len(seen) == 3  # contents page, one window with both sections, one look past the last
     a = ps[0]
     assert a.title == "Battery; substantial battery"
     assert a.text.splitlines() == ["Except as provided in s. 940.61:", "(1) Battery. Whoever causes bodily harm is guilty of a Class A misdemeanor."]
     assert "Higgs" not in a.text and ps[1].text == "(1) A prisoner who causes bodily harm is guilty of a Class H felony."
+
+
+def test_wisconsin_finds_sections_the_paged_contents_list_leaves_out():
+    def sec(n, title, nxt=None):
+        h = f'<div class="qsatxt_1sect" data-path="/statutes/statutes/946/{n}" data-section="946.{n}"><span class="qsnum_sect"><span class="qstr">946.{n}</span></span><span class="qstitle_sect"><span class="qstr">{title}.</span></span></div>'
+        h += f'<div class="qsatxt_2subsect" data-path="/statutes/statutes/946/{n}/1" data-section="946.{n}"><span class="qstr">(1) Text of {n}.</span></div>'
+        return h + f'<div class="qsnote_history" data-path="/statutes/statutes/946/{n}/1/_1"><span class="qstr">History.</span></div>'
+    pages = {"946.10": sec("10", "First") + sec("41", "Resisting an officer"),
+             "946.41": sec("41", "Resisting an officer") + sec("42", "Escape"),
+             "946.42": sec("42", "Escape")}
+    toc = '<div class="qstoc_entry"><a href="/document/statutes/946.10">946.10</a></div>'
+    def fetch(u):
+        if u.endswith("/statutes/statutes/946"): return toc.encode()
+        return pages[u.rsplit("/", 1)[1]].encode()
+    ps = parse("wi_statutes", b"", fetch=fetch, options={"chapters": ["946"]})
+    assert [p.citation for p in ps] == ["Wis. Stat. § 946.10", "Wis. Stat. § 946.41", "Wis. Stat. § 946.42"]
+    assert ps[2].text == "(1) Text of 42."

@@ -924,18 +924,38 @@ def wi_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
         raise AdapterError("wi_statutes needs a fetcher")
     opts = options or {}
     wanted: list[str] = list(opts.get("sections", []))
+    only_listed = bool(wanted) and not opts.get("chapters")
     for ch in opts.get("chapters", []):
         toc = fetch(f"https://docs.legis.wisconsin.gov/statutes/statutes/{ch}").decode("utf-8", errors="replace")
         for n in re.findall(r'class="qstoc_entry".*?href="/document/statutes/([0-9]+\.[0-9]+[a-z]*)"', toc, re.S):
             if n not in wanted:
                 wanted.append(n)
+    # A chapter's contents page is paged, so it may list only the first sections. Each statute window also shows the
+    # sections that follow, so keep fetching the last section a window cuts off until nothing new turns up.
     got: dict[str, dict] = {}
-    for num in wanted:
-        if num in got and got[num]["done"]:
+    chapters = {n.split(".")[0] for n in wanted} | set(opts.get("chapters", []))
+    queue = [(n, False) for n in wanted]
+    fetched: set[str] = set()
+    while queue:
+        num, reveal = queue.pop(0)
+        if num in fetched or (not reveal and num in got and got[num]["done"]):
             continue
-        for k, v in _wi_parse(fetch(WI_DOCS + num).decode("utf-8", errors="replace")).items():
+        fetched.add(num)
+        found = _wi_parse(fetch(WI_DOCS + num).decode("utf-8", errors="replace"))
+        for k, v in found.items():
+            if k.split(".")[0] not in chapters:
+                continue
             if k not in got or (v["done"] and not got[k]["done"]):
                 got[k] = v
+            if k not in wanted and not only_listed:
+                wanted.append(k)
+            if not got[k]["done"] and k not in fetched:
+                queue.insert(0, (k, False))
+        if found:  # the window around the last section shown reveals the sections after it
+            last = list(found)[-1]
+            if last not in fetched and last.split(".")[0] in chapters:
+                queue.insert(0, (last, True))
+    wanted.sort(key=lambda n: (int(n.split(".")[0]), float("0." + re.sub(r"[a-z]", "", n.split(".")[1])), n))
     out = []
     for num in wanted:
         v = got.get(num)
