@@ -209,5 +209,18 @@
   "status": "active",
   "reliability_tier": 1,
   "notes": "Chapter pages with each section's text, effective date and latest legislation; authenticated PDFs are linked per section. Verified Nov 2026."
+ },
+ {
+  "id": "mi-leg",
+  "name": "Michigan Compiled Laws (Michigan Legislature)",
+  "url": "https://www.legislature.mi.gov/Laws/ChapterIndex",
+  "jurisdiction": "US-MI",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "One page per section with the full history line (effective dates per amendment); act and division pages list the sections. Verified Nov 2026."
  }
 ]

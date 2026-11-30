@@ -7,6 +7,7 @@ server's monitors (app/data/monitors.json), one pack per "pack" id:
   fl      -> The Florida Senate (Title XLVI crimes, criminal procedure, traffic, alcohol, DV)
   nc      -> NC General Assembly (Chs. 14, 15A, 20, 90 Art. 5, 18B, 50B, 19A)
   az      -> Arizona Legislature (Title 13, Title 28 chs. 3-4, Title 4 §§ 241-251)
+  mi      -> Michigan Legislature (Penal Code, Vehicle Code patrol parts, arrest, controlled substances, liquor, PPOs)
   oh      -> Ohio LSC (Title 29 + traffic, licensing, liquor chapters)
   wa      -> Washington Legislature (Title 9A + patrol chapters)
   va      -> Virginia General Assembly (Titles 18.2, 19.2, 46.2 selected chapters, 4.1 ch. 3)
@@ -61,6 +62,8 @@ PUBLISHERS = {
            "Arizona Revised Statutes from azleg.gov, as updated on the date shown. Reference only."),
     "wa": ("Washington State Legislature (Office of the Code Reviser)",
            "Revised Code of Washington from app.leg.wa.gov, retrieved on the date shown. Reference only."),
+    "mi": ("Michigan Legislature",
+           "Michigan Compiled Laws from legislature.mi.gov, with each section's latest effective date from its history line. Reference only."),
     "oh": ("Ohio Legislative Service Commission",
            "Ohio Revised Code from codes.ohio.gov, with each section's effective date. Authenticated PDFs are on codes.ohio.gov. Reference only."),
     "nc": ("North Carolina General Assembly",

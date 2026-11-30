@@ -521,3 +521,110 @@ def oh_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
     for p in out:
         p.release_point = f"Ohio Revised Code, sections effective through {latest.isoformat()}" if latest else "Ohio Revised Code"
     return out
+
+
+# ── Michigan ────────────────────────────────────────────────────────────────
+# legislature.mi.gov publishes the Michigan Compiled Laws as one page per section, with act and
+# division pages listing them. Each section page carries its history line ("Eff. Mar. 5, 2024").
+MI_BASE = "https://www.legislature.mi.gov/Laws/MCL?objectName="
+_MI_MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "june": 6, "jun": 6, "july": 7, "jul": 7, "aug": 8,
+              "sept": 9, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+
+
+def _mi_key(num: str) -> tuple:
+    """'750.81a' -> (750, 81, 'a') so ranges and sorting follow the code's order."""
+    m = re.match(r"(\d+)\.(\d+)([a-z]*)", num.lower())
+    return (int(m.group(1)), int(m.group(2)), m.group(3)) if m else (0, 0, "")
+
+
+def _mi_dates(history: str):
+    from datetime import date as _d
+    out = []
+    for mon, day, year in re.findall(r"Eff\.\s*([A-Za-z]+)\.?\s+(\d{1,2}),\s*(\d{4})", history):
+        m = _MI_MONTHS.get(mon.lower().rstrip("."))
+        if m:
+            try: out.append(_d(int(year), m, int(day)))
+            except ValueError: pass
+    return out
+
+
+def _mi_parse_section(page: str, url: str) -> Provision | None:
+    head = re.search(r'<h1 class="h4"[^>]*>\s*(\d+\.\d+[a-z]*)\s+(.*?)</h1>', page, re.S)
+    if not head:
+        return None
+    num, name = head.group(1), _norm(html.unescape(re.sub(r"<[^>]+>", "", head.group(2)))).rstrip(".")
+    start = head.end()
+    hist_at = page.find('class="editorials', start)
+    body = page[start:hist_at if hist_at > 0 else len(page)]
+    paras = [_norm(html.unescape(re.sub(r"<[^>]+>", "", p_))) for p_ in re.findall(r"<p\b[^>]*>(.*?)</p>", body, re.S | re.I)]
+    paras = [p_ for p_ in paras if p_ and not re.fullmatch(r"Sec\.\s*[0-9a-z.]+\.?", p_)]
+    history = ""
+    if hist_at > 0:
+        end = page.find("</div>", hist_at)
+        history = _norm(html.unescape(re.sub(r"<[^>]+>", " ", page[hist_at:end])))
+    dates = _mi_dates(history)
+    text = "\n".join(paras) or name
+    repealed = bool(re.match(r"(repealed|expired)\b", name, re.I)) or bool(re.match(r"repealed\b", text, re.I))
+    return Provision(citation=f"Mich. Comp. Laws § {num}", title=name, text=text,
+                     effective_date=max(dates) if dates else None,
+                     legal_status="repealed" if repealed else "in_effect", release_point="", source_url=url)
+
+
+def mi_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, **_) -> list[Provision]:
+    """body = an act or division page (e.g. objectName=mcl-Act-328-of-1931). Walks its divisions and fetches each
+    section. options: {"ranges": [["257.601", "257.750"]], "sections": ["600.2950"]} limit what is fetched."""
+    if fetch is None:
+        raise AdapterError("mi_statutes needs a fetcher")
+    opts = options or {}
+    ranges = [(_mi_key(a), _mi_key(b)[:2] + ("zzzz",)) for a, b in opts.get("ranges", [])]
+    only = {s.lower() for s in opts.get("sections", [])}
+
+    def wanted(num: str) -> bool:
+        if only and num.lower() in only:
+            return True
+        if ranges:
+            return any(lo <= _mi_key(num) <= hi for lo, hi in ranges)
+        return not only
+
+    if only and not ranges:  # a few named sections: fetch them directly instead of walking a large act
+        out = [p_ for s_ in opts["sections"] if (p_ := _mi_parse_section(fetch(MI_BASE + "mcl-" + s_.replace(".", "-", 1)).decode("utf-8", errors="replace"), MI_BASE + "mcl-" + s_.replace(".", "-", 1)))]
+        return _mi_finish(out)
+    first = body.decode("utf-8", errors="replace")
+    act = re.search(r"objectName=mcl-Act-(\d+)-of-(\d{4})", first)
+    div_re = re.compile(rf"objectName=(mcl-{act.group(1)}-{act.group(2)}-[0-9A-Za-z-]+)\"") if act else None
+    sections: list[str] = []
+    seen_div: set[str] = set()
+    queue = [first]
+    while queue:
+        page = queue.pop(0)
+        for obj, label in re.findall(r'objectName=(mcl-\d+-\d+[a-z]*)"[^>]*>\s*Section\s+([0-9a-z.]+)', page):
+            if obj not in sections:
+                sections.append(obj)
+        if div_re:
+            for d in div_re.findall(page):
+                if d not in seen_div:
+                    seen_div.add(d)
+                    queue.append(fetch(MI_BASE + d).decode("utf-8", errors="replace"))
+    if not sections:
+        raise AdapterError("No Michigan sections listed on that page")
+    out: list[Provision] = []
+    for obj in sections:
+        num = obj[4:].replace("-", ".", 1)
+        if not wanted(num):
+            continue
+        url = MI_BASE + obj
+        p_ = _mi_parse_section(fetch(url).decode("utf-8", errors="replace"), url)
+        if p_:
+            out.append(p_)
+    return _mi_finish(out)
+
+
+def _mi_finish(out: list[Provision]) -> list[Provision]:
+    out = list({p_.citation: p_ for p_ in out}.values())
+    if not out:
+        raise AdapterError("No Michigan sections parsed")
+    latest = max((p_.effective_date for p_ in out if p_.effective_date), default=None)
+    for p_ in out:
+        p_.release_point = f"Michigan Compiled Laws, sections effective through {latest.isoformat()}" if latest else "Michigan Compiled Laws"
+    out.sort(key=lambda p_: _mi_key(p_.citation.split("§ ")[1]))
+    return out

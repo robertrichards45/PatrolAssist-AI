@@ -164,3 +164,31 @@ def test_pack_builder_keeps_effective_dates():
     f = Path(tempfile.mkdtemp()) / "m.json"; f.write_text(json.dumps(jobs))
     pack = build(fetch=lambda u: OH_TITLE if u.endswith("title-29") else OH_CH.encode(), monitors_path=f, pack="oh")
     assert pack["versions"][0]["effective_date"] == "2023-10-03"
+
+
+MI_ACT = b'''<a href="/Laws/MCL?objectName=mcl-Act-328-of-1931">Act 328 of 1931</a>
+<a href="/Laws/MCL?objectName=mcl-328-1931-XI">328-1931-XI</a><a href="/Laws/MCL?objectName=mcl-Act-217-of-1990">Next Statute</a>'''
+MI_DIV = b'''<td><a href="/Laws/MCL?objectName=mcl-750-81">Section 750.81</a></td><td><a href="/Laws/MCL?objectName=mcl-750-81a">Section 750.81a</a></td>
+<td><a href="/Laws/MCL?objectName=mcl-750-90">Section 750.90</a></td><a href="/Laws/MCL?objectName=mcl-328-1931-XII">Next Division</a>'''
+MI_SEC = '''<div class="sectionWrapper"><h1 class="h4" style="font-weight:bold;">{n} Assault or assault and battery; penalties.</h1>
+<p class="margin8Px">Sec. 81.</p><p>&nbsp;&nbsp;<span style="font-weight:bold;"></span>(1) A person who assaults an individual is guilty of a misdemeanor.</p>
+<p>&nbsp;&nbsp;<span></span></p><p class="margin8Px"></p>
+<div class="editorials margin8Px"><p><span style="font-weight:bold;">History:</span> 1931, Act 328, Eff. Sept. 18, 1931 ;-- Am. <a href="x">2023, Act 271</a>, Eff. Mar. 5, 2024</p></div></div>'''
+
+
+def test_michigan_walks_divisions_and_reads_history_dates():
+    from datetime import date
+    def fetch(u):
+        o = u.split("objectName=")[1]
+        if o == "mcl-328-1931-XI": return MI_DIV
+        if o.startswith("mcl-328-1931-"): return b"<html></html>"
+        return MI_SEC.format(n=o[4:].replace("-", ".", 1)).encode()
+    ps = parse("mi_statutes", MI_ACT, fetch=fetch, options={"ranges": [["750.81", "750.81"]]})
+    assert [p.citation for p in ps] == ["Mich. Comp. Laws § 750.81", "Mich. Comp. Laws § 750.81a"]
+    a = ps[0]
+    assert a.title == "Assault or assault and battery; penalties"
+    assert a.text == "(1) A person who assaults an individual is guilty of a misdemeanor."
+    assert a.effective_date == date(2024, 3, 5)
+    assert a.release_point == "Michigan Compiled Laws, sections effective through 2024-03-05"
+    direct = parse("mi_statutes", b"", fetch=fetch, options={"sections": ["600.2950"]})
+    assert [p.citation for p in direct] == ["Mich. Comp. Laws § 600.2950"]
