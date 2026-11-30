@@ -11,6 +11,7 @@
  */
 import { Asset } from "expo-asset";
 import { File } from "expo-file-system";
+import { Platform } from "react-native";
 import { applyUpdates, emptyLibrary, LawLibrary, LawVersion } from "./core/lawSync";
 import { loadProfile } from "./profile";
 import { K, readKey, writeKey } from "./store";
@@ -49,8 +50,9 @@ export function seedLawPack(): Promise<void> {
         try {
           const asset = Asset.fromModule(def.module());
           await asset.downloadAsync();
-          if (!asset.localUri) continue;
-          const pack = JSON.parse(await new File(asset.localUri).text()) as Pack;
+          if (!asset.localUri && Platform.OS !== "web") continue;
+          const raw = Platform.OS === "web" ? await (await fetch(asset.uri)).text() : await new File(asset.localUri!).text();
+          const pack = JSON.parse(raw) as Pack;
           if (!pack.built_at || !pack.versions.length) continue;
           if (loaded.get(def.id)?.builtAt === pack.built_at) continue; // already have this build of the pack
           // Versions are keyed by (jurisdiction, citation, version); a newer pack adds versions, never deletes.

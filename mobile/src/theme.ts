@@ -1,44 +1,63 @@
 import { useColorScheme } from "react-native";
 
-/** PatrolAssist visual identity: midnight navy, steel, professional blue, badge gold. */
+/**
+ * PatrolAssist identity — "dash light".
+ *
+ * Built for a patrol car at night: a deep blue-slate cab, warm off-white text that doesn't
+ * glare, and amber (the color of dash and scene lighting, kind to night vision) reserved for
+ * the one primary action on a screen. Daylight mode is concrete grey with ink text for glare.
+ * Status colors are used for status only, never for decoration.
+ */
 const dark = {
-  bg: "#070D1A",
-  bgTop: "#0D1A33",       // gradient top for hero headers
-  card: "#111B2E",
-  cardAlt: "#16233B",
-  border: "#22314D",
-  text: "#F2F5FA",
-  muted: "#93A3BD",
-  accent: "#3D8BFD",       // professional blue
-  accentSoft: "rgba(61,139,253,0.16)",
-  gold: "#F5B942",         // badge gold
-  goldSoft: "rgba(245,185,66,0.16)",
-  warn: "#F5B942",
-  success: "#2BB673",
-  successSoft: "rgba(43,182,115,0.16)",
-  danger: "#E5484D",
-  dangerSoft: "rgba(229,72,77,0.16)",
+  bg: "#0F1720",        // cab
+  bgTop: "#141F2B",
+  card: "#16212D",      // panel
+  cardAlt: "#1C2937",   // raised panel / pressed
+  border: "#2A3949",    // rule
+  text: "#ECE7DC",      // ink (warm, low glare)
+  muted: "#95A1AF",
+  faint: "#6D7A89",
+  accent: "#F2A541",    // dash amber — fills
+  accentText: "#F2A541",// amber used as text/icon
+  onAccent: "#1B1206",  // ink on amber
+  accentSoft: "rgba(242,165,65,0.14)",
+  gold: "#F2A541",
+  goldSoft: "rgba(242,165,65,0.14)",
+  info: "#8FB3D9",      // steel blue: links, neutral info
+  infoSoft: "rgba(143,179,217,0.14)",
+  warn: "#F2A541",
+  success: "#67C29A",
+  successSoft: "rgba(103,194,154,0.14)",
+  danger: "#E86B5C",
+  dangerSoft: "rgba(232,107,92,0.14)",
   shadow: "#000000",
+  statusBar: "light" as "light" | "dark",
 };
 
-const light = {
-  bg: "#F3F6FB",
-  bgTop: "#DCE7FA",
+const light: typeof dark = {
+  bg: "#E9EDF0",        // concrete
+  bgTop: "#E1E6EA",
   card: "#FFFFFF",
-  cardAlt: "#F7F9FD",
-  border: "#D7DFEC",
-  text: "#0B1426",
-  muted: "#55627A",
-  accent: "#1F6FEB",
-  accentSoft: "rgba(31,111,235,0.10)",
-  gold: "#B7791F",
-  goldSoft: "rgba(183,121,31,0.12)",
-  warn: "#A86B00",
-  success: "#13834F",
-  successSoft: "rgba(19,131,79,0.10)",
-  danger: "#C62828",
-  dangerSoft: "rgba(198,40,40,0.10)",
-  shadow: "#22314D",
+  cardAlt: "#F3F5F7",
+  border: "#D0D8DF",
+  text: "#15202B",
+  muted: "#56636F",
+  faint: "#7C8894",
+  accent: "#E8982F",
+  accentText: "#9A5800", // amber dark enough to read on white
+  onAccent: "#1B1206",
+  accentSoft: "rgba(232,152,47,0.14)",
+  gold: "#9A5800",
+  goldSoft: "rgba(232,152,47,0.14)",
+  info: "#2F5F8F",
+  infoSoft: "rgba(47,95,143,0.10)",
+  warn: "#9A5800",
+  success: "#1E7F55",
+  successSoft: "rgba(30,127,85,0.10)",
+  danger: "#B9402E",
+  dangerSoft: "rgba(185,64,46,0.10)",
+  shadow: "#15202B",
+  statusBar: "dark",
 };
 
 export type Palette = typeof dark;
@@ -47,16 +66,38 @@ export function usePalette(): Palette {
   return useColorScheme() === "light" ? light : dark;
 }
 
-/** Per-tool accent colors (same in light and dark) so tools are recognisable at a glance. */
+/**
+ * Type: Barlow (letterforms from California highway signage) for text, Barlow Condensed
+ * for titles, citations and numbers. Families are picked per weight because custom fonts
+ * don't synthesize bold reliably on Android.
+ */
+export const FONTS = {
+  regular: "Barlow_400Regular",
+  medium: "Barlow_500Medium",
+  semibold: "Barlow_600SemiBold",
+  bold: "Barlow_700Bold",
+  condMedium: "BarlowCondensed_500Medium",
+  condSemibold: "BarlowCondensed_600SemiBold",
+  condBold: "BarlowCondensed_700Bold",
+} as const;
+
+/** Type scale (pt). Ratio ~1.2 for text; titles step up in condensed. */
+export const TYPE = {
+  caption: 12.5,
+  small: 14,
+  body: 16,
+  lead: 18,
+  title: 22,   // condensed
+  display: 34, // condensed
+} as const;
+
+/** Radius by role, not one radius for everything. */
+export const RADIUS = { plate: 6, control: 10, row: 12, panel: 14 } as const;
+
+/**
+ * Kept for older call sites. Tools are no longer color-coded (icons are monochrome; amber
+ * marks the primary action), so every key resolves to the neutral icon tone.
+ */
 export const TOOL_COLORS = {
-  blue: "#3D8BFD",
-  indigo: "#6E6AF6",
-  teal: "#14B8A6",
-  green: "#2BB673",
-  gold: "#F5B942",
-  orange: "#F97316",
-  red: "#E5484D",
-  pink: "#EC4899",
-  slate: "#64748B",
-  cyan: "#06B6D4",
+  blue: "", indigo: "", teal: "", green: "", gold: "", orange: "", red: "", pink: "", slate: "", cyan: "",
 } as const;

@@ -57,5 +57,8 @@ export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[])
     cached = { lib, juris, entries, index: buildIndex(entries.map((e) => ({ citation: e.current.citation, title: e.current.title, text: e.current.official_text }))) };
   }
   const { entries, index } = cached;
-  return rankIndexed(q, index).map((r) => entries[r.index]);
+  // The officer's primary jurisdiction (listed first) gets a modest lift, so state law isn't buried under similarly worded federal law.
+  const primary = jurisdictions[0];
+  const ranked = rankIndexed(q, index).map((r) => ({ ...r, score: r.score >= 1000 ? r.score : r.score * (entries[r.index].current.jurisdiction === primary ? 1.3 : 1) }));
+  return ranked.sort((a, b) => b.score - a.score).map((r) => entries[r.index]);
 }

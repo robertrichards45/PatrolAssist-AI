@@ -36,7 +36,7 @@ export default function Updates() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, gap: 12 }} refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}>
       <P muted small>Verified changes for {juris.map(jName).join(", ") || "your jurisdictions"}. Each links to its official source. Pull down to refresh.</P>
-      {lawChanges.length > 0 && <Card tone="warn" title={`${lawChanges.length} law change(s) in your library`} body={lawChanges.slice(0, 5).map((e) => `${e.current.citation} → v${e.current.version}`).join("\n")}><Button small label="Review in Law Lookup" onPress={() => router.push("/law")} /></Card>}
+      {lawChanges.length > 0 && <Card tone="warn" title={`${lawChanges.length} law change(s) in your library`} body={lawChanges.slice(0, 5).map((e) => `${e.current.citation}, now version ${e.current.version}`).join("\n")}><Button small label="Review in Law Lookup" onPress={() => router.push("/law")} /></Card>}
       {err && <Card title="Couldn't refresh" body={err} />}
       <Chips options={CATS} value={cat} onChange={setCat} />
       {shown.length === 0 ? <Empty text="No updates yet." /> : shown.map((u) => (

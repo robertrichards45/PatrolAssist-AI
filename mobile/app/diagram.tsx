@@ -5,7 +5,7 @@ import Svg, { G, Line, Polygon, Rect, Text as SvgText } from "react-native-svg";
 import { esc, sharePdf } from "../src/pdf";
 import { K, uid, useStored } from "../src/store";
 import { usePalette } from "../src/theme";
-import { Button, Chips, Empty, Field, Item, P, READ_MAX, Row, Screen, TwoPane, useLayout } from "../src/ui";
+import { Button, Chips, Empty, Field, Item, P, READ_MAX, Row, Screen, TwoPane, useLayout, Text } from "../src/ui";
 
 type Kind = "car" | "truck" | "road_h" | "road_v" | "arrow" | "label" | "sign" | "north";
 type Shape = { id: string; kind: Kind; x: number; y: number; rot: number; text: string; measured: boolean };
@@ -16,7 +16,7 @@ const ADD: Kind[] = ["car", "truck", "road_h", "road_v", "arrow", "sign", "label
 const ADD_LABEL: Record<Kind, string> = { car: "Vehicle", truck: "Truck", road_h: "Road ↔", road_v: "Road ↕", arrow: "Direction", sign: "Sign / signal", label: "Text / measurement", north: "North" };
 
 function ShapeSvg({ s, selected }: { s: Shape; selected: boolean }) {
-  const stroke = selected ? "#3D8BFD" : "#0B1426";
+  const stroke = selected ? "#D98A1E" : "#15202B";
   const body = (() => {
     switch (s.kind) {
       case "car": return <><Rect x={-14} y={-24} width={28} height={48} rx={6} fill="#cfe0ff" stroke={stroke} strokeWidth={2} /><Rect x={-10} y={-16} width={20} height={10} fill="#fff" stroke={stroke} /></>;
@@ -109,7 +109,7 @@ export default function DiagramScreen() {
   const canvas = (
     <>
       <Stack.Screen options={{ title: d.title }} />
-      <View {...pan.panHandlers} style={{ width: W * k, height: H * k, alignSelf: "center", backgroundColor: "#f4f1e8", borderRadius: 8, borderWidth: 1, borderColor: c.border }}>
+      <View {...pan.panHandlers} style={{ width: W * k, height: H * k, alignSelf: "center", backgroundColor: "#F7F8F6", borderRadius: 8, borderWidth: 1, borderColor: c.border }}>
         <Svg width={W * k} height={H * k} viewBox={`0 0 ${W} ${H}`}>
           {[...d.shapes].sort((a, b) => (a.kind.startsWith("road") ? 0 : 1) - (b.kind.startsWith("road") ? 0 : 1)).map((x) => <ShapeSvg key={x.id} s={x} selected={x.id === sel} />)}
         </Svg>

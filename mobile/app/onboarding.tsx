@@ -1,14 +1,14 @@
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { JURISDICTIONS } from "../src/jurisdictions";
 import { STATES_WITH_PACKS } from "../src/lawPack";
+import { AGENCY_TYPES, ROLES, OfficerProfile, saveProfile } from "../src/profile";
+import { FONTS, Palette, RADIUS, usePalette } from "../src/theme";
+import { Icon, IconName, tap, Text } from "../src/ui";
 
 const BUILT_IN = new Set(["US-FED", "US-MIL", ...STATES_WITH_PACKS]);
-import { AGENCY_TYPES, ROLES, OfficerProfile, saveProfile } from "../src/profile";
-import { Palette, usePalette } from "../src/theme";
-import { Icon, IconName } from "../src/ui";
 
 type Step = 0 | 1 | 2;
 
@@ -42,12 +42,12 @@ export default function Onboarding() {
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12 }}>
         <Image source={require("../assets/icon.png")} style={{ width: 44, height: 44, borderRadius: 12 }} />
         <View>
-          <Text style={{ color: c.text, fontSize: 18, fontWeight: "800" }}>PatrolAssist AI</Text>
-          <Text style={{ color: c.muted, fontSize: 13 }}>Your Partner on Every Shift.</Text>
+          <Text condensed style={{ color: c.text, fontSize: 22, fontWeight: "600" }}>PatrolAssist AI</Text>
+          <Text style={{ color: c.muted, fontSize: 14 }}>Your partner on every shift</Text>
         </View>
       </View>
       <View style={{ flexDirection: "row", gap: 6, marginTop: 18 }}>
-        {[0, 1, 2].map((i) => <View key={i} style={{ flex: 1, height: 5, borderRadius: 3, backgroundColor: i <= step ? c.accent : c.border }} />)}
+        {[0, 1, 2].map((i) => <View key={i} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i <= step ? c.accent : c.border }} />)}
       </View>
       <Text style={s.kicker}>Step {step + 1} of 3</Text>
       <Text style={s.h1}>
@@ -95,13 +95,13 @@ export default function Onboarding() {
           </Pressable>
         )}
         <Pressable
-          style={[s.btn, { backgroundColor: canNext ? c.accent : c.border, flex: 1 }]}
+          style={[s.btn, { backgroundColor: canNext ? c.accent : c.cardAlt, flex: 1 }]}
           disabled={!canNext}
           onPress={next}
           accessibilityRole="button"
           accessibilityState={{ disabled: !canNext }}
         >
-          <Text style={s.btnText}>{step === 2 ? "Finish" : "Continue"}</Text>
+          <Text style={[s.btnText, !canNext && { color: c.faint }]}>{step === 2 ? "Finish" : "Continue"}</Text>
         </Pressable>
       </View>
     </SafeAreaView>
@@ -118,20 +118,23 @@ function Option(props: { label: string; detail?: string; selected: boolean; onPr
   const { c } = props;
   return (
     <Pressable
-      onPress={props.onPress}
+      onPress={() => { tap(); props.onPress(); }}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: props.selected }}
       style={{
-        minHeight: 54, borderRadius: 14, borderWidth: props.selected ? 2 : 1, paddingHorizontal: 16, marginBottom: 8,
+        minHeight: 54, borderRadius: RADIUS.row, borderWidth: 1, paddingHorizontal: 16, marginBottom: 8,
         flexDirection: "row", alignItems: "center", justifyContent: "space-between",
         borderColor: props.selected ? c.accent : c.border, backgroundColor: props.selected ? c.accentSoft : c.card,
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, flexShrink: 1 }}>
-        {props.icon ? <Icon name={props.icon} size={20} color={props.selected ? c.accent : c.muted} /> : null}
-        <Text style={{ color: c.text, fontSize: 16, fontWeight: props.selected ? "700" : "500" }}>{props.label}</Text>
+        {props.icon ? <Icon name={props.icon} size={20} color={props.selected ? c.accentText : c.muted} /> : null}
+        <Text style={{ color: c.text, fontSize: 16, fontWeight: props.selected ? "600" : "400" }}>{props.label}</Text>
       </View>
-      {props.detail ? <Text style={{ color: c.accent, fontSize: 13 }}>{props.detail}</Text> : null}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        {props.detail ? <Text style={{ color: c.muted, fontSize: 13 }}>{props.detail}</Text> : null}
+        {props.selected ? <Icon name="checkmark" size={20} color={c.accentText} /> : null}
+      </View>
     </Pressable>
   );
 }
@@ -140,11 +143,11 @@ const styles = (c: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: c.bg, paddingHorizontal: 20, width: "100%", maxWidth: 760, alignSelf: "center" },
     kicker: { color: c.muted, fontSize: 13, marginTop: 12 },
-    h1: { color: c.text, fontSize: 28, fontWeight: "800", marginVertical: 10 },
+    h1: { color: c.text, fontSize: 32, fontFamily: FONTS.condSemibold, lineHeight: 36, marginVertical: 10 },
     help: { color: c.muted, fontSize: 14, marginBottom: 10, lineHeight: 20 },
-    input: { backgroundColor: c.card, color: c.text, borderRadius: 12, borderWidth: 1, borderColor: c.border, padding: 14, marginBottom: 12, fontSize: 16 },
+    input: { backgroundColor: c.card, color: c.text, borderRadius: RADIUS.control, borderWidth: 1, borderColor: c.border, padding: 14, marginBottom: 12, fontSize: 16, fontFamily: FONTS.regular },
     footer: { flexDirection: "row", gap: 10, paddingVertical: 12 },
-    btn: { minHeight: 54, borderRadius: 14, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },
+    btn: { minHeight: 54, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },
     btnGhost: { borderWidth: 1, borderColor: c.border },
-    btnText: { color: "#fff", fontSize: 17, fontWeight: "600" },
+    btnText: { color: c.onAccent, fontSize: 17, fontWeight: "600" },
   });

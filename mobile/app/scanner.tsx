@@ -38,7 +38,7 @@ export default function Scanner() {
     try {
       if (source === "camera") {
         const p = await ImagePicker.requestCameraPermissionsAsync();
-        if (!p.granted) return Alert.alert("Camera access is off", "Turn it on in iPhone Settings → PatrolAssist.");
+        if (!p.granted) return Alert.alert("Camera access is off", "Turn it on in Settings, then PatrolAssist.");
       }
       const opts: ImagePicker.ImagePickerOptions = { mediaTypes: ["images"], quality: 0.9, allowsEditing: source === "camera", allowsMultipleSelection: source === "library", selectionLimit: 20 };
       const res = source === "camera" ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);

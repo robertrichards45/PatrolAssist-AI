@@ -21,7 +21,7 @@ export default function DepartmentScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: "Department" }} />
-      {!ready && <Card tone="warn" title="Sign in first" body="Department features need a server account (Settings → Server)."><Button small label="Open Settings" onPress={() => router.push("/settings")} /></Card>}
+      {!ready && <Card tone="warn" title="Sign in first" body="Department features need a server account (Settings, then Server)."><Button small label="Open Settings" onPress={() => router.push("/settings")} /></Card>}
       {dept ? (
         <>
           <Card title={dept.name} body={`Your role: ${dept.role.replace("_", " ")}\nWording pack: ${pack.source === "imported" ? pack.label : "built-in"}${pack.requiredItems?.length ? `\nRequired in every report: ${pack.requiredItems.join(", ")}` : ""}`} tone="accent" />

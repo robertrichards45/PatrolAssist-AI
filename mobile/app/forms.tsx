@@ -1,11 +1,11 @@
 import { Stack } from "expo-router";
 import { useState } from "react";
-import { Alert, Pressable, Text } from "react-native";
+import { Alert, Pressable } from "react-native";
 import { esc, sharePdf } from "../src/pdf";
 import { SignaturePad, signatureSvg } from "../src/SignaturePad";
 import { K, uid, useStored } from "../src/store";
 import { usePalette } from "../src/theme";
-import { Button, Card, Chips, Empty, Field, H, Item, P, Screen } from "../src/ui";
+import { Button, Card, Chips, Empty, Field, H, Item, P, Screen, Text, Icon } from "../src/ui";
 
 type FieldDef = { key: string; label: string; type: "text" | "long" | "date" | "check" | "signature" };
 type Template = { id: string; name: string; category: string; fields: FieldDef[]; source: "built-in" | "custom" | "imported"; version: number };
@@ -44,7 +44,7 @@ export default function Forms() {
         ) : fd.type === "check" ? (
           <Pressable key={fd.key} onPress={() => setVal(fd.key, draft.values[fd.key] === "yes" ? "" : "yes")} accessibilityRole="checkbox" accessibilityState={{ checked: draft.values[fd.key] === "yes" }}
             style={{ flexDirection: "row", gap: 10, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.card }}>
-            <Text style={{ fontSize: 20, color: c.accent }}>{draft.values[fd.key] === "yes" ? "☑" : "☐"}</Text><Text style={{ color: c.text, fontSize: 15 }}>{fd.label}</Text>
+            <Icon name={draft.values[fd.key] === "yes" ? "checkbox" : "square-outline"} size={22} color={draft.values[fd.key] === "yes" ? c.accentText : c.muted} /><Text style={{ color: c.text, fontSize: 15 }}>{fd.label}</Text>
           </Pressable>
         ) : (
           <Field key={fd.key} label={fd.label} value={draft.values[fd.key] ?? ""} onChangeText={(v) => setVal(fd.key, v)} multiline={fd.type === "long"} placeholder={fd.type === "date" ? "YYYY-MM-DD" : undefined} />

@@ -31,7 +31,7 @@ export default function Training() {
       <Chips options={["1", "2", "3"] as const} value={String(settings.trainingLevel) as "1" | "2" | "3"} onChange={(v) => setSettings({ trainingLevel: Number(v) as 1 | 2 | 3 })} labels={levelLabels} />
       <H>All scenarios</H>
       {SCENARIOS.filter((s) => s.difficulty <= settings.trainingLevel).map((s) => (
-        <Item key={s.id} title={s.title} sub={s.summary} right={"★".repeat(s.difficulty)} onPress={() => router.push({ pathname: "/training/[id]", params: { id: s.id } })} />
+        <Item key={s.id} title={s.title} sub={s.summary} right={`Level ${s.difficulty}`} onPress={() => router.push({ pathname: "/training/[id]", params: { id: s.id } })} />
       ))}
       <P muted small>Scenarios are fictional. Completing them is not official certification or accreditation.</P>
     </Screen>

@@ -3,7 +3,7 @@ import * as Print from "expo-print";
 import * as Sharing from "expo-sharing";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
-import { Alert, Pressable, Text, View } from "react-native";
+import { Alert, Pressable, View } from "react-native";
 import { api } from "../../src/api";
 import { useAgency, useSettings } from "../../src/context";
 import { unsupportedTokens } from "../../src/core/fabrication";
@@ -15,7 +15,7 @@ import { recordActivity } from "../../src/activity";
 import { Report, sourceText } from "../../src/reports";
 import { K, uid, useStored } from "../../src/store";
 import { usePalette } from "../../src/theme";
-import { Bar, Button, Card, Chips, Empty, Field, H, P, Row, Screen, TwoPane, useLayout } from "../../src/ui";
+import { Bar, Button, Card, Chips, Empty, Field, H, P, Row, Screen, TwoPane, useLayout, Text, Icon } from "../../src/ui";
 
 const TABS = ["Facts", "Narrative", "Review", "Export"] as const;
 const ATTR: Attribution[] = ["observed", "reported", "document", "estimate", "unknown"];
@@ -184,8 +184,8 @@ export default function ReportEditor() {
         <>
           <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: r.reviewedByOfficer }} disabled={locked}
             onPress={() => save({ reviewedByOfficer: !r.reviewedByOfficer })}
-            style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 14, borderRadius: 12, borderWidth: 1, borderColor: r.reviewedByOfficer ? c.accent : c.border, backgroundColor: c.card }}>
-            <Text style={{ fontSize: 22, color: c.accent }}>{r.reviewedByOfficer ? "☑" : "☐"}</Text>
+            style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 14, borderRadius: 12, borderWidth: 1, borderColor: r.reviewedByOfficer ? c.accentText : c.border, backgroundColor: c.card }}>
+            <Icon name={r.reviewedByOfficer ? "checkbox" : "square-outline"} size={24} color={r.reviewedByOfficer ? c.accentText : c.muted} />
             <Text style={{ color: c.text, flex: 1, fontSize: 15 }}>I have read the entire narrative and it accurately reflects what happened.</Text>
           </Pressable>
           {flags.length > 0 && <Card tone="warn" title="Details not in your facts" body={flags.map((f) => f.token).join(", ")} />}

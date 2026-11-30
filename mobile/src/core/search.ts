@@ -69,6 +69,9 @@ export function rankIndexed(query: string, ix: SearchIndex, k1 = 1.4, b = 0.75):
   // Phrase boost: the officer's words, or a plain-language synonym phrase ("dui" -> "driving under the influence"), in a section's title.
   const phrases = phrasesFor(query);
   if (phrases.length) for (const [doc, sc] of scores) if (phrases.some((p) => ix.titles[doc].includes(p))) scores.set(doc, sc * 1.6 + 2);
+  // A section titled exactly what was searched ("robbery" -> "Robbery") is almost always the one wanted.
+  const exactTitle = ` ${tok(query).join(" ")} `;
+  if (exactTitle.trim()) for (const [doc, sc] of scores) if (ix.titles[doc] === exactTitle) scores.set(doc, sc * 2 + 4);
   const qn = normCite(query);
   if (qn) {
     const exact = ix.citations.findIndex((c) => c === qn || c.replace(/ /g, "") === qn.replace(/ /g, ""));

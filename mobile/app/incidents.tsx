@@ -1,13 +1,13 @@
 import { router, Stack } from "expo-router";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useAgency } from "../src/context";
 import { guideFor, incidentLabel } from "../src/core/incidents";
 import { rank, recordUse, Usage } from "../src/core/learning";
 import { newReport, Report } from "../src/reports";
 import { K, uid, useStored } from "../src/store";
 import { usePalette } from "../src/theme";
-import { Button, Card, Chips, Field, H, P, Screen } from "../src/ui";
+import { Button, Card, Chips, Field, H, P, Screen, Text, Icon } from "../src/ui";
 
 type ChecklistState = Record<string, { checked: string[]; custom: string[] }>;
 
@@ -45,7 +45,7 @@ export default function Incidents() {
             return (
               <Pressable key={i.id} onPress={() => toggle(i.id)} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
                 style={{ flexDirection: "row", gap: 12, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.card, alignItems: "center" }}>
-                <Text style={{ fontSize: 20, color: c.accent }}>{on ? "☑" : "☐"}</Text>
+                <Icon name={on ? "checkbox" : "square-outline"} size={22} color={on ? c.accentText : c.muted} />
                 <Text style={{ color: c.text, flex: 1, fontSize: 15, textDecorationLine: on ? "line-through" : "none" }}>{i.text}</Text>
               </Pressable>
             );

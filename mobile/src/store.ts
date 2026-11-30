@@ -6,6 +6,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { File, Paths } from "expo-file-system";
 import { useCallback, useEffect, useState } from "react";
+import { Platform } from "react-native";
 
 const cache = new Map<string, unknown>();
 const listeners = new Map<string, Set<(v: unknown) => void>>();
@@ -17,7 +18,9 @@ const PREFIX = "pa:";
  * in their own file in the app's document folder instead. Old AsyncStorage copies
  * are moved over on first read.
  */
-const FILE_KEYS = new Set<string>(["law_library"]);
+const FILE_KEYS = new Set<string>(Platform.OS === "web" ? [] : ["law_library"]);
+// Web preview only: the law library is too big for browser storage, so it stays in memory there.
+const MEMORY_ONLY = new Set<string>(Platform.OS === "web" ? ["law_library"] : []);
 const fileFor = (key: string) => new File(Paths.document, `pa-${key}.json`);
 const writes = new Map<string, Promise<void>>();
 
@@ -60,6 +63,7 @@ export async function readKey<T>(key: string, fallback: T): Promise<T> {
 export async function writeKey<T>(key: string, value: T): Promise<void> {
   cache.set(key, value);
   listeners.get(key)?.forEach((l) => l(value));
+  if (MEMORY_ONLY.has(key)) return;
   if (!FILE_KEYS.has(key)) return AsyncStorage.setItem(PREFIX + key, JSON.stringify(value));
   // Serialize file writes per key so a slow earlier write can't land after a newer one.
   const prev = writes.get(key) ?? Promise.resolve();

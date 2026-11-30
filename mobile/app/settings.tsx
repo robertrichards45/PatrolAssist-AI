@@ -3,7 +3,7 @@ import * as Sharing from "expo-sharing";
 import * as Print from "expo-print";
 import { router, Stack } from "expo-router";
 import { useState } from "react";
-import { Alert, Switch, Text, View } from "react-native";
+import { Alert, Switch, View } from "react-native";
 import { api } from "../src/api";
 import { useAgency, useSettings } from "../src/context";
 import { BUILT_IN_PACKS, importPack, packForAgencyType } from "../src/core/agency";
@@ -12,7 +12,7 @@ import { clearProfile } from "../src/profile";
 import { Directory, File, Paths } from "expo-file-system";
 import { deleteAll, exportAll, K, useStored, writeKey } from "../src/store";
 import { usePalette } from "../src/theme";
-import { Button, Card, Chips, Field, H, P, Row, Screen } from "../src/ui";
+import { Button, Card, Chips, Field, H, P, Row, Screen, Text } from "../src/ui";
 
 function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
   const c = usePalette();
@@ -51,7 +51,7 @@ export default function Settings() {
       <Field label="Your name for third-person reports (optional)" value={s.officerName} onChangeText={(v) => set({ officerName: v })} />
       <Chips options={["first", "third"] as const} value={s.person} onChange={(v) => set({ person: v })} labels={{ first: "First person (I)", third: "Third person" }} />
       <Chips options={["24h", "12h"] as const} value={s.timeFormat} onChange={(v) => set({ timeFormat: v })} labels={{ "24h": "24-hour (1405 hours)", "12h": "12-hour (2:05 PM)" }} />
-      <Card title="What the app has learned from your edits" body={learned.length ? learned.map(([k, v]) => `"${k}" → "${v.replacement}" (${v.count}×)`).join("\n") : "Nothing yet. When you change the same wording at least twice, new drafts will use your version."}>
+      <Card title="What the app has learned from your edits" body={learned.length ? learned.map(([k, v]) => `"${k}" becomes "${v.replacement}" (${v.count} times)`).join("\n") : "Nothing yet. When you change the same wording at least twice, new drafts will use your version."}>
         <Row wrap>
           {learned.length > 0 && <Button small kind="ghost" label="Forget learned wording" onPress={() => setStyle(emptyStyle())} />}
           {Object.keys(rules.dismissed).length > 0 && <Button small kind="ghost" label="Un-mute review checks" onPress={() => setRules({ ...rules, dismissed: {} })} />}

@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
-import { useState } from "react";
-import { Alert, Linking } from "react-native";
+import { useEffect, useState } from "react";
+import { Alert, Linking, Pressable, View } from "react-native";
 import { api } from "../src/api";
 import { recordActivity } from "../src/activity";
 import { useAgency } from "../src/context";
@@ -8,10 +8,11 @@ import { applyUpdates, emptyLibrary, LawEntry, LawLibrary, searchLocal, staleDay
 import { JURISDICTIONS } from "../src/jurisdictions";
 import { K, uid, useStored } from "../src/store";
 import { PACK_KEY, PackInfo, seedLawPack } from "../src/lawPack";
-import { Button, Card, Chips, Empty, Field, H, Item, P, Row, Screen, TwoPane, useLayout } from "../src/ui";
+import { Button, Card, Chips, Empty, Field, H, Icon, Item, P, Row, Screen, Status, tap, Text, TwoPane, useLayout } from "../src/ui";
+import { FONTS, RADIUS, usePalette } from "../src/theme";
 
 const TABS = ["Search", "Changes", "My references"] as const;
-const jName = (code: string) => JURISDICTIONS.find((j) => j.code === code)?.name ?? code;
+const jName = (code: string) => code === "US-FED" ? "Federal" : code === "US-MIL" ? "Military (UCMJ)" : JURISDICTIONS.find((j) => j.code === code)?.name ?? code;
 
 /** "Built-in official text: U.S. Code — Title 18, Title 21, Title 10 (release 119-142). Texas — Penal Code, … (as of 2026-11-12)." */
 function packLines(pack: PackInfo): string {
@@ -23,11 +24,19 @@ function packLines(pack: PackInfo): string {
     const when = j === "US-FED" ? `release ${latest}` : latest.startsWith("TLC ") ? `as of ${latest.slice(4)}` : latest; // "2026 Florida Statutes", "through S.L. 2026-40"
     return `${name}: ${ss.map((s) => s.title.split(" — ")[0]).join(", ")} (${when})`;
   });
-  return `Built-in official text — ${parts.join(". ")}. Packaged ${pack.builtAt.slice(0, 10)}.`;
+  return `Built-in official text. ${parts.join(". ")}. Packaged ${pack.builtAt.slice(0, 10)}.`;
 }
 
+const SUGGEST = ["dui", "assault", "resisting arrest", "possession", "theft", "trespass", "arrest without warrant", "protective order", "weapons", "speeding"];
+
+const STATUS_TONE = { in_effect: "success", repealed: "danger", superseded: "danger", introduced: "warn" } as const;
+
 export default function Law() {
+  const c = usePalette();
   const { profile } = useAgency();
+  const [about, setAbout] = useState(false);
+  // Opened from a link or notification before the tabs loaded? Load the built-in laws here too (no-op if already loaded).
+  useEffect(() => { void seedLawPack(); }, []);
   // Federal law applies everywhere in the U.S., so it's always searchable.
   const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED"])];
   const [lib, setLib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
@@ -60,17 +69,32 @@ export default function Law() {
 
   const detail = (open: LawEntry) => {
     const v = asOf && /^\d{4}-\d{2}-\d{2}$/.test(asOf) ? versionOn(open, asOf) : open.current;
+    const st = open.current.legal_status as keyof typeof STATUS_TONE;
     return (
       <>
-        <Card title={`${open.current.citation} — ${open.current.title}`} body={`${jName(open.current.jurisdiction)} · ${open.current.legal_status.replace(/_/g, " ")}${open.current.effective_date ? ` · effective ${open.current.effective_date}` : ""}\nLast verified: ${open.current.verified_at?.slice(0, 10) ?? "—"}`} />
-        <Field label="Law as of a date (e.g. incident date)" value={asOf} onChangeText={setAsOf} placeholder="YYYY-MM-DD" />
-        {v ? <Card title={`Official text — version ${v.version}`} body={v.official_text} /> : <Card tone="warn" title="No verified version in effect on that date" />}
-        {open.current.summary ? <Card title="Plain-language summary" body={open.current.summary} badge="Reviewed" /> : <P muted small>Plain-language explanation pending expert review. Rely on the official text.</P>}
-        {open.history.length > 1 && <Card title="Version history" body={open.history.map((h) => `v${h.version} · ${h.legal_status.replace(/_/g, " ")} · effective ${h.effective_date ?? "—"}`).join("\n")} />}
-        <Button kind="ghost" label="Open official source" onPress={() => Linking.openURL(open.current.official_source_url)} />
-        {open.changedAt && !open.reviewed && <Button label="Mark change as reviewed" onPress={() => { const k = `${open.current.jurisdiction}|${open.current.citation}`; setLib({ ...lib, entries: { ...lib.entries, [k]: { ...open, reviewed: true } } }); setOpen({ ...open, reviewed: true }); }} />}
-        {!wide && <Button kind="ghost" label="Back" onPress={() => setOpen(null)} />}
-        <P muted small>Reference only. Not legal advice and not a determination of your enforcement authority.</P>
+        <View style={{ gap: 4 }}>
+          <Text condensed style={{ color: c.text, fontSize: 30, fontWeight: "600", lineHeight: 34 }} selectable>{open.current.citation}</Text>
+          <Text style={{ color: c.text, fontSize: 18, lineHeight: 24, fontWeight: "500" }}>{open.current.title}</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14, marginTop: 6 }}>
+            <Status text={open.current.legal_status === "in_effect" ? "In effect" : open.current.legal_status.replace(/_/g, " ")} tone={STATUS_TONE[st] ?? undefined} />
+            <Text style={{ color: c.muted, fontSize: 12.5 }}>{jName(open.current.jurisdiction)}</Text>
+            {open.current.effective_date ? <Text style={{ color: c.muted, fontSize: 12.5 }}>Effective {open.current.effective_date}</Text> : null}
+          </View>
+        </View>
+        {v ? (
+          <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, padding: 18, gap: 10 }}>
+            <Text style={{ color: c.muted, fontSize: 13 }}>Official text{open.history.length > 1 ? `, version ${v.version}` : ""}</Text>
+            <Text selectable style={{ color: c.text, fontSize: 16.5, lineHeight: 26 }}>{v.official_text}</Text>
+          </View>
+        ) : <Card tone="warn" title="No version in effect on that date" body="This library has no verified text for that date. Check the official source." />}
+        <Field label="Read the law as of a date" hint="Use the incident date to see the version that applied then." value={asOf} onChangeText={setAsOf} placeholder="YYYY-MM-DD" />
+        {open.current.summary ? <Card title="Plain-language summary" body={open.current.summary} badge="Reviewed" /> : null}
+        {open.history.length > 1 && <Card title="Version history" body={open.history.map((h) => `Version ${h.version}: ${h.legal_status.replace(/_/g, " ")}, effective ${h.effective_date ?? "date not set"}`).join("\n")} />}
+        <Row wrap>
+          <Button kind="ghost" small icon="open-outline" label="Official source" onPress={() => Linking.openURL(open.current.official_source_url)} />
+          {open.changedAt && !open.reviewed && <Button small label="Mark change as reviewed" onPress={() => { const k = `${open.current.jurisdiction}|${open.current.citation}`; setLib({ ...lib, entries: { ...lib.entries, [k]: { ...open, reviewed: true } } }); setOpen({ ...open, reviewed: true }); }} />}
+        </Row>
+        <P muted small>Reference only. Not legal advice and not a ruling on your enforcement authority. Verified {open.current.verified_at?.slice(0, 10) ?? "at packaging"}.</P>
       </>
     );
   };
@@ -78,7 +102,11 @@ export default function Law() {
   if (open && !wide) {
     return (
       <Screen>
-        <Stack.Screen options={{ title: open.current.citation }} />
+        <Stack.Screen options={{ title: "Law Lookup" }} />
+        <Pressable onPress={() => { tap(); setOpen(null); }} accessibilityRole="button" accessibilityLabel="Back to results" hitSlop={10} style={{ flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start" }}>
+          <Icon name="chevron-back" size={18} color={c.accentText} />
+          <Text style={{ color: c.accentText, fontSize: 15, fontWeight: "600" }}>{q.trim() ? "Results" : "Back"}</Text>
+        </Pressable>
         {detail(open)}
       </Screen>
     );
@@ -87,38 +115,54 @@ export default function Law() {
   const list = (
     <>
       <Stack.Screen options={{ title: "Law Lookup" }} />
-      <Card icon="library" tone={count === 0 ? "warn" : "accent"}
-        title={count ? `${count.toLocaleString()} laws on this phone` : "No laws loaded yet"}
-        body={[
-          pack ? packLines(pack) : "The built-in law pack is still loading or isn't in this build.",
-          lib.lastSync ? `Server updates: last checked ${stale === 0 ? "today" : `${stale} day(s) ago`}.` : "Server updates: not connected — laws update with each new app build until a server is set up.",
-          missing.length ? `Not available yet for: ${missing.map(jName).join(", ")}.` : "",
-        ].filter(Boolean).join("\n")}>
-        <Row wrap>
-          <Button small label={syncing ? "Updating…" : "Check for law updates"} disabled={syncing} onPress={sync} />
-          {count === 0 && <Button small kind="ghost" label="Load built-in laws" onPress={() => seedLawPack()} />}
-        </Row>
-      </Card>
+      <Field label="Search the law" value={q} onChangeText={(t) => { setQ(t); if (tab !== "Search") setTab("Search"); }} onSubmitEditing={() => void recordActivity("law:search")} placeholder="Citation, keyword or plain words" returnKeyType="search" autoCorrect={false} />
+      <Pressable onPress={() => { tap(); setAbout(!about); }} accessibilityRole="button" accessibilityState={{ expanded: about }} style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 2 }}>
+        <Status text={count ? `${count.toLocaleString()} sections on this phone` : "Loading the law library"} tone={count ? "success" : "warn"} />
+        <Text style={{ color: c.muted, fontSize: 12.5, flex: 1 }} numberOfLines={1}>{juris.filter((j) => !missing.includes(j)).map(jName).join(", ")}</Text>
+        <Icon name={about ? "chevron-up" : "information-circle-outline"} size={18} color={c.muted} />
+      </Pressable>
+      {about && (
+        <Card title="About this library" body={[
+          pack ? packLines(pack) : "The built-in law pack is still loading.",
+          lib.lastSync ? `Server updates last checked ${stale === 0 ? "today" : `${stale} day(s) ago`}.` : "Laws update with each new app release until your agency connects a server.",
+          count && missing.length ? `No built-in law yet for ${missing.map(jName).join(", ")}. Add your own references under My references.` : "",
+        ].filter(Boolean).join("\n\n")}>
+          <Row wrap>
+            <Button small label={syncing ? "Checking" : "Check for updates"} disabled={syncing} onPress={sync} />
+            {count === 0 && <Button small kind="ghost" label="Load built-in laws" onPress={() => seedLawPack()} />}
+          </Row>
+        </Card>
+      )}
       <Chips options={TABS} value={tab} onChange={setTab} labels={{ Changes: `Changes${changes.filter((c) => !c.reviewed).length ? ` (${changes.filter((c) => !c.reviewed).length})` : ""}` }} />
 
       {tab === "Search" && (
         <>
-          <Field label="Search" value={q} onChangeText={(t) => { setQ(t); }} onSubmitEditing={() => void recordActivity("law:search")} placeholder="Citation, keyword or plain words" returnKeyType="search" />
-          {results.map((e) => <Item key={e.current.jurisdiction + e.current.citation} title={e.current.citation} sub={`${e.current.title} · ${jName(e.current.jurisdiction)}`} right={e.changedAt && !e.reviewed ? "Changed" : undefined} onPress={() => setOpen(e)} />)}
+          {results.map((e) => <Item key={e.current.jurisdiction + e.current.citation} title={e.current.citation} sub={`${e.current.title}${juris.length > 2 ? `, ${jName(e.current.jurisdiction)}` : ""}`} right={e.changedAt && !e.reviewed ? "Changed" : undefined} onPress={() => setOpen(e)} />)}
           {myHits.map((r) => <Item key={r.id} title={`${r.citation} (your reference)`} sub={r.title} onPress={() => setTab("My references")} />)}
-          {q.trim() && !results.length && !myHits.length && <Empty text={Object.keys(lib.entries).length ? "No matches." : "No law downloaded yet — tap “Check for law updates”."} />}
+          {!q.trim() && count > 0 && (
+            <View style={{ gap: 8, marginTop: 4 }}>
+              <Text style={{ color: c.muted, fontSize: 14 }}>Common searches</Text>
+              <Row wrap>{SUGGEST.map((t) => (
+                <Pressable key={t} onPress={() => { tap(); setQ(t); void recordActivity("law:search"); }} accessibilityRole="button"
+                  style={{ borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.plate, paddingHorizontal: 12, minHeight: 36, justifyContent: "center", backgroundColor: c.card }}>
+                  <Text style={{ color: c.text, fontSize: 14.5 }}>{t}</Text>
+                </Pressable>))}
+              </Row>
+            </View>
+          )}
+          {q.trim() && !results.length && !myHits.length && <Empty text={Object.keys(lib.entries).length ? "No matches. Try fewer words, a plain-language term like “dui”, or a citation." : "The law library is still loading."} />}
         </>
       )}
 
       {tab === "Changes" && (changes.length === 0 ? <Empty text="No changes since you installed the library." /> : changes.map((e) => (
-        <Item key={e.current.jurisdiction + e.current.citation} title={e.current.citation} sub={`${jName(e.current.jurisdiction)} · now v${e.current.version}${e.current.effective_date ? `, effective ${e.current.effective_date}` : ""}`} right={e.reviewed ? "Reviewed" : "New"} onPress={() => setOpen(e)} />
+        <Item key={e.current.jurisdiction + e.current.citation} title={e.current.citation} sub={`${jName(e.current.jurisdiction)}, now version ${e.current.version}${e.current.effective_date ? `, effective ${e.current.effective_date}` : ""}`} right={e.reviewed ? "Reviewed" : "New"} onPress={() => setOpen(e)} />
       )))}
 
       {tab === "My references" && (
         <>
           <P muted small>Add references your agency gives you (local ordinances, tribal code, installation regulations, policy numbers). They stay on your phone and are always labeled as your own.</P>
           {refs.map((r) => (
-            <Card key={r.id} title={`${r.citation} — ${r.title}`} body={`${jName(r.jurisdiction)}\n${r.notes}`} badge="Your reference">
+            <Card key={r.id} title={r.title ? `${r.citation}: ${r.title}` : r.citation} body={`${jName(r.jurisdiction)}\n${r.notes}`} badge="Your reference">
               {r.sourceUrl ? <Button small kind="ghost" label="Open source" onPress={() => Linking.openURL(r.sourceUrl)} /> : null}
               <Button small kind="ghost" label="Delete" onPress={() => setRefs(refs.filter((x) => x.id !== r.id))} />
             </Card>
