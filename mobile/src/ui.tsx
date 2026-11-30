@@ -23,7 +23,9 @@ export const tap = () => { void Haptics.selectionAsync().catch(() => undefined);
  */
 export function Text({ condensed, style, ...rest }: TextProps & { condensed?: boolean }) {
   const flat = (StyleSheet.flatten(style) ?? {}) as TextStyle;
-  if (flat.fontFamily) return <RNText {...rest} style={style} />;
+  // Respect the phone's text size setting, capped so the largest accessibility sizes can't break layouts.
+  const scale = { maxFontSizeMultiplier: rest.maxFontSizeMultiplier ?? 1.8 };
+  if (flat.fontFamily) return <RNText {...scale} {...rest} style={style} />;
   const w = String(flat.fontWeight ?? "400");
   const heavy = w === "bold" || Number(w) >= 700;
   const semi = Number(w) === 600;
@@ -31,7 +33,7 @@ export function Text({ condensed, style, ...rest }: TextProps & { condensed?: bo
   const fontFamily = condensed
     ? heavy ? FONTS.condBold : semi ? FONTS.condSemibold : FONTS.condMedium
     : heavy ? FONTS.bold : semi ? FONTS.semibold : medium ? FONTS.medium : FONTS.regular;
-  return <RNText {...rest} style={[style, { fontFamily, fontWeight: undefined }]} />;
+  return <RNText {...scale} {...rest} style={[style, { fontFamily, fontWeight: undefined }]} />;
 }
 
 /**
@@ -206,7 +208,7 @@ export function Chips<T extends string>({ options, value, onChange, labels }: { 
       {options.map((o) => {
         const on = o === value;
         return (
-          <Pressable key={o} onPress={() => { tap(); onChange(o); }} accessibilityRole="radio" accessibilityState={{ selected: on }}
+          <Pressable key={o} onPress={() => { tap(); onChange(o); }} accessibilityRole="radio" accessibilityState={{ selected: on }} hitSlop={{ top: 4, bottom: 4 }}
             style={{ paddingHorizontal: 12, minHeight: 36, justifyContent: "center", borderRadius: RADIUS.plate, borderWidth: 1, borderColor: on ? c.text : c.border, backgroundColor: on ? c.text : "transparent" }}>
             <Text style={{ color: on ? c.bg : c.text, fontSize: 14.5, fontWeight: on ? "600" : "400" }}>{labels?.[o] ?? o}</Text>
           </Pressable>

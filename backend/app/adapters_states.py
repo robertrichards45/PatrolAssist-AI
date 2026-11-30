@@ -4,6 +4,9 @@ in CI and on a build machine).
 - fl_statutes: The Florida Senate's Florida Statutes (flsenate.gov/Laws/Statutes/<year>).
                Watches the edition index, so it moves to the next annual edition by itself.
                Chapters come from options.chapters and/or every chapter in options.titles.
+- va_statutes: Code of Virginia through the General Assembly's Virginia Law web services
+               (law.lis.virginia.gov/api/...Json). One request per section, so jobs list the
+               titles/chapters an officer needs. History lines and side notes are dropped.
 - nc_statutes: North Carolina General Assembly's General Statutes, one HTML file per chapter
                (ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_<n>.html).
                The "changes through S.L. ####-##" line is the release point.
@@ -271,4 +274,80 @@ def nc_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
         out += _nc_parse_chapter(cp, release, [tuple(ranges[ch])] if ch in ranges else None)
     if not out:
         raise AdapterError("No North Carolina sections parsed — the page layout may have changed")
+    return out
+
+
+# ---------------------------------------------------------------- Virginia
+VA_API = "https://law.lis.virginia.gov/api/"
+_VA_HIST = re.compile(r"^(Code \d{4}|\d{4},\s*c{1,2}\.|\d{4}, Sp\. Sess)")
+
+
+def _va_body(body_html: str) -> list[str]:
+    lines = []
+    for m in re.finditer(r"<p\b([^>]*)>(.*?)</p>", body_html or "", re.S | re.I):
+        attrs, inner = m.group(1), m.group(2)
+        if "sidenote" in attrs:
+            continue
+        t = _norm(html.unescape(re.sub(r"<[^>]+>", "", inner)))
+        if not t or _VA_HIST.match(t):
+            continue
+        lines.append(t)
+    return lines
+
+
+def va_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, **_) -> list[Provision]:
+    """body = CoVTitlesGetListOfJson (proves the service is up).
+    options: {"titles": ["18.2"], "chapters": {"46.2": ["3", "8"]}, "as_of": "2026-11-30"}.
+    A title listed in "chapters" fetches only those chapters; one in "titles" fetches every chapter."""
+    import json as _json
+    from datetime import date as _date
+    if fetch is None:
+        raise AdapterError("va_statutes needs a fetcher")
+    opts = options or {}
+    try:
+        titles = {t["TitleNumber"] for t in _json.loads(body.decode("utf-8"))}
+    except Exception as e:  # noqa: BLE001
+        raise AdapterError(f"Virginia title list unreadable: {e}") from e
+    release = f"Code of Virginia, retrieved {opts.get('as_of') or _date.today().isoformat()}"
+    plan: list[tuple[str, list[str]]] = []
+    for t in opts.get("titles", []):
+        chs = _json.loads(fetch(f"{VA_API}CoVChaptersGetListOfJson/{t}").decode("utf-8")).get("ChapterList") or []
+        plan.append((t, [c["ChapterNum"] for c in chs]))
+    for t, chs in (opts.get("chapters") or {}).items():
+        plan.append((t, [str(c) for c in chs]))
+    out: list[Provision] = []
+    seen: set[str] = set()
+    for title, chapters in plan:
+        if title not in titles:
+            raise AdapterError(f"Virginia title {title} not in the Code's title list")
+        for ch in chapters:
+            listing = _json.loads(fetch(f"{VA_API}CoVSectionsGetListOfJson/{title}/{ch}").decode("utf-8"))
+            nums = []
+            def walk(o):
+                if isinstance(o, dict):
+                    if o.get("SectionNumber"):
+                        nums.append(o["SectionNumber"].strip())
+                    for v in o.values():
+                        walk(v)
+                elif isinstance(o, list):
+                    for v in o:
+                        walk(v)
+            walk(listing)
+            for num in nums:
+                if num in seen:
+                    continue
+                seen.add(num)
+                d = _json.loads(fetch(f"{VA_API}CoVSectionsGetSectionDetailsJson/{num}").decode("utf-8"))
+                secs = d.get("ChapterList") or []
+                if not secs:
+                    continue  # repealed/expired sections come back empty
+                sd = secs[0]
+                title_text = _norm(html.unescape(sd.get("SectionTitle") or "")).rstrip(".")
+                lines = _va_body(sd.get("Body") or "")
+                text = "\n".join(lines) or title_text
+                status = "repealed" if re.match(r"(repealed|expired)\b", title_text, re.I) or text.lower().startswith("repealed") else "in_effect"
+                out.append(Provision(citation=f"Va. Code § {num}", title=title_text, text=text, legal_status=status,
+                                     release_point=release, source_url=f"https://law.lis.virginia.gov/vacode/{num}/"))
+    if not out:
+        raise AdapterError("No Virginia sections parsed")
     return out

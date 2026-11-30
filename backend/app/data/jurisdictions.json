@@ -339,8 +339,14 @@
   "code": "US-VA",
   "name": "Virginia",
   "kind": "state",
-  "coverage_status": "not_yet_integrated",
-  "coverage_categories": []
+  "coverage_status": "source_configured",
+  "coverage_categories": [
+   "criminal",
+   "criminal_procedure",
+   "traffic",
+   "alcohol",
+   "family_violence"
+  ]
  },
  {
   "code": "US-WA",

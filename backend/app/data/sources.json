@@ -157,5 +157,18 @@
   "status": "active",
   "reliability_tier": 1,
   "notes": "General Statutes published by the NC General Assembly, one HTML file per chapter (/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_<n>.html), updated as session laws are codified. The GS index shows 'changes through S.L. ####-##'. The website copy is labeled 'not official'; the official copy is the printed set. Verified Nov 2026."
+ },
+ {
+  "id": "va-dlas",
+  "name": "Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems)",
+  "url": "https://law.lis.virginia.gov/vacode/",
+  "jurisdiction": "US-VA",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "api"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Virginia Law web services (law.lis.virginia.gov/api/CoV...Json), one section per request. The online Code excludes the publisher's copyrighted annotations; statute text only. Verified Nov 2026."
  }
 ]

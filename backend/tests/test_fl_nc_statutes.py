@@ -65,3 +65,26 @@ def test_north_carolina_sections_history_versions_and_ranges():
     assert "Class 2" in two.text and "— Another version of this section —" in two.text and "Class 1" in two.text and "(Effective December 1, 2027)" in two.text
     assert "2019-177" not in two.text
     assert by["N.C. Gen. Stat. § 90-95"].source_url.endswith("/Chapter_90/GS_90-95.html")
+
+
+VA_TITLES = b'[{"TitleNumber":"18.2","TitleName":"Crimes and Offenses Generally","ChapterList":null},{"TitleNumber":"46.2","TitleName":"Motor Vehicles","ChapterList":null}]'
+VA = {
+    "CoVChaptersGetListOfJson/18.2": {"TitleNumber": "18.2", "ChapterList": [{"ChapterNum": "4", "ChapterName": "CRIMES AGAINST THE PERSON"}]},
+    "CoVSectionsGetListOfJson/18.2/4": {"ArticleList": [{"SubPartList": [{"SectionList": [{"SectionNumber": "18.2-57"}]}, {"SectionList": [{"SectionNumber": "18.2-58.2"}]}]}]},
+    "CoVSectionsGetListOfJson/46.2/8": {"ArticleList": [{"SubPartList": [{"SectionList": [{"SectionNumber": "46.2-852"}]}]}]},
+    "CoVSectionsGetSectionDetailsJson/18.2-57": {"ChapterList": [{"SectionNumber": "18.2-57", "SectionTitle": "Assault and battery; penalty", "Body": "<p>A. 1.  Any person who commits a simple assault is guilty of a Class 1 misdemeanor.</p><p>Code 1950, &sect; 18.1-63; 2026, cc. <a href='x'>72</a>.</p><p class='sidenote'>The chapters of the acts ...</p>"}]},
+    "CoVSectionsGetSectionDetailsJson/18.2-58.2": {"TitleNumber": None, "ChapterList": []},
+    "CoVSectionsGetSectionDetailsJson/46.2-852": {"ChapterList": [{"SectionNumber": "46.2-852", "SectionTitle": "Reckless driving; general rule", "Body": "<p>Irrespective of the maximum speeds permitted by law, any person who drives a vehicle on any highway recklessly ... shall be guilty of reckless driving.</p><p>Code 1950, &sect; 46-208; 1989, c. 727.</p>"}]},
+}
+
+
+def test_virginia_sections_from_the_web_service():
+    import json
+    fetch = lambda url: json.dumps(VA[url.split("/api/", 1)[1]]).encode()
+    ps = parse("va_statutes", VA_TITLES, fetch=fetch, options={"titles": ["18.2"], "chapters": {"46.2": ["8"]}, "as_of": "2026-11-30"})
+    assert [p.citation for p in ps] == ["Va. Code § 18.2-57", "Va. Code § 46.2-852"]  # empty (repealed) section skipped
+    a = ps[0]
+    assert a.title == "Assault and battery; penalty" and a.text == "A. 1. Any person who commits a simple assault is guilty of a Class 1 misdemeanor."
+    assert a.release_point == "Code of Virginia, retrieved 2026-11-30" and a.source_url == "https://law.lis.virginia.gov/vacode/18.2-57/"
+    with pytest.raises(AdapterError):
+        parse("va_statutes", VA_TITLES, fetch=fetch, options={"chapters": {"99.9": ["1"]}})

@@ -27,7 +27,14 @@ function packLines(pack: PackInfo): string {
   return `Built-in official text. ${parts.join(". ")}. Packaged ${pack.builtAt.slice(0, 10)}.`;
 }
 
-const SUGGEST = ["dui", "assault", "resisting arrest", "possession", "theft", "trespass", "arrest without warrant", "protective order", "weapons", "speeding"];
+/** Common searches, in each state's own statute wording so the first tap lands on the right law. */
+const SUGGEST: Record<string, string[]> = {
+  "US-TX": ["dwi", "assault", "evading arrest", "resisting arrest", "possession of marihuana", "theft", "criminal trespass", "terroristic threat", "unlawful carry", "violation of protective order"],
+  "US-FL": ["dui", "battery", "resisting officer", "possession of cannabis", "theft", "trespass", "carrying concealed weapon", "domestic violence", "fleeing or attempting to elude", "arrest without warrant"],
+  "US-NC": ["impaired driving", "assault on a female", "resist delay obstruct", "possession of marijuana", "larceny", "trespass", "carrying concealed weapon", "domestic violence protective order", "speeding", "arrest without warrant"],
+  "US-VA": ["driving while intoxicated", "assault and battery", "obstruction of justice", "reckless driving", "larceny", "trespass", "concealed weapon", "protective order", "eluding police", "possession of marijuana"],
+  default: ["dui", "assault", "resisting arrest", "possession", "theft", "trespass", "arrest without warrant", "protective order", "weapons", "speeding"],
+};
 
 const STATUS_TONE = { in_effect: "success", repealed: "danger", superseded: "danger", introduced: "warn" } as const;
 
@@ -148,7 +155,7 @@ export default function Law() {
           {!q.trim() && count > 0 && (
             <View style={{ gap: 8, marginTop: 4 }}>
               <Text style={{ color: c.muted, fontSize: 14 }}>Common searches</Text>
-              <Row wrap>{SUGGEST.map((t) => (
+              <Row wrap>{(SUGGEST[juris[0]] ?? SUGGEST.default).map((t) => (
                 <Pressable key={t} onPress={() => { tap(); setQ(t); void recordActivity("law:search"); }} accessibilityRole="button"
                   style={{ borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.plate, paddingHorizontal: 12, minHeight: 36, justifyContent: "center", backgroundColor: c.card }}>
                   <Text style={{ color: c.text, fontSize: 14.5 }}>{t}</Text>

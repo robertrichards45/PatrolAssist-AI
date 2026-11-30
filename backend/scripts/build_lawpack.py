@@ -6,6 +6,7 @@ server's monitors (app/data/monitors.json), one pack per "pack" id:
   tx      -> Texas Legislative Council (Penal Code, Code of Criminal Procedure, traffic, ...)
   fl      -> The Florida Senate (Title XLVI crimes, criminal procedure, traffic, alcohol, DV)
   nc      -> NC General Assembly (Chs. 14, 15A, 20, 90 Art. 5, 18B, 50B, 19A)
+  va      -> Virginia General Assembly (Titles 18.2, 19.2, 46.2 selected chapters, 4.1 ch. 3)
 
 Only official text is included — no summaries, no AI. The phone shows it as the
 "built-in law pack" and replaces/extends it with server updates once a server exists.
@@ -51,6 +52,8 @@ PUBLISHERS = {
            "Official Texas statutes from statutes.capitol.texas.gov, as published on the date shown. Reference only."),
     "fl": ("The Florida Legislature (Florida Senate)",
            "Florida Statutes from flsenate.gov, edition shown. Only the printed Florida Statutes are official. Reference only."),
+    "va": ("Virginia General Assembly (Division of Legislative Automated Systems)",
+           "Code of Virginia from law.lis.virginia.gov, retrieved on the date shown. Statute text only; annotations are the publisher's. Reference only."),
     "nc": ("North Carolina General Assembly",
            "North Carolina General Statutes from ncleg.gov, current through the session law shown. The website copy is not the official printed set. Reference only."),
 }

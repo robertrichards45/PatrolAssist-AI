@@ -6,6 +6,7 @@
  * always labeled as user-added.
  */
 import { buildIndex, rankIndexed, SearchIndex } from "./search";
+import COMMON from "./common_names.json";
 
 export type LawVersion = {
   citation: string; jurisdiction: string; title: string; version: number; official_text: string;
@@ -60,5 +61,33 @@ export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[])
   // The officer's primary jurisdiction (listed first) gets a modest lift, so state law isn't buried under similarly worded federal law.
   const primary = jurisdictions[0];
   const ranked = rankIndexed(q, index).map((r) => ({ ...r, score: r.score >= 1000 ? r.score : r.score * (entries[r.index].current.jurisdiction === primary ? 1.3 : 1) }));
+  // Common names ("marijuana possession", "assault on a female") pin the section officers mean, right after an exact citation.
+  const pinned = commonNameHits(q, jurisdictions);
+  if (pinned.length) {
+    const pos = new Map(entries.map((e, i) => [`${e.current.jurisdiction}|${e.current.citation}`, i]));
+    pinned.forEach((key, n) => {
+      const i = pos.get(key); if (i === undefined) return;
+      const hit = ranked.find((r) => r.index === i);
+      const score = 950 - n;
+      if (hit) { if (hit.score < 1000) hit.score = score; } else ranked.push({ index: i, score });
+    });
+  }
   return ranked.sort((a, b) => b.score - a.score).map((r) => entries[r.index]);
+}
+
+const normQ = (t: string) => ` ${t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim()} `;
+
+/** "jurisdiction|citation" keys whose common names appear in the query as whole phrases, longest alias first. */
+export function commonNameHits(q: string, jurisdictions: string[]): string[] {
+  const nq = normQ(q);
+  const hits: { key: string; len: number }[] = [];
+  for (const j of jurisdictions) {
+    const table = (COMMON as Record<string, Record<string, string[]> | string>)[j];
+    if (!table || typeof table === "string") continue;
+    for (const [aliases, cites] of Object.entries(table)) {
+      const best = Math.max(0, ...aliases.split("|").map((a) => (nq.includes(normQ(a)) ? a.length : 0)));
+      if (best) cites.forEach((c) => hits.push({ key: `${j}|${c}`, len: best }));
+    }
+  }
+  return [...new Map(hits.sort((a, b) => b.len - a.len).map((h) => [h.key, h])).keys()];
 }

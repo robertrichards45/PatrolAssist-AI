@@ -25,3 +25,25 @@ test("an exact citation always comes first, and only the officer's jurisdictions
   assert.equal(searchLocal(lib, "18 U.S.C. 1661", ["US-TX", "US-FED"])[0].current.citation, "18 U.S.C. 1661");
   assert.ok(searchLocal(lib, "robbery", ["US-FED"]).every((e) => e.current.jurisdiction === "US-FED"));
 });
+
+import { commonNameHits } from "../src/core/lawSync";
+
+test("common names point to the section officers mean, longest name first, only in their jurisdictions", () => {
+  assert.deepEqual(commonNameHits("aggravated assault", ["US-TX"]).slice(0, 2), ["US-TX|Tex. Penal Code § 22.02", "US-TX|Tex. Penal Code § 22.01"]);
+  assert.equal(commonNameHits("Possession of marijuana?", ["US-NC"])[0], "US-NC|N.C. Gen. Stat. § 90-95");
+  assert.deepEqual(commonNameHits("possession of marijuana", ["US-FED"]), []);
+  assert.deepEqual(commonNameHits("battery", ["US-TX"]), []); // a word inside another word ("battery" in TX) shouldn't match "theft" etc.
+});
+
+test("every common-name citation exists in the shipped law packs", async () => {
+  const { readFileSync } = await import("node:fs");
+  const COMMON = JSON.parse(readFileSync("src/core/common_names.json", "utf8")) as Record<string, Record<string, string[]> | string>;
+  const have = new Set<string>();
+  for (const f of ["tx", "fl", "nc", "va"]) {
+    try { for (const v of JSON.parse(readFileSync(`assets/law/${f}.lawpack`, "utf8")).versions) have.add(`${v.jurisdiction}|${v.citation}`); } catch { /* pack not built yet */ }
+  }
+  for (const [j, table] of Object.entries(COMMON)) {
+    if (typeof table === "string") continue;
+    for (const cites of Object.values(table)) for (const c of cites) assert.ok(have.has(`${j}|${c}`), `${j} ${c} is not in the law pack`);
+  }
+});

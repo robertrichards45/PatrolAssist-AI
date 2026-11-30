@@ -1,0 +1,188 @@
+{
+ "_note": "Common names officers use -> the official sections they mean, per state. Editorial pointers only; each citation is checked against the pack's text before release. Keys are |-separated aliases.",
+ "US-TX": {
+  "dwi|drunk driving|driving while intoxicated": [
+   "Tex. Penal Code § 49.04"
+  ],
+  "public intoxication": [
+   "Tex. Penal Code § 49.02"
+  ],
+  "assault|family violence assault|domestic assault": [
+   "Tex. Penal Code § 22.01"
+  ],
+  "aggravated assault": [
+   "Tex. Penal Code § 22.02"
+  ],
+  "evading arrest|evading|fleeing": [
+   "Tex. Penal Code § 38.04"
+  ],
+  "resisting arrest": [
+   "Tex. Penal Code § 38.03"
+  ],
+  "failure to identify": [
+   "Tex. Penal Code § 38.02"
+  ],
+  "marihuana possession|marijuana possession|possession of marihuana|possession of marijuana": [
+   "Tex. Health & Safety Code § 481.121"
+  ],
+  "drug possession|possession of controlled substance": [
+   "Tex. Health & Safety Code § 481.115"
+  ],
+  "theft|shoplifting": [
+   "Tex. Penal Code § 31.03"
+  ],
+  "burglary": [
+   "Tex. Penal Code § 30.02"
+  ],
+  "burglary of vehicle|car burglary": [
+   "Tex. Penal Code § 30.04"
+  ],
+  "criminal trespass|trespass": [
+   "Tex. Penal Code § 30.05"
+  ],
+  "criminal mischief|vandalism": [
+   "Tex. Penal Code § 28.03"
+  ],
+  "terroristic threat": [
+   "Tex. Penal Code § 22.07"
+  ],
+  "unlawful carry|unlawful carrying weapon|unlawful carry of weapons|carrying a weapon": [
+   "Tex. Penal Code § 46.02"
+  ],
+  "violation of protective order|protective order violation|bond conditions violation": [
+   "Tex. Penal Code § 25.07"
+  ],
+  "disorderly conduct": [
+   "Tex. Penal Code § 42.01"
+  ],
+  "harassment": [
+   "Tex. Penal Code § 42.07"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Tex. Code Crim. Proc. art. 14.01"
+  ],
+  "minor in possession|mip": [
+   "Tex. Alco. Bev. Code § 106.05"
+  ],
+  "speeding": [
+   "Tex. Transp. Code § 545.351"
+  ]
+ },
+ "US-FL": {
+  "dui|drunk driving|driving under the influence": [
+   "Fla. Stat. § 316.193"
+  ],
+  "battery|domestic battery": [
+   "Fla. Stat. § 784.03"
+  ],
+  "assault": [
+   "Fla. Stat. § 784.011"
+  ],
+  "aggravated battery": [
+   "Fla. Stat. § 784.045"
+  ],
+  "battery on law enforcement officer|battery on officer": [
+   "Fla. Stat. § 784.07"
+  ],
+  "resisting officer|resisting without violence|resisting arrest": [
+   "Fla. Stat. § 843.02"
+  ],
+  "resisting with violence": [
+   "Fla. Stat. § 843.01"
+  ],
+  "fleeing|eluding|fleeing or attempting to elude": [
+   "Fla. Stat. § 316.1935"
+  ],
+  "marijuana possession|possession of cannabis|cannabis possession|drug possession|possession of controlled substance": [
+   "Fla. Stat. § 893.13"
+  ],
+  "theft|shoplifting|retail theft": [
+   "Fla. Stat. § 812.014"
+  ],
+  "burglary": [
+   "Fla. Stat. § 810.02"
+  ],
+  "trespass": [
+   "Fla. Stat. § 810.09",
+   "Fla. Stat. § 810.08"
+  ],
+  "concealed weapon|carrying concealed weapon": [
+   "Fla. Stat. § 790.01"
+  ],
+  "domestic violence": [
+   "Fla. Stat. § 741.28"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Fla. Stat. § 901.15"
+  ],
+  "disorderly conduct|breach of peace": [
+   "Fla. Stat. § 877.03"
+  ],
+  "criminal mischief|vandalism": [
+   "Fla. Stat. § 806.13"
+  ],
+  "stalking": [
+   "Fla. Stat. § 784.048"
+  ],
+  "minor in possession|underage drinking": [
+   "Fla. Stat. § 562.111"
+  ],
+  "driving with suspended license|dwls": [
+   "Fla. Stat. § 322.34"
+  ]
+ },
+ "US-NC": {
+  "dwi|dui|impaired driving|drunk driving": [
+   "N.C. Gen. Stat. § 20-138.1"
+  ],
+  "assault on a female|assault on female": [
+   "N.C. Gen. Stat. § 14-33"
+  ],
+  "simple assault|assault": [
+   "N.C. Gen. Stat. § 14-33"
+  ],
+  "assault on officer": [
+   "N.C. Gen. Stat. § 14-34.7"
+  ],
+  "resist delay obstruct|rdo|resisting officer|resisting arrest": [
+   "N.C. Gen. Stat. § 14-223"
+  ],
+  "marijuana possession|possession of marijuana|drug possession|possession of controlled substance": [
+   "N.C. Gen. Stat. § 90-95"
+  ],
+  "larceny|shoplifting|theft": [
+   "N.C. Gen. Stat. § 14-72"
+  ],
+  "breaking and entering|burglary": [
+   "N.C. Gen. Stat. § 14-54"
+  ],
+  "trespass": [
+   "N.C. Gen. Stat. § 14-159.13",
+   "N.C. Gen. Stat. § 14-159.12"
+  ],
+  "concealed weapon|carrying concealed weapon": [
+   "N.C. Gen. Stat. § 14-269"
+  ],
+  "domestic violence protective order|dvpo|protective order violation": [
+   "N.C. Gen. Stat. § 50B-4.1"
+  ],
+  "arrest without warrant|warrantless arrest|arrest by officer": [
+   "N.C. Gen. Stat. § 15A-401"
+  ],
+  "speeding": [
+   "N.C. Gen. Stat. § 20-141"
+  ],
+  "fleeing|eluding|speeding to elude": [
+   "N.C. Gen. Stat. § 20-141.5"
+  ],
+  "disorderly conduct": [
+   "N.C. Gen. Stat. § 14-288.4"
+  ],
+  "communicating threats": [
+   "N.C. Gen. Stat. § 14-277.1"
+  ],
+  "underage drinking|minor in possession": [
+   "N.C. Gen. Stat. § 18B-302"
+  ]
+ }
+}

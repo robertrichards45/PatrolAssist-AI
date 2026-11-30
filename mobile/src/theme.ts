@@ -15,8 +15,8 @@ const dark = {
   cardAlt: "#1C2937",   // raised panel / pressed
   border: "#2A3949",    // rule
   text: "#ECE7DC",      // ink (warm, low glare)
-  muted: "#95A1AF",
-  faint: "#6D7A89",
+  muted: "#A2ADBA",
+  faint: "#8390A0",     // ≥ 4.5:1 on every dark surface
   accent: "#F2A541",    // dash amber — fills
   accentText: "#F2A541",// amber used as text/icon
   onAccent: "#1B1206",  // ink on amber
@@ -41,8 +41,8 @@ const light: typeof dark = {
   cardAlt: "#F3F5F7",
   border: "#D0D8DF",
   text: "#15202B",
-  muted: "#56636F",
-  faint: "#7C8894",
+  muted: "#4B5763",
+  faint: "#606C78",     // ≥ 4.5:1 on every light surface
   accent: "#E8982F",
   accentText: "#9A5800", // amber dark enough to read on white
   onAccent: "#1B1206",

@@ -19,12 +19,15 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [ ] Screen-by-screen pass, round 2: Report editor in depth, Diagram editor, Scanner capture, Training scenario, landscape and unfolded (two-pane) layouts
 - [x] Empty states that say what to do next, on every list screen
 - [ ] Motion: one deliberate moment only (law-plate press, report finalize confirmation); respect Reduce Motion
-- [ ] Accessibility pass: Dynamic Type up to XXL, VoiceOver labels, 44-pt targets, contrast ≥ 4.5:1 in both modes
+- [x] Contrast ≥ 4.5:1 for all text colors on all surfaces in both modes; text follows the phone's size setting (capped at 1.8x); 44-pt chip targets
+- [ ] Accessibility pass, part 2: VoiceOver walk-through of every screen; layouts at the largest text size
 
 ## 2. Law coverage
-- [x] U.S. Code (Title 18, CSA, UCMJ) · Texas · Florida · North Carolina
+- [x] U.S. Code (Title 18, CSA, UCMJ), Texas, Florida, North Carolina
+- [ ] Virginia (adapter, monitors and tests done; pack downloading, about 4,000 sections)
 - [ ] More states with official open sources, about two per session. Candidates: Virginia, Ohio, Pennsylvania, Arizona, Colorado, Washington, Michigan, Tennessee, Indiana, Missouri. Georgia needs a license (see KNOWN_LIMITATIONS)
-- [ ] Per-state "common searches" tuned to each state's statute wording
+- [x] Per-state "common searches" tuned to each state's statute wording
+- [x] Common-name index (e.g. "marijuana possession" -> Fla. Stat. § 893.13), checked against the pack text by a test
 - [x] Assistant answers cite built-in sections (offline retrieval from the law pack, verbatim excerpts, tap to open)
 
 ## 3. Finish every tool (no demo labels, no dead ends)
