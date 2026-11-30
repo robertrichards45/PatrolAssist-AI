@@ -275,3 +275,26 @@ def test_pennsylvania_iframe_sections_and_effective_dates():
     ps2 = parse("pa_statutes", b"", fetch=lambda u: (seen.append(u), PA_PAGE.encode())[1], options={"title": "75", "chapters": ["38"]})
     assert seen == ["https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=75&div=00.&chpt=038."]
     assert len(ps2) == 2
+
+
+MO_LIST = '''<tr><td><a class="lr-font-emph" href="/main/PageSelect.aspx?section=565.056&amp;bid=60736&amp;hl=" style="x">565.056 </a> </td>
+<td style="color:red">Assault in the fourth degree.<span> (7/1/2027)</span></td></tr>
+<tr><td><a class="lr-font-emph" href="/main/PageSelect.aspx?section=565.056&amp;bid=29283&amp;hl=" style="x">565.056 </a> </td>
+<td>Assault in the fourth degree.<span> (1/1/2017)</span></td></tr>'''
+MO_SEC = '''<div class="norm"><p class="norm"> <span class="bold">  565.056.<span>  </span>Assault in the fourth degree. — </span>1.  A person commits the offense if:</p>
+<p class="norm">  (1)  The person attempts to cause bodily harm, see section <a href="/x">565.002</a>, here.</p>
+<div class="foot"><p>--------</p><p class="norm">(L. 2014 S.B. 491)</p></div></div>'''
+
+
+def test_missouri_keeps_the_version_in_effect():
+    from datetime import date
+    seen = []
+    def fetch(u):
+        seen.append(u)
+        return (MO_LIST if "OneChapter" in u else MO_SEC).encode()
+    ps = parse("mo_statutes", b"", fetch=fetch, options={"chapters": ["565"], "as_of": "2026-11-30"})
+    assert seen[-1].endswith("section=565.056&bid=29283")  # not the 2027 version
+    a = ps[0]
+    assert a.citation == "Mo. Rev. Stat. § 565.056" and a.title == "Assault in the fourth degree"
+    assert a.effective_date == date(2017, 1, 1)
+    assert a.text.splitlines() == ["1. A person commits the offense if:", "(1) The person attempts to cause bodily harm, see section 565.002, here."]

@@ -768,7 +768,8 @@ def _pa_effective(history: str):
 
 
 def _pa_text(inner: str) -> str:
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner)).replace("\xa0", " ")).strip()
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner)).replace("\xa0", " ")).strip()
+    return re.sub(r" ([,;:)])", r"\1", t)
 
 
 def pa_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, page_url: str = "", **_) -> list[Provision]:
@@ -816,3 +817,63 @@ def pa_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
     for p_ in out:
         p_.release_point = f"Pennsylvania Consolidated Statutes, as revised {revised.group(1)}" if revised else "Pennsylvania Consolidated Statutes"
     return list({p_.citation: p_ for p_ in out}.values())
+
+
+# ── Missouri ────────────────────────────────────────────────────────────────
+# revisor.mo.gov lists each chapter's sections with every enactment (bid) and its effective date, including
+# versions that take effect later. We keep the version in effect on the build date.
+MO_BASE = "https://revisor.mo.gov/main/"
+
+
+def _mo_parse_section(page: str, num: str):
+    m = re.search(r'<p class="norm">\s*<span class="bold">\s*' + re.escape(num) + r'\.\s*(?:<span>[^<]*</span>)?(.*?)</span>(.*?)</p>', page, re.S)
+    if not m:
+        return None
+    head = _pa_text(m.group(1))
+    name = re.sub(r"\s*[—-]+\s*$", "", head).strip().rstrip(".")
+    first = _pa_text(m.group(2))
+    body_end = page.find('<div class="foot"', m.end())
+    rest = page[m.end(): body_end if body_end > 0 else len(page)]
+    lines = ([first] if first else []) + [t for t in (_pa_text(p_) for p_ in re.findall(r'<p class="norm">(.*?)</p>', rest, re.S)) if t]
+    hist = ""
+    if body_end > 0:
+        foot = page[body_end: page.find("</div>", body_end)]
+        hist = next((t for t in (_pa_text(p_) for p_ in re.findall(r"<p[^>]*>(.*?)</p>", foot, re.S)) if t.startswith("(")), "")
+    return name, lines, hist
+
+
+def mo_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, page_url: str = "", **_) -> list[Provision]:
+    """options: {"chapters": ["565", "570"], "sections": ["577.010"]}; sections limits a chapter to those numbers."""
+    from datetime import date as _d
+    if fetch is None:
+        raise AdapterError("mo_statutes needs a fetcher")
+    opts = options or {}
+    only = set(opts.get("sections", []))
+    today = opts.get("as_of") and _d.fromisoformat(opts["as_of"]) or _d.today()
+    out: list[Provision] = []
+    for ch in opts.get("chapters", []):
+        listing = fetch(f"{MO_BASE}OneChapter.aspx?chapter={ch}").decode("utf-8", errors="replace")
+        rows = re.findall(r'PageSelect\.aspx\?section=([0-9.]+)&amp;bid=(\d+)&amp;hl="[^>]*>[^<]*</a>\s*</td>\s*<td[^>]*>(.*?)</td>', listing, re.S)
+        versions: dict[str, list[tuple]] = {}
+        for num, bid, cell in rows:
+            d = re.search(r"\((\d{1,2})/(\d{1,2})/(\d{4})\)", cell)
+            eff = _d(int(d.group(3)), int(d.group(1)), int(d.group(2))) if d else None
+            versions.setdefault(num, []).append((eff, bid, _pa_text(cell)))
+        for num, vs in versions.items():
+            if only and num not in only:
+                continue
+            current = [v for v in vs if v[0] is None or v[0] <= today]
+            eff, bid, cell = max(current or vs, key=lambda v: v[0] or _d.min)
+            url = f"{MO_BASE}OneSection.aspx?section={num}&bid={bid}"
+            parsed = _mo_parse_section(fetch(url).decode("utf-8", errors="replace"), num)
+            if not parsed:
+                continue
+            name, lines, hist = parsed
+            repealed = bool(re.match(r"(repealed|transferred|expired)\b", name, re.I)) or bool(re.match(r"\(?repealed", " ".join(lines[:1]), re.I))
+            out.append(Provision(citation=f"Mo. Rev. Stat. § {num}", title=name or num, text="\n".join(lines) or name,
+                                 effective_date=eff, legal_status="repealed" if repealed else "in_effect",
+                                 release_point=f"Revised Statutes of Missouri (revisor.mo.gov), versions in effect {today.isoformat()}",
+                                 source_url=f"{MO_BASE}OneSection.aspx?section={num}"))
+    if not out:
+        raise AdapterError("No Missouri sections parsed")
+    return out

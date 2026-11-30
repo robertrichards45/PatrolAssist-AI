@@ -248,5 +248,18 @@
   "status": "active",
   "reliability_tier": 1,
   "notes": "Title and chapter HTML served in the statute viewer's iframe (view-statute?iFrame=true&txtType=HTM&ttl=N[&chpt=NNN.]); history lines give enactment and effective dates. Unconsolidated acts (Controlled Substance Act, Liquor Code, Vehicle Code is consolidated) are not here. Verified Nov 2026."
+ },
+ {
+  "id": "mo-revisor",
+  "name": "Revised Statutes of Missouri (Joint Committee on Legislative Research, Revisor of Statutes)",
+  "url": "https://revisor.mo.gov/main/Home.aspx",
+  "jurisdiction": "US-MO",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Chapter pages list every enactment of each section with its effective date (including delayed-effective versions); section pages by bid. The version in effect on the build date is kept. Verified Nov 2026."
  }
 ]
