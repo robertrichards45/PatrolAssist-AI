@@ -101,7 +101,7 @@ export default function Home() {
 
       <Section>Training</Section>
       <Card icon="school-outline" title={due ? `${due} lesson card${due === 1 ? "" : "s"} ready to review` : "Lessons up to date"} body={weak ? `Weakest area: ${weak}. Your next scenario works on it.` : undefined} onPress={() => router.push("/training")}>
-        <Bar label="Overall mastery" value={avgMastery} />
+        <Bar label="Overall mastery" value={avgMastery} empty={avgMastery === 0} />
       </Card>
     </ScrollView>
   );

@@ -38,7 +38,7 @@ export default function Notebook() {
       <H>Notes</H>
       <Field label="Search" value={q} onChangeText={setQ} />
       <Chips options={["All", "Upcoming", "Favorites"] as const} value={filter} onChange={setFilter} />
-      {list.length === 0 ? <Empty text="Nothing here yet." /> : list.map((n) => (
+      {list.length === 0 ? <Empty icon="book-outline" title="No notes here" text="Write a note above. Court dates and follow-ups with a date show under Upcoming." /> : list.map((n) => (
         <Card key={n.id} title={`${n.category}${n.dueDate ? `, due ${n.dueDate}` : ""}${n.favorite ? " (starred)" : ""}`} body={`${n.text}\n${new Date(n.at).toLocaleString()}`}>
           <Item title={n.favorite ? "Remove favorite" : "Favorite"} onPress={() => setNotes(notes.map((x) => (x.id === n.id ? { ...x, favorite: !x.favorite } : x)))} />
           <Item title="Delete" onPress={async () => { if (n.reminderId) await cancel([n.reminderId]); setNotes(notes.filter((x) => x.id !== n.id)); }} />

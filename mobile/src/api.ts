@@ -11,7 +11,7 @@ export const DEFAULT_SETTINGS: Settings = { serverUrl: "", token: "", biometricL
 
 export type Policy = { number: string; title: string; category: string; version: number; text: string; effective_date: string | null; change_note: string; published_at: string; status: string; changed_since: boolean; history: { version: number; published_at: string; change_note: string; status: string }[] };
 
-export class OfflineError extends Error { constructor() { super("No server is configured. Add one in Settings → Server to use this feature."); } }
+export class OfflineError extends Error { constructor() { super("No server is connected. This feature turns on when your agency connects one in Settings, then Server."); } }
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   const s = { ...DEFAULT_SETTINGS, ...(await readKey<Partial<Settings>>(K.settings, {})) };

@@ -60,10 +60,10 @@ export default function Forms() {
       <Stack.Screen options={{ title: "Forms" }} />
       <P muted small>Generic templates plus your own. Use your agency's official forms wherever they're required — import them as templates or build your own.</P>
       <H>Templates</H>
-      {all.map((t) => <Item key={t.id} title={t.name} sub={`${t.category} · ${t.fields.length} fields · ${t.source}`} right="New" onPress={() => newDraft(t)}
+      {all.map((t) => <Item key={t.id} icon={t.source === "built-in" ? "document-outline" : "create-outline"} title={t.name} sub={`${t.category}, ${t.fields.length} fields${t.source === "built-in" ? "" : t.source === "imported" ? ", imported" : ", your template"}`} onPress={() => newDraft(t)}
         onLongPress={t.source === "built-in" ? undefined : () => Alert.alert("Delete template?", t.name, [{ text: "Cancel" }, { text: "Delete", style: "destructive", onPress: () => setCustom(custom.filter((x) => x.id !== t.id)) }])} />)}
       <H>Drafts</H>
-      {drafts.length === 0 ? <Empty text="No drafts." /> : drafts.map((d) => <Item key={d.id} title={all.find((t) => t.id === d.templateId)?.name ?? "Form"} sub={new Date(d.updatedAt).toLocaleString()} onPress={() => setOpenDraft(d.id)} onLongPress={() => setDrafts(drafts.filter((x) => x.id !== d.id))} />)}
+      {drafts.length === 0 ? <Empty text="Forms you start are saved here as drafts until you share them." /> : drafts.map((d) => <Item key={d.id} title={all.find((t) => t.id === d.templateId)?.name ?? "Form"} sub={new Date(d.updatedAt).toLocaleString()} onPress={() => setOpenDraft(d.id)} onLongPress={() => setDrafts(drafts.filter((x) => x.id !== d.id))} />)}
       <H>Build your own</H>
       {builder ? (
         <Card>

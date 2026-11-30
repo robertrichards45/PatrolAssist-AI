@@ -31,7 +31,7 @@ export default function Activity() {
       <Stack.Screen options={{ title: "My activity" }} />
       <P muted small>Counts only, recorded automatically when you finish reports and training, plus anything you log yourself. Nothing about members of the public is stored.</P>
       {months.length > 0 && <Chips options={months} value={month} onChange={setMonth} />}
-      {log[month] ? <Card title={`Month ${month}`} body={summary(log[month])} /> : <Empty text="No activity this month yet." />}
+      {log[month] ? <Card title={`Month ${month}`} body={summary(log[month])} /> : <Empty icon="stats-chart-outline" title="Nothing logged this month" text="Finished reports and training count here automatically. Add anything else below." />}
       {Object.keys(yearTotals).length > 0 && <Card title={`Year ${year}`} body={summary(yearTotals)} />}
       <H>Log your own activity</H>
       <Field label="Category" value={custom} onChangeText={setCustom} placeholder="e.g. Traffic stops, Calls for service, Community events" />

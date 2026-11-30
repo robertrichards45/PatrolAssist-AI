@@ -94,7 +94,7 @@ export default function Scanner() {
     <Screen>
       <Stack.Screen options={{ title: "Scanner" }} />
       <Button label="New scan" onPress={() => { const s: Scan = { id: uid(), title: `Scan ${new Date().toLocaleDateString()}`, createdAt: new Date().toISOString(), pages: [] }; setScans([s, ...scans]); setOpenId(s.id); }} />
-      {scans.length === 0 ? <Empty text="No scans yet." /> : scans.map((s) => (
+      {scans.length === 0 ? <Empty icon="scan-outline" title="No scans yet" text="Tap New scan to photograph a document. Pages are combined into one PDF you can share." /> : scans.map((s) => (
         <Item key={s.id} title={s.title} sub={`${s.pages.length} page(s) · ${new Date(s.createdAt).toLocaleDateString()}`} onPress={() => setOpenId(s.id)}
           onLongPress={() => Alert.alert("Delete scan?", s.title, [{ text: "Cancel" }, { text: "Delete", style: "destructive", onPress: () => { s.pages.forEach((p) => { try { new File(p.uri).delete(); } catch { /* ignore */ } }); setScans(scans.filter((x) => x.id !== s.id)); } }])} />
       ))}

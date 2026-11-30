@@ -1,13 +1,28 @@
 import { router } from "expo-router";
 import * as Speech from "expo-speech";
 import { useState } from "react";
+import { Pressable, TextInput, View } from "react-native";
 import { api, OfflineError } from "../../src/api";
 import { useAgency } from "../../src/context";
 import { emptyLibrary, LawLibrary, searchLocal } from "../../src/core/lawSync";
 import { K, useStored } from "../../src/store";
-import { Button, Card, Field, P, Row, Screen } from "../../src/ui";
+import { JURISDICTIONS } from "../../src/jurisdictions";
+import { FONTS, RADIUS, usePalette } from "../../src/theme";
+import { Button, Empty, Icon, Row, Screen, tap, Text } from "../../src/ui";
 
-type Msg = { role: "user" | "assistant"; content: string; action?: { label: string; href: string }; cites?: string[] };
+type LawHit = { key: string; citation: string; title: string; jurisdiction: string; excerpt: string };
+type Msg = { role: "user" | "assistant"; content: string; action?: { label: string; href: string }; cites?: string[]; laws?: LawHit[] };
+
+const SUGGEST = ["What's the law on resisting arrest?", "Start a DWI report", "What do I document for a domestic call?", "When does my CPR expire?"];
+const jName = (code: string) => code === "US-FED" ? "Federal" : code === "US-MIL" ? "Military (UCMJ)" : JURISDICTIONS.find((j) => j.code === code)?.name ?? code;
+/** Strip question framing so the law search sees the subject: "What's the law on resisting arrest?" -> "resisting arrest". */
+export const lawQuery = (q: string) => q.toLowerCase()
+  .replace(/[?!.]/g, " ")
+  .replace(/\b(what('?s| is| are)|is it (illegal|legal|a crime) to|can (i|an officer|a person|someone)|tell me( about)?|explain|look ?up|find|the law (on|for|about)|laws? (on|for|about)|statute (on|for)|in (texas|florida|north carolina)|under (state|federal) law|please)\b/g, " ")
+  .replace(/\s+/g, " ").trim() || q;
+
+/** First words of the official text, verbatim, cut at a word boundary. */
+const excerpt = (t: string, n = 220) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n)) + " …");
 
 /** Local intent routing works offline; anything else goes to the server AI (grounded in verified sources). */
 function route(q: string): Msg | null {
@@ -22,7 +37,7 @@ function route(q: string): Msg | null {
   if (/\b(overtime|shift length|convert|mph|calculat)\b/.test(t)) return go("The calculators handle shift length, overtime, dates, time and unit conversions.", "Open calculators", "/calc");
   if (/\b(diagram|sketch|crash drawing)\b/.test(t)) return go("Open the diagram editor to sketch the scene.", "Open diagrams", "/diagram");
   if (/\b(form|inventory|receipt|chain of custody)\b/.test(t)) return go("Forms has generic templates and your own.", "Open forms", "/forms");
-  if (/\b(statement)\b/.test(t)) return go("Statements runs in demonstration mode until your agency authorizes it.", "Open statements", "/statements");
+  if (/\b(statement)\b/.test(t)) return go("Statements records verbatim or summary statements with signatures, locked once signed.", "Open statements", "/statements");
   return null;
 }
 
@@ -43,34 +58,70 @@ export default function Assistant() {
     const local = route(text);
     if (local) return setMsgs([...history, local]);
 
-    const laws = searchLocal(lib, text, juris).slice(0, 3);
+    const laws = searchLocal(lib, lawQuery(text), juris).slice(0, 3);
+    const hits: LawHit[] = laws.map((l) => ({ key: `${l.current.jurisdiction}|${l.current.citation}`, citation: l.current.citation, title: l.current.title, jurisdiction: l.current.jurisdiction, excerpt: excerpt(l.current.official_text) }));
     setBusy(true);
     try {
       const res = await api.aiAssistant(history.slice(-10).map(({ role, content }) => ({ role, content })), juris, pack.label);
-      setMsgs([...history, { role: "assistant", content: res.text, cites: res.citations.map((c) => `${c.citation} (${c.jurisdiction}) — ${c.url}${c.verified_at ? `, verified ${c.verified_at.slice(0, 10)}` : ""}`) }]);
+      setMsgs([...history, { role: "assistant", content: res.text, cites: res.citations.map((c) => `${c.citation} (${c.jurisdiction}), ${c.url}${c.verified_at ? `, verified ${c.verified_at.slice(0, 10)}` : ""}`) }]);
     } catch (e) {
       const offline = e instanceof OfflineError;
-      const content = laws.length
-        ? `From your verified law library:\n\n${laws.map((l) => `${l.current.citation} — ${l.current.title}\nEffective ${l.current.effective_date ?? "—"} · verified ${l.current.verified_at?.slice(0, 10) ?? "—"}`).join("\n\n")}\n\nOpen Law Lookup for the official text.`
-        : offline ? "I can open any tool for you offline. For other questions, connect a server in Settings." : `The assistant is unavailable: ${(e as Error).message}`;
-      setMsgs([...history, { role: "assistant", content, action: laws.length ? { label: "Open Law Lookup", href: "/law" } : offline ? { label: "Open Settings", href: "/settings" } : undefined }]);
+      // No server (or it failed): answer only with official text from the phone's law library. Nothing is paraphrased or invented.
+      const content = hits.length
+        ? "These sections in your law library match. The excerpts are the official text; open one to read all of it."
+        : offline ? "I couldn't find a matching law on this phone. Try the words the statute would use, or a citation. I can also open any tool for you." : `The assistant is unavailable: ${(e as Error).message}`;
+      setMsgs([...history, { role: "assistant", content, laws: hits }]);
     } finally { setBusy(false); }
   }
 
+  const c = usePalette();
   return (
     <Screen>
-      <P muted small>Ask about laws in your jurisdictions, documentation or the app. Answers about law cite the official source and the date it was last verified. The assistant doesn't make enforcement decisions or replace your supervisor or legal counsel.</P>
-      {msgs.slice(-30).map((m, i) => (
-        <Card key={i} title={m.role === "user" ? "You" : "PatrolAssist"} body={m.content + (m.cites?.length ? `\n\nSources:\n${m.cites.join("\n")}` : "")} tone={m.role === "assistant" ? "accent" : undefined}>
-          {m.action ? <Button small label={m.action.label} onPress={() => router.push(m.action!.href as never)} /> : null}
-          {m.role === "assistant" ? <Button small kind="ghost" label="Read aloud" onPress={() => Speech.speak(m.content, { rate: 1.0 })} /> : null}
-        </Card>
+      {msgs.length === 0 ? (
+        <>
+          <Empty icon="chatbubble-ellipses-outline" title="Ask about law or your tools" text="Law answers come from the official text on this phone, with the citation. I don't make enforcement decisions or replace your supervisor or legal counsel." />
+          <View style={{ gap: 8 }}>
+            {SUGGEST.map((t) => (
+              <Pressable key={t} onPress={() => { tap(); setQ(t); }} accessibilityRole="button"
+                style={({ pressed }) => ({ borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.row, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: pressed ? c.cardAlt : c.card })}>
+                <Text style={{ color: c.text, fontSize: 15 }}>{t}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </>
+      ) : msgs.slice(-30).map((m, i) => m.role === "user" ? (
+        <View key={i} style={{ alignSelf: "flex-end", maxWidth: "86%", backgroundColor: c.text, borderRadius: RADIUS.panel, borderBottomRightRadius: RADIUS.plate, paddingHorizontal: 14, paddingVertical: 10 }}>
+          <Text style={{ color: c.bg, fontSize: 16, lineHeight: 22 }}>{m.content}</Text>
+        </View>
+      ) : (
+        <View key={i} style={{ alignSelf: "stretch", gap: 10, backgroundColor: c.card, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.panel, borderBottomLeftRadius: RADIUS.plate, padding: 14 }}>
+          <Text selectable style={{ color: c.text, fontSize: 16, lineHeight: 23 }}>{m.content}</Text>
+          {m.laws?.map((l) => (
+            <Pressable key={l.key} onPress={() => { tap(); router.push({ pathname: "/law", params: { cite: l.key } }); }} accessibilityRole="button" accessibilityLabel={`Open ${l.citation}`}
+              style={({ pressed }) => ({ borderLeftWidth: 3, borderLeftColor: c.accent, paddingLeft: 12, paddingVertical: 4, gap: 3, opacity: pressed ? 0.7 : 1 })}>
+              <Text condensed style={{ color: c.text, fontSize: 18, fontWeight: "600" }}>{l.citation}</Text>
+              <Text style={{ color: c.text, fontSize: 14.5, fontWeight: "500" }}>{l.title}{juris.length > 2 ? `, ${jName(l.jurisdiction)}` : ""}</Text>
+              <Text style={{ color: c.muted, fontSize: 14, lineHeight: 20 }}>{l.excerpt}</Text>
+            </Pressable>
+          ))}
+          {m.cites?.length ? <Text style={{ color: c.muted, fontSize: 13, lineHeight: 19 }}>{`Sources:\n${m.cites.join("\n")}`}</Text> : null}
+          <Row wrap>
+            {m.action ? <Button small label={m.action.label} onPress={() => router.push(m.action!.href as never)} /> : null}
+            <Button small kind="ghost" icon="volume-high-outline" label="Read aloud" onPress={() => Speech.speak(m.content + (m.laws?.length ? " " + m.laws.map((l) => `${l.citation}, ${l.title}. ${l.excerpt}`).join(" ") : ""), { rate: 1.0 })} />
+          </Row>
+        </View>
       ))}
-      <Field label="Ask" value={q} onChangeText={setQ} multiline placeholder="Tap the keyboard microphone to speak" onSubmitEditing={send} />
-      <Row>
-        <Button label={busy ? "Thinking…" : "Send"} disabled={busy || !q.trim()} onPress={send} />
-        {msgs.length > 0 && <Button kind="ghost" label="Clear" onPress={() => { Speech.stop(); setMsgs([]); }} />}
-      </Row>
+      {busy && <Text style={{ color: c.muted, fontSize: 14 }}>Looking that up…</Text>}
+      <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, marginTop: 4 }}>
+        <TextInput value={q} onChangeText={setQ} multiline placeholder="Ask, or tap the keyboard mic to speak" placeholderTextColor={c.faint} accessibilityLabel="Ask PatrolAssist" selectionColor={c.accent}
+          onSubmitEditing={send} blurOnSubmit returnKeyType="send"
+          style={{ flex: 1, minHeight: 50, maxHeight: 140, backgroundColor: c.card, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.control, paddingHorizontal: 13, paddingTop: 13, paddingBottom: 13, fontSize: 16, fontFamily: FONTS.regular }} />
+        <Pressable onPress={() => { tap(); void send(); }} disabled={busy || !q.trim()} accessibilityRole="button" accessibilityLabel="Send"
+          style={{ width: 50, height: 50, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: busy || !q.trim() ? c.cardAlt : c.accent }}>
+          <Icon name="arrow-up" size={22} color={busy || !q.trim() ? c.faint : c.onAccent} />
+        </Pressable>
+      </View>
+      {msgs.length > 0 && <Button small kind="ghost" label="Clear conversation" onPress={() => { Speech.stop(); setMsgs([]); }} />}
     </Screen>
   );
 }

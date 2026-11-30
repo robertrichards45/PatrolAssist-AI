@@ -10,7 +10,11 @@ import { AppState, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useSettings } from "../src/context";
 import { usePalette } from "../src/theme";
-import { Button, P, useHeaderStyle } from "../src/ui";
+import { Button, P, Text, useHeaderStyle } from "../src/ui";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Alert, ScrollView } from "react-native";
+import { clearProfile } from "../src/profile";
+import { deleteAll } from "../src/store";
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -52,5 +56,25 @@ export default function RootLayout() {
         </Stack>
       )}
     </GestureHandlerRootView>
+  );
+}
+
+/**
+ * If any screen throws, show this instead of a blank or crashed app. "Try again" re-renders the
+ * screen; resetting app data is the last resort and asks first.
+ */
+export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Promise<void> }) {
+  const c = usePalette();
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 24, paddingTop: 96, gap: 16 }}>
+      <Text condensed style={{ color: c.text, fontSize: 30, fontWeight: "600" }}>Something went wrong on this screen</Text>
+      <P muted>Your reports, notes and statements are saved on this phone. Try again first. If the same screen keeps failing, resetting app data starts PatrolAssist fresh.</P>
+      <Button label="Try again" onPress={() => void retry()} />
+      <Button kind="ghost" label="Reset app data" onPress={() => Alert.alert("Reset app data?", "This deletes everything PatrolAssist stores on this phone: reports, notes, statements, training progress and settings. It can't be undone.", [
+        { text: "Cancel", style: "cancel" },
+        { text: "Delete everything", style: "destructive", onPress: async () => { await deleteAll().catch(() => AsyncStorage.clear()); await clearProfile().catch(() => undefined); await retry(); } },
+      ])} />
+      <Text selectable style={{ color: c.faint, fontSize: 12 }}>{error.message}</Text>
+    </ScrollView>
   );
 }

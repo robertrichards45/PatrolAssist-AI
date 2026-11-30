@@ -32,12 +32,12 @@ export default function Policies() {
   const listPane = (
     <>
       <Stack.Screen options={{ title: dept ? `${dept.name} policies` : "Policies" }} />
-      {!dept ? <Empty text="Join a department to see its policies." /> : (
+      {!dept ? <Empty icon="shield-checkmark-outline" title="No department yet" text="Join your department with the code your supervisor gives you, under Tools, then Department." /> : (
         <>
           <P muted small>{lib.lastSync ? `Updated ${new Date(lib.lastSync).toLocaleString()}.` : "Not synced yet."} Your department's approved policies always take priority over general guidance in this app.</P>
           <Button small kind="ghost" label="Sync" onPress={() => syncDepartment()} />
           <Field label="Search policies" value={q} onChangeText={setQ} />
-          {list.length === 0 ? <Empty text="No policies yet." /> : list.map((x) => <Item key={x.number} title={`${x.number} ${x.title}`} sub={`${x.category} · v${x.version}${x.status === "rescinded" ? " · rescinded" : ""}`} right={x.unread ? "Updated" : undefined} onPress={() => setOpen(x.number)} />)}
+          {list.length === 0 ? <Empty icon="document-outline" title="No policies published" text="Policies your department publishes will appear here, with changes marked." /> : list.map((x) => <Item key={x.number} title={`${x.number} ${x.title}`} sub={`${x.category} · v${x.version}${x.status === "rescinded" ? " · rescinded" : ""}`} right={x.unread ? "Updated" : undefined} onPress={() => setOpen(x.number)} />)}
           {canPublish && (
             <>
               <H>Publish a policy or new version</H>

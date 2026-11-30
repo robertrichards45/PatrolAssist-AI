@@ -10,7 +10,7 @@ export const TOOLS: Tool[] = [
   { id: "reports", title: "Report Writer", sub: "Facts to narrative to signed PDF", href: "/reports", icon: "document-text", group: "Field" },
   { id: "incidents", title: "Incident Guide", sub: "What to document, by call type", href: "/incidents", icon: "clipboard", group: "Field" },
   { id: "diagram", title: "Diagrams", sub: "Crash and scene sketches", href: "/diagram", icon: "car-sport", group: "Field" },
-  { id: "statements", title: "Statements", sub: "Signed statements (demo)", href: "/statements", icon: "create", group: "Field" },
+  { id: "statements", title: "Statements", sub: "Witness and victim statements, signed", href: "/statements", icon: "create", group: "Field" },
   { id: "scanner", title: "Scanner", sub: "Photograph documents to PDF", href: "/scanner", icon: "scan", group: "Field" },
   { id: "forms", title: "Forms", sub: "Templates and your own forms", href: "/forms", icon: "folder-open", group: "Field" },
   { id: "law", title: "Law Lookup", sub: "Official law, kept current", href: "/law", icon: "library", group: "Reference" },

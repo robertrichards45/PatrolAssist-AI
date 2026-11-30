@@ -16,7 +16,7 @@ export default function Profile() {
       <Card title={profile.role} body={`${profile.agencyType}${pack.source === "imported" ? ` · ${pack.label}` : ""}`} />
       <Card title="Jurisdictions" body={names.map((n, i) => (i === 0 ? `${n} (primary)` : n)).join("\n")} />
       <H>Training progress</H>
-      {COMPETENCIES.map((c) => <Bar key={c} label={c} value={mastery[c]?.score ?? 0} />)}
+      {COMPETENCIES.map((c) => <Bar key={c} label={c} value={mastery[c]?.score ?? 0} empty={!mastery[c]} />)}
       <Button kind="ghost" label="My activity" onPress={() => router.push("/activity")} />
       <Button kind="ghost" label="Settings" onPress={() => router.push("/settings")} />
     </Screen>

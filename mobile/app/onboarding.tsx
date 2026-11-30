@@ -1,10 +1,10 @@
 import { router } from "expo-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { JURISDICTIONS } from "../src/jurisdictions";
 import { STATES_WITH_PACKS } from "../src/lawPack";
-import { AGENCY_TYPES, ROLES, OfficerProfile, saveProfile } from "../src/profile";
+import { AGENCY_TYPES, loadProfile, ROLES, OfficerProfile, saveProfile } from "../src/profile";
 import { FONTS, Palette, RADIUS, usePalette } from "../src/theme";
 import { Icon, IconName, tap, Text } from "../src/ui";
 
@@ -20,6 +20,9 @@ export default function Onboarding() {
   const [jurisdictions, setJurisdictions] = useState<string[]>([]);
   const [role, setRole] = useState<OfficerProfile["role"] | null>(null);
   const [filter, setFilter] = useState("");
+  const [editing, setEditing] = useState(false);
+  // Coming from Settings to change something: start from the current choices, not a blank form.
+  useEffect(() => { void loadProfile().then((p) => { if (p) { setAgency(p.agencyType); setJurisdictions(p.jurisdictions); setRole(p.role); setEditing(true); } }); }, []);
 
   const visible = useMemo(
     () => JURISDICTIONS.filter((j) => j.name.toLowerCase().includes(filter.trim().toLowerCase())),
@@ -33,7 +36,7 @@ export default function Onboarding() {
 
   async function next() {
     if (step < 2) return setStep((step + 1) as Step);
-    await saveProfile({ agencyType: agencyType!, jurisdictions, role: role! });
+    await saveProfile({ agencyType: agencyType!, jurisdictions, role: role! }); // the tabs reload, which loads any newly added state's laws
     router.replace("/home");
   }
 
@@ -101,7 +104,7 @@ export default function Onboarding() {
           accessibilityRole="button"
           accessibilityState={{ disabled: !canNext }}
         >
-          <Text style={[s.btnText, !canNext && { color: c.faint }]}>{step === 2 ? "Finish" : "Continue"}</Text>
+          <Text style={[s.btnText, !canNext && { color: c.faint }]}>{step === 2 ? (editing ? "Save changes" : "Finish") : "Continue"}</Text>
         </Pressable>
       </View>
     </SafeAreaView>

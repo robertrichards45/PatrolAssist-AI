@@ -38,7 +38,7 @@ export default function Quals() {
     <Screen>
       <Stack.Screen options={{ title: "Qualifications" }} />
       <P muted small>Personal reminders at 90, 60, 30, 14 and 7 days before expiration. Official renewal requirements come from your certifying authority — they differ by state and agency.</P>
-      {sorted.length === 0 ? <Empty text="No qualifications yet." /> : sorted.map((q) => {
+      {sorted.length === 0 ? <Empty icon="ribbon-outline" title="No qualifications yet" text="Add a certification below and you’ll get reminders 90, 60, 30, 14 and 7 days before it expires." /> : sorted.map((q) => {
         const left = q.expires ? daysBetween(today, q.expires) : null;
         return (
           <Card key={q.id} title={q.name} tone={left !== null && left <= 30 ? "warn" : undefined}

@@ -29,7 +29,7 @@ export default function Reports() {
         <Chips options={types} value={type} onChange={(t) => { setType(t); start(t); }} labels={Object.fromEntries(types.map((t) => [t, incidentLabel(t)]))} />
       </Card>
       <H>Saved work</H>
-      {reports.length === 0 ? <Empty text="No reports yet." /> : reports.map((r) => (
+      {reports.length === 0 ? <Empty icon="document-text-outline" title="No reports yet" text="Pick an incident type above to start. Your facts become a narrative you review and sign." /> : reports.map((r) => (
         <Item key={r.id} title={`${incidentLabel(r.w.incidentType)}${r.w.caseNumber ? ` · ${r.w.caseNumber}` : ""}`}
           sub={`${r.w.date} · ${r.w.location || "No location yet"}`} right={r.status === "final" ? "Final" : "Draft"}
           onPress={() => router.push({ pathname: "/reports/[id]", params: { id: r.id } })}

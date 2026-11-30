@@ -92,12 +92,14 @@ export function Card({ title, body, badge, children, onPress, tone, icon }: { ti
   const inner = (pressed = false) => (
     <View style={{ backgroundColor: pressed ? c.cardAlt : c.card, borderColor: tone === "danger" ? c.danger : c.border, borderWidth: StyleSheet.hairlineWidth * 2, borderRadius: RADIUS.panel, padding: 16, gap: 8 }}>
       {title || badge ? (
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flexShrink: 1 }}>
-            {icon ? <Icon name={icon} size={20} color={col ?? c.muted} /> : null}
-            {title ? <Text style={{ color: c.text, fontSize: 17, fontWeight: "600", flexShrink: 1, lineHeight: 22 }}>{title}</Text> : null}
+        <View style={{ gap: 6 }}>
+          {/* Long badges ("Builds Communication, Community relations") go on their own line so they never collide with the title. */}
+          {badge && badge.length > 18 ? <Badge text={badge} tone={tone} /> : null}
+          <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
+            {icon ? <View style={{ paddingTop: 1 }}><Icon name={icon} size={20} color={col ?? c.muted} /></View> : null}
+            {title ? <Text style={{ color: c.text, fontSize: 17, fontWeight: "600", flex: 1, lineHeight: 22 }}>{title}</Text> : <View style={{ flex: 1 }} />}
+            {badge && badge.length <= 18 ? <Badge text={badge} tone={tone} /> : onPress ? <Icon name="chevron-forward" size={18} color={c.faint} /> : null}
           </View>
-          {badge ? <Badge text={badge} tone={tone} /> : onPress ? <Icon name="chevron-forward" size={18} color={c.faint} /> : null}
         </View>
       ) : null}
       {body ? <Text style={{ color: c.muted, fontSize: 15, lineHeight: 21 }}>{body}</Text> : null}
@@ -229,15 +231,36 @@ export function Item({ title, sub, right, onPress, onLongPress, icon }: { title:
   );
 }
 
-/** Empty state: says what to do next. */
-export function Empty({ text }: { text: string }) {
+/**
+ * Empty state: what this place is for and what to do next. `text` is the next step
+ * ("Tap New diagram to sketch a scene"); `title` names what's missing.
+ */
+export function Empty({ text, title, icon }: { text: string; title?: string; icon?: IconName }) {
   const c = usePalette();
-  return <Text style={{ color: c.muted, textAlign: "center", paddingVertical: 28, fontSize: TYPE.small, lineHeight: 20 }}>{text}</Text>;
+  return (
+    <View style={{ alignItems: "center", paddingVertical: 28, paddingHorizontal: 24, gap: 8 }}>
+      {icon ? <View style={{ width: 48, height: 48, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, alignItems: "center", justifyContent: "center", marginBottom: 4 }}><Icon name={icon} size={22} color={c.muted} /></View> : null}
+      {title ? <Text style={{ color: c.text, fontSize: 16, fontWeight: "600", textAlign: "center" }}>{title}</Text> : null}
+      <Text style={{ color: c.muted, textAlign: "center", fontSize: TYPE.small, lineHeight: 20, maxWidth: 320 }}>{text}</Text>
+    </View>
+  );
 }
 
 /** Labelled bar 0..100, used for scores and mastery. */
-export function Bar({ label, value }: { label: string; value: number }) {
+export function Bar({ label, value, empty }: { label: string; value: number; empty?: boolean }) {
   const c = usePalette();
+  if (empty) {
+    // Not attempted yet: a neutral track, not a red zero.
+    return (
+      <View style={{ gap: 6 }}>
+        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+          <Text style={{ color: c.text, fontSize: TYPE.small }}>{label}</Text>
+          <Text style={{ color: c.faint, fontSize: TYPE.caption }}>Not started</Text>
+        </View>
+        <View style={{ height: 6, backgroundColor: c.border, borderRadius: 3, opacity: 0.6 }} />
+      </View>
+    );
+  }
   const color = value >= 80 ? c.success : value >= 60 ? c.accent : c.danger;
   return (
     <View style={{ gap: 6 }}>

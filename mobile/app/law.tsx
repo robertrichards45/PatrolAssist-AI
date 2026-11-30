@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Linking, Pressable, View } from "react-native";
 import { api } from "../src/api";
@@ -37,6 +37,8 @@ export default function Law() {
   const [about, setAbout] = useState(false);
   // Opened from a link or notification before the tabs loaded? Load the built-in laws here too (no-op if already loaded).
   useEffect(() => { void seedLawPack(); }, []);
+  // Deep link from the Assistant or a notification: /law?cite=<jurisdiction>|<citation>
+  const { cite } = useLocalSearchParams<{ cite?: string }>();
   // Federal law applies everywhere in the U.S., so it's always searchable.
   const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED"])];
   const [lib, setLib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
@@ -49,6 +51,10 @@ export default function Law() {
   const [syncing, setSyncing] = useState(false);
   const [draft, setDraft] = useState({ jurisdiction: juris[0] ?? "", citation: "", title: "", notes: "", sourceUrl: "" });
   const stale = staleDays(lib);
+  useEffect(() => {
+    if (cite && lib.entries[cite] && open?.current.citation !== lib.entries[cite].current.citation) setOpen(lib.entries[cite]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cite, lib]);
   const [pack] = useStored<PackInfo | null>(PACK_KEY, null);
   const count = Object.values(lib.entries).filter((e) => juris.includes(e.current.jurisdiction)).length;
   const missing = juris.filter((j) => !Object.values(lib.entries).some((e) => e.current.jurisdiction === j));
@@ -154,7 +160,7 @@ export default function Law() {
         </>
       )}
 
-      {tab === "Changes" && (changes.length === 0 ? <Empty text="No changes since you installed the library." /> : changes.map((e) => (
+      {tab === "Changes" && (changes.length === 0 ? <Empty icon="git-compare-outline" title="No law changes yet" text="When a law in your jurisdictions is amended, the change shows here for you to review." /> : changes.map((e) => (
         <Item key={e.current.jurisdiction + e.current.citation} title={e.current.citation} sub={`${jName(e.current.jurisdiction)}, now version ${e.current.version}${e.current.effective_date ? `, effective ${e.current.effective_date}` : ""}`} right={e.reviewed ? "Reviewed" : "New"} onPress={() => setOpen(e)} />
       )))}
 

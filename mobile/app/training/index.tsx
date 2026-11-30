@@ -26,7 +26,7 @@ export default function Training() {
       </Card>
       <H>Your progress</H>
       <P muted small>Scores update after each scenario. Training is aimed at your weakest areas.</P>
-      {COMPETENCIES.map((c) => <Bar key={c} label={`${c}${mastery[c] ? "" : " (not practiced)"}`} value={mastery[c]?.score ?? 0} />)}
+      {COMPETENCIES.map((c) => <Bar key={c} label={c} value={mastery[c]?.score ?? 0} empty={!mastery[c]} />)}
       <H>Difficulty</H>
       <Chips options={["1", "2", "3"] as const} value={String(settings.trainingLevel) as "1" | "2" | "3"} onChange={(v) => setSettings({ trainingLevel: Number(v) as 1 | 2 | 3 })} labels={levelLabels} />
       <H>All scenarios</H>

@@ -99,7 +99,7 @@ export default function DiagramScreen() {
         <Stack.Screen options={{ title: "Diagrams" }} />
         <P muted small>Simple scene diagrams for reports. They are not engineering reconstructions; label estimates as estimates.</P>
         <Button label="New diagram" onPress={() => { const n: Diagram = { id: uid(), title: `Diagram ${diagrams.length + 1}`, shapes: [{ id: uid(), kind: "north", x: 310, y: 40, rot: 0, text: "", measured: true }], scale: "Not to scale", updatedAt: new Date().toISOString() }; setDiagrams([n, ...diagrams]); setOpenId(n.id); }} />
-        {diagrams.length === 0 ? <Empty text="No diagrams yet." /> : diagrams.map((x) => <Item key={x.id} title={x.title} sub={`${x.shapes.length} items · ${new Date(x.updatedAt).toLocaleString()}`} onPress={() => setOpenId(x.id)} onLongPress={() => setDiagrams(diagrams.filter((y) => y.id !== x.id))} />)}
+        {diagrams.length === 0 ? <Empty icon="car-sport-outline" title="No diagrams yet" text="Tap New diagram to sketch a crash or scene. Press and hold a saved diagram to delete it." /> : diagrams.map((x) => <Item key={x.id} title={x.title} sub={`${x.shapes.length} items · ${new Date(x.updatedAt).toLocaleString()}`} onPress={() => setOpenId(x.id)} onLongPress={() => setDiagrams(diagrams.filter((y) => y.id !== x.id))} />)}
       </Screen>
     );
   }

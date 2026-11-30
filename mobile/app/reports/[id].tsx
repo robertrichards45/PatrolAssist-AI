@@ -165,7 +165,7 @@ export default function ReportEditor() {
           <Card title={`Quality score: ${inspection.overall}`} body={`Checks completeness, clarity, order of events, consistency and presentation. It does not judge legal sufficiency or probable cause.${inspection.muted ? `\n${inspection.muted} check(s) muted because you've dismissed them before.` : ""}`}>
             {(Object.keys(inspection.scores) as Category[]).map((k) => <Bar key={k} label={k} value={inspection.scores[k]} />)}
           </Card>
-          {inspection.findings.length === 0 ? <Empty text="No issues found." /> : inspection.findings.map((f, i) => (
+          {inspection.findings.length === 0 ? <Empty icon="checkmark-circle-outline" title="No issues found" text="The review found nothing missing or unclear. Read it once more before you sign." /> : inspection.findings.map((f, i) => (
             <Card key={f.ruleId + i} title={f.message} body={`Fix: ${f.fix}`} badge={f.critical ? "Important" : f.category}>
               {!f.critical && <Button small kind="ghost" label="Not an issue for my agency" onPress={() => setFeedback(dismissRule(feedback, f.ruleId))} />}
             </Card>

@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Linking, RefreshControl, ScrollView } from "react-native";
-import { api } from "../../src/api";
+import { api, OfflineError } from "../../src/api";
 import { useAgency } from "../../src/context";
 import { emptyLibrary, LawLibrary } from "../../src/core/lawSync";
 import { JURISDICTIONS } from "../../src/jurisdictions";
@@ -22,12 +22,15 @@ export default function Updates() {
   const [reviewed, setReviewed] = useStored<number[]>("updates_reviewed", []);
   const [cat, setCat] = useState<(typeof CATS)[number]>("All");
   const [err, setErr] = useState<string | null>(null);
+  const [offline, setOffline] = useState(false);
   const [loading, setLoading] = useState(false);
   const lawChanges = Object.values(lib.entries).filter((e) => e.changedAt && !e.reviewed);
 
   const load = useCallback(async () => {
     setLoading(true); setErr(null);
-    try { setCached((await api.updates(juris)).updates); } catch (e) { setErr((e as Error).message); } finally { setLoading(false); }
+    try { setCached((await api.updates(juris)).updates); setOffline(false); }
+    catch (e) { if (e instanceof OfflineError) setOffline(true); else setErr((e as Error).message); }
+    finally { setLoading(false); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [juris.join(",")]);
   useEffect(() => { void load(); }, [load]);
@@ -35,11 +38,12 @@ export default function Updates() {
   const shown = cached.filter((u) => cat === "All" || u.category === cat);
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, gap: 12 }} refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}>
-      <P muted small>Verified changes for {juris.map(jName).join(", ") || "your jurisdictions"}. Each links to its official source. Pull down to refresh.</P>
+      <P muted small>Verified changes for {juris.map(jName).join(", ") || "your jurisdictions"}. Each links to its official source.{offline ? "" : " Pull down to refresh."}</P>
       {lawChanges.length > 0 && <Card tone="warn" title={`${lawChanges.length} law change(s) in your library`} body={lawChanges.slice(0, 5).map((e) => `${e.current.citation}, now version ${e.current.version}`).join("\n")}><Button small label="Review in Law Lookup" onPress={() => router.push("/law")} /></Card>}
-      {err && <Card title="Couldn't refresh" body={err} />}
+      {err && <Card tone="danger" icon="cloud-offline-outline" title="Couldn't refresh" body={`${err} Pull down to try again.`} />}
+      {offline && <Card icon="cloud-outline" title="Live updates aren’t connected" body="Your law library updates with each new app release. When your agency connects a server, changes arrive here the day they’re published." />}
       <Chips options={CATS} value={cat} onChange={setCat} />
-      {shown.length === 0 ? <Empty text="No updates yet." /> : shown.map((u) => (
+      {shown.length === 0 ? <Empty icon="notifications-outline" title="You’re up to date" text="Law changes in your jurisdictions, court decisions and training notices will appear here." /> : shown.map((u) => (
         <Card key={u.id} title={u.headline} badge={reviewed.includes(u.id) ? "Reviewed" : u.verification}
           body={`${u.category} · ${jName(u.jurisdiction)} · published ${u.published_at.slice(0, 10)}${u.effective_date ? ` · effective ${u.effective_date}` : ""}\n\n${u.summary}`}>
           <Button small kind="ghost" label="Official source" onPress={() => Linking.openURL(u.source_url)} />
