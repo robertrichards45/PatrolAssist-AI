@@ -39,7 +39,7 @@ PatrolAssist is a reference tool. It isn't legal advice and doesn't replace your
 police,law enforcement,statutes,penal code,report writing,deputy,sheriff,patrol,officer,traffic law
 
 ## Support and privacy URLs
-- Privacy policy: **[needs Robert]** publish PRIVACY.md at a public URL (GitHub Pages on the repo works)
+- Privacy policy: https://robertrichards45.github.io/PatrolAssist-AI/privacy.html (built in docs/ by tools/site/build_site.py; live once GitHub Pages is turned on: repo Settings, Pages, Deploy from branch `main`, folder `/docs`)
 - Support URL: https://github.com/robertrichards45/PatrolAssist-AI/issues
 
 ## App Privacy (Apple "nutrition label")

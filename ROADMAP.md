@@ -33,7 +33,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] Pennsylvania: 1,036 sections (Title 18, Title 75 patrol chapters, PFA, police jurisdiction), common names checked
 - [x] Colorado: 1,419 sections (Title 18, Title 42 arts. 2 and 4, Title 16 art. 3, 44-3-901), common names checked
 - [x] Ohio: 1,965 sections (Title 29, traffic, licensing, registration, liquor chapters), common names checked
-- [ ] More states with official open sources, about two per session. Michigan re-downloading (OWI chapter fix); candidates: Tennessee, Indiana, Missouri. Georgia needs a license (see KNOWN_LIMITATIONS)
+- [ ] More states with official open sources, about two per session. Michigan and Missouri downloading. Georgia and Tennessee are Lexis-only (see KNOWN_LIMITATIONS)
 - [x] Per-state "common searches" tuned to each state's statute wording
 - [x] Common-name index (e.g. "marijuana possession" -> Fla. Stat. § 893.13), checked against the pack text by a test
 - [x] Assistant answers cite built-in sections (offline retrieval from the law pack, verbatim excerpts, tap to open)
@@ -49,7 +49,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] Privacy policy (PRIVACY.md + in-app Privacy screen), written from what the code actually sends
 - [x] In-app account deletion (App Store rule), and the server now removes memberships and push tokens with the account
 - [x] Store submission kit (STORE_LISTING.md): listing text, keywords, Apple privacy label, Play data safety, permissions, review notes
-- [ ] **[needs Robert]** Publish the privacy policy at a public URL for the store listings (GitHub Pages on the repo works)
+- [ ] **[needs Robert]** Turn on GitHub Pages (repo Settings, Pages, branch `main`, folder `/docs`). The privacy and support pages are built in docs/; the policy URL will be https://robertrichards45.github.io/PatrolAssist-AI/privacy.html
 - [x] Crash-safe screens (error boundary with "Try again" and a confirmed "Reset app data")
 - [x] Store screenshots generated from the real app: iPhone 6.9" and 6.5", iPad 13", Android phone and 10" tablet, captioned (tools/store-screenshots; copies in App Builds)
 - [ ] Version 1.0.0 build
@@ -57,6 +57,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [ ] **[needs Robert]** Google Play Console ($25 once)
 - [ ] **[needs Robert]** Backend hosting for live law updates, accounts and Department Edition (Railway, about $5–20/month). Until then laws update with each app release
 - [ ] **[needs Robert]** Confirm subscription prices (shown as proposed: Officer Pro $9.99/mo, Professional $14.99/mo)
+- [ ] **[needs Robert]** Indiana: request a free Indiana General Assembly API key (iga.in.gov) so the Indiana Code can be added
 - [ ] **[needs Robert]** AI provider key for the Assistant's online mode; RevenueCat for subscriptions
 
 ## How the work continues

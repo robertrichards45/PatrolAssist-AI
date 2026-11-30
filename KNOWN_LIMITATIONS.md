@@ -62,3 +62,8 @@
 - **Pennsylvania:** 1,036 sections of the Pennsylvania Consolidated Statutes from palegis.us (Legislative Reference Bureau): all of Title 18 Crimes and Offenses (729), Title 75 Vehicles chapters 1, 15, 31, 33, 35, 37 and 38 including DUI (259), Title 23 chapter 61 Protection From Abuse (31), and Title 42 chapter 89 municipal police jurisdiction (17). Effective dates come from each section's history line ("eff. 60 days" is counted from the enactment date).
 - Not included: laws that are not part of the Consolidated Statutes, notably the Controlled Substance, Drug, Device and Cosmetic Act (35 P.S. § 780-101 et seq.) and the Liquor Code (47 P.S.). They are on palegis.us as unconsolidated statutes in a different format.
 - One section courts have held unconstitutional (18 Pa.C.S. § 3935) is shown with that status.
+
+## States not yet available
+
+- **Tennessee:** like Georgia, the official Tennessee Code is published online only through LexisNexis, under terms that don't allow copying it into an app.
+- **Indiana:** the Indiana Code is free on iga.in.gov, but the site serves it only through an API that needs a key from the Indiana General Assembly. It can be added once a key is issued.
