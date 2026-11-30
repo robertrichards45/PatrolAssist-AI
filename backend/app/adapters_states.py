@@ -804,10 +804,11 @@ def pa_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
                 vend = marks[i + 2].start() if i + 2 < len(marks) else len(page)
                 hp = [_pa_text(p_) for p_ in re.findall(r"<p\b[^>]*>(.*?)</p>", page[marks[i + 1].end():vend], re.S | re.I)]
                 history = next((h for h in hp if h.startswith("(")), "")
-            repealed = bool(re.search(r"\((repealed|expired|reserved)\)", name, re.I)) or (not text_lines and "repealed" in history.lower())
-            name = re.sub(r"\s*\((repealed|expired|reserved)\)\.?\s*$", "", name, flags=re.I).rstrip(". ") or f"Section {num}"
+            repealed = bool(re.search(r"\((repealed|expired|reserved|deleted by amendment)\)", name, re.I)) or (not text_lines and "repealed" in history.lower())
+            struck = bool(re.search(r"\(unconstitutional\)", name, re.I))
+            name = re.sub(r"\s*\((repealed|expired|reserved|deleted by amendment|unconstitutional)\)\.?\s*$", "", name, flags=re.I).rstrip(". ") or f"Section {num}"
             out.append(Provision(citation=f"{title} Pa.C.S. § {num}", title=name, text="\n".join(text_lines) or name,
-                                 effective_date=_pa_effective(history), legal_status="repealed" if repealed else "in_effect",
+                                 effective_date=_pa_effective(history), legal_status="repealed" if repealed else "enjoined" if struck else "in_effect",
                                  release_point="", source_url=url))
     if not out:
         raise AdapterError("No Pennsylvania sections parsed")
