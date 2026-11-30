@@ -649,7 +649,7 @@ def co_statutes(body: bytes, *, options: dict | None = None, page_url: str = "",
     arts = {str(a) for a in opts.get("articles", [])}
     only = {str(s) for s in opts.get("sections", [])}
     page = body.decode("cp1252", errors="replace")
-    year = re.search(r"Colorado Revised Statutes (\d{4})", page)
+    year = re.search(r"Colorado Revised Statutes (\d{4})", page) or re.search(r"crs(\d{4})-title", page_url)
     out: list[Provision] = []
     cur: dict | None = None
 
