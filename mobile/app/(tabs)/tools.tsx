@@ -36,7 +36,6 @@ export default function Tools() {
   const groups: Tool["group"][] = ["Field", "Reference", "Training", "Admin"];
   return (
     <Screen>
-      <P muted small>The tools you use most move to the front of each group.</P>
       {groups.map((g) => (
         <View key={g} style={{ gap: 10 }}>
           <Section>{g === "Field" ? "In the field" : g}</Section>

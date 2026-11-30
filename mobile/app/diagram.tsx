@@ -5,7 +5,7 @@ import Svg, { G, Line, Polygon, Rect, Text as SvgText } from "react-native-svg";
 import { esc, sharePdf } from "../src/pdf";
 import { K, uid, useStored } from "../src/store";
 import { usePalette } from "../src/theme";
-import { Button, Chips, Empty, Field, Item, P, READ_MAX, Row, Screen, TwoPane, useLayout, Text } from "../src/ui";
+import { Button, Chips, Empty, Field, Group, GroupRow, Item, P, READ_MAX, Row, Screen, TwoPane, useLayout, Text } from "../src/ui";
 
 type Kind = "car" | "truck" | "road_h" | "road_v" | "arrow" | "label" | "sign" | "north";
 type Shape = { id: string; kind: Kind; x: number; y: number; rot: number; text: string; measured: boolean };
@@ -97,9 +97,9 @@ export default function DiagramScreen() {
     return (
       <Screen>
         <Stack.Screen options={{ title: "Diagrams" }} />
-        <P muted small>Simple scene diagrams for reports. They are not engineering reconstructions; label estimates as estimates.</P>
         <Button label="New diagram" onPress={() => { const n: Diagram = { id: uid(), title: `Diagram ${diagrams.length + 1}`, shapes: [{ id: uid(), kind: "north", x: 310, y: 40, rot: 0, text: "", measured: true }], scale: "Not to scale", updatedAt: new Date().toISOString() }; setDiagrams([n, ...diagrams]); setOpenId(n.id); }} />
-        {diagrams.length === 0 ? <Empty icon="car-sport-outline" title="No diagrams yet" text="Tap New diagram to sketch a crash or scene. Press and hold a saved diagram to delete it." /> : diagrams.map((x) => <Item key={x.id} title={x.title} sub={`${x.shapes.length} items · ${new Date(x.updatedAt).toLocaleString()}`} onPress={() => setOpenId(x.id)} onLongPress={() => setDiagrams(diagrams.filter((y) => y.id !== x.id))} />)}
+        {diagrams.length === 0 ? <Empty icon="car-sport-outline" title="No diagrams yet" text="Tap New diagram to sketch a crash or scene. Press and hold a saved diagram to delete it." /> : <Group title="Saved">{diagrams.map((x) => <GroupRow key={x.id} icon="map-outline" title={x.title} sub={`${x.shapes.length} items · ${new Date(x.updatedAt).toLocaleString()}`} onPress={() => setOpenId(x.id)} onLongPress={() => setDiagrams(diagrams.filter((y) => y.id !== x.id))} />)}</Group>}
+        <P muted small>Scene sketches for reports, not engineering reconstructions. Label estimates as estimates.</P>
       </Screen>
     );
   }

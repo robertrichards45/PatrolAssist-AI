@@ -5,7 +5,7 @@ import { esc, sharePdf } from "../src/pdf";
 import { SignaturePad, signatureSvg } from "../src/SignaturePad";
 import { K, uid, useStored } from "../src/store";
 import { usePalette } from "../src/theme";
-import { Button, Card, Chips, Empty, Field, H, Item, P, Screen, Text, Icon } from "../src/ui";
+import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Item, P, Screen, Text, Icon } from "../src/ui";
 
 type FieldDef = { key: string; label: string; type: "text" | "long" | "date" | "check" | "signature" };
 type Template = { id: string; name: string; category: string; fields: FieldDef[]; source: "built-in" | "custom" | "imported"; version: number };
@@ -58,12 +58,15 @@ export default function Forms() {
   return (
     <Screen>
       <Stack.Screen options={{ title: "Forms" }} />
-      <P muted small>Generic templates plus your own. Use your agency's official forms wherever they're required — import them as templates or build your own.</P>
-      <H>Templates</H>
-      {all.map((t) => <Item key={t.id} icon={t.source === "built-in" ? "document-outline" : "create-outline"} title={t.name} sub={`${t.category}, ${t.fields.length} fields${t.source === "built-in" ? "" : t.source === "imported" ? ", imported" : ", your template"}`} onPress={() => newDraft(t)}
-        onLongPress={t.source === "built-in" ? undefined : () => Alert.alert("Delete template?", t.name, [{ text: "Cancel" }, { text: "Delete", style: "destructive", onPress: () => setCustom(custom.filter((x) => x.id !== t.id)) }])} />)}
-      <H>Drafts</H>
-      {drafts.length === 0 ? <Empty text="Forms you start are saved here as drafts until you share them." /> : drafts.map((d) => <Item key={d.id} title={all.find((t) => t.id === d.templateId)?.name ?? "Form"} sub={new Date(d.updatedAt).toLocaleString()} onPress={() => setOpenDraft(d.id)} onLongPress={() => setDrafts(drafts.filter((x) => x.id !== d.id))} />)}
+      <Group title="Templates">
+        {all.map((t) => <GroupRow key={t.id} icon={t.source === "built-in" ? "document-outline" : "create-outline"} title={t.name} sub={`${t.category} · ${t.fields.length} fields${t.source === "built-in" ? "" : t.source === "imported" ? " · imported" : " · yours"}`} onPress={() => newDraft(t)}
+          onLongPress={t.source === "built-in" ? undefined : () => Alert.alert("Delete template?", t.name, [{ text: "Cancel" }, { text: "Delete", style: "destructive", onPress: () => setCustom(custom.filter((x) => x.id !== t.id)) }])} />)}
+      </Group>
+      {drafts.length > 0 ? (
+        <Group title="Drafts">
+          {drafts.map((d) => <GroupRow key={d.id} icon="create-outline" title={all.find((t) => t.id === d.templateId)?.name ?? "Form"} sub={new Date(d.updatedAt).toLocaleString()} onPress={() => setOpenDraft(d.id)} onLongPress={() => setDrafts(drafts.filter((x) => x.id !== d.id))} />)}
+        </Group>
+      ) : null}
       <H>Build your own</H>
       {builder ? (
         <Card>
@@ -75,8 +78,9 @@ export default function Forms() {
           }} />
         </Card>
       ) : <Button kind="ghost" label="New template" onPress={() => setBuilder({ name: "", fields: "" })} />}
-      <Card title="Import a template from your agency" body="Paste template JSON: {name, category, fields:[{label, type}]}.">
-        <Field label="Template JSON" value={importText} onChangeText={setImportText} multiline autoCapitalize="none" />
+      <P muted small>Use your agency's official forms wherever they're required. You can rebuild them here as templates.</P>
+      <Card title="Import a template from your agency" body="Paste the template your agency gave you.">
+        <Field label="Template" value={importText} onChangeText={setImportText} multiline autoCapitalize="none" />
         <Button small label="Import" disabled={!importText.trim()} onPress={() => {
           try {
             const r = JSON.parse(importText);

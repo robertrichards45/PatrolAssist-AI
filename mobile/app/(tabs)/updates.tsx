@@ -7,7 +7,7 @@ import { emptyLibrary, LawLibrary } from "../../src/core/lawSync";
 import { JURISDICTIONS } from "../../src/jurisdictions";
 import { K, useStored } from "../../src/store";
 import { usePalette } from "../../src/theme";
-import { Button, Card, Chips, Empty, P } from "../../src/ui";
+import { Button, Card, Chips, Empty, Status } from "../../src/ui";
 
 type Update = Awaited<ReturnType<typeof api.updates>>["updates"][number];
 const CATS = ["All", "Legal update", "Court decision", "Training", "Certification", "Forms", "Standards", "App"] as const;
@@ -38,12 +38,11 @@ export default function Updates() {
   const shown = cached.filter((u) => cat === "All" || u.category === cat);
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, gap: 12 }} refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}>
-      <P muted small>Verified changes for {juris.map(jName).join(", ") || "your jurisdictions"}. Each links to its official source.{offline ? "" : " Pull down to refresh."}</P>
+      <Status text={offline ? `Law updates arrive with each app release · ${juris.map(jName).join(", ")}` : `Live for ${juris.map(jName).join(", ") || "your jurisdictions"} · pull down to refresh`} tone={offline ? undefined : "success"} />
       {lawChanges.length > 0 && <Card tone="warn" title={`${lawChanges.length} law change(s) in your library`} body={lawChanges.slice(0, 5).map((e) => `${e.current.citation}, now version ${e.current.version}`).join("\n")}><Button small label="Review in Law Lookup" onPress={() => router.push("/law")} /></Card>}
       {err && <Card tone="danger" icon="cloud-offline-outline" title="Couldn't refresh" body={`${err} Pull down to try again.`} />}
-      {offline && <Card icon="cloud-outline" title="Live updates aren’t connected" body="Your law library updates with each new app release. When your agency connects a server, changes arrive here the day they’re published." />}
-      <Chips options={CATS} value={cat} onChange={setCat} />
-      {shown.length === 0 ? <Empty icon="notifications-outline" title="You’re up to date" text="Law changes in your jurisdictions, court decisions and training notices will appear here." /> : shown.map((u) => (
+      {cached.length > 0 && <Chips scroll options={CATS} value={cat} onChange={setCat} />}
+      {shown.length === 0 ? <Empty icon="checkmark-done-outline" title="You’re up to date" text={offline ? "New law arrives with app updates. When your agency connects a server, changes show up here the day they’re published." : "Law changes, court decisions and training notices for your jurisdictions show up here."} /> : shown.map((u) => (
         <Card key={u.id} title={u.headline} badge={reviewed.includes(u.id) ? "Reviewed" : u.verification}
           body={`${u.category} · ${jName(u.jurisdiction)} · published ${u.published_at.slice(0, 10)}${u.effective_date ? ` · effective ${u.effective_date}` : ""}\n\n${u.summary}`}>
           <Button small kind="ghost" label="Official source" onPress={() => Linking.openURL(u.source_url)} />

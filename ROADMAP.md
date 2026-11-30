@@ -17,6 +17,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] App icon, Android adaptive/monochrome icon, splash in the new identity
 - [x] Screen-by-screen pass, round 1 (all 20 screens screenshotted; fixed badge overlap, red zero bars, error-styled "no server" states, meaningless "New" badges, old "→"/"★" glyphs)
 - [x] Unfolded/tablet layouts checked: two-pane Law Lookup, tool grid sizes columns to the screen
+- [x] Premium pass 2: grouped lists (iOS-Settings style) for Profile, Settings, incident types, forms, scenarios, saved work; filters as one swipeable row; screen intros cut; no hollow zero figures or empty progress bars on a new install; Settings' technical parts under Advanced
 - [x] Screen pass round 3: no quality score for an empty draft (was 83), Mark final disabled until the narrative is built and read, clearer diagram road buttons
 - [x] Report Writer end-to-end with a realistic incident: fixed lowercased names ("stated hale"), "I observed i arrived", "observed dispatch advised", doubled "I I"; third person converts the officer's own "I"
 - [x] Empty states that say what to do next, on every list screen
@@ -60,7 +61,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [ ] **[needs Robert]** Apple Developer Program ($99/yr) for TestFlight and App Store submission
 - [ ] **[needs Robert]** Google Play Console ($25 once)
 - [ ] **[needs Robert]** Backend hosting for live law updates, accounts and Department Edition (Railway, about $5–20/month). Until then laws update with each app release
-- [ ] **[needs Robert]** Confirm subscription prices (shown as proposed: Officer Pro $9.99/mo, Professional $14.99/mo)
+- [ ] Paid plans: deferred. The app is free for now (Robert, Nov 30); the Plan screen is hidden.
 - [ ] **[needs Robert]** Indiana: request a free Indiana General Assembly API key (iga.in.gov) so the Indiana Code can be added
 - [ ] **[needs Robert]** AI provider key for the Assistant's online mode; RevenueCat for subscriptions
 

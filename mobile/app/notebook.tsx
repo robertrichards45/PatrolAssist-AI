@@ -30,20 +30,20 @@ export default function Notebook() {
   return (
     <Screen>
       <Stack.Screen options={{ title: "Shift notebook" }} />
-      <P muted small>Personal notes and dates, timestamped automatically. Follow your agency's rules on personal notes, since they may be discoverable in court.</P>
-      <Chips options={CATS} value={cat} onChange={setCat} />
+      <Chips scroll options={CATS} value={cat} onChange={setCat} />
       <Field label="Note" value={text} onChangeText={setText} multiline />
       {cat !== "Shift note" && cat !== "Personal" && <Field label="Date (reminder at 9:00 AM)" value={due} onChangeText={setDue} placeholder="YYYY-MM-DD" />}
       <Button label="Save note" disabled={!text.trim()} onPress={add} />
       <H>Notes</H>
       <Field label="Search" value={q} onChangeText={setQ} />
-      <Chips options={["All", "Upcoming", "Favorites"] as const} value={filter} onChange={setFilter} />
+      <Chips scroll options={["All", "Upcoming", "Favorites"] as const} value={filter} onChange={setFilter} />
       {list.length === 0 ? <Empty icon="book-outline" title="No notes here" text="Write a note above. Court dates and follow-ups with a date show under Upcoming." /> : list.map((n) => (
         <Card key={n.id} title={`${n.category}${n.dueDate ? `, due ${n.dueDate}` : ""}${n.favorite ? " (starred)" : ""}`} body={`${n.text}\n${new Date(n.at).toLocaleString()}`}>
           <Item title={n.favorite ? "Remove favorite" : "Favorite"} onPress={() => setNotes(notes.map((x) => (x.id === n.id ? { ...x, favorite: !x.favorite } : x)))} />
           <Item title="Delete" onPress={async () => { if (n.reminderId) await cancel([n.reminderId]); setNotes(notes.filter((x) => x.id !== n.id)); }} />
         </Card>
       ))}
+      <P muted small>Notes are timestamped and stay on this phone. Personal notes may be discoverable in court; follow your agency's rules.</P>
     </Screen>
   );
 }

@@ -3,7 +3,7 @@ import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAgency, useSettings } from "../../src/context";
 import { daysBetween } from "../../src/core/calculators";
-import { incidentLabel } from "../../src/core/incidents";
+import { INCIDENT_ICONS, incidentLabel } from "../../src/core/incidents";
 import { CardState, isDue, Mastery, rank, Usage, weakest } from "../../src/core/learning";
 import { emptyLibrary, LawLibrary } from "../../src/core/lawSync";
 import { CARDS } from "../../src/core/lessons";
@@ -12,7 +12,7 @@ import { JURISDICTIONS } from "../../src/jurisdictions";
 import { Report } from "../../src/reports";
 import { K, useStored } from "../../src/store";
 import { RADIUS, usePalette } from "../../src/theme";
-import { Bar, Card, Figure, Grid, Icon, Item, READ_MAX, Section, Tile, useLayout, useReducedMotion, Text, tap } from "../../src/ui";
+import { Bar, Card, Figure, Grid, Group, GroupRow, Icon, IconName, READ_MAX, Section, Tile, useLayout, useReducedMotion, Text, tap } from "../../src/ui";
 import { TOOLS, useOpenTool } from "./tools";
 
 type Qual = { id: string; name: string; expires: string };
@@ -80,11 +80,12 @@ export default function Home() {
         <Icon name="mic-outline" size={20} color={c.muted} />
       </Pressable>
 
-      <View style={{ flexDirection: "row", gap: 12, paddingHorizontal: 2 }}>
+      {/* Numbers only once there is something to count; zeros on a new install look hollow. */}
+      {finals + drafts.length + avgMastery > 0 && <View style={{ flexDirection: "row", gap: 12, paddingHorizontal: 2 }}>
         <Figure value={String(finals)} label={finals === 1 ? "report finished" : "reports finished"} />
         <Figure value={String(drafts.length)} label={drafts.length === 1 ? "draft open" : "drafts open"} />
         <Figure value={`${avgMastery}%`} label="training mastery" />
-      </View>
+      </View>}
 
       {(lawChanged > 0 || expiring.length > 0) && <Section>Needs your attention</Section>}
       {lawChanged > 0 && <Card icon="alert-circle-outline" tone="warn" title={`${lawChanged} law change${lawChanged > 1 ? "s" : ""} to review`} body="Laws in your jurisdictions were updated. Read what changed before your next shift." onPress={() => router.push("/law")} />}
@@ -95,14 +96,16 @@ export default function Home() {
 
       {drafts.length > 0 && (
         <>
-          <Section>Pick up where you left off</Section>
-          {drafts.map((r) => <Item key={r.id} icon="document-text-outline" title={incidentLabel(r.w.incidentType)} sub={`${r.w.date}, ${r.w.location || "no location yet"}`} onPress={() => router.push({ pathname: "/reports/[id]", params: { id: r.id } })} />)}
+          <Group title="Pick up where you left off">
+            {drafts.map((r) => <GroupRow key={r.id} icon={(INCIDENT_ICONS[r.w.incidentType] ?? "document-text-outline") as IconName} title={incidentLabel(r.w.incidentType)} sub={`${r.w.date}, ${r.w.location || "no location yet"}`} onPress={() => router.push({ pathname: "/reports/[id]", params: { id: r.id } })} />)}
+          </Group>
         </>
       )}
 
       <Section>Training</Section>
-      <Card icon="school-outline" title={due ? `${due} lesson card${due === 1 ? "" : "s"} ready to review` : "Lessons up to date"} body={weak ? `Weakest area: ${weak}. Your next scenario works on it.` : undefined} onPress={() => router.push("/training")}>
-        <Bar label="Overall mastery" value={avgMastery} empty={avgMastery === 0} />
+      <Card icon="school-outline" title={due ? `${due} lesson card${due === 1 ? "" : "s"} ready to review` : "Lessons up to date"}
+        body={avgMastery === 0 ? "Start with a five-minute scenario. Training aims at your weakest areas as you go." : weak ? `Weakest area: ${weak}. Your next scenario works on it.` : undefined} onPress={() => router.push("/training")}>
+        {avgMastery > 0 ? <Bar label="Overall mastery" value={avgMastery} /> : null}
       </Card>
     </ScrollView>
   );

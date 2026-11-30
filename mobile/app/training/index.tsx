@@ -4,7 +4,7 @@ import { CardState, isDue, Mastery } from "../../src/core/learning";
 import { CARDS } from "../../src/core/lessons";
 import { COMPETENCIES, recommend, SCENARIOS } from "../../src/core/scenarios";
 import { K, useStored } from "../../src/store";
-import { Bar, Button, Card, Chips, H, Item, P, Screen } from "../../src/ui";
+import { Bar, Button, Card, Chips, Group, GroupRow, H, P, Screen } from "../../src/ui";
 
 export default function Training() {
   const [settings, setSettings] = useSettings();
@@ -18,21 +18,25 @@ export default function Training() {
   return (
     <Screen>
       <Stack.Screen options={{ title: "Training" }} />
-      <Card icon="flash" title="Recommended next" body={`${next.title}: ${next.summary}`} badge={`Builds ${next.competencies.slice(0, 2).join(", ")}`} tone="accent">
+      <Card icon="flash" title={next.title} body={`${next.summary}\n\nBuilds ${next.competencies.slice(0, 2).join(" and ").toLowerCase()}.`} badge="Next up" tone="accent">
         <Button label="Start scenario" onPress={() => router.push({ pathname: "/training/[id]", params: { id: next.id } })} />
       </Card>
-      <Card icon="layers" title={`Lesson review: ${due} card${due === 1 ? "" : "s"} due`} body="Short cards on Supreme Court decisions and report writing. Cards you miss come back sooner; cards you know come back later.">
+      <Card icon="layers" title={`${due} lesson card${due === 1 ? "" : "s"} due`} body="Supreme Court decisions and report writing. Cards you miss come back sooner.">
         <Button kind="ghost" label="Review now" onPress={() => router.push("/training/lessons")} />
       </Card>
       <H>Your progress</H>
-      <P muted small>Scores update after each scenario. Training is aimed at your weakest areas.</P>
-      {COMPETENCIES.map((c) => <Bar key={c} label={c} value={mastery[c]?.score ?? 0} empty={!mastery[c]} />)}
+      {/* Seven empty bars on a new install look hollow; show scores once there are some. */}
+      {COMPETENCIES.some((c) => mastery[c])
+        ? COMPETENCIES.map((c) => <Bar key={c} label={c} value={mastery[c]?.score ?? 0} empty={!mastery[c]} />)
+        : <P muted small>Your scores in seven areas, from communication to officer safety, appear after your first scenario. Training then aims at your weakest areas.</P>}
       <H>Difficulty</H>
       <Chips options={["1", "2", "3"] as const} value={String(settings.trainingLevel) as "1" | "2" | "3"} onChange={(v) => setSettings({ trainingLevel: Number(v) as 1 | 2 | 3 })} labels={levelLabels} />
       <H>All scenarios</H>
-      {SCENARIOS.filter((s) => s.difficulty <= settings.trainingLevel).map((s) => (
-        <Item key={s.id} title={s.title} sub={s.summary} right={`Level ${s.difficulty}`} onPress={() => router.push({ pathname: "/training/[id]", params: { id: s.id } })} />
-      ))}
+      <Group>
+        {SCENARIOS.filter((s) => s.difficulty <= settings.trainingLevel).map((s) => (
+          <GroupRow key={s.id} icon="play-circle-outline" title={s.title} sub={s.summary} value={`L${s.difficulty}`} onPress={() => router.push({ pathname: "/training/[id]", params: { id: s.id } })} />
+        ))}
+      </Group>
       <P muted small>Scenarios are fictional. Completing them is not official certification or accreditation.</P>
     </Screen>
   );

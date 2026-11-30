@@ -4,7 +4,7 @@ import { Alert } from "react-native";
 import { esc, sharePdf } from "../src/pdf";
 import { SignaturePad, signatureSvg } from "../src/SignaturePad";
 import { K, uid, useStored } from "../src/store";
-import { Arrive, Button, Card, Chips, Empty, Field, H, Item, P, Row, Screen, success } from "../src/ui";
+import { Arrive, Button, Card, Chips, Empty, Field, Group, GroupRow, H, Item, P, Row, Screen, success } from "../src/ui";
 
 type Amendment = { at: string; text: string };
 type Statement = { id: string; createdAt: string; caseNumber: string; giver: string; role: string; kind: "Verbatim" | "Summary"; text: string; signature: string; witness: string; amendments: Amendment[]; locked: boolean; signedAt?: string; practice?: boolean };
@@ -62,17 +62,15 @@ export default function Statements() {
   return (
     <Screen>
       <Stack.Screen options={{ title: "Statements" }} />
-      {authorized ? (
-        <P muted small>Statements stay on this phone and are never sent to an AI service. Signed statements are locked; corrections are added as dated amendments.</P>
-      ) : (
-        <Card icon="school-outline" title="Practice mode" body="Practice taking statements with fictional information. PDFs are marked as practice. Statements stay on this phone and are never sent to an AI service.">
-          <Row wrap><Button small kind="ghost" label="My agency approved real statements" onPress={confirmAuthorized} /></Row>
-        </Card>
-      )}
+      <Group footer={authorized ? "Signed statements are locked; corrections are added as dated amendments. Statements stay on this phone and are never sent to an AI service." : "Practice with fictional information. PDFs are marked as practice. Statements stay on this phone and are never sent to an AI service."}>
+        <GroupRow icon={authorized ? "shield-checkmark-outline" : "school-outline"} title="Agency-approved statements" sub={authorized ? "Real statements are on" : "Off: practice mode"} toggle={authorized} onToggle={(v) => (v ? confirmAuthorized() : setAuthorized(false))} />
+      </Group>
       <Button icon="add" label={authorized ? "New statement" : "New practice statement"} onPress={() => { const s: Statement = { id: uid(), createdAt: new Date().toISOString(), caseNumber: "", giver: "", role: "", kind: "Verbatim", text: "", signature: "", witness: "", amendments: [], locked: false, practice: !authorized }; setList([s, ...list]); setOpenId(s.id); }} />
-      {authorized && <Button small kind="ghost" label="Switch back to practice mode" onPress={() => setAuthorized(false)} />}
-      <H>Saved</H>
-      {list.length === 0 ? <Empty icon="create-outline" title="No statements yet" text="Tap New statement to take one. Signed statements are locked and can be shared as a PDF." /> : list.map((s) => <Item key={s.id} title={s.giver || "Unnamed"} sub={`${s.practice !== false ? "Practice, " : ""}${s.kind.toLowerCase()}, ${new Date(s.createdAt).toLocaleString()}`} right={s.locked ? "Signed" : "Draft"} onPress={() => setOpenId(s.id)} />)}
+      {list.length === 0 ? <Empty icon="create-outline" title="No statements yet" text="Signed statements are locked and can be shared as a PDF." /> : (
+        <Group title="Saved">
+          {list.map((s) => <GroupRow key={s.id} icon={s.locked ? "lock-closed-outline" : "create-outline"} title={s.giver || "Unnamed"} sub={`${s.practice !== false ? "Practice · " : ""}${s.kind} · ${new Date(s.createdAt).toLocaleString()}`} value={s.locked ? "Signed" : "Draft"} onPress={() => setOpenId(s.id)} />)}
+        </Group>
+      )}
     </Screen>
   );
 }

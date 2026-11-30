@@ -37,7 +37,6 @@ export default function Quals() {
   return (
     <Screen>
       <Stack.Screen options={{ title: "Qualifications" }} />
-      <P muted small>Personal reminders at 90, 60, 30, 14 and 7 days before expiration. Official renewal requirements come from your certifying authority — they differ by state and agency.</P>
       {sorted.length === 0 ? <Empty icon="ribbon-outline" title="No qualifications yet" text="Add a certification below and you’ll get reminders 90, 60, 30, 14 and 7 days before it expires." /> : sorted.map((q) => {
         const left = q.expires ? daysBetween(today, q.expires) : null;
         return (
@@ -57,13 +56,14 @@ export default function Quals() {
         );
       })}
       <H>Add qualification</H>
-      <Chips options={PRESETS} value={preset} onChange={(p) => { setPreset(p); if (p !== "Custom") setD({ ...d, name: p }); }} />
+      <Chips scroll options={PRESETS} value={preset} onChange={(p) => { setPreset(p); if (p !== "Custom") setD({ ...d, name: p }); }} />
       <Field label="Name" value={d.name} onChangeText={(v) => setD({ ...d, name: v })} />
       <Field label="Issuing authority" value={d.authority} onChangeText={(v) => setD({ ...d, authority: v })} placeholder="e.g. State POST, American Heart Association" />
       <Field label="Completed" value={d.completed} onChangeText={(v) => setD({ ...d, completed: v })} placeholder="YYYY-MM-DD" />
       <Field label="Expires" value={d.expires} onChangeText={(v) => setD({ ...d, expires: v })} placeholder="YYYY-MM-DD" />
       <Field label="Renewal requirements (optional)" value={d.renewal} onChangeText={(v) => setD({ ...d, renewal: v })} multiline />
       <Button label="Save" disabled={!(d.name || preset)} onPress={add} />
+      <P muted small>Reminders come 90, 60, 30, 14 and 7 days before a date. Renewal rules come from your certifying authority.</P>
     </Screen>
   );
 }

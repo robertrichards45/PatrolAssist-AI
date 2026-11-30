@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Haptics from "expo-haptics";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import {
-  AccessibilityInfo, Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, TextInputProps, TextProps, TextStyle,
+  AccessibilityInfo, Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, Text as RNText, TextInput, TextInputProps, TextProps, TextStyle,
   useWindowDimensions, View,
 } from "react-native";
 import { FONTS, RADIUS, TYPE, usePalette } from "./theme";
@@ -234,20 +234,79 @@ export function Field(props: TextInputProps & { label: string; hint?: string }) 
 }
 
 /** Segmented choices. Selected = ink plate; the rest are outlined. */
-export function Chips<T extends string>({ options, value, onChange, labels }: { options: readonly T[]; value: T | null; onChange: (v: T) => void; labels?: Partial<Record<T, string>> }) {
+export function Chips<T extends string>({ options, value, onChange, labels, scroll }: { options: readonly T[]; value: T | null; onChange: (v: T) => void; labels?: Partial<Record<T, string>>; scroll?: boolean }) {
   const c = usePalette();
+  const items = options.map((o) => {
+    const on = o === value;
+    return (
+      <Pressable key={o} onPress={() => { tap(); onChange(o); }} accessibilityRole="radio" accessibilityState={{ selected: on }} hitSlop={{ top: 4, bottom: 4 }}
+        style={{ paddingHorizontal: 13, minHeight: 36, maxWidth: scroll ? undefined : "100%", justifyContent: "center", borderRadius: RADIUS.plate, borderWidth: 1, borderColor: on ? c.text : c.border, backgroundColor: on ? c.text : "transparent" }}>
+        <Text style={{ color: on ? c.bg : c.text, fontSize: 14.5, fontWeight: on ? "600" : "400" }} numberOfLines={1}>{labels?.[o] ?? o}</Text>
+      </Pressable>
+    );
+  });
+  // A filter or category is one swipeable row, so it never turns into a wall of buttons.
+  if (scroll) {
+    return (
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
+        {items}
+      </ScrollView>
+    );
+  }
+  return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>{items}</View>;
+}
+
+/**
+ * Grouped list, like the inset lists in iOS Settings: one panel, rows divided by hairlines.
+ * Use for choices and navigation instead of stacks of separate boxes.
+ */
+export function Group({ title, children, footer }: { title?: string; children: ReactNode; footer?: string }) {
+  const c = usePalette();
+  const rows = (Array.isArray(children) ? children : [children]).flat().filter(Boolean) as ReactNode[];
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-      {options.map((o) => {
-        const on = o === value;
-        return (
-          <Pressable key={o} onPress={() => { tap(); onChange(o); }} accessibilityRole="radio" accessibilityState={{ selected: on }} hitSlop={{ top: 4, bottom: 4 }}
-            style={{ paddingHorizontal: 12, minHeight: 36, maxWidth: "100%", justifyContent: "center", borderRadius: RADIUS.plate, borderWidth: 1, borderColor: on ? c.text : c.border, backgroundColor: on ? c.text : "transparent" }}>
-            <Text style={{ color: on ? c.bg : c.text, fontSize: 14.5, fontWeight: on ? "600" : "400" }}>{labels?.[o] ?? o}</Text>
-          </Pressable>
-        );
-      })}
+    <View style={{ gap: 8 }}>
+      {title ? <Text style={{ color: c.muted, fontSize: 13, fontWeight: "600", letterSpacing: 0.2, paddingHorizontal: 4 }}>{title}</Text> : null}
+      <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border, overflow: "hidden" }}>
+        {rows.map((r, i) => (
+          <View key={i}>
+            {i > 0 ? <View style={{ height: StyleSheet.hairlineWidth * 2, backgroundColor: c.border, marginLeft: 56 }} /> : null}
+            {r}
+          </View>
+        ))}
+      </View>
+      {footer ? <Text style={{ color: c.faint, fontSize: 13, lineHeight: 18, paddingHorizontal: 4 }}>{footer}</Text> : null}
     </View>
+  );
+}
+
+/** A row inside a Group: icon plate, title, optional detail and value, chevron when it opens something. */
+export function GroupRow({ title, sub, value, icon, onPress, onLongPress, toggle, onToggle, danger, selected }: {
+  title: string; sub?: string; value?: string; icon?: IconName; onPress?: () => void; onLongPress?: () => void;
+  toggle?: boolean; onToggle?: (v: boolean) => void; danger?: boolean; selected?: boolean;
+}) {
+  const c = usePalette();
+  const body = (pressed: boolean) => (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: sub ? 11 : 13, minHeight: 52, backgroundColor: pressed ? c.cardAlt : "transparent" }}>
+      {icon ? (
+        <View style={{ width: 30, height: 30, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: c.bg, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border }}>
+          <Icon name={icon} size={17} color={danger ? c.danger : c.text} />
+        </View>
+      ) : null}
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={{ color: danger ? c.danger : c.text, fontSize: TYPE.body, fontWeight: "500" }}>{title}</Text>
+        {sub ? <Text style={{ color: c.muted, fontSize: 13.5, lineHeight: 18 }} numberOfLines={2}>{sub}</Text> : null}
+      </View>
+      {value ? <Text style={{ color: c.muted, fontSize: 15, maxWidth: "45%" }} numberOfLines={1}>{value}</Text> : null}
+      {onToggle ? <Switch value={!!toggle} onValueChange={(v) => { tap(); onToggle(v); }} trackColor={{ true: c.accent, false: c.border }} thumbColor="#FFFFFF" ios_backgroundColor={c.border} accessibilityLabel={title} {...({ activeTrackColor: c.accent, activeThumbColor: "#FFFFFF" } as object)} /> : null}
+      {selected ? <Icon name="checkmark" size={20} color={c.accentText} /> : null}
+      {onPress && !onToggle && !selected ? <Icon name="chevron-forward" size={17} color={c.faint} /> : null}
+    </View>
+  );
+  if (!onPress) return body(false);
+  return (
+    <Pressable onPress={() => { tap(); onPress(); }} onLongPress={onLongPress} accessibilityRole="button" accessibilityLabel={title}>
+      {({ pressed }) => body(pressed)}
+    </Pressable>
   );
 }
 

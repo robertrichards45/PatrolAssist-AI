@@ -35,21 +35,26 @@ export default function Incidents() {
   return (
     <Screen>
       <Stack.Screen options={{ title: "Incident guide" }} />
-      <P muted small>Generic documentation recommendations for complete reports. They are not your agency's mandatory paperwork. Add your agency's required items below, and items you use most move to the top.</P>
-      <Chips options={pack.incidentTypes} value={sel} onChange={setSel} labels={Object.fromEntries(pack.incidentTypes.map((t) => [t, incidentLabel(t)]))} />
+      <Chips scroll options={pack.incidentTypes} value={sel} onChange={setSel} labels={Object.fromEntries(pack.incidentTypes.map((t) => [t, incidentLabel(t)]))} />
       {guide && (
         <>
-          <H>{guide.label}</H>
-          {[...items, ...st.custom.map((t) => ({ id: `custom:${t}`, text: `${t} (agency item)` }))].map((i) => {
-            const on = st.checked.includes(i.id);
-            return (
-              <Pressable key={i.id} onPress={() => toggle(i.id)} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
-                style={{ flexDirection: "row", gap: 12, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.card, alignItems: "center" }}>
-                <Icon name={on ? "checkbox" : "square-outline"} size={22} color={on ? c.accentText : c.muted} />
-                <Text style={{ color: c.text, flex: 1, fontSize: 15, textDecorationLine: on ? "line-through" : "none" }}>{i.text}</Text>
-              </Pressable>
-            );
-          })}
+          <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" }}>
+            <H>{guide.label}</H>
+            <Text style={{ color: c.muted, fontSize: 14 }}>{st.checked.length} of {items.length + st.custom.length} covered</Text>
+          </View>
+          <View style={{ backgroundColor: c.card, borderRadius: 14, borderWidth: 1, borderColor: c.border, overflow: "hidden" }}>
+            {[...items, ...st.custom.map((t) => ({ id: `custom:${t}`, text: `${t} (agency item)` }))].map((i, n) => {
+              const on = st.checked.includes(i.id);
+              return (
+                <Pressable key={i.id} onPress={() => toggle(i.id)} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
+                  style={({ pressed }) => ({ flexDirection: "row", gap: 12, paddingHorizontal: 14, paddingVertical: 13, alignItems: "center", backgroundColor: pressed ? c.cardAlt : "transparent", borderTopWidth: n ? 1 : 0, borderTopColor: c.border })}>
+                  <Icon name={on ? "checkmark-circle" : "ellipse-outline"} size={22} color={on ? c.accentText : c.faint} />
+                  <Text style={{ color: on ? c.muted : c.text, flex: 1, fontSize: 15, lineHeight: 21 }}>{i.text}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          <P muted small>A guide to complete reports, not your agency's required paperwork. Items you check most move up.</P>
           {guide.reportTips.length > 0 && <Card title="Report tips" body={guide.reportTips.map((t) => "• " + t).join("\n")} />}
           <Card title="Add your agency's item">
             <Field label="Item" value={custom} onChangeText={setCustom} placeholder="e.g. Supervisor notified" />

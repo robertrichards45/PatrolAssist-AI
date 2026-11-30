@@ -23,8 +23,8 @@ export default function Lessons() {
   return (
     <Screen>
       <Stack.Screen options={{ title: "Lessons" }} />
-      <Chips options={["All", ...DECKS] as const} value={deck} onChange={(d) => { setDeck(d); setShown(false); }} />
-      <P muted small>{queue.length} due. Educational summaries of federal law that applies nationwide — your state may give more protection. Not legal advice.</P>
+      <Chips scroll options={["All", ...DECKS] as const} value={deck} onChange={(d) => { setDeck(d); setShown(false); }} />
+      <P muted small>{queue.length} due · Summaries of federal law; your state may give more protection. Not legal advice.</P>
       {!card ? <Empty text="All caught up. New reviews appear as cards come due." /> : (
         <>
           <Card title={card.deck} body={card.front} />

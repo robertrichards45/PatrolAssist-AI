@@ -92,3 +92,11 @@ export const INCIDENT_GUIDES: IncidentGuide[] = [
 
 export const guideFor = (id: string) => INCIDENT_GUIDES.find((x) => x.id === id);
 export const incidentLabel = (id: string) => guideFor(id)?.label ?? id.replace(/_/g, " ");
+
+/** Icon for each incident type (Ionicons names), used in pickers and lists. */
+export const INCIDENT_ICONS: Record<string, string> = {
+  traffic_crash: "car-outline", theft: "bag-handle-outline", property_damage: "hammer-outline", domestic: "home-outline",
+  assault: "hand-left-outline", welfare_check: "heart-outline", found_property: "archive-outline", lost_property: "search-outline",
+  suspicious: "eye-outline", public_assist: "people-outline", impound: "car-sport-outline", civil_process: "document-attach-outline",
+  supplemental: "document-text-outline",
+};
