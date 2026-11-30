@@ -588,5 +588,95 @@
   "criminal impersonation": [
    "Colo. Rev. Stat. § 18-5-113"
   ]
+ },
+ "US-PA": {
+  "dui|drunk driving|driving under the influence": [
+   "75 Pa.C.S. § 3802"
+  ],
+  "fleeing|eluding police|fleeing or eluding": [
+   "75 Pa.C.S. § 3733"
+  ],
+  "driving while suspended|dus|suspended license": [
+   "75 Pa.C.S. § 1543"
+  ],
+  "no driver's license|driving without a license": [
+   "75 Pa.C.S. § 1501"
+  ],
+  "speeding": [
+   "75 Pa.C.S. § 3362"
+  ],
+  "reckless driving": [
+   "75 Pa.C.S. § 3736"
+  ],
+  "careless driving": [
+   "75 Pa.C.S. § 3714"
+  ],
+  "hit and run|leaving the scene": [
+   "75 Pa.C.S. § 3742",
+   "75 Pa.C.S. § 3743"
+  ],
+  "simple assault|assault": [
+   "18 Pa.C.S. § 2701"
+  ],
+  "aggravated assault": [
+   "18 Pa.C.S. § 2702"
+  ],
+  "harassment": [
+   "18 Pa.C.S. § 2709"
+  ],
+  "stalking": [
+   "18 Pa.C.S. § 2709.1"
+  ],
+  "disorderly conduct": [
+   "18 Pa.C.S. § 5503"
+  ],
+  "resisting arrest": [
+   "18 Pa.C.S. § 5104"
+  ],
+  "obstruction|obstructing": [
+   "18 Pa.C.S. § 5101"
+  ],
+  "retail theft|shoplifting": [
+   "18 Pa.C.S. § 3929"
+  ],
+  "theft": [
+   "18 Pa.C.S. § 3921"
+  ],
+  "burglary": [
+   "18 Pa.C.S. § 3502"
+  ],
+  "criminal trespass|trespass": [
+   "18 Pa.C.S. § 3503"
+  ],
+  "criminal mischief|vandalism": [
+   "18 Pa.C.S. § 3304"
+  ],
+  "terroristic threats": [
+   "18 Pa.C.S. § 2706"
+  ],
+  "carrying without a license|firearms not to be carried without a license|concealed weapon": [
+   "18 Pa.C.S. § 6106"
+  ],
+  "underage drinking|minor in possession": [
+   "18 Pa.C.S. § 6308"
+  ],
+  "public drunkenness": [
+   "18 Pa.C.S. § 5505"
+  ],
+  "pfa violation|protection from abuse|protection order violation": [
+   "23 Pa.C.S. § 6114"
+  ],
+  "domestic violence arrest|domestic violence": [
+   "18 Pa.C.S. § 2711"
+  ],
+  "false identification to police|false identification": [
+   "18 Pa.C.S. § 4914"
+  ],
+  "strangulation": [
+   "18 Pa.C.S. § 2718"
+  ],
+  "recklessly endangering|reap": [
+   "18 Pa.C.S. § 2705"
+  ]
  }
 }

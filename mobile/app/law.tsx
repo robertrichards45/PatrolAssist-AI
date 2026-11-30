@@ -35,12 +35,14 @@ const SUGGEST: Record<string, string[]> = {
   "US-WA": ["dui", "assault", "obstructing", "resisting arrest", "theft", "criminal trespass", "malicious mischief", "protection order violation", "eluding", "arrest without warrant"],
   "US-VA": ["dwi", "assault and battery", "obstruction of justice", "reckless driving", "larceny", "trespass", "concealed weapon", "protective order", "eluding police", "possession of marijuana"],
   "US-AZ": ["dui", "extreme dui", "assault", "aggravated assault", "resisting arrest", "shoplifting", "criminal trespass", "domestic violence", "unlawful flight", "refusing to provide name"],
+  "US-PA": ["dui", "simple assault", "harassment", "disorderly conduct", "resisting arrest", "retail theft", "criminal trespass", "pfa violation", "fleeing or eluding", "public drunkenness"],
   "US-CO": ["dui", "third degree assault", "menacing", "harassment", "resisting arrest", "theft", "criminal trespass", "protection order", "eluding", "driving under restraint"],
   "US-OH": ["ovi", "assault", "domestic violence", "resisting arrest", "obstructing official business", "theft", "criminal trespass", "drug possession", "failure to comply", "concealed weapon"],
   default: ["dui", "assault", "resisting arrest", "possession", "theft", "trespass", "arrest without warrant", "protective order", "weapons", "speeding"],
 };
 
-const STATUS_TONE = { in_effect: "success", repealed: "danger", superseded: "danger", introduced: "warn" } as const;
+const STATUS_TONE = { in_effect: "success", repealed: "danger", superseded: "danger", enjoined: "danger", introduced: "warn" } as const;
+const STATUS_TEXT: Record<string, string> = { in_effect: "In effect", enjoined: "Held unconstitutional" };
 
 export default function Law() {
   const c = usePalette();
@@ -93,7 +95,7 @@ export default function Law() {
           <Text condensed style={{ color: c.text, fontSize: 30, fontWeight: "600", lineHeight: 34 }} selectable>{open.current.citation}</Text>
           <Text style={{ color: c.text, fontSize: 18, lineHeight: 24, fontWeight: "500" }}>{open.current.title}</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14, marginTop: 6 }}>
-            <Status text={open.current.legal_status === "in_effect" ? "In effect" : open.current.legal_status.replace(/_/g, " ")} tone={STATUS_TONE[st] ?? undefined} />
+            <Status text={STATUS_TEXT[open.current.legal_status] ?? open.current.legal_status.replace(/_/g, " ")} tone={STATUS_TONE[st] ?? undefined} />
             <Text style={{ color: c.muted, fontSize: 12.5 }}>{jName(open.current.jurisdiction)}</Text>
             {open.current.effective_date ? <Text style={{ color: c.muted, fontSize: 12.5 }}>Effective {open.current.effective_date}</Text> : null}
           </View>

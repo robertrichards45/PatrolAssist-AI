@@ -56,3 +56,9 @@
 
 - **Colorado:** 1,419 sections from the Office of Legislative Legal Services' 2026 title printouts (olls.info): all of Title 18 Criminal Code, Title 42 article 2 (driver licenses) and article 4 (traffic regulation, DUI) plus the 42-1-102 definitions, Title 16 article 3 (arrest), and 44-3-901 (liquor unlawful acts). Effective dates come from each section's "Source" history. Case annotations are not included.
 - OLLS labels these printouts uncertified; the official edition is the printed C.R.S. (hosted online by LexisNexis). OLLS publishes a new set each year, so the source URL changes each year (crs<year>-title-<n>.htm).
+
+## Pennsylvania law pack (v0.8.7)
+
+- **Pennsylvania:** 1,036 sections of the Pennsylvania Consolidated Statutes from palegis.us (Legislative Reference Bureau): all of Title 18 Crimes and Offenses (729), Title 75 Vehicles chapters 1, 15, 31, 33, 35, 37 and 38 including DUI (259), Title 23 chapter 61 Protection From Abuse (31), and Title 42 chapter 89 municipal police jurisdiction (17). Effective dates come from each section's history line ("eff. 60 days" is counted from the enactment date).
+- Not included: laws that are not part of the Consolidated Statutes, notably the Controlled Substance, Drug, Device and Cosmetic Act (35 P.S. § 780-101 et seq.) and the Liquor Code (47 P.S.). They are on palegis.us as unconsolidated statutes in a different format.
+- One section courts have held unconstitutional (18 Pa.C.S. § 3935) is shown with that status.
