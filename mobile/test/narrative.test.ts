@@ -36,3 +36,12 @@ test("third person turns the officer's own 'I' into their name", () => {
   assert.match(t, /Officer Lee requested EMS/);
   assert.doesNotMatch(t, /\bI arrived|\bI requested/);
 });
+
+test("untimed facts follow the timed ones, and a leading 'A' is lowercased", () => {
+  const t = buildNarrative({ ...w, facts: [
+    { id: "x", text: "A black laptop bag was missing", attribution: "observed", time: "" },
+    { id: "y", text: "Ruiz locked the car", attribution: "observed", time: "14:05" },
+  ] }, { person: "first", timeFormat: "24h", terms: T });
+  assert.match(t, /I observed a black laptop bag was missing/);
+  assert.ok(t.indexOf("1405 hours") < t.indexOf("laptop bag"));
+});

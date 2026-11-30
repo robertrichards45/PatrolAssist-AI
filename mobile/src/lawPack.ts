@@ -17,7 +17,7 @@ import { loadProfile } from "./profile";
 import { K, readKey, writeKey } from "./store";
 
 type Source = { jurisdiction: string; title: string; sections: number; release_point: string };
-export type PackInfo = { builtAt: string; sources: Source[]; packs?: { id: string; name: string; builtAt: string; publisher: string }[] };
+export type PackInfo = { builtAt: string; sources: Source[]; packs?: { id: string; name: string; builtAt: string; publisher: string; hash?: string }[] };
 type Pack = { built_at: string | null; publisher?: string; sources: Source[]; versions: LawVersion[] };
 export const PACK_KEY = "law_pack_info";
 
@@ -50,19 +50,30 @@ export function seedLawPack(): Promise<void> {
       let lib = await readKey<LawLibrary>(K.lawLibrary, emptyLibrary(profile?.jurisdictions ?? []));
       let sources: Source[] = info?.packs ? info.sources : [];
       let changed = false;
+      // Jurisdictions actually present in the library: if a pack is recorded as loaded but its laws are gone
+      // (storage cleared, file lost), load it again.
+      const present = new Set<string>();
+      for (const e of Object.values(lib.entries)) present.add(e.current.jurisdiction);
       for (const def of packsFor(profile?.jurisdictions ?? [])) {
         try {
           const asset = Asset.fromModule(def.module());
+          const prev = loaded.get(def.id);
+          const intact = def.jurisdictions.some((j) => present.has(j));
+          // Same file as last time and its laws are still here: skip reading and parsing several MB on every launch.
+          if (prev?.hash && asset.hash && prev.hash === asset.hash && intact) continue;
           await asset.downloadAsync();
           if (!asset.localUri && Platform.OS !== "web") continue;
           const raw = Platform.OS === "web" ? await (await fetch(asset.uri)).text() : await new File(asset.localUri!).text();
           const pack = JSON.parse(raw) as Pack;
           if (!pack.built_at || !pack.versions.length) continue;
-          if (loaded.get(def.id)?.builtAt === pack.built_at) continue; // already have this build of the pack
+          if (prev?.builtAt === pack.built_at && intact) { // already have this build of the pack; remember its file hash
+            if (asset.hash && prev.hash !== asset.hash) { loaded.set(def.id, { ...prev, hash: asset.hash }); changed = true; }
+            continue;
+          }
           // Versions are keyed by (jurisdiction, citation, version); a newer pack adds versions, never deletes.
           lib = { ...applyUpdates(lib, pack.versions, lib.lastSync ?? undefined).library, lastSync: lib.lastSync };
           sources = [...sources.filter((s) => !def.jurisdictions.includes(s.jurisdiction)), ...pack.sources];
-          loaded.set(def.id, { id: def.id, name: def.name, builtAt: pack.built_at, publisher: pack.publisher ?? "" });
+          loaded.set(def.id, { id: def.id, name: def.name, builtAt: pack.built_at, publisher: pack.publisher ?? "", hash: asset.hash ?? undefined });
           changed = true;
         } catch {
           /* this pack isn't in this build — skip it */

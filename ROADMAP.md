@@ -49,7 +49,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] Store submission kit (STORE_LISTING.md): listing text, keywords, Apple privacy label, Play data safety, permissions, review notes
 - [ ] **[needs Robert]** Publish the privacy policy at a public URL for the store listings (GitHub Pages on the repo works)
 - [x] Crash-safe screens (error boundary with "Try again" and a confirmed "Reset app data")
-- [ ] Store screenshots generated from the real app (6.7", 6.1", iPad, Fold)
+- [x] Store screenshots generated from the real app: iPhone 6.9" and 6.5", iPad 13", Android phone and 10" tablet, captioned (tools/store-screenshots; copies in App Builds)
 - [ ] Version 1.0.0 build
 - [ ] **[needs Robert]** Apple Developer Program ($99/yr) for TestFlight and App Store submission
 - [ ] **[needs Robert]** Google Play Console ($25 once)

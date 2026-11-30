@@ -59,7 +59,7 @@ const sentence = (s: string) => {
 const COMMON = new Set(["a", "an", "the", "he", "she", "they", "it", "his", "her", "hers", "their", "its", "there", "this", "that", "these", "those", "some", "several", "both", "each", "all", "no", "none", "one", "two", "three", "someone", "somebody", "nobody", "everyone", "we", "our", "my", "as", "after", "before", "during", "when", "while", "upon", "on", "in", "at", "about", "approximately", "multiple", "another", "other", "neither", "either", "if", "once", "then", "later", "earlier"]);
 const lowerFirst = (s: string) => {
   const w = s.match(/^[A-Za-z]+/)?.[0];
-  return w && COMMON.has(w.toLowerCase()) && w !== w.toUpperCase() ? s[0].toLowerCase() + s.slice(1) : s;
+  return w && COMMON.has(w.toLowerCase()) && (w.length === 1 || w !== w.toUpperCase()) ? s[0].toLowerCase() + s.slice(1) : s;
 };
 /** Facts the officer already wrote as a full sentence about themself or about dispatch information. */
 const FIRST_PERSON = /^(i|i'm|i've|i'd|we|my partner and i)\b/i;
@@ -78,7 +78,7 @@ export function buildNarrative(w: FiveW, o: NarrativeOptions): string {
     lines.push(sentence(`Persons involved: ${w.who.map((p) => `${p.name.trim() || "Unknown"} (${p.role}${p.details ? `, ${p.details}` : ""})`).join("; ")}`));
   }
 
-  const timed = [...w.facts].sort((a, b) => (a.time ?? "99:99").localeCompare(b.time ?? "99:99"));
+  const timed = [...w.facts].sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
   for (const f of timed) {
     const at = formatTime(f.time, o.timeFormat);
     const pre = at ? `At approximately ${at}, ` : "";

@@ -119,7 +119,12 @@ export default function DiagramScreen() {
   );
   const tools = (
     <>
-      <Chips options={ADD} value={null} onChange={(k) => { const n: Shape = { id: uid(), kind: k, x: W / 2, y: H / 2, rot: 0, text: k === "car" ? `V${d.shapes.filter((x) => x.kind === "car" || x.kind === "truck").length + 1}` : "", measured: false }; commit([...d.shapes, n]); setSel(n.id); }} labels={ADD_LABEL} />
+      <Chips options={ADD} value={null} onChange={(k) => {
+            // Roads go through the middle; everything else lands around it (one per corner, then further out) so new items never stack.
+            const isRoad = String(k).startsWith("road");
+            const placed = d.shapes.filter((x) => !String(x.kind).startsWith("road") && x.kind !== "north").length;
+            const ang = (Math.PI / 4) + (placed % 4) * (Math.PI / 2), rad = 62 + Math.floor(placed / 4) * 44;
+            const n: Shape = { id: uid(), kind: k, x: isRoad ? W / 2 : W / 2 + Math.cos(ang) * rad, y: isRoad ? H / 2 : H / 2 + Math.sin(ang) * rad, rot: 0, text: k === "car" ? `V${d.shapes.filter((x) => x.kind === "car" || x.kind === "truck").length + 1}` : "", measured: false }; commit([...d.shapes, n]); setSel(n.id); }} labels={ADD_LABEL} />
       <Row>
         <Button small kind="ghost" label="Undo" disabled={!undo.length} onPress={() => { setRedo((r) => [...r, d.shapes]); commit(undo[undo.length - 1], false); setUndo(undo.slice(0, -1)); }} />
         <Button small kind="ghost" label="Redo" disabled={!redo.length} onPress={() => { setUndo((u) => [...u, d.shapes]); commit(redo[redo.length - 1], false); setRedo(redo.slice(0, -1)); }} />
