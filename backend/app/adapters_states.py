@@ -591,7 +591,8 @@ def mi_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
         return _mi_finish(out)
     first = body.decode("utf-8", errors="replace")
     act = re.search(r"objectName=mcl-Act-(\d+)-of-(\d{4})", first)
-    div_re = re.compile(rf"objectName=(mcl-{act.group(1)}-{act.group(2)}-[0-9A-Za-z-]+)\"") if act else None
+    # Division names can carry commas and other punctuation ("...-VI-DRIVING-WHILE-INTOXICATED,-AND-RECKLESS-DRIVING").
+    div_re = re.compile(rf"objectName=(mcl-{act.group(1)}-{act.group(2)}-[^\"&]+(?:&amp;[^\"&]+)*)\"") if act else None
     sections: list[str] = []
     seen_div: set[str] = set()
     queue = [first]
@@ -604,9 +605,11 @@ def mi_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
             for d in div_re.findall(page):
                 if d not in seen_div:
                     seen_div.add(d)
-                    queue.append(fetch(MI_BASE + d).decode("utf-8", errors="replace"))
+                    from urllib.parse import quote
+                    queue.append(fetch(MI_BASE + quote(html.unescape(d), safe="-,.()")).decode("utf-8", errors="replace"))
     if not sections:
         raise AdapterError("No Michigan sections listed on that page")
+    through = re.search(r"Michigan Compiled Laws Complete Through ([^<\n]+?)\s*<", first)
     out: list[Provision] = []
     for obj in sections:
         num = obj[4:].replace("-", ".", 1)
@@ -616,16 +619,27 @@ def mi_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
         p_ = _mi_parse_section(fetch(url).decode("utf-8", errors="replace"), url)
         if p_:
             out.append(p_)
-    return _mi_finish(out)
+    return _mi_finish(out, _norm(through.group(1)) if through else "")
 
 
-def _mi_finish(out: list[Provision]) -> list[Provision]:
+def _mi_short_title(name: str) -> str:
+    """Michigan catchlines can run hundreds of characters; keep the leading clauses that fit."""
+    if len(name) <= 120:
+        return name
+    cut = name[:117]
+    at = cut.rfind(";")
+    return (cut[:at] if at > 40 else cut[:cut.rfind(" ")]).rstrip(" ;,") + "…"
+
+
+def _mi_finish(out: list[Provision], through: str = "") -> list[Provision]:
     out = list({p_.citation: p_ for p_ in out}.values())
     if not out:
         raise AdapterError("No Michigan sections parsed")
     latest = max((p_.effective_date for p_ in out if p_.effective_date), default=None)
     for p_ in out:
-        p_.release_point = f"Michigan Compiled Laws, sections effective through {latest.isoformat()}" if latest else "Michigan Compiled Laws"
+        p_.title = _mi_short_title(p_.title)
+        p_.release_point = (f"Michigan Compiled Laws, complete through {through}" if through
+                            else f"Michigan Compiled Laws, sections effective through {latest.isoformat()}" if latest else "Michigan Compiled Laws")
     out.sort(key=lambda p_: _mi_key(p_.citation.split("§ ")[1]))
     return out
 

@@ -36,17 +36,17 @@ UA = "PatrolAssistAI-lawpack/1.0 (+official-source download at build time)"
 
 
 def http_fetch(url: str) -> bytes:  # pragma: no cover - network
-    """Polite fetch: one request at a time with a short pause, 3 tries."""
-    for attempt in range(3):
+    """Polite fetch: one request at a time with a short pause; 5 tries with growing waits for flaky connections."""
+    for attempt in range(5):
         try:
             time.sleep(0.4)
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=180) as r:
                 return r.read()
         except Exception:  # noqa: BLE001
-            if attempt == 2:
+            if attempt == 4:
                 raise
-            time.sleep(3 * (attempt + 1))
+            time.sleep(5 * (attempt + 1))
     raise RuntimeError("unreachable")
 
 

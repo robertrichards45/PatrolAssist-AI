@@ -222,3 +222,21 @@ def test_colorado_title_printout_sections_dates_and_annotations_skipped():
     assert a.release_point == "Colorado Revised Statutes 2026 (OLLS)"
     with pytest.raises(AdapterError):
         parse("co_statutes", CO_TITLE, options={"articles": ["4"]})
+
+
+def test_michigan_division_names_with_punctuation_and_long_titles():
+    act = b'''<span class="desktop">Michigan Compiled Laws Complete Through PA 114 of 2026
+</span><a href="/Laws/MCL?objectName=mcl-Act-300-of-1949">Act 300</a>
+<a href="/Laws/MCL?objectName=mcl-300-1949-VI-DRIVING-WHILE-INTOXICATED,-AND-RECKLESS-DRIVING">Division</a>'''
+    div = b'<td><a href="/Laws/MCL?objectName=mcl-257-625">Section 257.625</a></td>'
+    long_title = "Operating motor vehicle while intoxicated; " + "; ".join(f"clause number {i} of the catchline" for i in range(12))
+    sec = f'<h1 class="h4">257.625 {long_title}.</h1><p>Sec. 625.</p><p>(1) A person shall not operate a vehicle while intoxicated.</p>'
+    seen = []
+    def fetch(u):
+        seen.append(u)
+        if "DRIVING-WHILE-INTOXICATED,-AND-RECKLESS-DRIVING" in u: return div
+        return sec.encode()
+    ps = parse("mi_statutes", act, fetch=fetch, options={"ranges": [["257.601", "257.750"]]})
+    assert [p.citation for p in ps] == ["Mich. Comp. Laws § 257.625"]
+    assert len(ps[0].title) <= 120 and ps[0].title.endswith("…") and ps[0].title.startswith("Operating motor vehicle while intoxicated")
+    assert ps[0].release_point == "Michigan Compiled Laws, complete through PA 114 of 2026"
