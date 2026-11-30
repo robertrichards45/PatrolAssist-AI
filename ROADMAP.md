@@ -37,7 +37,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] Pennsylvania: 1,036 sections (Title 18, Title 75 patrol chapters, PFA, police jurisdiction), common names checked
 - [x] Colorado: 1,419 sections (Title 18, Title 42 arts. 2 and 4, Title 16 art. 3, 44-3-901), common names checked
 - [x] Ohio: 1,965 sections (Title 29, traffic, licensing, registration, liquor chapters), common names checked
-- [ ] More states with official open sources, about two per session. Next candidates: Indiana (needs an API key), Kentucky, Oregon. Georgia and Tennessee are Lexis-only (see KNOWN_LIMITATIONS)
+- [ ] After 1.0: more states as app updates. Next candidates: Indiana (needs an API key), Kentucky, Oregon. Georgia and Tennessee are Lexis-only (see KNOWN_LIMITATIONS)
 - [x] Per-state "common searches" tuned to each state's statute wording
 - [x] Common-name index (e.g. "marijuana possession" -> Fla. Stat. § 893.13), checked against the pack text by a test
 - [x] Assistant answers cite built-in sections (offline retrieval from the law pack, verbatim excerpts, tap to open)
@@ -56,7 +56,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [ ] **[needs Robert]** Turn on GitHub Pages (repo Settings, Pages, branch `main`, folder `/docs`). The privacy and support pages are built in docs/; the policy URL will be https://robertrichards45.github.io/PatrolAssist-AI/privacy.html
 - [x] Crash-safe screens (error boundary with "Try again" and a confirmed "Reset app data")
 - [x] Store screenshots generated from the real app: iPhone 6.9" and 6.5", iPad 13", Android phone and 10" tablet, captioned (tools/store-screenshots; copies in App Builds)
-- [ ] Version 1.0.0 build
+- [x] Version 1.0.0 build (13 states + federal law, every tool finished, store screenshots and privacy pages ready)
 - [ ] **[needs Robert]** Apple Developer Program ($99/yr) for TestFlight and App Store submission
 - [ ] **[needs Robert]** Google Play Console ($25 once)
 - [ ] **[needs Robert]** Backend hosting for live law updates, accounts and Department Edition (Railway, about $5–20/month). Until then laws update with each app release
