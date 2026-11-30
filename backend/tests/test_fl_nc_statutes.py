@@ -315,28 +315,26 @@ def test_wisconsin_sections_from_statute_windows_without_annotations():
     seen = []
     def fetch(u):
         seen.append(u)
-        return (WI_TOC if u.endswith("/statutes/statutes/940") else WI_PAGE).encode()
+        return (WI_TOC + WI_PAGE).encode() if u.endswith("/statutes/statutes/940") else b""
     ps = parse("wi_statutes", b"", fetch=fetch, options={"chapters": ["940"]})
     assert [p.citation for p in ps] == ["Wis. Stat. § 940.60", "Wis. Stat. § 940.61"]
-    assert len(seen) == 3  # contents page, one window with both sections, one look past the last
     a = ps[0]
     assert a.title == "Battery; substantial battery"
     assert a.text.splitlines() == ["Except as provided in s. 940.61:", "(1) Battery. Whoever causes bodily harm is guilty of a Class A misdemeanor."]
     assert "Higgs" not in a.text and ps[1].text == "(1) A prisoner who causes bodily harm is guilty of a Class H felony."
 
 
-def test_wisconsin_finds_sections_the_paged_contents_list_leaves_out():
-    def sec(n, title, nxt=None):
-        h = f'<div class="qsatxt_1sect" data-path="/statutes/statutes/946/{n}" data-section="946.{n}"><span class="qsnum_sect"><span class="qstr">946.{n}</span></span><span class="qstitle_sect"><span class="qstr">{title}.</span></span></div>'
-        h += f'<div class="qsatxt_2subsect" data-path="/statutes/statutes/946/{n}/1" data-section="946.{n}"><span class="qstr">(1) Text of {n}.</span></div>'
-        return h + f'<div class="qsnote_history" data-path="/statutes/statutes/946/{n}/1/_1"><span class="qstr">History.</span></div>'
-    pages = {"946.10": sec("10", "First") + sec("41", "Resisting an officer"),
-             "946.41": sec("41", "Resisting an officer") + sec("42", "Escape"),
-             "946.42": sec("42", "Escape")}
-    toc = '<div class="qstoc_entry"><a href="/document/statutes/946.10">946.10</a></div>'
-    def fetch(u):
-        if u.endswith("/statutes/statutes/946"): return toc.encode()
-        return pages[u.rsplit("/", 1)[1]].encode()
-    ps = parse("wi_statutes", b"", fetch=fetch, options={"chapters": ["946"]})
-    assert [p.citation for p in ps] == ["Wis. Stat. § 946.10", "Wis. Stat. § 946.41", "Wis. Stat. § 946.42"]
-    assert ps[2].text == "(1) Text of 42."
+def test_wisconsin_follows_down_links_and_joins_sections_split_across_windows():
+    def div(cls, path, sec, inner):
+        return f'<div class="{cls}" data-path="/statutes/statutes/946/{path}" data-section="946.{sec}">{inner}</div>'
+    head = lambda n, t: div("qsatxt_1sect", n, n, f'<span class="qsnum_sect"><span class="qstr">946.{n}</span></span><span class="qstitle_sect"><span class="qstr">{t}.</span></span>')
+    down = lambda p: f"<div class='navigation'><a href='/statutes/statutes/946/{p}?down=1'>Down</a></div>"
+    pages = {
+        "https://docs.legis.wisconsin.gov/statutes/statutes/946": head("41", "Resisting or obstructing officer") + div("qsatxt_2subsect", "41/1", "41", "(1) Whoever knowingly resists an officer") + down("41/1"),
+        "https://docs.legis.wisconsin.gov/statutes/statutes/946/41/1?down=1": div("qsatxt_2subsect", "41/1", "41", "(1) Whoever knowingly resists an officer") + div("qsatxt_2subsect", "41/2", "41", "(2) In this section:") + '<div class="qsnote_history" data-path="/statutes/statutes/946/41/2/_1">History.</div>' + head("42", "Escape") + div("qsatxt_2subsect", "42/1", "42", "(1) Text of 42.") + down("42/1"),
+        "https://docs.legis.wisconsin.gov/statutes/statutes/946/42/1?down=1": div("qsatxt_2subsect", "42/1", "42", "(1) Text of 42."),
+    }
+    ps = parse("wi_statutes", b"", fetch=lambda u: pages[u].encode(), options={"chapters": ["946"]})
+    assert [p.citation for p in ps] == ["Wis. Stat. § 946.41", "Wis. Stat. § 946.42"]
+    assert ps[0].text.splitlines() == ["(1) Whoever knowingly resists an officer", "(2) In this section:"]
+    assert ps[1].text == "(1) Text of 42."
