@@ -16,15 +16,20 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] Law Lookup: search first, collapsible library details, reading layout for statutes, suggested searches
 - [x] App icon, Android adaptive/monochrome icon, splash in the new identity
 - [x] Screen-by-screen pass, round 1 (all 20 screens screenshotted; fixed badge overlap, red zero bars, error-styled "no server" states, meaningless "New" badges, old "→"/"★" glyphs)
-- [ ] Screen-by-screen pass, round 2: Report editor in depth, Diagram editor, Scanner capture, Training scenario, landscape and unfolded (two-pane) layouts
+- [x] Unfolded/tablet layouts checked: two-pane Law Lookup, tool grid sizes columns to the screen
+- [x] Screen pass round 3: no quality score for an empty draft (was 83), Mark final disabled until the narrative is built and read, clearer diagram road buttons
+- [x] Report Writer end-to-end with a realistic incident: fixed lowercased names ("stated hale"), "I observed i arrived", "observed dispatch advised", doubled "I I"; third person converts the officer's own "I"
 - [x] Empty states that say what to do next, on every list screen
-- [ ] Motion: one deliberate moment only (law-plate press, report finalize confirmation); respect Reduce Motion
+- [x] Motion: law-plate press, and a success haptic + settle-in confirmation when a report is final or a statement is signed; off with Reduce Motion
 - [x] Contrast ≥ 4.5:1 for all text colors on all surfaces in both modes; text follows the phone's size setting (capped at 1.8x); 44-pt chip targets
-- [ ] Accessibility pass, part 2: VoiceOver walk-through of every screen; layouts at the largest text size
+- [x] Screen-reader pass: every tappable element has a role and label; decorative icon glyphs hidden from VoiceOver/TalkBack
+- [ ] Layouts at the largest accessibility text size (check on a real phone)
 
 ## 2. Law coverage
 - [x] U.S. Code (Title 18, CSA, UCMJ), Texas, Florida, North Carolina
-- [ ] Virginia (adapter, monitors and tests done; pack downloading, about 4,000 sections)
+- [x] Washington: 1,137 sections (Title 9A Criminal Code + 10 patrol chapters), common names checked
+- [x] Virginia: 3,061 sections (Titles 18.2, 19.2, 46.2 patrol chapters, 4.1 alcohol and cannabis), common names checked
+- [ ] Arizona (adapter, monitors and tests done; pack downloading)
 - [ ] More states with official open sources, about two per session. Candidates: Virginia, Ohio, Pennsylvania, Arizona, Colorado, Washington, Michigan, Tennessee, Indiana, Missouri. Georgia needs a license (see KNOWN_LIMITATIONS)
 - [x] Per-state "common searches" tuned to each state's statute wording
 - [x] Common-name index (e.g. "marijuana possession" -> Fla. Stat. § 893.13), checked against the pack text by a test
@@ -32,13 +37,16 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 
 ## 3. Finish every tool (no demo labels, no dead ends)
 - [x] Statements: practice mode by default with an explicit "my agency approved it" switch; signing time recorded; PDF marked PRACTICE until approved
-- [ ] Report Writer: end-to-end check (facts, narrative, inspector, review, PDF, share)
-- [ ] Training: scenario and lesson content audit for all 11 agency types
+- [x] Training content audit: scenarios and lessons are agency-neutral ("your agency's policy"); military officers get Article 31 alongside Miranda
 - [x] Settings / Profile: change agency, jurisdictions or role with current choices prefilled; new state laws load when saved
 - [ ] Offline banner and graceful errors on every network call
 
 ## 4. Store readiness
-- [ ] Privacy manifest (iOS), data-safety answers (Play), privacy policy page
+- [x] iOS privacy manifest (no tracking, no collected data, required-reason APIs declared)
+- [x] Privacy policy (PRIVACY.md + in-app Privacy screen), written from what the code actually sends
+- [x] In-app account deletion (App Store rule), and the server now removes memberships and push tokens with the account
+- [x] Store submission kit (STORE_LISTING.md): listing text, keywords, Apple privacy label, Play data safety, permissions, review notes
+- [ ] **[needs Robert]** Publish the privacy policy at a public URL for the store listings (GitHub Pages on the repo works)
 - [x] Crash-safe screens (error boundary with "Try again" and a confirmed "Reset app data")
 - [ ] Store screenshots generated from the real app (6.7", 6.1", iPad, Fold)
 - [ ] Version 1.0.0 build

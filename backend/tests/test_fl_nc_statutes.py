@@ -88,3 +88,44 @@ def test_virginia_sections_from_the_web_service():
     assert a.release_point == "Code of Virginia, retrieved 2026-11-30" and a.source_url == "https://law.lis.virginia.gov/vacode/18.2-57/"
     with pytest.raises(AdapterError):
         parse("va_statutes", VA_TITLES, fetch=fetch, options={"chapters": {"99.9": ["1"]}})
+
+
+AZ_TITLE = b'<a href="/viewdocument/?docName=https://www.azleg.gov/ars/13/01203.htm">13-1203</a><a href="/viewdocument/?docName=https://www.azleg.gov/ars/13/01203.htm">again</a><a href="/viewdocument/?docName=https://www.azleg.gov/ars/13/00101-01.htm">x</a>'
+AZ_DOCS = {
+    "https://www.azleg.gov/ars/13/01203.htm": "<HTML><HEAD><TITLE>13-1203 - Assault; classification</TITLE>\n<!Creation Date: 09/08/26>\n</HEAD><BODY><p><font color=GREEN>13-1203.</font> <font color=PURPLE><u>Assault; classification</u></font></p><p>A. A person commits assault by:</p><p>1. Intentionally, knowingly or recklessly causing any physical injury to another person; or</p></BODY></HTML>",
+    "https://www.azleg.gov/ars/13/00101-01.htm": "<HTML><HEAD><TITLE>13-101.01 - Additional purposes of the criminal law</TITLE>\n<!Creation Date: 01/02/25>\n</HEAD><BODY><p><font color=GREEN>13-101.01.</font> <font color=PURPLE><u>Additional purposes of the criminal law</u></font></p><p>The public policy of this state ...</p></BODY></HTML>",
+}
+
+
+def test_arizona_title_page_and_section_pages():
+    ps = parse("az_statutes", AZ_TITLE, fetch=lambda u: AZ_DOCS[u].encode(), options={"title": "13"})
+    assert [p.citation for p in ps] == ["Ariz. Rev. Stat. § 13-1203", "Ariz. Rev. Stat. § 13-101.01"]  # duplicate link fetched once
+    a = ps[0]
+    assert a.title == "Assault; classification"
+    assert a.text.splitlines() == ["A. A person commits assault by:", "1. Intentionally, knowingly or recklessly causing any physical injury to another person; or"]
+    assert a.release_point == "Arizona Revised Statutes, updated 2026-09-08" and a.source_url.endswith("/13/01203.htm")
+    only = parse("az_statutes", AZ_TITLE, fetch=lambda u: AZ_DOCS[u].encode(), options={"title": "13", "ranges": [[1200, 1299]]})
+    assert [p.citation for p in only] == ["Ariz. Rev. Stat. § 13-1203"]
+    with pytest.raises(AdapterError):
+        parse("az_statutes", b"<html></html>", fetch=lambda u: b"", options={"title": "13"})
+
+
+WA_TITLE = b'<a href="#9A.36">9A.36</a> <a href="#9A.36">again</a>'
+WA_CH = ("""<a name='9A.36.041' ></a><div><h3><a class="btn" href="x">PDF</a>RCW  <a href='y'>9A.36.041</a></h3></div><div><h3>Assault in the fourth degree.</h3></div>"""
+         """<div><div style="text-indent:0.5in;">(1) A person is guilty of assault in the fourth degree if he or she assaults another.</div>"""
+         """<div style="text-indent:0.5in;">(2) Assault in the fourth degree is a gross misdemeanor.</div></div>"""
+         """<div style="margin-top:15pt;margin-bottom:0pt;">[ <a href='z'>2021 c 215 s 106</a>.]</div><div><h3>NOTES:</h3></div>"""
+         """<div style="margin-bottom:0.2in;"><div style="text-indent:0.75in;"><span>Effective date</span> See note.</div></div>"""
+         """<a name='9A.36.045' ></a><div><h3>RCW <a>9A.36.045</a></h3></div><div><h3>Drive-by shooting.</h3></div><div><div style="text-indent:0.5in;">(1) A person is guilty of drive-by shooting when ...</div></div>""")
+
+
+def test_washington_full_chapter_pages():
+    fetch = lambda u: WA_CH.encode() if u.endswith("cite=9A.36&full=true") else b""
+    ps = parse("wa_statutes", WA_TITLE, fetch=fetch, options={"titles": ["9A"], "as_of": "2026-11-30"})
+    assert [p.citation for p in ps] == ["Wash. Rev. Code § 9A.36.041", "Wash. Rev. Code § 9A.36.045"]
+    a = ps[0]
+    assert a.title == "Assault in the fourth degree" and a.text.splitlines() == ["(1) A person is guilty of assault in the fourth degree if he or she assaults another.", "(2) Assault in the fourth degree is a gross misdemeanor."]
+    assert "2021 c 215" not in a.text and "Effective date" not in a.text
+    assert a.release_point == "Revised Code of Washington, retrieved 2026-11-30" and a.source_url.endswith("cite=9A.36.041")
+    with pytest.raises(AdapterError):
+        parse("wa_statutes", b"<html>no chapters</html>", fetch=fetch, options={"titles": ["9A"]})

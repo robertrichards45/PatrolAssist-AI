@@ -15,7 +15,7 @@ import { recordActivity } from "../../src/activity";
 import { Report, sourceText } from "../../src/reports";
 import { K, uid, useStored } from "../../src/store";
 import { usePalette } from "../../src/theme";
-import { Bar, Button, Card, Chips, Empty, Field, H, P, Row, Screen, TwoPane, useLayout, Text, Icon } from "../../src/ui";
+import { Arrive, Bar, Button, Card, Chips, Empty, Field, H, P, Row, Screen, success, TwoPane, useLayout, Text, Icon } from "../../src/ui";
 
 const TABS = ["Facts", "Narrative", "Review", "Export"] as const;
 const ATTR: Attribution[] = ["observed", "reported", "document", "estimate", "unknown"];
@@ -42,6 +42,7 @@ export default function ReportEditor() {
     setReports((all) => all.map((x) => (x.id === id ? { ...x, ...(typeof patch === "function" ? patch(x) : patch), updatedAt: new Date().toISOString() } : x)));
   const setW = (p: Partial<Report["w"]>) => save((x) => ({ w: { ...x.w, ...p } }));
 
+  const tooShort = (r?.narrative ?? "").trim().split(/\s+/).filter(Boolean).length < 25; // no score for an empty draft
   const inspection = useMemo(() => (r ? inspect(r.narrative, feedback, pack.requiredItems ?? []) : null), [r?.narrative, feedback, pack.requiredItems]);
   const flags = useMemo(() => (r ? unsupportedTokens(r.narrative, [sourceText(r)]).filter((t) => t.kind !== "time") : []), [r?.narrative, r?.w]);
   if (!r) return <Screen><Empty text="Report not found." /></Screen>;
@@ -72,6 +73,7 @@ export default function ReportEditor() {
     if (!r!.reviewedByOfficer) return Alert.alert("Review required", "Confirm you have read the whole narrative and it is accurate.");
     if (r!.appDraft && r!.appDraft !== r!.narrative) setStyle(learnFromEdit(style, r!.appDraft, r!.narrative));
     save({ status: "final" });
+    success();
     void recordActivity(`report:${w.incidentType}`);
   }
 
@@ -92,7 +94,7 @@ export default function ReportEditor() {
     <>
       <Stack.Screen options={{ title: incidentLabel(w.incidentType) }} />
       <Chips options={wide ? (["Narrative", "Review", "Export"] as const) : TABS} value={rightTab} onChange={setTab} />
-      {locked ? <Card tone="accent" title="Final" body="This report is final. Reopen it to make changes."><Button small kind="ghost" label="Reopen as draft" onPress={() => save({ status: "draft", reviewedByOfficer: false })} /></Card> : null}
+      {locked ? <Arrive><Card tone="success" icon="checkmark-circle" title="Final" body="This report is final. Reopen it to make changes."><Button small kind="ghost" label="Reopen as draft" onPress={() => save({ status: "draft", reviewedByOfficer: false })} /></Card></Arrive> : null}
     </>
   );
   const factsPane = (
@@ -162,6 +164,9 @@ export default function ReportEditor() {
 
       {rightTab === "Review" && inspection && (
         <>
+          {tooShort ? (
+            <Empty icon="document-text-outline" title="Nothing to review yet" text="Enter the facts and build the narrative first. The review checks completeness, clarity, order of events and consistency once there's a narrative to read." />
+          ) : (<>
           <Card title={`Quality score: ${inspection.overall}`} body={`Checks completeness, clarity, order of events, consistency and presentation. It does not judge legal sufficiency or probable cause.${inspection.muted ? `\n${inspection.muted} check(s) muted because you've dismissed them before.` : ""}`}>
             {(Object.keys(inspection.scores) as Category[]).map((k) => <Bar key={k} label={k} value={inspection.scores[k]} />)}
           </Card>
@@ -170,6 +175,7 @@ export default function ReportEditor() {
               {!f.critical && <Button small kind="ghost" label="Not an issue for my agency" onPress={() => setFeedback(dismissRule(feedback, f.ruleId))} />}
             </Card>
           ))}
+          </>)}
           <Card title="Your required items" body={feedback.required.length ? feedback.required.join(", ") : "Add words or phrases your agency requires in every report (for example \"body-worn camera\"). Reviews will check for them."}>
             <Field label="Add a required item" value={required} onChangeText={setRequired} />
             <Row wrap>
@@ -189,7 +195,8 @@ export default function ReportEditor() {
             <Text style={{ color: c.text, flex: 1, fontSize: 15 }}>I have read the entire narrative and it accurately reflects what happened.</Text>
           </Pressable>
           {flags.length > 0 && <Card tone="warn" title="Details not in your facts" body={flags.map((f) => f.token).join(", ")} />}
-          {!locked && <Button label="Mark final" onPress={finalize} />}
+          {!locked && <Button label="Mark final" disabled={!r.reviewedByOfficer || tooShort} onPress={finalize} />}
+          {!locked && (tooShort ? <P muted small>Build the narrative before marking the report final.</P> : !r.reviewedByOfficer ? <P muted small>Check the box above after reading the whole narrative.</P> : null)}
           <Button kind="ghost" label="Copy narrative" disabled={!r.narrative} onPress={async () => { await Clipboard.setStringAsync(r.narrative); Alert.alert("Copied"); }} />
           <Button kind="ghost" label="Share as PDF" disabled={!r.narrative || !r.reviewedByOfficer} onPress={sharePdf} />
           <P muted small>Only share through channels your agency approves. Don't enter real case information unless your agency has authorized this app.</P>

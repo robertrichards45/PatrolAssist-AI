@@ -6,6 +6,8 @@ server's monitors (app/data/monitors.json), one pack per "pack" id:
   tx      -> Texas Legislative Council (Penal Code, Code of Criminal Procedure, traffic, ...)
   fl      -> The Florida Senate (Title XLVI crimes, criminal procedure, traffic, alcohol, DV)
   nc      -> NC General Assembly (Chs. 14, 15A, 20, 90 Art. 5, 18B, 50B, 19A)
+  az      -> Arizona Legislature (Title 13, Title 28 chs. 3-4, Title 4 §§ 241-251)
+  wa      -> Washington Legislature (Title 9A + patrol chapters)
   va      -> Virginia General Assembly (Titles 18.2, 19.2, 46.2 selected chapters, 4.1 ch. 3)
 
 Only official text is included — no summaries, no AI. The phone shows it as the
@@ -54,6 +56,10 @@ PUBLISHERS = {
            "Florida Statutes from flsenate.gov, edition shown. Only the printed Florida Statutes are official. Reference only."),
     "va": ("Virginia General Assembly (Division of Legislative Automated Systems)",
            "Code of Virginia from law.lis.virginia.gov, retrieved on the date shown. Statute text only; annotations are the publisher's. Reference only."),
+    "az": ("Arizona State Legislature (Legislative Council)",
+           "Arizona Revised Statutes from azleg.gov, as updated on the date shown. Reference only."),
+    "wa": ("Washington State Legislature (Office of the Code Reviser)",
+           "Revised Code of Washington from app.leg.wa.gov, retrieved on the date shown. Reference only."),
     "nc": ("North Carolina General Assembly",
            "North Carolina General Statutes from ncleg.gov, current through the session law shown. The website copy is not the official printed set. Reference only."),
 }

@@ -45,3 +45,23 @@ def test_department_flow(c):
     # New code invalidates the old one.
     new = c.post(f"/v1/orgs/{oid}/rotate-code", headers=chief).json()["invite_code"]
     assert new != code and c.post("/v1/orgs/join", json={"code": code}, headers=outsider).status_code == 404
+
+
+def test_deleting_an_account_removes_membership_and_push_token(c):
+    """App Store rule: accounts made in the app can be deleted in the app, including department members."""
+    from sqlalchemy import func, select
+    from app.models import Membership, PushToken
+    chief, officer = auth(c, "chief2@pd.example"), auth(c, "ofc2@pd.example")
+    code = c.post("/v1/orgs", json={"name": "Shelbyville PD", "agency_type": "Municipal police"}, headers=chief).json()["invite_code"]
+    c.post("/v1/orgs/join", json={"code": code}, headers=officer)
+    c.post("/v1/push/register", json={"token": "ExponentPushToken[abc123]", "jurisdictions": ["US-TX"]}, headers=officer)
+    uid = c.get("/v1/me", headers=officer).json()["id"]
+    app = getattr(c, "app_", None) or c.app
+    with app.state.session_factory() as s:
+        assert s.scalar(select(func.count()).select_from(Membership).where(Membership.user_id == uid)) == 1
+        assert s.scalar(select(func.count()).select_from(PushToken).where(PushToken.user_id == uid)) == 1
+    assert c.delete("/v1/me", headers=officer).json() == {"deleted": True}
+    assert c.get("/v1/me", headers=officer).status_code == 401
+    with app.state.session_factory() as s:
+        assert s.scalar(select(func.count()).select_from(Membership).where(Membership.user_id == uid)) == 0
+        assert s.scalar(select(func.count()).select_from(PushToken).where(PushToken.user_id == uid)) == 0

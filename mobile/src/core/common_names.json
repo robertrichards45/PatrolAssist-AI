@@ -184,5 +184,144 @@
   "underage drinking|minor in possession": [
    "N.C. Gen. Stat. § 18B-302"
   ]
+ },
+ "US-WA": {
+  "dui|drunk driving|driving under the influence": [
+   "Wash. Rev. Code § 46.61.502"
+  ],
+  "physical control": [
+   "Wash. Rev. Code § 46.61.504"
+  ],
+  "assault|assault fourth degree|simple assault": [
+   "Wash. Rev. Code § 9A.36.041"
+  ],
+  "assault second degree|aggravated assault": [
+   "Wash. Rev. Code § 9A.36.021"
+  ],
+  "obstructing|obstruction|obstructing a law enforcement officer": [
+   "Wash. Rev. Code § 9A.76.020"
+  ],
+  "resisting arrest": [
+   "Wash. Rev. Code § 9A.76.040"
+  ],
+  "theft|shoplifting": [
+   "Wash. Rev. Code § 9A.56.050",
+   "Wash. Rev. Code § 9A.56.020"
+  ],
+  "burglary": [
+   "Wash. Rev. Code § 9A.52.030"
+  ],
+  "trespass|criminal trespass": [
+   "Wash. Rev. Code § 9A.52.080",
+   "Wash. Rev. Code § 9A.52.070"
+  ],
+  "malicious mischief|vandalism": [
+   "Wash. Rev. Code § 9A.48.090"
+  ],
+  "harassment": [
+   "Wash. Rev. Code § 9A.46.020"
+  ],
+  "stalking": [
+   "Wash. Rev. Code § 9A.46.110"
+  ],
+  "domestic violence": [
+   "Wash. Rev. Code § 10.99.020"
+  ],
+  "protection order violation|no contact order violation": [
+   "Wash. Rev. Code § 7.105.450"
+  ],
+  "drug possession|possession of controlled substance": [
+   "Wash. Rev. Code § 69.50.4013"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Wash. Rev. Code § 10.31.100"
+  ],
+  "reckless driving": [
+   "Wash. Rev. Code § 46.61.500"
+  ],
+  "speeding": [
+   "Wash. Rev. Code § 46.61.400"
+  ],
+  "eluding|fleeing|attempting to elude": [
+   "Wash. Rev. Code § 46.61.024"
+  ],
+  "driving with suspended license|dwls": [
+   "Wash. Rev. Code § 46.20.342"
+  ],
+  "hit and run": [
+   "Wash. Rev. Code § 46.52.020"
+  ],
+  "minor in possession|underage drinking": [
+   "Wash. Rev. Code § 66.44.270"
+  ],
+  "unlawful possession of firearm": [
+   "Wash. Rev. Code § 9.41.040"
+  ],
+  "concealed pistol|carrying concealed pistol": [
+   "Wash. Rev. Code § 9.41.050"
+  ],
+  "disorderly conduct": [
+   "Wash. Rev. Code § 9A.84.030"
+  ]
+ },
+ "US-VA": {
+  "dwi|dui|drunk driving|driving while intoxicated": [
+   "Va. Code § 18.2-266"
+  ],
+  "assault|assault and battery": [
+   "Va. Code § 18.2-57"
+  ],
+  "assault on family member|domestic assault|domestic violence": [
+   "Va. Code § 18.2-57.2"
+  ],
+  "reckless driving": [
+   "Va. Code § 46.2-852"
+  ],
+  "speeding|reckless driving speed": [
+   "Va. Code § 46.2-862"
+  ],
+  "eluding police|eluding|fleeing": [
+   "Va. Code § 46.2-817"
+  ],
+  "larceny|petit larceny|shoplifting": [
+   "Va. Code § 18.2-96",
+   "Va. Code § 18.2-95"
+  ],
+  "grand larceny": [
+   "Va. Code § 18.2-95"
+  ],
+  "trespass": [
+   "Va. Code § 18.2-119"
+  ],
+  "concealed weapon|carrying concealed weapon": [
+   "Va. Code § 18.2-308"
+  ],
+  "protective order|protective order violation": [
+   "Va. Code § 18.2-60.4"
+  ],
+  "drug possession|possession of controlled substance": [
+   "Va. Code § 18.2-250"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Va. Code § 19.2-81"
+  ],
+  "disorderly conduct": [
+   "Va. Code § 18.2-415"
+  ],
+  "stalking": [
+   "Va. Code § 18.2-60.3"
+  ],
+  "driving suspended|driving on suspended license|dwls": [
+   "Va. Code § 46.2-301"
+  ],
+  "underage drinking|minor in possession": [
+   "Va. Code § 4.1-305"
+  ],
+  "marijuana possession|possession of marijuana|cannabis possession": [
+   "Va. Code § 4.1-1100"
+  ],
+  "obstruction of justice|obstructing|resisting arrest|fleeing from officer": [
+   "Va. Code § 18.2-460"
+  ]
  }
 }

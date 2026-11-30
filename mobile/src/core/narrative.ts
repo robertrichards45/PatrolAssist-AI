@@ -55,7 +55,16 @@ const sentence = (s: string) => {
   const c = t[0].toUpperCase() + t.slice(1);
   return /[.!?]$/.test(c) ? c : c + ".";
 };
-const lowerFirst = (s: string) => (s ? s[0].toLowerCase() + s.slice(1) : s);
+/** Words safe to lowercase mid-sentence. Anything else (names, "I", EMS, street names) keeps its capital. */
+const COMMON = new Set(["a", "an", "the", "he", "she", "they", "it", "his", "her", "hers", "their", "its", "there", "this", "that", "these", "those", "some", "several", "both", "each", "all", "no", "none", "one", "two", "three", "someone", "somebody", "nobody", "everyone", "we", "our", "my", "as", "after", "before", "during", "when", "while", "upon", "on", "in", "at", "about", "approximately", "multiple", "another", "other", "neither", "either", "if", "once", "then", "later", "earlier"]);
+const lowerFirst = (s: string) => {
+  const w = s.match(/^[A-Za-z]+/)?.[0];
+  return w && COMMON.has(w.toLowerCase()) && w !== w.toUpperCase() ? s[0].toLowerCase() + s.slice(1) : s;
+};
+/** Facts the officer already wrote as a full sentence about themself or about dispatch information. */
+const FIRST_PERSON = /^(i|i'm|i've|i'd|we|my partner and i)\b/i;
+const RECEIVED = /^(dispatch|the dispatcher|communications|radio|cad|the call(er)?|911)\b/i;
+const capFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const stripEnd = (s: string) => s.trim().replace(/[.!?]+$/, "");
 
 export function buildNarrative(w: FiveW, o: NarrativeOptions): string {
@@ -75,7 +84,14 @@ export function buildNarrative(w: FiveW, o: NarrativeOptions): string {
     const pre = at ? `At approximately ${at}, ` : "";
     const body = stripEnd(f.text);
     switch (f.attribution) {
-      case "observed": lines.push(sentence(`${pre}${pre ? me : Me} observed ${lowerFirst(body)}`)); break;
+      case "observed":
+        if (FIRST_PERSON.test(body)) {
+          const own = o.person === "third" ? body.replace(/^i\b/i, me) : body.replace(/^i\b/, "I"); // third person: "I arrived" -> "Officer Ruiz arrived"
+          lines.push(sentence(`${pre}${pre ? own : capFirst(own)}`));
+        }
+        else if (RECEIVED.test(body)) lines.push(sentence(`${pre}${pre ? body[0].toLowerCase() + body.slice(1) : capFirst(body)}`));
+        else lines.push(sentence(`${pre}${pre ? me : Me} observed ${lowerFirst(body)}`));
+        break;
       case "reported": lines.push(sentence(`${pre}${f.source?.trim() || "[source not recorded]"} stated ${lowerFirst(body)}`)); break;
       case "document": lines.push(sentence(`${pre}According to ${f.source?.trim() || "[document not recorded]"}, ${lowerFirst(body)}`)); break;
       case "estimate": lines.push(sentence(`${pre}${pre ? me : Me} estimated ${lowerFirst(body)}`)); break;
@@ -83,7 +99,7 @@ export function buildNarrative(w: FiveW, o: NarrativeOptions): string {
     }
   }
   if (w.why?.trim()) lines.push(sentence(`The reason for the incident, as reported, was ${lowerFirst(stripEnd(w.why))}`));
-  for (const a of w.actions.filter((x) => x.trim())) lines.push(sentence(`${Me} ${lowerFirst(stripEnd(a))}`));
+  for (const a of w.actions.filter((x) => x.trim())) lines.push(sentence(`${Me} ${lowerFirst(stripEnd(a).replace(/^i\s+/i, ""))}`));
   lines.push(sentence(`Disposition: ${w.disposition.trim() || "[not recorded]"}`));
 
   const text = lines.join(" ");

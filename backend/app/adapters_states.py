@@ -7,6 +7,11 @@ in CI and on a build machine).
 - va_statutes: Code of Virginia through the General Assembly's Virginia Law web services
                (law.lis.virginia.gov/api/...Json). One request per section, so jobs list the
                titles/chapters an officer needs. History lines and side notes are dropped.
+- az_statutes: Arizona Revised Statutes from the Arizona Legislature (azleg.gov): the title
+               page lists every section; each section is a small HTML page stamped with the
+               Legislative Council's creation date, used as the release point.
+- wa_statutes: Revised Code of Washington from the Washington State Legislature
+               (app.leg.wa.gov/RCW/default.aspx?cite=<chapter>&full=true): one page per chapter.
 - nc_statutes: North Carolina General Assembly's General Statutes, one HTML file per chapter
                (ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_<n>.html).
                The "changes through S.L. ####-##" line is the release point.
@@ -279,6 +284,8 @@ def nc_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
 
 # ---------------------------------------------------------------- Virginia
 VA_API = "https://law.lis.virginia.gov/api/"
+# Placeholder sections: kept so old citations resolve, but never shown as law in effect.
+VA_NOT_IN_EFFECT = r"(repealed|expired|reserved|not in effect|defeated at referendum)\b"
 _VA_HIST = re.compile(r"^(Code \d{4}|\d{4},\s*c{1,2}\.|\d{4}, Sp\. Sess)")
 
 
@@ -345,9 +352,115 @@ def va_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
                 title_text = _norm(html.unescape(sd.get("SectionTitle") or "")).rstrip(".")
                 lines = _va_body(sd.get("Body") or "")
                 text = "\n".join(lines) or title_text
-                status = "repealed" if re.match(r"(repealed|expired)\b", title_text, re.I) or text.lower().startswith("repealed") else "in_effect"
+                status = "repealed" if re.match(VA_NOT_IN_EFFECT, title_text, re.I) or text.lower().startswith("repealed") else "in_effect"
                 out.append(Provision(citation=f"Va. Code § {num}", title=title_text, text=text, legal_status=status,
                                      release_point=release, source_url=f"https://law.lis.virginia.gov/vacode/{num}/"))
     if not out:
         raise AdapterError("No Virginia sections parsed")
+    return out
+
+
+# ---------------------------------------------------------------- Arizona
+AZ_BASE = "https://www.azleg.gov"
+
+
+def _az_num(sec: str) -> float:
+    m = re.search(r"-(\d+)(?:\.(\d+))?", sec)
+    return float(f"{m.group(1)}.{m.group(2) or 0}") if m else -1.0
+
+
+def az_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, **_) -> list[Provision]:
+    """body = the title page (azleg.gov/arsDetail/?title=13). options: {"title": "28", "ranges": [[601, 1599]]}."""
+    from datetime import datetime as _dt
+    if fetch is None:
+        raise AdapterError("az_statutes needs a fetcher")
+    opts = options or {}
+    title = str(opts.get("title", ""))
+    page = body.decode("utf-8", errors="replace")
+    links = re.findall(rf"docName=(https://www\.azleg\.gov/ars/{re.escape(title)}/[0-9A-Za-z-]+\.htm)", page)
+    if not links:
+        raise AdapterError(f"No sections listed for Arizona title {title}")
+    ranges = [(float(a), float(b)) for a, b in opts.get("ranges", [])]
+    out: list[Provision] = []
+    dates: list[_dt] = []
+    def url_num(u: str) -> float:  # ".../ars/28/01381.htm" -> 1381.0, ".../00101-01.htm" -> 101.01
+        m = re.search(r"/(\d+)(?:-(\d+))?\.htm$", u)
+        return float(f"{int(m.group(1))}.{m.group(2) or 0}") if m else -1.0
+    for url in dict.fromkeys(links):  # keep order, drop repeats
+        if ranges and not any(lo <= url_num(url) <= hi for lo, hi in ranges):
+            continue  # skip out-of-range sections before downloading them
+        doc = fetch(url).decode("utf-8", errors="replace")
+        head = re.search(r"<TITLE>\s*([0-9A-Z]+-[0-9A-Za-z.]+)\s*-\s*(.*?)</TITLE>", doc, re.S | re.I)
+        if not head:
+            continue
+        num, name = head.group(1).strip(), _norm(html.unescape(head.group(2)))
+        if ranges and not any(lo <= _az_num(num) <= hi for lo, hi in ranges):
+            continue
+        d = re.search(r"Creation Date:\s*(\d{2}/\d{2}/\d{2})", doc)
+        if d:
+            try: dates.append(_dt.strptime(d.group(1), "%m/%d/%y"))
+            except ValueError: pass
+        paras = [_norm(html.unescape(re.sub(r"<[^>]+>", "", p_))) for p_ in re.findall(r"<p\b[^>]*>(.*?)</p>", doc, re.S | re.I)]
+        paras = [p_ for p_ in paras if p_]
+        if paras and paras[0].startswith(num):
+            first = paras[0][len(num):].lstrip(". ").strip()
+            paras = paras[1:] if first.rstrip(".") == name.rstrip(".") else [first] + paras[1:]
+        text = "\n".join(paras) or name
+        status = "repealed" if re.match(r"(repealed|expired)\b", name, re.I) or text.lower().startswith("repealed") else "in_effect"
+        out.append(Provision(citation=f"Ariz. Rev. Stat. § {num}", title=name.rstrip("."), text=text, legal_status=status,
+                             release_point="", source_url=url))
+    if not out:
+        raise AdapterError(f"No Arizona sections parsed for title {title}")
+    stamp = max(dates).strftime("%Y-%m-%d") if dates else _dt.now().strftime("%Y-%m-%d")
+    for p_ in out:
+        p_.release_point = f"Arizona Revised Statutes, updated {stamp}"
+    return out
+
+
+# ---------------------------------------------------------------- Washington
+WA_RCW = "https://app.leg.wa.gov/RCW/default.aspx?cite="
+_WA_SEC = re.compile(r"<a name='(\d+[A-Z]?\.\d+[A-Z]?\.\d+[A-Z]?)'\s*></a>")
+
+
+def _wa_parse_chapter(page: str, release: str) -> list[Provision]:
+    out: dict[str, Provision] = {}
+    parts = _WA_SEC.split(page)
+    for i in range(1, len(parts) - 1, 2):
+        num, chunk = parts[i], parts[i + 1]
+        heads = re.findall(r"<h3>(.*?)</h3>", chunk, re.S)
+        title = _norm(html.unescape(re.sub(r"<[^>]+>", "", heads[1]))).rstrip(".") if len(heads) > 1 else ""
+        # Body ends where the session-law history ([ 2021 c 215 s 106; ... ]) or NOTES begin.
+        stop = min([x for x in (chunk.find("margin-top:15pt"), chunk.find("<h3>NOTES:</h3>")) if x > 0] or [len(chunk)])
+        lines = [_norm(html.unescape(re.sub(r"<[^>]+>", "", m))) for m in re.findall(r'<div style="text-indent:0\.5in;">(.*?)</div>', chunk[:stop], re.S)]
+        text = "\n".join(x for x in lines if x) or title
+        status = "repealed" if re.match(r"(repealed|recodified|decodified|expired)\b", title, re.I) else "in_effect"
+        cit = f"Wash. Rev. Code § {num}"
+        if cit in out:
+            out[cit].text += "\n\n— Another version of this section —\n[" + title + "]\n" + text
+            continue
+        out[cit] = Provision(citation=cit, title=title, text=text, legal_status=status, release_point=release, source_url=f"{WA_RCW}{num}")
+    return list(out.values())
+
+
+def wa_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, **_) -> list[Provision]:
+    """body = a title's RCW page (lists its chapters as #9A.36 anchors). options: {"titles": ["9A"], "chapters": ["46.61"], "as_of": "2026-11-30"}."""
+    from datetime import date as _date
+    if fetch is None:
+        raise AdapterError("wa_statutes needs a fetcher")
+    opts = options or {}
+    release = f"Revised Code of Washington, retrieved {opts.get('as_of') or _date.today().isoformat()}"
+    chapters: list[str] = []
+    for t in opts.get("titles", []):
+        tp = body.decode("utf-8", errors="replace") if opts.get("titles", [None])[0] == t and body else fetch(f"{WA_RCW}{t}").decode("utf-8", errors="replace")
+        # Chapter links appear as "#9A.36" (full-text page) or "cite=9A.36" (title page); skip section links (9A.36.041).
+        found = re.findall(rf"(?:#|cite=)({re.escape(t)}\.\d+[A-Z]?)(?![\d.A-Z])", tp)
+        if not found:
+            raise AdapterError(f"No chapters listed for RCW title {t}")
+        chapters += list(dict.fromkeys(found))
+    chapters += [str(c) for c in opts.get("chapters", [])]
+    out: list[Provision] = []
+    for ch in dict.fromkeys(chapters):
+        out += _wa_parse_chapter(fetch(f"{WA_RCW}{ch}&full=true").decode("utf-8", errors="replace"), release)
+    if not out:
+        raise AdapterError("No Washington sections parsed")
     return out

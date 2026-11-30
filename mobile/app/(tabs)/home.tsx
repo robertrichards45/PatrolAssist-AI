@@ -12,7 +12,7 @@ import { JURISDICTIONS } from "../../src/jurisdictions";
 import { Report } from "../../src/reports";
 import { K, useStored } from "../../src/store";
 import { RADIUS, usePalette } from "../../src/theme";
-import { Bar, Card, Figure, Grid, Icon, Item, READ_MAX, Section, Tile, useLayout, Text, tap } from "../../src/ui";
+import { Bar, Card, Figure, Grid, Icon, Item, READ_MAX, Section, Tile, useLayout, useReducedMotion, Text, tap } from "../../src/ui";
 import { TOOLS, useOpenTool } from "./tools";
 
 type Qual = { id: string; name: string; expires: string };
@@ -46,6 +46,7 @@ export default function Home() {
   const hour = new Date().getHours();
   const greeting = hour < 5 ? "Stay safe tonight" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
+  const reduced = useReducedMotion();
   const stamp = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
   return (
@@ -56,12 +57,12 @@ export default function Home() {
           <Text condensed style={{ color: c.text, fontSize: 34, fontWeight: "600", lineHeight: 38 }} numberOfLines={2}>{greeting}{settings.officerName ? `, ${settings.officerName}` : ""}</Text>
           <Text style={{ color: c.muted, fontSize: 14 }} numberOfLines={1}>{[pack.label, ...names.slice(0, 2)].join(", ")}</Text>
         </View>
-        <Pressable onPress={() => router.push("/settings")} accessibilityLabel="Settings" hitSlop={12} style={{ paddingTop: 6 }}><Icon name="settings-outline" size={22} color={c.muted} /></Pressable>
+        <Pressable onPress={() => router.push("/settings")} accessibilityRole="button" accessibilityLabel="Settings" hitSlop={12} style={{ paddingTop: 6 }}><Icon name="settings-outline" size={22} color={c.muted} /></Pressable>
       </View>
 
       {/* The one loud element: a road-sign plate for the app's core job. */}
       <Pressable onPress={() => { tap(); router.push("/law"); }} accessibilityRole="button" accessibilityLabel="Look up a law"
-        style={({ pressed }) => ({ backgroundColor: c.accent, borderRadius: RADIUS.panel, padding: 18, gap: 10, opacity: pressed ? 0.9 : 1 })}>
+        style={({ pressed }) => ({ backgroundColor: c.accent, borderRadius: RADIUS.panel, padding: 18, gap: 10, opacity: pressed ? 0.92 : 1, transform: [{ scale: pressed && !reduced ? 0.985 : 1 }] })}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <Text condensed style={{ color: c.onAccent, fontSize: 30, fontWeight: "700", letterSpacing: 0.3 }}>Look up a law</Text>
           <Icon name="search" size={26} color={c.onAccent} />

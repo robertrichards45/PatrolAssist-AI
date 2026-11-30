@@ -29,6 +29,7 @@ export const api = {
   health: () => call<{ status: string }>("/v1/health"),
   register: (email: string, password: string) => call<{ token: string }>("/v1/auth/register", { method: "POST", body: JSON.stringify({ email, password }) }),
   login: (email: string, password: string, code?: string) => call<{ token: string }>("/v1/auth/login", { method: "POST", body: JSON.stringify({ email, password, code: code || undefined }) }),
+  deleteAccount: () => call<{ deleted: boolean }>("/v1/me", { method: "DELETE" }),
   me: () => call<{ id: number; email: string; tier: string; tier_source: string; mfa_enabled: boolean; ai_limit_per_day: number; ai_used_today: number }>("/v1/me"),
   mfaSetup: () => call<{ secret: string; otpauth_uri: string }>("/v1/auth/mfa/setup", { method: "POST" }),
   mfaEnable: (code: string) => call<{ mfa_enabled: boolean }>("/v1/auth/mfa/enable", { method: "POST", body: JSON.stringify({ code }) }),

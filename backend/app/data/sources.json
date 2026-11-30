@@ -170,5 +170,31 @@
   "status": "active",
   "reliability_tier": 1,
   "notes": "Virginia Law web services (law.lis.virginia.gov/api/CoV...Json), one section per request. The online Code excludes the publisher's copyrighted annotations; statute text only. Verified Nov 2026."
+ },
+ {
+  "id": "az-leg",
+  "name": "Arizona Revised Statutes (Arizona State Legislature)",
+  "url": "https://www.azleg.gov/arstitle/",
+  "jurisdiction": "US-AZ",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Title pages list each section; sections are HTML pages from the Arizona Legislative Council with a creation date. Verified Nov 2026."
+ },
+ {
+  "id": "wa-leg",
+  "name": "Revised Code of Washington (Washington State Legislature)",
+  "url": "https://app.leg.wa.gov/rcw/",
+  "jurisdiction": "US-WA",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Full-chapter pages (default.aspx?cite=<chapter>&full=true) from the Office of the Code Reviser. History and notes are dropped. Verified Nov 2026."
  }
 ]

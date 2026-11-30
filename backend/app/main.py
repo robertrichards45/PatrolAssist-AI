@@ -238,6 +238,12 @@ def create_app(database_url: str | None = None) -> FastAPI:
             s.delete(a)
         for f in s.scalars(select(Feedback).where(Feedback.user_id == user.id)):
             f.user_id = None
+        # Everything else that points at the user goes too, or the database refuses the delete.
+        for m in s.scalars(select(Membership).where(Membership.user_id == user.id)):
+            s.delete(m)
+        for p in s.scalars(select(PushToken).where(PushToken.user_id == user.id)):
+            s.delete(p)
+        s.flush()
         s.delete(s.get(User, user.id))
         s.commit()
         return {"deleted": True}

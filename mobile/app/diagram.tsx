@@ -13,7 +13,7 @@ type Diagram = { id: string; title: string; shapes: Shape[]; scale: string; upda
 
 const W = 340, H = 420;
 const ADD: Kind[] = ["car", "truck", "road_h", "road_v", "arrow", "sign", "label", "north"];
-const ADD_LABEL: Record<Kind, string> = { car: "Vehicle", truck: "Truck", road_h: "Road ↔", road_v: "Road ↕", arrow: "Direction", sign: "Sign / signal", label: "Text / measurement", north: "North" };
+const ADD_LABEL: Record<Kind, string> = { car: "Vehicle", truck: "Truck", road_h: "Road, across", road_v: "Road, up and down", arrow: "Direction", sign: "Sign / signal", label: "Text / measurement", north: "North" };
 
 function ShapeSvg({ s, selected }: { s: Shape; selected: boolean }) {
   const stroke = selected ? "#D98A1E" : "#15202B";

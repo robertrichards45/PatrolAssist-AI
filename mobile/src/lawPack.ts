@@ -4,7 +4,7 @@
  * no server.
  *
  *  - U.S. Code (federal crimes, Controlled Substances Act, UCMJ) — always loaded.
- *  - State packs (Texas, Florida, North Carolina) — loaded only when the officer's profile includes
+ *  - State packs (Texas, Florida, North Carolina, Washington, ...) — loaded only when the officer's profile includes
  *    that state, so nobody carries 50 states of law they don't use.
  *
  * A newer pack (new app build) or server updates add new versions; nothing is overwritten.
@@ -27,6 +27,8 @@ const PACKS: { id: string; name: string; jurisdictions: string[]; always?: boole
   { id: "tx", name: "Texas statutes", jurisdictions: ["US-TX"], module: () => require("../assets/law/tx.lawpack") },
   { id: "fl", name: "Florida Statutes", jurisdictions: ["US-FL"], module: () => require("../assets/law/fl.lawpack") },
   { id: "nc", name: "North Carolina General Statutes", jurisdictions: ["US-NC"], module: () => require("../assets/law/nc.lawpack") },
+  { id: "wa", name: "Revised Code of Washington", jurisdictions: ["US-WA"], module: () => require("../assets/law/wa.lawpack") },
+  { id: "va", name: "Code of Virginia", jurisdictions: ["US-VA"], module: () => require("../assets/law/va.lawpack") },
 ];
 
 /** Which packs this profile should have. Exported for tests. */

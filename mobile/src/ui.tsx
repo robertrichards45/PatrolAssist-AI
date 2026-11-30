@@ -1,8 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Haptics from "expo-haptics";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import {
-  KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, TextInputProps, TextProps, TextStyle,
+  AccessibilityInfo, Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, TextInputProps, TextProps, TextStyle,
   useWindowDimensions, View,
 } from "react-native";
 import { FONTS, RADIUS, TYPE, usePalette } from "./theme";
@@ -10,11 +10,33 @@ import { FONTS, RADIUS, TYPE, usePalette } from "./theme";
 export type IconName = keyof typeof Ionicons.glyphMap;
 export function Icon({ name, size = 20, color }: { name: IconName; size?: number; color?: string }) {
   const c = usePalette();
-  return <Ionicons name={name} size={size} color={color || c.text} />;
+  // Icons are decoration next to a labelled control; hide the font glyph from VoiceOver/TalkBack.
+  return <Ionicons name={name} size={size} color={color || c.text} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />;
 }
 
 /** Light tap feedback for actions (no-op where unsupported). */
 export const tap = () => { void Haptics.selectionAsync().catch(() => undefined); };
+/** Success feedback for a completed action (report final, statement signed). */
+export const success = () => { void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined); };
+
+/** True when the phone asks for reduced motion; animations are skipped then. */
+export function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    void AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(() => undefined);
+    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduced);
+    return () => sub.remove();
+  }, []);
+  return reduced;
+}
+
+/** Fades and settles its children in once, on mount. Used for confirmations only. */
+export function Arrive({ children }: { children: ReactNode }) {
+  const reduced = useReducedMotion();
+  const v = useRef(new Animated.Value(reduced ? 1 : 0)).current;
+  useEffect(() => { if (!reduced) Animated.spring(v, { toValue: 1, useNativeDriver: true, friction: 7, tension: 80 }).start(); }, [reduced, v]);
+  return <Animated.View style={{ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }, { scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.98, 1] }) }] }}>{children}</Animated.View>;
+}
 
 /**
  * Text with the app's typeface. Picks the Barlow family that matches fontWeight (custom
@@ -133,7 +155,7 @@ export function Tile({ title, sub, icon, onPress, badge }: { title: string; sub?
   const c = usePalette();
   return (
     <Pressable onPress={() => { tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={title}
-      style={({ pressed }) => ({ flexGrow: 1, flexBasis: 150, minHeight: 108, backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, padding: 14, gap: 10 })}>
+      style={({ pressed }) => ({ flex: 1, minHeight: 108, backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, padding: 14, gap: 10 })}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
         <View style={{ width: 38, height: 38, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: c.border, backgroundColor: c.bg }}>
           <Icon name={icon} size={20} color={c.text} />
@@ -148,8 +170,17 @@ export function Tile({ title, sub, icon, onPress, badge }: { title: string; sub?
   );
 }
 
+/** Tile grid: columns from the screen width (2 on phones, up to 5 unfolded/tablet); a last odd tile keeps its width. */
 export function Grid({ children }: { children: ReactNode }) {
-  return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>{children}</View>;
+  const { width } = useLayout();
+  const usable = Math.min(width, 1100) - 32;
+  const cols = Math.max(2, Math.min(5, Math.floor((usable + 10) / 170)));
+  const items = Array.isArray(children) ? children.flat().filter(Boolean) : [children];
+  return (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", marginHorizontal: -5 }}>
+      {items.map((ch, i) => <View key={i} style={{ width: `${100 / cols}%`, padding: 5 }}>{ch}</View>)}
+    </View>
+  );
 }
 
 /** Group heading in lists: sentence case, condensed, ink. */

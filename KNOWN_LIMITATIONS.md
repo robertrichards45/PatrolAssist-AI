@@ -35,3 +35,10 @@
 - **North Carolina:** 3,170 sections, current through S.L. 2026-40 (ncleg.gov): Chapter 14 Criminal Law, 15A Criminal Procedure Act, 20 Motor Vehicles, 90 Art. 5 Controlled Substances Act, 18B Alcoholic Beverages, 50B Domestic Violence, 19A Animals. 680 repealed/recodified entries are kept and labeled. The ncleg.gov copy is marked "not official"; the printed General Statutes are.
 - Session-law history is stripped from the text. Two-version sections ("Effective until …" / "Effective …") are kept together, as with Texas.
 - All four packs together are about 25 MB inside the app. Each officer loads only the U.S. Code plus their own states.
+
+## Washington and Virginia law packs (v0.8.3)
+- **Washington:** 1,137 sections from the Revised Code of Washington (app.leg.wa.gov): Title 9A Criminal Code, and the patrol chapters 9.41 firearms, 10.31 arrest, 10.99 domestic violence, 7.105 protection orders, 46.61 rules of the road, 46.20 licenses, 46.16A registration, 46.52 collisions, 69.50 controlled substances, 66.44 alcohol.
+- **Virginia:** 3,061 sections from the Code of Virginia web services (law.lis.virginia.gov): Title 18.2 Crimes, Title 19.2 Criminal Procedure, Title 46.2 chs. 1, 3, 6, 8, 10 (motor vehicles), Title 4.1 chs. 3 and 11 (alcohol and cannabis). Placeholder sections (Reserved, Not in effect, Defeated at referendum, Expired, Repealed) are kept and marked not in effect. Virginia's web service returns one section per request, so a full rebuild takes about an hour.
+- Both packs show the retrieval date because neither publisher gives a "current through" date per download.
+- **Arizona:** the adapter and monitors are done; the pack ships in the next release.
+- GitHub's Mac build machines are sometimes unavailable ("job was not acquired"); the iPhone build then fails without a code problem and the next push rebuilds it.

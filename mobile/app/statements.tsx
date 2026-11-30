@@ -4,7 +4,7 @@ import { Alert } from "react-native";
 import { esc, sharePdf } from "../src/pdf";
 import { SignaturePad, signatureSvg } from "../src/SignaturePad";
 import { K, uid, useStored } from "../src/store";
-import { Button, Card, Chips, Empty, Field, H, Item, P, Row, Screen } from "../src/ui";
+import { Arrive, Button, Card, Chips, Empty, Field, H, Item, P, Row, Screen, success } from "../src/ui";
 
 type Amendment = { at: string; text: string };
 type Statement = { id: string; createdAt: string; caseNumber: string; giver: string; role: string; kind: "Verbatim" | "Summary"; text: string; signature: string; witness: string; amendments: Amendment[]; locked: boolean; signedAt?: string; practice?: boolean };
@@ -38,11 +38,11 @@ export default function Statements() {
           <>
             <Card title="Signature of person giving statement"><SignaturePad value={st.signature} onChange={(v) => save({ signature: v })} /></Card>
             <Card title="Witnessing officer signature"><SignaturePad value={st.witness} onChange={(v) => save({ witness: v })} /></Card>
-            <Button label="Sign and lock" disabled={!st.text.trim() || !st.signature} onPress={() => save({ locked: true, signedAt: new Date().toISOString() })} />
+            <Button label="Sign and lock" disabled={!st.text.trim() || !st.signature} onPress={() => { save({ locked: true, signedAt: new Date().toISOString() }); success(); }} />
           </>
         ) : (
           <>
-            <Card tone="success" icon="lock-closed-outline" title="Signed and locked" body={`Signed ${new Date(st.signedAt ?? st.createdAt).toLocaleString()}. The original can't be changed. Add amendments below; each is dated.`} />
+            <Arrive><Card tone="success" icon="lock-closed-outline" title="Signed and locked" body={`Signed ${new Date(st.signedAt ?? st.createdAt).toLocaleString()}. The original can't be changed. Add amendments below; each is dated.`} /></Arrive>
             {st.amendments.map((a, i) => <Card key={i} title={`Amendment ${i + 1}`} badge={new Date(a.at).toLocaleDateString()} body={`${a.text}\n\nAdded ${new Date(a.at).toLocaleString()}`} />)}
             <Field label="New amendment" value={amend} onChangeText={setAmend} multiline />
             <Button small label="Add amendment" disabled={!amend.trim()} onPress={() => { save({ amendments: [...st.amendments, { at: new Date().toISOString(), text: amend.trim() }] }); setAmend(""); }} />

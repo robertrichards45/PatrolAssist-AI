@@ -83,6 +83,14 @@ export default function Settings() {
         {s.token ? <Button small kind="ghost" label="Sign out" onPress={() => set({ token: "" })} /> : null}
       </Row>
       {s.token ? <Row wrap><Button small kind="ghost" label="Plan & usage" onPress={() => router.push("/plan")} /><Button small kind="ghost" label="Two-step sign-in" onPress={() => router.push("/mfa")} /><Button small kind="ghost" label="Department" onPress={() => router.push("/department")} /></Row> : null}
+      {s.token ? (
+        <Button small kind="danger" label="Delete my account" onPress={() => Alert.alert(
+          "Delete your account?",
+          "Your account on this server is deleted, with your sign-ins, AI usage history and department membership. Feedback you sent stays, without your name. Reports and notes on this phone aren't affected. This can't be undone.",
+          [{ text: "Cancel", style: "cancel" },
+           { text: "Delete account", style: "destructive", onPress: async () => { try { await api.deleteAccount(); set({ token: "" }); Alert.alert("Account deleted"); } catch (e) { Alert.alert("Couldn't delete the account", `${(e as Error).message} Try again, or ask your agency's administrator.`); } } }],
+        )} />
+      ) : null}
 
       <H>Feedback</H>
       <Chips options={["Feature request", "Incorrect law reference", "Outdated information", "Broken link", "Training feedback", "Accessibility", "Technical issue"] as const} value={fb.category as "Feature request"} onChange={(v) => setFb({ ...fb, category: v })} />
@@ -91,6 +99,7 @@ export default function Settings() {
 
       <H>Your data</H>
       <P muted small>Your reports, notes, training and settings are stored on this phone.</P>
+      <Button kind="ghost" icon="shield-outline" label="Privacy" onPress={() => router.push("/privacy")} />
       <Button kind="ghost" label="Export my data" onPress={async () => {
         const data = await exportAll();
         const { uri } = await Print.printToFileAsync({ html: `<pre style="font-size:8pt;white-space:pre-wrap">${JSON.stringify(data, null, 1).replace(/[&<>]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]!))}</pre>` });
