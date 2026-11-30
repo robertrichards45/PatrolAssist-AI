@@ -2,14 +2,14 @@
   "expo": {
     "name": "PatrolAssist AI",
     "slug": "patrolassist-ai",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "ai.patrolassist.app",
-      "buildNumber": "22",
+      "buildNumber": "23",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSFaceIDUsageDescription": "PatrolAssist uses Face ID to lock your reports and notes."
@@ -55,7 +55,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "ai.patrolassist.app",
-      "versionCode": 22
+      "versionCode": 23
     },
     "web": {
       "favicon": "./assets/favicon.png"

@@ -1,14 +1,14 @@
 import { router } from "expo-router";
 import * as Speech from "expo-speech";
 import { useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 import { api, NetworkError, OfflineError } from "../../src/api";
 import { useAgency } from "../../src/context";
 import { emptyLibrary, LawLibrary, searchLocal } from "../../src/core/lawSync";
 import { K, useStored } from "../../src/store";
 import { JURISDICTIONS } from "../../src/jurisdictions";
 import { FONTS, RADIUS, usePalette } from "../../src/theme";
-import { Button, Empty, Icon, Row, Screen, tap, Text } from "../../src/ui";
+import { Button, Empty, Group, GroupRow, Icon, Row, Screen, tap, Text } from "../../src/ui";
 
 type LawHit = { key: string; citation: string; title: string; jurisdiction: string; excerpt: string };
 type Msg = { role: "user" | "assistant"; content: string; action?: { label: string; href: string }; cites?: string[]; laws?: LawHit[] };
@@ -50,8 +50,8 @@ export default function Assistant() {
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function send() {
-    const text = q.trim(); if (!text) return;
+  async function send(asked?: string) {
+    const text = (asked ?? q).trim(); if (!text) return;
     setQ("");
     const history: Msg[] = [...msgs, { role: "user", content: text }];
     setMsgs(history);
@@ -80,14 +80,11 @@ export default function Assistant() {
       {msgs.length === 0 ? (
         <>
           <Empty icon="chatbubble-ellipses-outline" title="Ask about law or your tools" text="Law answers come from the official text on this phone, with the citation. I don't make enforcement decisions or replace your supervisor or legal counsel." />
-          <View style={{ gap: 8 }}>
+          <Group title="Try asking">
             {SUGGEST.map((t) => (
-              <Pressable key={t} onPress={() => { tap(); setQ(t); }} accessibilityRole="button"
-                style={({ pressed }) => ({ borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.row, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: pressed ? c.cardAlt : c.card })}>
-                <Text style={{ color: c.text, fontSize: 15 }}>{t}</Text>
-              </Pressable>
+              <GroupRow key={t} icon="search-outline" title={t} titleLines={2} onPress={() => { void send(t); }} />
             ))}
-          </View>
+          </Group>
         </>
       ) : msgs.slice(-30).map((m, i) => m.role === "user" ? (
         <View key={i} style={{ alignSelf: "flex-end", maxWidth: "86%", backgroundColor: c.text, borderRadius: RADIUS.panel, borderBottomRightRadius: RADIUS.plate, paddingHorizontal: 14, paddingVertical: 10 }}>
@@ -111,10 +108,15 @@ export default function Assistant() {
           </Row>
         </View>
       ))}
-      {busy && <Text style={{ color: c.muted, fontSize: 14 }}>Looking that up…</Text>}
+      {busy && (
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 4 }}>
+          <ActivityIndicator size="small" color={c.accent} />
+          <Text style={{ color: c.muted, fontSize: 14 }}>Working on it…</Text>
+        </View>
+      )}
       <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, marginTop: 4 }}>
         <TextInput value={q} onChangeText={setQ} multiline placeholder="Ask, or tap the keyboard mic to speak" placeholderTextColor={c.faint} accessibilityLabel="Ask PatrolAssist" selectionColor={c.accent}
-          onSubmitEditing={send} blurOnSubmit returnKeyType="send"
+          onSubmitEditing={() => void send()} blurOnSubmit returnKeyType="send"
           style={{ flex: 1, minHeight: 50, maxHeight: 140, backgroundColor: c.card, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.control, paddingHorizontal: 13, paddingTop: 13, paddingBottom: 13, fontSize: 16, fontFamily: FONTS.regular }} />
         <Pressable onPress={() => { tap(); void send(); }} disabled={busy || !q.trim()} accessibilityRole="button" accessibilityLabel="Send"
           style={{ width: 50, height: 50, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: busy || !q.trim() ? c.cardAlt : c.accent }}>

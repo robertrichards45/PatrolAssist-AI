@@ -72,7 +72,8 @@ export default function Onboarding() {
           />
         </>
       )}
-      <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+      <ScrollView key={step} contentContainerStyle={{ paddingBottom: 24 }}>
+        <View style={s.panel}><View style={{ marginTop: -StyleSheet.hairlineWidth }}>
         {step === 0 &&
           AGENCY_TYPES.map((a) => <Option key={a} label={a} icon={AGENCY_ICONS[a]} selected={agencyType === a} onPress={() => setAgency(a)} c={c} />)}
         {step === 1 &&
@@ -90,6 +91,8 @@ export default function Onboarding() {
             );
           })}
         {step === 2 && ROLES.map((r) => <Option key={r} label={r} selected={role === r} onPress={() => setRole(r)} c={c} />)}
+        </View></View>
+        {step === 1 && visible.length === 0 ? <Text style={[s.help, { marginTop: 12 }]}>No match. Try a state name or abbreviation.</Text> : null}
       </ScrollView>
       <View style={s.footer}>
         {step > 0 && (
@@ -124,20 +127,21 @@ function Option(props: { label: string; detail?: string; selected: boolean; onPr
       onPress={() => { tap(); props.onPress(); }}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: props.selected }}
-      style={{
-        minHeight: 54, borderRadius: RADIUS.row, borderWidth: 1, paddingHorizontal: 16, marginBottom: 8,
-        flexDirection: "row", alignItems: "center", justifyContent: "space-between",
-        borderColor: props.selected ? c.accent : c.border, backgroundColor: props.selected ? c.accentSoft : c.card,
-      }}
+      style={({ pressed }) => ({
+        minHeight: 56, paddingHorizontal: 14, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border,  paddingVertical: 10, flexDirection: "row", alignItems: "center", gap: 12,
+        backgroundColor: pressed ? c.border : props.selected ? c.accentSoft : "transparent",
+      })}
     >
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, flexShrink: 1 }}>
-        {props.icon ? <Icon name={props.icon} size={20} color={props.selected ? c.accentText : c.muted} /> : null}
+      {props.icon ? (
+        <View style={{ width: 30, height: 30, borderRadius: RADIUS.plate, alignItems: "center", justifyContent: "center", backgroundColor: props.selected ? c.accent : c.bg }}>
+          <Icon name={props.icon} size={17} color={props.selected ? c.onAccent : c.muted} />
+        </View>
+      ) : null}
+      <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={{ color: c.text, fontSize: 16, fontWeight: props.selected ? "600" : "400" }}>{props.label}</Text>
+        {props.detail ? <Text style={{ color: props.selected ? c.accentText : c.muted, fontSize: 13, marginTop: 2 }}>{props.detail}</Text> : null}
       </View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        {props.detail ? <Text style={{ color: c.muted, fontSize: 13 }}>{props.detail}</Text> : null}
-        {props.selected ? <Icon name="checkmark" size={20} color={c.accentText} /> : null}
-      </View>
+      <Icon name={props.selected ? "checkmark-circle" : "ellipse-outline"} size={22} color={props.selected ? c.accentText : c.border} />
     </Pressable>
   );
 }
@@ -148,6 +152,7 @@ const styles = (c: Palette) =>
     kicker: { color: c.muted, fontSize: 13, marginTop: 12 },
     h1: { color: c.text, fontSize: 32, fontFamily: FONTS.condSemibold, lineHeight: 36, marginVertical: 10 },
     help: { color: c.muted, fontSize: 14, marginBottom: 10, lineHeight: 20 },
+    panel: { backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, overflow: "hidden" },
     input: { backgroundColor: c.card, color: c.text, borderRadius: RADIUS.control, borderWidth: 1, borderColor: c.border, padding: 14, marginBottom: 12, fontSize: 16, fontFamily: FONTS.regular },
     footer: { flexDirection: "row", gap: 10, paddingVertical: 12 },
     btn: { minHeight: 54, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },

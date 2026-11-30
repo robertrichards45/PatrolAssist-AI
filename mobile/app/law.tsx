@@ -10,6 +10,9 @@ import { K, uid, useStored } from "../src/store";
 import { PACK_KEY, PackInfo, seedLawPack } from "../src/lawPack";
 import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Icon, Item, P, Row, Screen, Segmented, Status, tap, Text, TwoPane, useLayout } from "../src/ui";
 import { FONTS, RADIUS, usePalette } from "../src/theme";
+import { lawParagraphs } from "../src/core/lawText";
+
+const SIZES = [15, 16.5, 18.5, 21] as const;
 
 const TABS = ["Search", "Changes", "My references"] as const;
 const jName = (code: string) => code === "US-FED" ? "Federal" : code === "US-MIL" ? "Military (UCMJ)" : JURISDICTIONS.find((j) => j.code === code)?.name ?? code;
@@ -65,6 +68,7 @@ export default function Law() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<LawEntry | null>(null);
   const [asOf, setAsOf] = useState("");
+  const [size, setSize] = useStored<number>(K.lawTextSize, 1);
   const [syncing, setSyncing] = useState(false);
   const [draft, setDraft] = useState({ jurisdiction: juris[0] ?? "", citation: "", title: "", notes: "", sourceUrl: "" });
   const stale = staleDays(lib);
@@ -90,6 +94,7 @@ export default function Law() {
     finally { setSyncing(false); }
   }
 
+  const fs = SIZES[Math.max(0, Math.min(SIZES.length - 1, size))];
   const detail = (open: LawEntry) => {
     const v = asOf && /^\d{4}-\d{2}-\d{2}$/.test(asOf) ? versionOn(open, asOf) : open.current;
     const st = open.current.legal_status as keyof typeof STATUS_TONE;
@@ -105,14 +110,41 @@ export default function Law() {
           </View>
         </View>
         {v ? (
-          <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, padding: 18, gap: 10 }}>
-            <Text style={{ color: c.muted, fontSize: 13 }}>Official text{open.history.length > 1 ? `, version ${v.version}` : ""}</Text>
-            <Text selectable style={{ color: c.text, fontSize: 16.5, lineHeight: 26 }}>{v.official_text}</Text>
+          <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 18, gap: 10 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <Text style={{ color: c.muted, fontSize: 13, flexShrink: 1 }}>Official text{open.history.length > 1 ? `, version ${v.version}` : ""}</Text>
+              <View style={{ flexDirection: "row", gap: 4 }}>
+                {([["Smaller text", -1, 13], ["Larger text", 1, 18]] as const).map(([label, d, fs]) => {
+                  const off = d < 0 ? size === 0 : size === SIZES.length - 1;
+                  return (
+                    <Pressable key={label} disabled={off} onPress={() => { tap(); setSize(size + d); }} accessibilityRole="button" accessibilityLabel={label} hitSlop={6}
+                      style={({ pressed }) => ({ width: 40, height: 34, borderRadius: RADIUS.plate, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? c.cardAlt : c.bg, opacity: off ? 0.35 : 1 })}>
+                      <Text condensed style={{ color: c.text, fontSize: fs, fontWeight: "600" }}>A</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+            <View style={{ gap: fs * 0.55 }}>
+              {lawParagraphs(v.official_text).map((p, i) => (
+                <Text key={i} selectable style={{ color: c.text, fontSize: fs, lineHeight: Math.round(fs * 1.55), paddingLeft: Math.min(p.level, 3) * 14 }}>
+                  {p.marker ? <Text condensed style={{ color: c.accentText, fontWeight: "600", fontSize: fs + 1 }}>{p.marker}{"  "}</Text> : null}
+                  {p.body}
+                </Text>
+              ))}
+            </View>
           </View>
         ) : <Card tone="warn" title="No version in effect on that date" body="This library has no verified text for that date. Check the official source." />}
         <Field label="Read the law as of a date" hint="Use the incident date to see the version that applied then." value={asOf} onChangeText={setAsOf} placeholder="YYYY-MM-DD" />
         {open.current.summary ? <Card title="Plain-language summary" body={open.current.summary} badge="Reviewed" /> : null}
-        {open.history.length > 1 && <Card title="Version history" body={open.history.map((h) => `Version ${h.version}: ${h.legal_status.replace(/_/g, " ")}, effective ${h.effective_date ?? "date not set"}`).join("\n")} />}
+        {open.history.length > 1 && (
+          <Group title="Version history" inset={14}>
+            {[...open.history].reverse().map((h) => (
+              <GroupRow key={h.version} title={`Version ${h.version}`} sub={`${STATUS_TEXT[h.legal_status] ?? h.legal_status.replace(/_/g, " ")}, effective ${h.effective_date ?? "date not set"}`}
+                selected={v?.version === h.version} onPress={h.effective_date ? () => setAsOf(h.effective_date!) : undefined} />
+            ))}
+          </Group>
+        )}
         <Row wrap>
           <Button kind="ghost" small icon="open-outline" label="Official source" onPress={() => Linking.openURL(open.current.official_source_url)} />
           {open.changedAt && !open.reviewed && <Button small label="Mark change as reviewed" onPress={() => { const k = `${open.current.jurisdiction}|${open.current.citation}`; setLib({ ...lib, entries: { ...lib.entries, [k]: { ...open, reviewed: true } } }); setOpen({ ...open, reviewed: true }); }} />}
