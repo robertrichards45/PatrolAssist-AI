@@ -492,5 +492,101 @@
   "minor in possession|underage drinking": [
    "Ariz. Rev. Stat. § 4-244"
   ]
+ },
+ "US-CO": {
+  "dui|drunk driving|driving under the influence|dwai": [
+   "Colo. Rev. Stat. § 42-4-1301"
+  ],
+  "eluding|eluding police|fleeing": [
+   "Colo. Rev. Stat. § 42-4-1413"
+  ],
+  "reckless driving": [
+   "Colo. Rev. Stat. § 42-4-1401"
+  ],
+  "careless driving": [
+   "Colo. Rev. Stat. § 42-4-1402"
+  ],
+  "speeding": [
+   "Colo. Rev. Stat. § 42-4-1101"
+  ],
+  "driving under restraint|dur|suspended license": [
+   "Colo. Rev. Stat. § 42-2-138"
+  ],
+  "no driver's license|driving without a license": [
+   "Colo. Rev. Stat. § 42-2-101"
+  ],
+  "leaving the scene|hit and run": [
+   "Colo. Rev. Stat. § 42-4-1601"
+  ],
+  "open container": [
+   "Colo. Rev. Stat. § 42-4-1305"
+  ],
+  "assault|third degree assault": [
+   "Colo. Rev. Stat. § 18-3-204"
+  ],
+  "second degree assault": [
+   "Colo. Rev. Stat. § 18-3-203"
+  ],
+  "first degree assault": [
+   "Colo. Rev. Stat. § 18-3-202"
+  ],
+  "menacing": [
+   "Colo. Rev. Stat. § 18-3-206"
+  ],
+  "harassment": [
+   "Colo. Rev. Stat. § 18-9-111"
+  ],
+  "disorderly conduct": [
+   "Colo. Rev. Stat. § 18-9-106"
+  ],
+  "resisting arrest": [
+   "Colo. Rev. Stat. § 18-8-103"
+  ],
+  "obstructing a peace officer|obstruction": [
+   "Colo. Rev. Stat. § 18-8-104"
+  ],
+  "theft|shoplifting": [
+   "Colo. Rev. Stat. § 18-4-401"
+  ],
+  "burglary": [
+   "Colo. Rev. Stat. § 18-4-202",
+   "Colo. Rev. Stat. § 18-4-203",
+   "Colo. Rev. Stat. § 18-4-204"
+  ],
+  "trespass|criminal trespass": [
+   "Colo. Rev. Stat. § 18-4-502",
+   "Colo. Rev. Stat. § 18-4-503",
+   "Colo. Rev. Stat. § 18-4-504"
+  ],
+  "criminal mischief|vandalism": [
+   "Colo. Rev. Stat. § 18-4-501"
+  ],
+  "domestic violence": [
+   "Colo. Rev. Stat. § 18-6-800.3"
+  ],
+  "protection order violation|restraining order violation|protection order": [
+   "Colo. Rev. Stat. § 18-6-803.5"
+  ],
+  "drug possession|possession of controlled substance": [
+   "Colo. Rev. Stat. § 18-18-403.5"
+  ],
+  "marijuana": [
+   "Colo. Rev. Stat. § 18-18-406"
+  ],
+  "concealed weapon|carrying concealed weapon": [
+   "Colo. Rev. Stat. § 18-12-105"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Colo. Rev. Stat. § 16-3-102"
+  ],
+  "minor in possession|mip|underage drinking": [
+   "Colo. Rev. Stat. § 18-13-122"
+  ],
+  "stalking": [
+   "Colo. Rev. Stat. § 18-3-602"
+  ],
+  "criminal impersonation": [
+   "Colo. Rev. Stat. § 18-5-113"
+  ]
  }
 }

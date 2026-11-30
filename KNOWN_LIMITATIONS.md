@@ -51,3 +51,8 @@
 ## Arizona law pack (v0.8.5)
 
 - **Arizona:** 1,336 sections from azleg.gov: Title 13 Criminal Code (984 sections, including drug offenses, domestic violence and arrest), Title 28 §§ 28-601 to 28-1599 traffic and DUI (333), and Title 4 §§ 4-241 to 4-251 alcohol unlawful acts and minors (19). Arizona's site gives an update date per section; the release point is the newest of them.
+
+## Colorado law pack (v0.8.6)
+
+- **Colorado:** 1,419 sections from the Office of Legislative Legal Services' 2026 title printouts (olls.info): all of Title 18 Criminal Code, Title 42 article 2 (driver licenses) and article 4 (traffic regulation, DUI) plus the 42-1-102 definitions, Title 16 article 3 (arrest), and 44-3-901 (liquor unlawful acts). Effective dates come from each section's "Source" history. Case annotations are not included.
+- OLLS labels these printouts uncertified; the official edition is the printed C.R.S. (hosted online by LexisNexis). OLLS publishes a new set each year, so the source URL changes each year (crs<year>-title-<n>.htm).
