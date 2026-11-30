@@ -7,6 +7,7 @@ server's monitors (app/data/monitors.json), one pack per "pack" id:
   fl      -> The Florida Senate (Title XLVI crimes, criminal procedure, traffic, alcohol, DV)
   nc      -> NC General Assembly (Chs. 14, 15A, 20, 90 Art. 5, 18B, 50B, 19A)
   az      -> Arizona Legislature (Title 13, Title 28 chs. 3-4, Title 4 §§ 241-251)
+  wi      -> Wisconsin LRB (Criminal Code chs. 939-948, drugs, arrest, licenses, rules of the road, alcohol, injunctions)
   mo      -> Missouri Revisor (criminal chs. 565-579, protection orders, arrest, licenses, traffic, liquor minors)
   pa      -> Pennsylvania LRB (Title 18, Title 75 patrol chapters, PFA, police jurisdiction)
   co      -> Colorado OLLS (Title 18, Title 42 arts. 2 and 4, Title 16 art. 3, 44-3-901)
@@ -65,6 +66,8 @@ PUBLISHERS = {
            "Arizona Revised Statutes from azleg.gov, as updated on the date shown. Reference only."),
     "wa": ("Washington State Legislature (Office of the Code Reviser)",
            "Revised Code of Washington from app.leg.wa.gov, retrieved on the date shown. Reference only."),
+    "wi": ("Wisconsin Legislative Reference Bureau",
+           "Wisconsin Statutes from docs.legis.wisconsin.gov, without the court annotations. Reference only."),
     "mo": ("Missouri Revisor of Statutes",
            "Revised Statutes of Missouri from revisor.mo.gov, the version of each section in effect on the build date. Reference only."),
     "pa": ("Pennsylvania Legislative Reference Bureau",

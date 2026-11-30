@@ -298,3 +298,28 @@ def test_missouri_keeps_the_version_in_effect():
     assert a.citation == "Mo. Rev. Stat. § 565.056" and a.title == "Assault in the fourth degree"
     assert a.effective_date == date(2017, 1, 1)
     assert a.text.splitlines() == ["1. A person commits the offense if:", "(1) The person attempts to cause bodily harm, see section 565.002, here."]
+
+
+WI_TOC = '''<div class="qstoc_entry" data-path="/statutes/statutes/940/_52"><span class="qstr"><a rel="statutes/940.60" href="/document/statutes/940.60" title="Statutes 940.60">940.60</a></span></div>
+<div class="qstoc_entry" data-path="/statutes/statutes/940/_53"><span class="qstr"><a rel="statutes/940.61" href="/document/statutes/940.61" title="Statutes 940.61">940.61</a></span></div>'''
+WI_PAGE = '''<div class="qsatxt_1sect level3" data-cites='[]' data-path="/statutes/statutes/940/iii/60" data-section="940.60"><a class="reference" href="/document/statutes/940.60">940.60</a><span class="qsnum_sect"><span class="qstr">940.60</span></span><span class="qstr"> </span><span class="qstitle_sect"><span class="qstr">Battery; substantial battery.</span></span><span class="qstr"> </span><span class="qstr">Except as provided in s. <a href="/document/statutes/940.61">940.61</a>:</span></div>
+<div class="qsatxt_2subsect level4" data-path="/statutes/statutes/940/iii/60/1" data-section="940.60"><a class="reference" href="/x">940.60(1)</a><span class="qstr">(1) Battery. Whoever causes bodily harm is guilty of a Class A misdemeanor.</span></div>
+<div class="qsnote_history" data-path="/statutes/statutes/940/iii/60/1/_1"><span class="reference">940.60 History</span><span class="qstr">History: 2025 a. 24.</span></div>
+<div class="qsnote_annot" data-path="/statutes/statutes/940/iii/60/1/_2"><span class="reference">940.60 Annotation</span><span class="qstr">State v. Higgs, 230 Wis. 2d 1.</span></div>
+<div class="qsatxt_1sect level3" data-path="/statutes/statutes/940/iii/61" data-section="940.61"><span class="qsnum_sect"><span class="qstr">940.61</span></span><span class="qstitle_sect"><span class="qstr">Battery by prisoners.</span></span></div>
+<div class="qsatxt_2subsect level4" data-path="/statutes/statutes/940/iii/61/1" data-section="940.61"><span class="qstr">(1) A prisoner who causes bodily harm is guilty of a Class H felony.</span></div>
+<div class="qsnote_history" data-path="/statutes/statutes/940/iii/61/1/_1"><span class="qstr">History: 2025 a. 24.</span></div>'''
+
+
+def test_wisconsin_sections_from_statute_windows_without_annotations():
+    seen = []
+    def fetch(u):
+        seen.append(u)
+        return (WI_TOC if u.endswith("/statutes/statutes/940") else WI_PAGE).encode()
+    ps = parse("wi_statutes", b"", fetch=fetch, options={"chapters": ["940"]})
+    assert [p.citation for p in ps] == ["Wis. Stat. § 940.60", "Wis. Stat. § 940.61"]
+    assert len(seen) == 2  # one window covered both sections
+    a = ps[0]
+    assert a.title == "Battery; substantial battery"
+    assert a.text.splitlines() == ["Except as provided in s. 940.61:", "(1) Battery. Whoever causes bodily harm is guilty of a Class A misdemeanor."]
+    assert "Higgs" not in a.text and ps[1].text == "(1) A prisoner who causes bodily harm is guilty of a Class H felony."

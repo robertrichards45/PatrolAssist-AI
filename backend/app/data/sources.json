@@ -261,5 +261,18 @@
   "status": "active",
   "reliability_tier": 1,
   "notes": "Chapter pages list every enactment of each section with its effective date (including delayed-effective versions); section pages by bid. The version in effect on the build date is kept. Verified Nov 2026."
+ },
+ {
+  "id": "wi-lrb",
+  "name": "Wisconsin Statutes (Legislative Reference Bureau, docs.legis.wisconsin.gov)",
+  "url": "https://docs.legis.wisconsin.gov/statutes/prefaces/toc",
+  "jurisdiction": "US-WI",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Per-statute pages return a window of structured elements (section, subsections, history, annotations); chapter pages list the sections. Annotations are skipped. Verified Nov 2026."
  }
 ]

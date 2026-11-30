@@ -877,3 +877,76 @@ def mo_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, opt
     if not out:
         raise AdapterError("No Missouri sections parsed")
     return out
+
+
+# ── Wisconsin ───────────────────────────────────────────────────────────────
+# docs.legis.wisconsin.gov serves each statute as a window of flat <div data-path="..." data-section="..."> elements:
+# qsatxt_1sect (number, catchline, intro), qsatxt_2subsect / _3para / ... (text), qsnote_* (history, annotations).
+WI_DOCS = "https://docs.legis.wisconsin.gov/document/statutes/"
+
+
+def _wi_parse(page: str) -> dict[str, dict]:
+    """Sections whose start is on this page: {num: {"title", "lines", "done"}} (done = its end is also on the page)."""
+    found: dict[str, dict] = {}
+    order: list[str] = []
+    for cls, attrs, inner in re.findall(r'<div class="(qs[a-z_0-9]+)[^"]*"([^>]*)>(.*?)</div>', page, re.S):
+        sec = re.search(r'data-section="([0-9.]+[a-z]*)"', attrs)
+        path = re.search(r'data-path="([^"]+)"', attrs)
+        inner = re.sub(r'<a class="reference"[^>]*>.*?</a>|<span class="reference">.*?</span>', "", inner, flags=re.S)
+        if cls.startswith("qsnote_"):
+            num = re.search(r"/statutes/statutes/[^/]+(?:/[ivxl]+)?/([0-9]+[a-z]*)", path.group(1) if path else "")
+            for k in order[::-1]:  # a note closes the section it follows
+                found[k]["done"] = True
+                break
+            continue
+        if not cls.startswith("qsatxt_") or not sec:
+            continue
+        num = sec.group(1)
+        if cls == "qsatxt_1sect":
+            for k in order:
+                found[k]["done"] = True  # a new section header ends the previous ones
+            t = re.search(r'<span class="qstitle_sect">(.*?)</span>\s*</span>', inner, re.S)
+            title = _pa_text(t.group(1)) if t else ""
+            body = inner[t.end():] if t else re.sub(r'<span class="qsnum_sect">.*?</span>\s*</span>', "", inner, flags=re.S)
+            found[num] = {"title": title.rstrip("."), "lines": [x for x in [_pa_text(body)] if x], "done": False}
+            order.append(num)
+        elif num in found:
+            line = _pa_text(inner)
+            if line:
+                found[num]["lines"].append(line)
+    return found
+
+
+def wi_statutes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, options: dict | None = None, page_url: str = "", **_) -> list[Provision]:
+    """options: {"chapters": ["940", "946"], "sections": ["343.05"]}: every section listed in each chapter's contents."""
+    from datetime import date as _d
+    if fetch is None:
+        raise AdapterError("wi_statutes needs a fetcher")
+    opts = options or {}
+    wanted: list[str] = list(opts.get("sections", []))
+    for ch in opts.get("chapters", []):
+        toc = fetch(f"https://docs.legis.wisconsin.gov/statutes/statutes/{ch}").decode("utf-8", errors="replace")
+        for n in re.findall(r'class="qstoc_entry".*?href="/document/statutes/([0-9]+\.[0-9]+[a-z]*)"', toc, re.S):
+            if n not in wanted:
+                wanted.append(n)
+    got: dict[str, dict] = {}
+    for num in wanted:
+        if num in got and got[num]["done"]:
+            continue
+        for k, v in _wi_parse(fetch(WI_DOCS + num).decode("utf-8", errors="replace")).items():
+            if k not in got or (v["done"] and not got[k]["done"]):
+                got[k] = v
+    out = []
+    for num in wanted:
+        v = got.get(num)
+        if not v:
+            continue
+        text = "\n".join(v["lines"]).strip()
+        repealed = bool(re.match(r"\(?(repealed|renumbered)", v["title"] or text, re.I))
+        out.append(Provision(citation=f"Wis. Stat. § {num}", title=v["title"] or num, text=text or v["title"],
+                             effective_date=None, legal_status="repealed" if repealed else "in_effect",
+                             release_point=f"Wisconsin Statutes (docs.legis.wisconsin.gov), retrieved {_d.today().isoformat()}",
+                             source_url=WI_DOCS + num))
+    if not out:
+        raise AdapterError("No Wisconsin sections parsed")
+    return out
