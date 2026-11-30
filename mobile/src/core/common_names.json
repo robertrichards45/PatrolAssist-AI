@@ -746,5 +746,80 @@
   "false report": [
    "Mo. Rev. Stat. § 575.080"
   ]
+ },
+ "US-MI": {
+  "owi|dui|drunk driving|operating while intoxicated": [
+   "Mich. Comp. Laws § 257.625"
+  ],
+  "fleeing and eluding|fleeing|eluding police": [
+   "Mich. Comp. Laws § 257.602a"
+  ],
+  "reckless driving": [
+   "Mich. Comp. Laws § 257.626"
+  ],
+  "speeding": [
+   "Mich. Comp. Laws § 257.627"
+  ],
+  "driving while license suspended|dwls|suspended license": [
+   "Mich. Comp. Laws § 257.904"
+  ],
+  "no operator's license|driving without a license": [
+   "Mich. Comp. Laws § 257.301"
+  ],
+  "open intoxicants|open container": [
+   "Mich. Comp. Laws § 257.624a"
+  ],
+  "assault|assault and battery|domestic assault|domestic violence": [
+   "Mich. Comp. Laws § 750.81"
+  ],
+  "aggravated assault": [
+   "Mich. Comp. Laws § 750.81a"
+  ],
+  "felonious assault": [
+   "Mich. Comp. Laws § 750.82"
+  ],
+  "resisting and obstructing|resisting arrest|obstructing": [
+   "Mich. Comp. Laws § 750.81d"
+  ],
+  "larceny|theft": [
+   "Mich. Comp. Laws § 750.356"
+  ],
+  "retail fraud|shoplifting": [
+   "Mich. Comp. Laws § 750.356c",
+   "Mich. Comp. Laws § 750.356d"
+  ],
+  "home invasion": [
+   "Mich. Comp. Laws § 750.110a"
+  ],
+  "breaking and entering": [
+   "Mich. Comp. Laws § 750.110"
+  ],
+  "trespass": [
+   "Mich. Comp. Laws § 750.552"
+  ],
+  "disorderly conduct|disorderly person": [
+   "Mich. Comp. Laws § 750.167"
+  ],
+  "carrying concealed weapon|ccw|concealed weapon": [
+   "Mich. Comp. Laws § 750.227"
+  ],
+  "malicious destruction of property|vandalism": [
+   "Mich. Comp. Laws § 750.377a"
+  ],
+  "stalking": [
+   "Mich. Comp. Laws § 750.411h"
+  ],
+  "ppo|personal protection order": [
+   "Mich. Comp. Laws § 600.2950"
+  ],
+  "minor in possession|mip": [
+   "Mich. Comp. Laws § 436.1703"
+  ],
+  "drug possession|possession of controlled substance": [
+   "Mich. Comp. Laws § 333.7403"
+  ],
+  "arrest without warrant|warrantless arrest": [
+   "Mich. Comp. Laws § 764.15"
+  ]
  }
 }

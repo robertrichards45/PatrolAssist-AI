@@ -67,3 +67,14 @@
 
 - **Tennessee:** like Georgia, the official Tennessee Code is published online only through LexisNexis, under terms that don't allow copying it into an app.
 - **Indiana:** the Indiana Code is free on iga.in.gov, but the site serves it only through an API that needs a key from the Indiana General Assembly. It can be added once a key is issued.
+
+## Missouri law pack (v0.8.8)
+
+- **Missouri:** 907 sections of the Revised Statutes of Missouri from revisor.mo.gov: criminal chapters 565 (offenses against the person), 566, 568, 569, 570, 571, 574, 575, 577 (DWI and public safety) and 579 (controlled substances), chapter 455 (orders of protection), chapter 544 (arrest), and chapters 302 (driver licenses), 304 (traffic) and 311 (liquor control).
+- Missouri publishes delayed-effective versions next to the current ones (several 2026 amendments take effect July 1, 2027). The pack keeps the version in effect on the day it was built; the newer versions arrive with a later pack once they take effect.
+
+## Michigan law pack (v0.8.8)
+
+- **Michigan:** 1,609 sections of the Michigan Compiled Laws from legislature.mi.gov: the Penal Code (Act 328 of 1931, 878 sections), the Vehicle Code's definitions, licensing, rules of the road (including OWI, 257.625) and penalties (549), arrest in the Code of Criminal Procedure (57), Public Health Code article 7 controlled substances (118), Liquor Control Code minors and unlawful acts (4), and personal protection orders (3). Each section's effective date comes from its history line.
+- Michigan catchlines can run several hundred characters; the app shows the first clauses and ends with "…". The full text is unchanged.
+- Not included yet: the Michigan Regulation and Taxation of Marihuana Act (Initiated Law 1 of 2018).
