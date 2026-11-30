@@ -281,7 +281,7 @@ MO_LIST = '''<tr><td><a class="lr-font-emph" href="/main/PageSelect.aspx?section
 <td style="color:red">Assault in the fourth degree.<span> (7/1/2027)</span></td></tr>
 <tr><td><a class="lr-font-emph" href="/main/PageSelect.aspx?section=565.056&amp;bid=29283&amp;hl=" style="x">565.056 </a> </td>
 <td>Assault in the fourth degree.<span> (1/1/2017)</span></td></tr>'''
-MO_SEC = '''<div class="norm"><p class="norm"> <span class="bold">  565.056.<span>  </span>Assault in the fourth degree. — </span>1.  A person commits the offense if:</p>
+MO_SEC = '''<div class="norm"><p class="norm"> <span class="bold">  *565.056.<span>  </span>Assault in the fourth degree. — </span>1.  A person commits the offense if:</p>
 <p class="norm">  (1)  The person attempts to cause bodily harm, see section <a href="/x">565.002</a>, here.</p>
 <div class="foot"><p>--------</p><p class="norm">(L. 2014 S.B. 491)</p></div></div>'''
 

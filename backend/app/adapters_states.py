@@ -826,7 +826,7 @@ MO_BASE = "https://revisor.mo.gov/main/"
 
 
 def _mo_parse_section(page: str, num: str):
-    m = re.search(r'<p class="norm">\s*<span class="bold">\s*' + re.escape(num) + r'\.\s*(?:<span>[^<]*</span>)?(.*?)</span>(.*?)</p>', page, re.S)
+    m = re.search(r'<p class="norm">\s*<span class="bold">\s*\*?' + re.escape(num) + r'\.\s*(?:<span>[^<]*</span>)?(.*?)</span>(.*?)</p>', page, re.S)
     if not m:
         return None
     head = _pa_text(m.group(1))
