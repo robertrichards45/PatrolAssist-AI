@@ -17,6 +17,7 @@ look, and law that stays current. It is ready to submit to the App Store and Pla
 - [x] App icon, Android adaptive/monochrome icon, splash in the new identity
 - [x] Screen-by-screen pass, round 1 (all 20 screens screenshotted; fixed badge overlap, red zero bars, error-styled "no server" states, meaningless "New" badges, old "→"/"★" glyphs)
 - [x] Unfolded/tablet layouts checked: two-pane Law Lookup, tool grid sizes columns to the screen
+- [x] 1.0.11: statement signing as one panel with numbered signature steps that tick off, and a green "Signed and locked" seal; Department screen with a blue department card, a large letter-spaced join-code field and separate Join / Set up cards
 - [x] 1.0.10: large-text pass on the new design: at the biggest text sizes the duty card gives the shift clock its own row and Home's action cards go one per row, so nothing is cut off
 - [x] 1.0.9: diagram editor with a color parts bin (vehicle, truck, roads, direction, sign, text, north) and icon undo/redo; incident guide header with the call type, a coverage ring and green checks; forms color-coded by category
 - [x] 1.0.8: welcome screen opens on the night-patrol scene with the app name over the street; shift notebook notes as color-coded cards by type (court amber, training green, follow-up violet…) with a star and a confirm before delete

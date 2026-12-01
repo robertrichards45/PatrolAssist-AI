@@ -1,15 +1,19 @@
 import { Stack } from "expo-router";
 import { useState } from "react";
-import { Alert } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { Alert, View } from "react-native";
+import { BadgeEmblem } from "../src/premium";
+import { elevation, usePalette } from "../src/theme";
 import { esc, sharePdf } from "../src/pdf";
 import { SignaturePad, signatureSvg } from "../src/SignaturePad";
 import { K, uid, useStored } from "../src/store";
-import { Arrive, Button, Card, Chips, Empty, Field, Group, GroupRow, H, Item, P, Row, Screen, success } from "../src/ui";
+import { Arrive, Button, Card, Chips, Empty, Field, Group, GroupRow, H, Icon, Item, P, Row, Screen, success, Text } from "../src/ui";
 
 type Amendment = { at: string; text: string };
 type Statement = { id: string; createdAt: string; caseNumber: string; giver: string; role: string; kind: "Verbatim" | "Summary"; text: string; signature: string; witness: string; amendments: Amendment[]; locked: boolean; signedAt?: string; practice?: boolean };
 
 export default function Statements() {
+  const c = usePalette();
   const [list, setList] = useStored<Statement[]>(K.statements, []);
   const [openId, setOpenId] = useState<string | null>(null);
   const [amend, setAmend] = useState("");
@@ -36,13 +40,44 @@ export default function Statements() {
         <Field label="Statement" value={st.text} onChangeText={(v) => save({ text: v })} multiline style={{ minHeight: 220 }} editable={!st.locked} />
         {!st.locked ? (
           <>
-            <Card title="Signature of person giving statement"><SignaturePad value={st.signature} onChange={(v) => save({ signature: v })} /></Card>
-            <Card title="Witnessing officer signature"><SignaturePad value={st.witness} onChange={(v) => save({ witness: v })} /></Card>
-            <Button label="Sign and lock" disabled={!st.text.trim() || !st.signature} onPress={() => { save({ locked: true, signedAt: new Date().toISOString() }); success(); }} />
+            {/* Signing: two signatures, each marked done as it's drawn, then one button that locks the original. */}
+            <View style={[{ backgroundColor: c.card, borderRadius: 24, padding: 18, gap: 16 }, elevation(c)]}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                <BadgeEmblem size={44} />
+                <View style={{ flex: 1 }}>
+                  <Text condensed style={{ color: c.text, fontSize: 21, fontWeight: "700" }} accessibilityRole="header">Signatures</Text>
+                  <Text style={{ color: c.muted, fontSize: 13.5 }}>Once signed, the original can't be changed.</Text>
+                </View>
+              </View>
+              {([["1", "Person giving the statement", st.signature, (v: string) => save({ signature: v })], ["2", "Witnessing officer", st.witness, (v: string) => save({ witness: v })]] as const).map(([n, who, val, set]) => (
+                <View key={n} style={{ gap: 8 }}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                    <View style={{ width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: val ? c.success : c.cardAlt }}>
+                      {val ? <Icon name="checkmark" size={15} color="#FFFFFF" /> : <Text style={{ color: c.muted, fontSize: 13, fontWeight: "700" }}>{n}</Text>}
+                    </View>
+                    <Text style={{ color: c.text, fontSize: 15.5, fontWeight: "600", flex: 1 }}>{who}</Text>
+                    {n === "2" ? <Text style={{ color: c.faint, fontSize: 12.5 }}>Optional</Text> : null}
+                  </View>
+                  <SignaturePad value={val} onChange={set} />
+                </View>
+              ))}
+              <Button icon="lock-closed" label="Sign and lock" disabled={!st.text.trim() || !st.signature} onPress={() => { save({ locked: true, signedAt: new Date().toISOString() }); success(); }} />
+              {!st.text.trim() ? <P muted small>Write the statement first.</P> : !st.signature ? <P muted small>The person giving the statement signs above.</P> : null}
+            </View>
           </>
         ) : (
           <>
-            <Arrive><Card tone="success" icon="lock-closed-outline" title="Signed and locked" body={`Signed ${new Date(st.signedAt ?? st.createdAt).toLocaleString()}. The original can't be changed. Add amendments below; each is dated.`} /></Arrive>
+            <Arrive>
+              <View style={{ borderRadius: 22, shadowColor: "#0A8F6A", shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 6 }}>
+                <LinearGradient colors={c.hues.green.solid} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 22, padding: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
+                  <Icon name="lock-closed" size={28} color="#FFFFFF" />
+                  <View style={{ flex: 1 }}>
+                    <Text condensed style={{ color: "#FFFFFF", fontSize: 21, fontWeight: "700" }}>Signed and locked</Text>
+                    <Text style={{ color: "rgba(255,255,255,0.9)", fontSize: 13.5, lineHeight: 18 }}>{new Date(st.signedAt ?? st.createdAt).toLocaleString()}. Add amendments below; each is dated.</Text>
+                  </View>
+                </LinearGradient>
+              </View>
+            </Arrive>
             {st.amendments.map((a, i) => <Card key={i} title={`Amendment ${i + 1}`} badge={new Date(a.at).toLocaleDateString()} body={`${a.text}\n\nAdded ${new Date(a.at).toLocaleString()}`} />)}
             <Field label="New amendment" value={amend} onChangeText={setAmend} multiline />
             <Button small label="Add amendment" disabled={!amend.trim()} onPress={() => { save({ amendments: [...st.amendments, { at: new Date().toISOString(), text: amend.trim() }] }); setAmend(""); }} />
