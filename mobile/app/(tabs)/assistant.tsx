@@ -1,13 +1,13 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import * as Speech from "expo-speech";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 import { api, NetworkError, OfflineError } from "../../src/api";
 import { useAgency } from "../../src/context";
 import { emptyLibrary, LawLibrary, searchLocal } from "../../src/core/lawSync";
 import { K, useStored } from "../../src/store";
 import { JURISDICTIONS } from "../../src/jurisdictions";
-import { FONTS, RADIUS, usePalette } from "../../src/theme";
+import { elevation, FONTS, RADIUS, usePalette } from "../../src/theme";
 import { Button, Empty, Group, GroupRow, Icon, Row, Screen, tap, Text } from "../../src/ui";
 
 type LawHit = { key: string; citation: string; title: string; jurisdiction: string; excerpt: string };
@@ -48,6 +48,10 @@ export default function Assistant() {
   const [lib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
   const [msgs, setMsgs] = useStored<Msg[]>(K.assistant, []);
   const [q, setQ] = useState("");
+  // Opened from a law ("Ask about this law"): ask that question straight away, once.
+  const { q: asked } = useLocalSearchParams<{ q?: string }>();
+  const askedRef = useRef<string | undefined>(undefined);
+  useEffect(() => { if (asked && askedRef.current !== asked) { askedRef.current = asked; void send(asked); } }, [asked]); // eslint-disable-line react-hooks/exhaustive-deps
   const [busy, setBusy] = useState(false);
 
   async function send(asked?: string) {
@@ -82,7 +86,7 @@ export default function Assistant() {
           <Empty icon="chatbubble-ellipses-outline" title="Ask about law or your tools" text="Law answers come from the official text on this phone, with the citation. I don't make enforcement decisions or replace your supervisor or legal counsel." />
           <Group title="Try asking">
             {SUGGEST.map((t) => (
-              <GroupRow key={t} icon="search-outline" title={t} titleLines={2} onPress={() => { void send(t); }} />
+              <GroupRow key={t} icon="sparkles-outline" hue="violet" title={t} titleLines={2} onPress={() => { void send(t); }} />
             ))}
           </Group>
         </>
@@ -91,7 +95,7 @@ export default function Assistant() {
           <Text style={{ color: c.bg, fontSize: 16, lineHeight: 22 }}>{m.content}</Text>
         </View>
       ) : (
-        <View key={i} style={{ alignSelf: "stretch", gap: 10, backgroundColor: c.card, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.panel, borderBottomLeftRadius: RADIUS.plate, padding: 14 }}>
+        <View key={i} style={[{ alignSelf: "stretch", gap: 10, backgroundColor: c.card, borderRadius: RADIUS.panel, borderBottomLeftRadius: RADIUS.plate, padding: 16 }, elevation(c)]}>
           <Text selectable style={{ color: c.text, fontSize: 16, lineHeight: 23 }}>{m.content}</Text>
           {m.laws?.map((l) => (
             <Pressable key={l.key} onPress={() => { tap(); router.push({ pathname: "/law", params: { cite: l.key } }); }} accessibilityRole="button" accessibilityLabel={`Open ${l.citation}`}

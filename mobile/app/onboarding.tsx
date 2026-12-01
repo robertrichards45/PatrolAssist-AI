@@ -5,8 +5,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { JURISDICTIONS } from "../src/jurisdictions";
 import { STATES_WITH_PACKS } from "../src/lawPack";
 import { AGENCY_TYPES, loadProfile, ROLES, OfficerProfile, saveProfile } from "../src/profile";
-import { FONTS, Palette, RADIUS, usePalette } from "../src/theme";
-import { Icon, IconName, tap, Text } from "../src/ui";
+import { elevation, FONTS, Palette, RADIUS, usePalette } from "../src/theme";
+import { Button, Glow, hueFor, Icon, IconName, tap, Text } from "../src/ui";
 
 const BUILT_IN = new Set(["US-FED", "US-MIL", ...STATES_WITH_PACKS]);
 
@@ -42,6 +42,7 @@ export default function Onboarding() {
 
   return (
     <SafeAreaView style={s.screen}>
+      <View style={{ position: "absolute", left: 0, right: 0, top: 0 }}><Glow height={420} /></View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12 }}>
         <Image source={require("../assets/icon.png")} style={{ width: 44, height: 44, borderRadius: 12 }} />
         <View>
@@ -73,7 +74,7 @@ export default function Onboarding() {
         </>
       )}
       <ScrollView key={step} contentContainerStyle={{ paddingBottom: 24 }}>
-        <View style={s.panel}><View style={{ marginTop: -StyleSheet.hairlineWidth }}>
+        <View style={s.panel}><View style={{ borderRadius: RADIUS.panel, overflow: "hidden" }}><View style={{ marginTop: -StyleSheet.hairlineWidth }}>
         {step === 0 &&
           AGENCY_TYPES.map((a) => <Option key={a} label={a} icon={AGENCY_ICONS[a]} selected={agencyType === a} onPress={() => setAgency(a)} c={c} />)}
         {step === 1 &&
@@ -91,24 +92,14 @@ export default function Onboarding() {
             );
           })}
         {step === 2 && ROLES.map((r) => <Option key={r} label={r} selected={role === r} onPress={() => setRole(r)} c={c} />)}
-        </View></View>
+        </View></View></View>
         {step === 1 && visible.length === 0 ? <Text style={[s.help, { marginTop: 12 }]}>No match. Try a state name or abbreviation.</Text> : null}
       </ScrollView>
       <View style={s.footer}>
-        {step > 0 && (
-          <Pressable style={[s.btn, s.btnGhost]} onPress={() => setStep((step - 1) as Step)} accessibilityRole="button">
-            <Text style={[s.btnText, { color: c.text }]}>Back</Text>
-          </Pressable>
-        )}
-        <Pressable
-          style={[s.btn, { backgroundColor: canNext ? c.accent : c.cardAlt, flex: 1 }]}
-          disabled={!canNext}
-          onPress={next}
-          accessibilityRole="button"
-          accessibilityState={{ disabled: !canNext }}
-        >
-          <Text style={[s.btnText, !canNext && { color: c.faint }]}>{step === 2 ? (editing ? "Save changes" : "Finish") : "Continue"}</Text>
-        </Pressable>
+        {step > 0 && <Button kind="ghost" label="Back" onPress={() => setStep((step - 1) as Step)} />}
+        <View style={{ flex: 1 }}>
+          <Button label={step === 2 ? (editing ? "Save changes" : "Finish") : "Continue"} disabled={!canNext} onPress={() => void next()} />
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -133,8 +124,8 @@ function Option(props: { label: string; detail?: string; selected: boolean; onPr
       })}
     >
       {props.icon ? (
-        <View style={{ width: 30, height: 30, borderRadius: RADIUS.plate, alignItems: "center", justifyContent: "center", backgroundColor: props.selected ? c.accent : c.bg }}>
-          <Icon name={props.icon} size={17} color={props.selected ? c.onAccent : c.muted} />
+        <View style={{ width: 34, height: 34, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: c.hues[hueFor(props.icon)].soft }}>
+          <Icon name={props.icon} size={18} color={c.hues[hueFor(props.icon)].ink} />
         </View>
       ) : null}
       <View style={{ flex: 1, minWidth: 0 }}>
@@ -152,7 +143,7 @@ const styles = (c: Palette) =>
     kicker: { color: c.muted, fontSize: 13, marginTop: 12 },
     h1: { color: c.text, fontSize: 32, fontFamily: FONTS.condSemibold, lineHeight: 36, marginVertical: 10 },
     help: { color: c.muted, fontSize: 14, marginBottom: 10, lineHeight: 20 },
-    panel: { backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, overflow: "hidden" },
+    panel: { backgroundColor: c.card, borderRadius: RADIUS.panel, ...elevation(c) },
     input: { backgroundColor: c.card, color: c.text, borderRadius: RADIUS.control, borderWidth: 1, borderColor: c.border, padding: 14, marginBottom: 12, fontSize: 16, fontFamily: FONTS.regular },
     footer: { flexDirection: "row", gap: 10, paddingVertical: 12 },
     btn: { minHeight: 54, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },

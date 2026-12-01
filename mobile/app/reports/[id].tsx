@@ -7,20 +7,21 @@ import { Alert, Pressable, View } from "react-native";
 import { api } from "../../src/api";
 import { useAgency, useSettings } from "../../src/context";
 import { unsupportedTokens } from "../../src/core/fabrication";
-import { guideFor, incidentLabel } from "../../src/core/incidents";
+import { guideFor, INCIDENT_ICONS, incidentLabel } from "../../src/core/incidents";
 import { Category, inspect } from "../../src/core/inspector";
 import { dismissRule, emptyRuleFeedback, emptyStyle, learnFromEdit, RuleFeedback, StyleProfile } from "../../src/core/learning";
 import { Attribution, buildNarrative, Fact, missingFields } from "../../src/core/narrative";
 import { recordActivity } from "../../src/activity";
 import { Report, sourceText } from "../../src/reports";
 import { K, uid, useStored } from "../../src/store";
-import { usePalette } from "../../src/theme";
-import { Arrive, Bar, Button, Card, Chips, Empty, Group, GroupRow, Segmented, Status, Field, H, P, Row, Screen, success, TwoPane, useLayout, Text, Icon } from "../../src/ui";
+import { elevation, HueKey, usePalette } from "../../src/theme";
+import { Arrive, Bar, Button, Card, Chips, Empty, Group, GroupRow, Segmented, Status, Field, H, P, Row, Screen, success, TwoPane, useLayout, Text, Icon, Glyph, IconName } from "../../src/ui";
 
 const TABS = ["Facts", "Narrative", "Review", "Export"] as const;
 const ATTR: Attribution[] = ["observed", "reported", "document", "estimate", "unknown"];
 const ATTR_LABEL: Record<Attribution, string> = { observed: "I saw it", reported: "Someone told me", document: "From a document", estimate: "Estimate", unknown: "Unknown" };
 const ATTR_ICON: Record<Attribution, "eye-outline" | "chatbubble-outline" | "document-text-outline" | "pulse-outline" | "help-circle-outline"> = { observed: "eye-outline", reported: "chatbubble-outline", document: "document-text-outline", estimate: "pulse-outline", unknown: "help-circle-outline" };
+const ATTR_HUE: Record<Attribution, HueKey> = { observed: "green", reported: "violet", document: "blue", estimate: "amber", unknown: "cyan" };
 const ROLES = ["Victim", "Witness", "Complainant", "Suspect", "Driver", "Passenger"] as const;
 /** Ask before removing something the officer typed — a tap on a row shouldn't silently delete it. */
 const confirmRemove = (what: string, go: () => void) => Alert.alert(`Remove ${what}?`, undefined, [{ text: "Cancel", style: "cancel" }, { text: "Remove", style: "destructive", onPress: go }]);
@@ -97,6 +98,28 @@ export default function ReportEditor() {
   const header = (
     <>
       <Stack.Screen options={{ title: incidentLabel(w.incidentType) }} />
+      {(() => {
+        const total = 5 + (w.facts.some((f) => f.attribution === "reported") ? 1 : 0);
+        const done = total - missing.length;
+        return (
+          <View style={[{ backgroundColor: c.card, borderRadius: 22, padding: 16, gap: 14 }, elevation(c)]}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+              <Glyph icon={(INCIDENT_ICONS[w.incidentType] ?? "document-text-outline") as IconName} hue={locked ? "green" : "blue"} size={46} />
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={{ color: c.text, fontSize: 17, fontWeight: "700" }} numberOfLines={1}>{w.location || "No location yet"}</Text>
+                <Text style={{ color: c.muted, fontSize: 13.5 }} numberOfLines={1}>{[w.date, w.caseNumber ? `${pack.terms.caseNumber} ${w.caseNumber}` : null, locked ? "Final" : "Draft"].filter(Boolean).join(" · ")}</Text>
+              </View>
+              <View style={{ alignItems: "flex-end" }}>
+                <Text condensed style={{ color: done === total ? c.success : c.hues.blue.ink, fontSize: 24, fontWeight: "700", lineHeight: 26 }}>{done} of {total}</Text>
+                <Text style={{ color: c.muted, fontSize: 12 }}>key details</Text>
+              </View>
+            </View>
+            <View style={{ height: 6, borderRadius: 3, backgroundColor: c.cardAlt, overflow: "hidden" }} accessibilityLabel={`${done} of ${total} key details entered`}>
+              <View style={{ width: `${Math.max(4, (done / total) * 100)}%`, height: 6, borderRadius: 3, backgroundColor: done === total ? c.success : c.hues.blue.solid[0] }} />
+            </View>
+          </View>
+        );
+      })()}
       <Segmented options={wide ? (["Narrative", "Review", "Export"] as const) : TABS} value={rightTab} onChange={setTab} />
       {locked ? <Arrive><Card tone="success" icon="checkmark-circle" title="Final" body="This report is final. Reopen it to make changes."><Button small kind="ghost" label="Reopen as draft" onPress={() => save({ status: "draft", reviewedByOfficer: false })} /></Card></Arrive> : null}
     </>
@@ -106,7 +129,7 @@ export default function ReportEditor() {
       {(showFacts) && (
         <>
           {missing.length
-            ? <Group title={`Still needed · ${missing.length}`}>{missing.map((m) => { const [head, ...rest] = m.split(": "); const d = rest.join(": "); return <GroupRow key={m} icon="ellipse-outline" title={head} sub={d ? d[0].toUpperCase() + d.slice(1) : undefined} />; })}</Group>
+            ? <Group title={`Still needed · ${missing.length}`}>{missing.map((m) => { const [head, ...rest] = m.split(": "); const d = rest.join(": "); return <GroupRow key={m} icon="ellipse-outline" hue="amber" title={head} sub={d ? d[0].toUpperCase() + d.slice(1) : undefined} />; })}</Group>
             : <Status text="All key details entered" tone="success" />}
           <Field label="Date" value={w.date} onChangeText={(v) => setW({ date: v })} placeholder="YYYY-MM-DD" editable={!locked} />
           <Field label="Where" value={w.location} onChangeText={(v) => setW({ location: v })} placeholder="Address, intersection or landmark" editable={!locked} />
@@ -116,7 +139,7 @@ export default function ReportEditor() {
           {w.who.length > 0 && (
             <Group inset={56}>
               {w.who.map((p) => (
-                <GroupRow key={p.id} icon="person-outline" title={p.name || "Name unknown"} sub={[p.role, p.details].filter(Boolean).join(", ")}
+                <GroupRow key={p.id} icon="person-outline" hue="blue" title={p.name || "Name unknown"} sub={[p.role, p.details].filter(Boolean).join(", ")}
                   onLongPress={locked ? undefined : () => confirmRemove(p.name || p.role, () => setW({ who: w.who.filter((x) => x.id !== p.id) }))} />
               ))}
             </Group>
@@ -135,7 +158,7 @@ export default function ReportEditor() {
           {w.facts.length > 0 && (
             <Group inset={56} footer={locked ? undefined : "Press and hold a fact or person to remove it."}>
               {[...w.facts].sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99")).map((f) => (
-                <GroupRow key={f.id} icon={ATTR_ICON[f.attribution]} title={f.text.charAt(0).toUpperCase() + f.text.slice(1)} titleLines={6}
+                <GroupRow key={f.id} icon={ATTR_ICON[f.attribution]} hue={ATTR_HUE[f.attribution]} title={f.text.charAt(0).toUpperCase() + f.text.slice(1)} titleLines={6}
                   sub={[f.time, ATTR_LABEL[f.attribution] + (f.source ? `, ${f.source}` : "")].filter(Boolean).join(" · ")}
                   onLongPress={locked ? undefined : () => confirmRemove("this fact", () => setW({ facts: w.facts.filter((x) => x.id !== f.id) }))} />
               ))}

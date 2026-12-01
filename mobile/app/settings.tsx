@@ -41,6 +41,7 @@ export default function Settings() {
       <Group title="Writing" footer={learned.length ? undefined : "When you change the same wording twice, new drafts use your version."}>
         <View style={pad}>
           <Field label="Your name for third-person reports" value={s.officerName} onChangeText={(v) => set({ officerName: v })} placeholder="Optional" />
+          <Field label="Unit or call sign" hint="Shown on your duty card on Home." value={s.callSign ?? ""} onChangeText={(v) => set({ callSign: v })} placeholder="Optional, e.g. 4-Adam-12" autoCapitalize="characters" />
           <Chips options={["first", "third"] as const} value={s.person} onChange={(v) => set({ person: v })} labels={{ first: "First person (I)", third: "Third person" }} />
           <Chips options={["24h", "12h"] as const} value={s.timeFormat} onChange={(v) => set({ timeFormat: v })} labels={{ "24h": "24-hour (1405 hours)", "12h": "12-hour (2:05 PM)" }} />
         </View>

@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Pressable, ScrollView, View } from "react-native";
+import { Alert, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAgency, useSettings } from "../../src/context";
 import { daysBetween } from "../../src/core/calculators";
@@ -7,15 +7,35 @@ import { INCIDENT_ICONS, incidentLabel } from "../../src/core/incidents";
 import { CardState, isDue, Mastery, rank, Usage, weakest } from "../../src/core/learning";
 import { emptyLibrary, LawLibrary } from "../../src/core/lawSync";
 import { CARDS } from "../../src/core/lessons";
+import { missingFields } from "../../src/core/narrative";
 import { COMPETENCIES } from "../../src/core/scenarios";
+import { endShift, NO_SHIFT, reportsThisShift, Shift, startShift } from "../../src/core/shift";
 import { JURISDICTIONS } from "../../src/jurisdictions";
+import { DutyCard, NightScene } from "../../src/premium";
 import { Report } from "../../src/reports";
 import { K, useStored } from "../../src/store";
-import { RADIUS, usePalette } from "../../src/theme";
-import { Bar, Card, Figure, Grid, Group, GroupRow, Icon, IconName, READ_MAX, Section, Tile, useLayout, useReducedMotion, Text, tap } from "../../src/ui";
+import { elevation, usePalette } from "../../src/theme";
+import { ActionCard, Card, Glyph, Grid, Icon, IconName, READ_MAX, Section, tap, Text, Tile, useLayout } from "../../src/ui";
 import { TOOLS, useOpenTool } from "./tools";
 
 type Qual = { id: string; name: string; expires: string };
+
+/** How many of a report's key details are in: date, place, people, facts, disposition (and sources, when someone told you something). */
+function progress(r: Report) {
+  const total = 5 + (r.w.facts.some((f) => f.attribution === "reported") ? 1 : 0);
+  return { done: total - missingFields(r.w).length, total };
+}
+
+/** Round glass button for the scene's top corners. */
+function GlassButton({ icon, label, onPress, dot }: { icon: IconName; label: string; onPress: () => void; dot?: boolean }) {
+  return (
+    <Pressable onPress={() => { tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={label} hitSlop={8}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.12)", borderWidth: 1, borderColor: "rgba(255,255,255,0.2)" })}>
+      <Icon name={icon} size={20} color="#FFFFFF" />
+      {dot ? <View style={{ position: "absolute", top: 9, right: 10, width: 9, height: 9, borderRadius: 5, backgroundColor: "#FFC24D", shadowColor: "#FFC24D", shadowOpacity: 0.9, shadowRadius: 5 }} /> : null}
+    </Pressable>
+  );
+}
 
 export default function Home() {
   const c = usePalette();
@@ -29,84 +49,102 @@ export default function Home() {
   const [mastery] = useStored<Mastery>(K.mastery, {});
   const [lib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary());
   const [usage] = useStored<Usage>(K.usage, {});
+  const [shift, setShift] = useStored<Shift>(K.shift, NO_SHIFT);
   const openTool = useOpenTool();
 
   const names = (profile?.jurisdictions ?? []).map((code) => JURISDICTIONS.find((j) => j.code === code)?.name ?? code);
   const today = new Date().toISOString().slice(0, 10);
   const expiring = quals.filter((q) => q.expires && daysBetween(today, q.expires) <= 30).sort((a, b) => a.expires.localeCompare(b.expires));
   const drafts = reports.filter((r) => r.status === "draft").slice(0, 3);
-  const finals = reports.filter((r) => r.status === "final").length;
   const due = CARDS.filter((x) => !cards[x.id] || isDue(cards[x.id])).length;
   const weak = weakest(mastery, [...COMPETENCIES], 1)[0];
   const lawCount = Object.keys(lib.entries).length;
   const lawChanged = Object.values(lib.entries).filter((e) => e.changedAt && !e.reviewed).length;
   const avgMastery = Math.round(COMPETENCIES.reduce((s, k) => s + (mastery[k]?.score ?? 0), 0) / COMPETENCIES.length);
   const toolUsage = Object.fromEntries(Object.entries(usage).filter(([k]) => k.startsWith("tool:")).map(([k, v]) => [k.slice(5), v]));
-  const quick = rank(["reports", "incidents", "training", "diagram", "quals", "notebook", "scanner"], toolUsage).slice(0, wide ? 6 : 4).map((id) => TOOLS.find((t) => t.id === id)!);
+  // The four big cards cover law, assistant and reports; the grid shows the next most-used tools.
+  const more = rank(["training", "diagram", "statements", "scanner", "quals", "notebook", "calc"], toolUsage).slice(0, wide ? 6 : 4).map((id) => TOOLS.find((t) => t.id === id)!);
   const hour = new Date().getHours();
-  const greeting = hour < 5 ? "Stay safe tonight" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const greeting = hour < 5 ? "Stay safe tonight" : hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening";
+  const stamp = new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }).toUpperCase();
+  const who = settings.officerName ? `Officer ${settings.officerName}` : [pack.label, ...names.slice(0, 1)].join(", ");
+  const sceneH = 300 + insets.top * 0.5;
 
-  const reduced = useReducedMotion();
-  const stamp = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  const askEnd = () => Alert.alert("End your shift?", "Your shift counts reset. Reports and notes stay saved.", [
+    { text: "Keep working", style: "cancel" }, { text: "End shift", style: "destructive", onPress: () => setShift(endShift()) },
+  ]);
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, paddingTop: insets.top + 14, gap: 14, paddingBottom: 48, width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center" }}>
-      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ color: c.muted, fontSize: 14 }}>{stamp}</Text>
-          <Text condensed style={{ color: c.text, fontSize: 34, fontWeight: "600", lineHeight: 38 }} numberOfLines={2}>{greeting}{settings.officerName ? `, ${settings.officerName}` : ""}</Text>
-          <Text style={{ color: c.muted, fontSize: 14 }} numberOfLines={1}>{[pack.label, ...names.slice(0, 2)].join(", ")}</Text>
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingBottom: 120 }}>
+      <NightScene height={sceneH}>
+        <View style={{ position: "absolute", left: 0, right: 0, top: insets.top + 14, paddingHorizontal: 18, flexDirection: "row", alignItems: "flex-start", gap: 12, width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center" }}>
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={{ color: "#C3CFE2", fontSize: 13, fontWeight: "600", letterSpacing: 1 }}>{stamp}</Text>
+            <Text condensed style={{ color: "#FFFFFF", fontSize: 38, lineHeight: 40, fontWeight: "700", textShadowColor: "rgba(0,0,0,0.5)", textShadowRadius: 18 }} numberOfLines={2} accessibilityRole="header">
+              {greeting}{settings.officerName ? `,\n${who}` : ""}
+            </Text>
+            {!settings.officerName ? <Text style={{ color: "#C3CFE2", fontSize: 14 }} numberOfLines={1}>{who}</Text> : null}
+          </View>
+          <View style={{ flexDirection: "row", gap: 10 }}>
+            <GlassButton icon="notifications-outline" label={lawChanged ? `Updates, ${lawChanged} law changes` : "Updates"} dot={lawChanged > 0} onPress={() => router.push("/updates")} />
+            <GlassButton icon="settings-outline" label="Settings" onPress={() => router.push("/settings")} />
+          </View>
         </View>
-        <Pressable onPress={() => router.push("/settings")} accessibilityRole="button" accessibilityLabel="Settings" hitSlop={12} style={{ paddingTop: 6 }}><Icon name="settings-outline" size={22} color={c.muted} /></Pressable>
+      </NightScene>
+
+      <View style={{ paddingHorizontal: 16, gap: 14, marginTop: -78, width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center" }}>
+        <DutyCard shift={shift} callSign={settings.callSign} reports={reportsThisShift(shift, reports)} mastery={avgMastery}
+          onStart={() => setShift(startShift())} onEnd={askEnd} />
+
+        <View style={{ gap: 12 }}>
+          <View style={{ flexDirection: "row", gap: 12 }}>
+            <ActionCard title="Look up a law" sub={lawCount ? `${lawCount.toLocaleString()} sections, offline` : "Loading the law library…"} icon="search" hue="amber" onPress={() => router.push("/law")} />
+            <ActionCard title="Ask PatrolAssist" sub="Plain answers, cited" icon="sparkles" hue="violet" onPress={() => router.push("/assistant")} />
+          </View>
+          <View style={{ flexDirection: "row", gap: 12 }}>
+            <ActionCard title="Write a report" sub="Facts to signed PDF" icon="document-text" hue="blue" onPress={() => openTool(TOOLS.find((t) => t.id === "reports")!)} />
+            <ActionCard title="Incident guide" sub="What to cover, by call" icon="clipboard" hue="green" onPress={() => openTool(TOOLS.find((t) => t.id === "incidents")!)} />
+          </View>
+        </View>
+
+        {(lawChanged > 0 || expiring.length > 0) && <Section>Needs your attention</Section>}
+        {lawChanged > 0 && <Card icon="alert-circle" tone="warn" title={`${lawChanged} law change${lawChanged > 1 ? "s" : ""} to review`} body="Laws in your jurisdictions were updated. Read what changed before your next shift." onPress={() => router.push("/law")} />}
+        {expiring.map((q) => { const d = daysBetween(today, q.expires); return <Card key={q.id} icon="ribbon" tone={d < 0 ? "danger" : "warn"} title={q.name} badge={d < 0 ? "Expired" : `${d} days left`} onPress={() => router.push("/quals")} />; })}
+
+        {drafts.length > 0 && (
+          <>
+            <Section>Continue</Section>
+            {drafts.map((r) => {
+              const p = progress(r);
+              return (
+                <Pressable key={r.id} onPress={() => { tap(); router.push({ pathname: "/reports/[id]", params: { id: r.id } }); }} accessibilityRole="button"
+                  accessibilityLabel={`${incidentLabel(r.w.incidentType)} draft, ${p.done} of ${p.total} key details`}
+                  style={({ pressed }) => [{ backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: 22, padding: 16, gap: 14 }, elevation(c)]}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                    <Glyph icon={(INCIDENT_ICONS[r.w.incidentType] ?? "document-text-outline") as IconName} hue="blue" size={44} />
+                    <View style={{ flex: 1, minWidth: 0 }}>
+                      <Text style={{ color: c.text, fontSize: 16.5, fontWeight: "600" }} numberOfLines={1}>{incidentLabel(r.w.incidentType)}</Text>
+                      <Text style={{ color: c.muted, fontSize: 13 }} numberOfLines={1}>{[r.w.location || "No location yet", r.w.date].join(" · ")}</Text>
+                    </View>
+                    <Text condensed style={{ color: c.hues.blue.ink, fontSize: 21, fontWeight: "700" }}>{Math.round((p.done / p.total) * 100)}%</Text>
+                  </View>
+                  <View style={{ height: 6, borderRadius: 3, backgroundColor: c.cardAlt, overflow: "hidden" }}>
+                    <View style={{ width: `${Math.max(4, (p.done / p.total) * 100)}%`, height: 6, borderRadius: 3, backgroundColor: c.hues.blue.solid[0] }} />
+                  </View>
+                </Pressable>
+              );
+            })}
+          </>
+        )}
+
+        <Section>Training</Section>
+        <Card icon="school" title={due ? `${due} lesson card${due === 1 ? "" : "s"} ready to review` : "Lessons up to date"}
+          body={avgMastery === 0 ? "Start with a five-minute scenario. Training aims at your weakest areas as you go." : weak ? `Weakest area: ${weak}. Your next scenario works on it.` : undefined}
+          onPress={() => router.push("/training")} />
+
+        <Section>More tools</Section>
+        <Grid>{more.map((t) => <Tile key={t.id} title={t.title} sub={t.sub} icon={t.icon} hue={t.hue} onPress={() => openTool(t)} />)}</Grid>
       </View>
-
-      {/* The one loud element: a road-sign plate for the app's core job. */}
-      <Pressable onPress={() => { tap(); router.push("/law"); }} accessibilityRole="button" accessibilityLabel="Look up a law"
-        style={({ pressed }) => ({ backgroundColor: c.accent, borderRadius: RADIUS.panel, padding: 18, gap: 10, opacity: pressed ? 0.92 : 1, transform: [{ scale: pressed && !reduced ? 0.985 : 1 }] })}>
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <Text condensed style={{ color: c.onAccent, fontSize: 30, fontWeight: "700", letterSpacing: 0.3 }}>Look up a law</Text>
-          <Icon name="search" size={26} color={c.onAccent} />
-        </View>
-        <View style={{ height: 1, backgroundColor: c.onAccent, opacity: 0.25 }} />
-        <Text style={{ color: c.onAccent, fontSize: 15, lineHeight: 20 }}>
-          {lawCount ? `${lawCount.toLocaleString()} sections on this phone, searchable with no signal. Try “dui”, “resisting” or a citation.` : "Loading the built-in law library…"}
-        </Text>
-      </Pressable>
-
-      <Pressable onPress={() => { tap(); router.push("/assistant"); }} accessibilityRole="button" accessibilityLabel="Ask PatrolAssist"
-        style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, paddingHorizontal: 16, minHeight: 56 })}>
-        <Icon name="chatbubble-ellipses-outline" size={20} color={c.text} />
-        <Text style={{ color: c.text, fontSize: 16.5, fontWeight: "600", flex: 1 }}>Ask PatrolAssist</Text>
-        <Icon name="mic-outline" size={20} color={c.muted} />
-      </Pressable>
-
-      {/* Numbers only once there is something to count; zeros on a new install look hollow. */}
-      {finals + drafts.length + avgMastery > 0 && <View style={{ flexDirection: "row", gap: 12, paddingHorizontal: 2 }}>
-        <Figure value={String(finals)} label={finals === 1 ? "report finished" : "reports finished"} />
-        <Figure value={String(drafts.length)} label={drafts.length === 1 ? "draft open" : "drafts open"} />
-        <Figure value={`${avgMastery}%`} label="training mastery" />
-      </View>}
-
-      {(lawChanged > 0 || expiring.length > 0) && <Section>Needs your attention</Section>}
-      {lawChanged > 0 && <Card icon="alert-circle-outline" tone="warn" title={`${lawChanged} law change${lawChanged > 1 ? "s" : ""} to review`} body="Laws in your jurisdictions were updated. Read what changed before your next shift." onPress={() => router.push("/law")} />}
-      {expiring.map((q) => { const d = daysBetween(today, q.expires); return <Card key={q.id} icon="ribbon-outline" tone={d < 0 ? "danger" : "warn"} title={q.name} badge={d < 0 ? "Expired" : `${d} days left`} onPress={() => router.push("/quals")} />; })}
-
-      <Section>Your tools</Section>
-      <Grid>{quick.map((t) => <Tile key={t.id} title={t.title} sub={t.sub} icon={t.icon} onPress={() => openTool(t)} />)}</Grid>
-
-      {drafts.length > 0 && (
-        <>
-          <Group title="Pick up where you left off">
-            {drafts.map((r) => <GroupRow key={r.id} icon={(INCIDENT_ICONS[r.w.incidentType] ?? "document-text-outline") as IconName} title={incidentLabel(r.w.incidentType)} sub={`${r.w.date}, ${r.w.location || "no location yet"}`} onPress={() => router.push({ pathname: "/reports/[id]", params: { id: r.id } })} />)}
-          </Group>
-        </>
-      )}
-
-      <Section>Training</Section>
-      <Card icon="school-outline" title={due ? `${due} lesson card${due === 1 ? "" : "s"} ready to review` : "Lessons up to date"}
-        body={avgMastery === 0 ? "Start with a five-minute scenario. Training aims at your weakest areas as you go." : weak ? `Weakest area: ${weak}. Your next scenario works on it.` : undefined} onPress={() => router.push("/training")}>
-        {avgMastery > 0 ? <Bar label="Overall mastery" value={avgMastery} /> : null}
-      </Card>
     </ScrollView>
   );
 }

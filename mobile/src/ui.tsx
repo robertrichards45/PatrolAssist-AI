@@ -5,7 +5,8 @@ import {
   AccessibilityInfo, Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, Text as RNText, TextInput, TextInputProps, TextProps, TextStyle,
   useWindowDimensions, View,
 } from "react-native";
-import { FONTS, RADIUS, TYPE, usePalette } from "./theme";
+import { LinearGradient } from "expo-linear-gradient";
+import { elevation, FONTS, HueKey, Palette, RADIUS, TYPE, usePalette } from "./theme";
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 export function Icon({ name, size = 20, color }: { name: IconName; size?: number; color?: string }) {
@@ -76,11 +77,65 @@ export function Screen({ children, scroll = true }: { children: ReactNode; scrol
   const { wide } = useLayout();
   const center = wide ? { width: "100%" as const, maxWidth: READ_MAX, alignSelf: "center" as const } : null;
   const body = scroll ? (
-    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={[{ padding: 16, gap: 12, paddingBottom: 56 }, center]} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ padding: 16, gap: 12, paddingBottom: 120 }, center]} keyboardShouldPersistTaps="handled">
       {children}
     </ScrollView>
-  ) : <View style={[{ flex: 1, backgroundColor: c.bg, padding: 16, gap: 12 }, center]}>{children}</View>;
-  return <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>{body}</KeyboardAvoidingView>;
+  ) : <View style={[{ flex: 1, padding: 16, gap: 12 }, center]}>{children}</View>;
+  return (
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <Glow />
+      {body}
+    </KeyboardAvoidingView>
+  );
+}
+
+/** The soft wash of light at the top of every screen: blue and a hint of the light bar at night, none in daylight. */
+export function Glow({ height = 380 }: { height?: number }) {
+  const c = usePalette();
+  if (c.scheme !== "dark") return null;
+  return (
+    <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: 0, height }}>
+      <LinearGradient colors={["rgba(36,72,130,0.55)", "rgba(10,16,25,0)"]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={["rgba(239,68,68,0.16)", "rgba(10,16,25,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0.55, y: 0.5 }} style={StyleSheet.absoluteFill} />
+    </View>
+  );
+}
+
+/** A glossy rounded icon in a tool family's color: the gradient chip on tiles and action cards. */
+export function Glyph({ icon, hue = "slate", size = 44 }: { icon: IconName; hue?: HueKey; size?: number }) {
+  const c = usePalette();
+  const h = c.hues[hue];
+  return (
+    <View style={{ width: size, height: size, borderRadius: size * 0.32, shadowColor: h.solid[1], shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 6 }, elevation: 4 }}>
+      <LinearGradient colors={h.solid} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1, borderRadius: size * 0.32, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+        <LinearGradient colors={["rgba(255,255,255,0.38)", "rgba(255,255,255,0)"]} style={{ position: "absolute", left: 0, right: 0, top: 0, height: size / 2 }} />
+        <Icon name={icon} size={size * 0.5} color={h.fg} />
+      </LinearGradient>
+    </View>
+  );
+}
+
+/** A big full-color card for a primary action, with its icon large and faint in the corner. */
+export function ActionCard({ title, sub, icon, hue, onPress }: { title: string; sub?: string; icon: IconName; hue: HueKey; onPress: () => void }) {
+  const c = usePalette();
+  const h = c.hues[hue];
+  const reduced = useReducedMotion();
+  return (
+    <Pressable onPress={() => { tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={sub ? `${title}. ${sub}` : title}
+      style={({ pressed }) => ({ flex: 1, borderRadius: 24, transform: [{ scale: pressed && !reduced ? 0.97 : 1 }], shadowColor: h.solid[1], shadowOpacity: c.scheme === "dark" ? 0.5 : 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 10 }, elevation: 6 })}>
+      <LinearGradient colors={h.solid} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ minHeight: 124, borderRadius: 24, padding: 16, overflow: "hidden", justifyContent: "space-between" }}>
+        <LinearGradient colors={["rgba(255,255,255,0.32)", "rgba(255,255,255,0)"]} start={{ x: 0.1, y: 0 }} end={{ x: 0.5, y: 0.7 }} style={StyleSheet.absoluteFill} />
+        <View style={{ position: "absolute", right: -16, bottom: -22, opacity: 0.2 }}><Icon name={icon} size={104} color={hue === "amber" ? "#5A2E00" : "#FFFFFF"} /></View>
+        <View style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: "rgba(255,255,255,0.26)", alignItems: "center", justifyContent: "center" }}>
+          <Icon name={icon} size={21} color={h.fg} />
+        </View>
+        <View style={{ marginTop: 16 }}>
+          <Text style={{ color: h.fg, fontSize: 16.5, fontWeight: "700" }} numberOfLines={2}>{title}</Text>
+          {sub ? <Text style={{ color: h.fg, opacity: 0.85, fontSize: 12.5, marginTop: 1 }} numberOfLines={1}>{sub}</Text> : null}
+        </View>
+      </LinearGradient>
+    </Pressable>
+  );
 }
 
 /** Section title inside a screen. */
@@ -114,14 +169,14 @@ export function Card({ title, body, badge, children, onPress, tone, icon }: { ti
   const c = usePalette();
   const col = toneColor(c, tone);
   const inner = (pressed = false) => (
-    <View style={{ backgroundColor: pressed ? c.cardAlt : c.card, borderColor: tone === "danger" ? c.danger : c.border, borderWidth: StyleSheet.hairlineWidth * 2, borderRadius: RADIUS.panel, padding: 16, gap: 8 }}>
+    <View style={[{ backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.panel, padding: 16, gap: 10 }, elevation(c), tone === "danger" ? { borderWidth: 1, borderColor: c.danger } : null]}>
       {title || badge ? (
         <View style={{ gap: 6 }}>
           {/* Long badges ("Builds Communication, Community relations") go on their own line so they never collide with the title. */}
           {badge && badge.length > 18 ? <Badge text={badge} tone={tone} /> : null}
           <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
-            {icon ? <View style={{ paddingTop: 1 }}><Icon name={icon} size={20} color={col ?? c.muted} /></View> : null}
-            {title ? <Text style={{ color: c.text, fontSize: 17, fontWeight: "600", flex: 1, lineHeight: 22 }}>{title}</Text> : <View style={{ flex: 1 }} />}
+            {icon ? <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: tone === "danger" ? c.dangerSoft : tone ? c.accentSoft : c.cardAlt }}><Icon name={icon} size={18} color={col ?? c.text} /></View> : null}
+            {title ? <Text style={{ color: c.text, fontSize: 17, fontWeight: "600", flex: 1, lineHeight: 22, paddingTop: icon ? 5 : 0 }}>{title}</Text> : <View style={{ flex: 1 }} />}
             {badge && badge.length <= 18 ? <Badge text={badge} tone={tone} /> : onPress ? <Icon name="chevron-forward" size={18} color={c.faint} /> : null}
           </View>
         </View>
@@ -138,33 +193,26 @@ export function Badge({ text, color, tone }: { text: string; color?: string; ton
   const c = usePalette();
   const col = color || toneColor(c, tone) || c.muted;
   return (
-    <View style={{ paddingHorizontal: 7, paddingVertical: 2, borderRadius: RADIUS.plate, borderWidth: 1, borderColor: col }}>
-      <Text style={{ color: col, fontSize: 12, fontWeight: "600" }}>{text}</Text>
+    <View style={{ paddingHorizontal: 9, paddingVertical: 3, borderRadius: 20, backgroundColor: c.scheme === "dark" ? "rgba(255,255,255,0.07)" : c.cardAlt }}>
+      <Text style={{ color: col, fontSize: 12, fontWeight: "700", letterSpacing: 0.3 }}>{text}</Text>
     </View>
   );
 }
 
-/** Header block for a major screen: a quiet panel, no gradient. */
-export function Hero({ children }: { children: ReactNode }) {
+/** Tool tile: a glossy color glyph for the tool's family, title, one line of purpose. */
+export function Tile({ title, sub, icon, onPress, badge, hue = "slate" }: { title: string; sub?: string; icon: IconName; hue?: HueKey; onPress: () => void; badge?: string }) {
   const c = usePalette();
-  return <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, padding: 18, gap: 14, borderWidth: 1, borderColor: c.border }}>{children}</View>;
-}
-
-/** Tool tile: monochrome icon on a small plate, title, one line of purpose. */
-export function Tile({ title, sub, icon, onPress, badge }: { title: string; sub?: string; icon: IconName; color?: string; onPress: () => void; badge?: string }) {
-  const c = usePalette();
+  const reduced = useReducedMotion();
   return (
     <Pressable onPress={() => { tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={title}
-      style={({ pressed }) => ({ flex: 1, minHeight: 108, backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, padding: 14, gap: 10 })}>
+      style={({ pressed }) => [{ flex: 1, minHeight: 128, backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.panel, padding: 15, gap: 14, justifyContent: "space-between", transform: [{ scale: pressed && !reduced ? 0.98 : 1 }] }, elevation(c)]}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
-        <View style={{ width: 38, height: 38, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: c.border, backgroundColor: c.bg }}>
-          <Icon name={icon} size={20} color={c.text} />
-        </View>
+        <Glyph icon={icon} hue={hue} size={42} />
         {badge ? <Badge text={badge} tone="accent" /> : null}
       </View>
       <View style={{ gap: 2 }}>
         <Text style={{ color: c.text, fontSize: 16, fontWeight: "600" }} numberOfLines={2}>{title}</Text>
-        {sub ? <Text style={{ color: c.muted, fontSize: 13.5, lineHeight: 18 }} numberOfLines={2}>{sub}</Text> : null}
+        {sub ? <Text style={{ color: c.muted, fontSize: 13, lineHeight: 17 }} numberOfLines={2}>{sub}</Text> : null}
       </View>
     </Pressable>
   );
@@ -179,8 +227,8 @@ export function Grid({ children }: { children: ReactNode }) {
   const cols = Math.max(fontScale >= 1.3 ? 1 : 2, Math.min(5, Math.floor((usable + 10) / (170 * fontScale))));
   const items = Array.isArray(children) ? children.flat().filter(Boolean) : [children];
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", marginHorizontal: -5 }}>
-      {items.map((ch, i) => <View key={i} style={{ width: `${100 / cols}%`, padding: 5 }}>{ch}</View>)}
+    <View style={{ flexDirection: "row", flexWrap: "wrap", marginHorizontal: -6 }}>
+      {items.map((ch, i) => <View key={i} style={{ width: `${100 / cols}%`, padding: 6 }}>{ch}</View>)}
     </View>
   );
 }
@@ -204,14 +252,28 @@ export function Figure({ value, label }: { value: string; label: string }) {
 
 export function Button({ label, onPress, kind = "primary", disabled, small, icon }: { label: string; onPress: () => void; kind?: "primary" | "ghost" | "danger"; disabled?: boolean; small?: boolean; icon?: IconName }) {
   const c = usePalette();
-  const bg = disabled ? c.cardAlt : kind === "primary" ? c.accent : kind === "danger" ? c.danger : "transparent";
+  const reduced = useReducedMotion();
   const fg = disabled ? c.faint : kind === "primary" ? c.onAccent : kind === "danger" ? "#FFFFFF" : c.text;
+  const h = small ? 42 : 54;
+  const content = (
+    <>
+      {icon ? <Icon name={icon} size={small ? 16 : 19} color={fg} /> : null}
+      <Text style={{ color: fg, fontSize: small ? 15 : 16.5, fontWeight: "700", flexShrink: 1, textAlign: "center" }}>{label}</Text>
+    </>
+  );
+  const inner = { minHeight: h, paddingHorizontal: small ? 14 : 20, borderRadius: small ? 12 : 16, alignItems: "center" as const, justifyContent: "center" as const, flexDirection: "row" as const, gap: 8 };
   return (
     <Pressable onPress={() => { tap(); onPress(); }} disabled={disabled} accessibilityRole="button" accessibilityState={{ disabled }} accessibilityLabel={label}
-      style={({ pressed }) => ({ minHeight: small ? 40 : 52, maxWidth: "100%", paddingHorizontal: small ? 14 : 18, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8,
-        backgroundColor: bg, borderWidth: kind === "ghost" ? 1 : 0, borderColor: c.border, opacity: pressed ? 0.82 : 1 })}>
-      {icon ? <Icon name={icon} size={small ? 16 : 18} color={fg} /> : null}
-      <Text style={{ color: fg, fontSize: small ? 15 : 16.5, fontWeight: "600", flexShrink: 1, textAlign: "center" }}>{label}</Text>
+      style={({ pressed }) => [{ maxWidth: "100%", borderRadius: small ? 12 : 16, opacity: pressed ? 0.9 : 1, transform: [{ scale: pressed && !reduced ? 0.98 : 1 }] },
+        kind === "primary" && !disabled ? { shadowColor: c.accent2, shadowOpacity: c.scheme === "dark" ? 0.45 : 0.3, shadowRadius: 14, shadowOffset: { width: 0, height: 8 }, elevation: 5 } : null]}>
+      {kind === "primary" && !disabled ? (
+        <LinearGradient colors={[c.hues.amber.solid[0], c.hues.amber.solid[1]]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={inner}>
+          <LinearGradient colors={["rgba(255,255,255,0.3)", "rgba(255,255,255,0)"]} style={{ position: "absolute", left: 0, right: 0, top: 0, height: h / 2, borderTopLeftRadius: 16, borderTopRightRadius: 16 }} />
+          {content}
+        </LinearGradient>
+      ) : (
+        <View style={[inner, { backgroundColor: disabled ? c.cardAlt : kind === "danger" ? c.danger : c.card }, kind === "ghost" && !disabled ? elevation(c) : null]}>{content}</View>
+      )}
     </Pressable>
   );
 }
@@ -227,7 +289,7 @@ export function Field(props: TextInputProps & { label: string; hint?: string }) 
     <View style={{ gap: 6 }}>
       <Text style={{ color: c.muted, fontSize: TYPE.small, fontWeight: "500" }}>{label}</Text>
       <TextInput placeholderTextColor={c.faint} accessibilityLabel={label} selectionColor={c.accent}
-        style={[{ backgroundColor: c.card, color: c.text, borderColor: c.border, borderWidth: 1, borderRadius: RADIUS.control, paddingHorizontal: 13, paddingVertical: 12, fontSize: TYPE.body, fontFamily: FONTS.regular, minHeight: rest.multiline ? 104 : 50, textAlignVertical: rest.multiline ? "top" : "center" }, style]} {...rest} />
+        style={[{ backgroundColor: c.card, color: c.text, borderColor: c.border, borderWidth: 1, borderRadius: RADIUS.control, paddingHorizontal: 14, paddingVertical: 13, fontSize: TYPE.body, fontFamily: FONTS.regular, minHeight: rest.multiline ? 104 : 50, textAlignVertical: rest.multiline ? "top" : "center" }, style]} {...rest} />
       {hint ? <Text style={{ color: c.muted, fontSize: TYPE.caption }}>{hint}</Text> : null}
     </View>
   );
@@ -240,8 +302,8 @@ export function Chips<T extends string>({ options, value, onChange, labels, scro
     const on = o === value;
     return (
       <Pressable key={o} onPress={() => { tap(); onChange(o); }} accessibilityRole="radio" accessibilityState={{ selected: on }} hitSlop={{ top: 4, bottom: 4 }}
-        style={{ paddingHorizontal: 13, minHeight: 36, maxWidth: scroll ? undefined : "100%", justifyContent: "center", borderRadius: RADIUS.plate, borderWidth: 1, borderColor: on ? c.text : c.border, backgroundColor: on ? c.text : "transparent" }}>
-        <Text style={{ color: on ? c.bg : c.text, fontSize: 14.5, fontWeight: on ? "600" : "400" }} numberOfLines={1}>{labels?.[o] ?? o}</Text>
+        style={{ paddingHorizontal: 15, minHeight: 38, maxWidth: scroll ? undefined : "100%", justifyContent: "center", borderRadius: 19, borderWidth: 1, borderColor: on ? c.accent : c.border, backgroundColor: on ? c.accent : c.card }}>
+        <Text style={{ color: on ? c.onAccent : c.text, fontSize: 14.5, fontWeight: on ? "700" : "500" }} numberOfLines={1}>{labels?.[o] ?? o}</Text>
       </Pressable>
     );
   });
@@ -260,13 +322,13 @@ export function Chips<T extends string>({ options, value, onChange, labels, scro
 export function Segmented<T extends string>({ options, value, onChange, labels }: { options: readonly T[]; value: T; onChange: (v: T) => void; labels?: Partial<Record<T, string>> }) {
   const c = usePalette();
   return (
-    <View accessibilityRole="tablist" style={{ flexDirection: "row", backgroundColor: c.card, borderRadius: RADIUS.control, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border, padding: 3, gap: 3 }}>
+    <View accessibilityRole="tablist" style={[{ flexDirection: "row", backgroundColor: c.card, borderRadius: RADIUS.control + 2, padding: 4, gap: 4 }, elevation(c)]}>
       {options.map((o) => {
         const on = o === value;
         return (
           <Pressable key={o} onPress={() => { if (!on) { tap(); onChange(o); } }} accessibilityRole="tab" accessibilityState={{ selected: on }}
-            style={{ flex: 1, minHeight: 36, borderRadius: RADIUS.control - 3, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, backgroundColor: on ? c.text : "transparent" }}>
-            <Text style={{ color: on ? c.bg : c.muted, fontSize: 14.5, fontWeight: "600" }} numberOfLines={1}>{labels?.[o] ?? o}</Text>
+            style={{ flex: 1, minHeight: 38, borderRadius: RADIUS.control - 2, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, backgroundColor: on ? c.accent : "transparent" }}>
+            <Text style={{ color: on ? c.onAccent : c.muted, fontSize: 14.5, fontWeight: "700" }} numberOfLines={1}>{labels?.[o] ?? o}</Text>
           </Pressable>
         );
       })}
@@ -284,30 +346,40 @@ export function Group({ title, children, footer, inset = 56 }: { title?: string;
   return (
     <View style={{ gap: 8 }}>
       {title ? <Text style={{ color: c.muted, fontSize: 13, fontWeight: "600", letterSpacing: 0.2, paddingHorizontal: 4 }}>{title}</Text> : null}
-      <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border, overflow: "hidden" }}>
+      <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel }, elevation(c)]}>
+       <View style={{ borderRadius: RADIUS.panel, overflow: "hidden" }}>
         {rows.map((r, i) => (
           <View key={i}>
-            {i > 0 ? <View style={{ height: StyleSheet.hairlineWidth * 2, backgroundColor: c.border, marginLeft: inset }} /> : null}
+            {i > 0 ? <View style={{ height: StyleSheet.hairlineWidth * 2, backgroundColor: c.hairline, marginLeft: inset }} /> : null}
             {r}
           </View>
         ))}
+       </View>
       </View>
       {footer ? <Text style={{ color: c.faint, fontSize: 13, lineHeight: 18, paddingHorizontal: 4 }}>{footer}</Text> : null}
     </View>
   );
 }
 
+const ROW_HUES: HueKey[] = ["blue", "violet", "green", "amber", "cyan", "rose"];
+/** A steady color per icon, so the same kind of row always wears the same color across the app. */
+export function hueFor(name: string): HueKey {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return ROW_HUES[h % ROW_HUES.length];
+}
+
 /** A row inside a Group: icon plate, title, optional detail and value, chevron when it opens something. */
-export function GroupRow({ title, sub, value, icon, onPress, onLongPress, toggle, onToggle, danger, selected, titleLines }: {
-  title: string; sub?: string; titleLines?: number; value?: string; icon?: IconName; onPress?: () => void; onLongPress?: () => void;
+export function GroupRow({ title, sub, value, icon, hue, onPress, onLongPress, toggle, onToggle, danger, selected, titleLines }: {
+  title: string; sub?: string; titleLines?: number; value?: string; icon?: IconName; hue?: HueKey | "none"; onPress?: () => void; onLongPress?: () => void;
   toggle?: boolean; onToggle?: (v: boolean) => void; danger?: boolean; selected?: boolean;
 }) {
   const c = usePalette();
   const body = (pressed: boolean) => (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: sub ? 11 : 13, minHeight: 52, backgroundColor: pressed ? c.cardAlt : "transparent" }}>
       {icon ? (
-        <View style={{ width: 30, height: 30, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: c.bg, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border }}>
-          <Icon name={icon} size={17} color={danger ? c.danger : c.text} />
+        <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: danger ? c.dangerSoft : hue === "none" ? c.cardAlt : c.hues[hue ?? hueFor(icon)].soft }}>
+          <Icon name={icon} size={17} color={danger ? c.danger : hue === "none" ? c.text : c.hues[hue ?? hueFor(icon)].ink} />
         </View>
       ) : null}
       <View style={{ flex: 1, gap: 2 }}>
@@ -335,7 +407,7 @@ export function Item({ title, sub, right, onPress, onLongPress, icon }: { title:
   const c = usePalette();
   return (
     <Pressable onPress={onPress ? () => { tap(); onPress(); } : undefined} onLongPress={onLongPress} accessibilityRole={onPress ? "button" : undefined}
-      style={({ pressed }) => ({ backgroundColor: pressed ? c.cardAlt : c.card, borderColor: c.border, borderWidth: 1, borderRadius: RADIUS.row, paddingHorizontal: 14, paddingVertical: 13, flexDirection: "row", alignItems: "center", gap: 12 })}>
+      style={({ pressed }) => ({ ...elevation(c), backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.row, paddingHorizontal: 14, paddingVertical: 13, flexDirection: "row", alignItems: "center", gap: 12 })}>
       {icon ? <Icon name={icon} size={20} color={c.muted} /> : null}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: TYPE.body, fontWeight: "600" }}>{title}</Text>
@@ -354,7 +426,7 @@ export function Empty({ text, title, icon }: { text: string; title?: string; ico
   const c = usePalette();
   return (
     <View style={{ alignItems: "center", paddingVertical: 28, paddingHorizontal: 24, gap: 8 }}>
-      {icon ? <View style={{ width: 48, height: 48, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, alignItems: "center", justifyContent: "center", marginBottom: 4 }}><Icon name={icon} size={22} color={c.muted} /></View> : null}
+      {icon ? <View style={{ marginBottom: 6 }}><Glyph icon={icon} hue="slate" size={56} /></View> : null}
       {title ? <Text style={{ color: c.text, fontSize: 16, fontWeight: "600", textAlign: "center" }}>{title}</Text> : null}
       <Text style={{ color: c.muted, textAlign: "center", fontSize: TYPE.small, lineHeight: 20, maxWidth: 320 }}>{text}</Text>
     </View>
@@ -383,8 +455,8 @@ export function Bar({ label, value, empty }: { label: string; value: number; emp
         <Text style={{ color: c.text, fontSize: TYPE.small }}>{label}</Text>
         <Text condensed style={{ color: c.text, fontSize: 16, fontWeight: "600", fontVariant: ["tabular-nums"] }}>{value}</Text>
       </View>
-      <View style={{ height: 6, backgroundColor: c.border, borderRadius: 3 }}>
-        <View style={{ height: 6, width: `${Math.max(2, Math.min(100, value))}%`, backgroundColor: color, borderRadius: 3 }} />
+      <View style={{ height: 6, backgroundColor: c.cardAlt, borderRadius: 3 }}>
+        <View style={{ height: 6, width: `${Math.max(2, Math.min(100, value))}%`, backgroundColor: color, borderRadius: 3, shadowColor: color, shadowOpacity: c.scheme === "dark" ? 0.7 : 0, shadowRadius: 6 }} />
       </View>
     </View>
   );
@@ -399,10 +471,11 @@ export function TwoPane({ left, right }: { left: ReactNode; right: ReactNode }) 
   const c = usePalette();
   const { wide } = useLayout();
   if (!wide) return <Screen>{left}{right}</Screen>;
-  const pane = { flex: 1, backgroundColor: c.bg } as const;
-  const inner = { padding: 16, gap: 12, paddingBottom: 56 } as const;
+  const pane = { flex: 1 } as const;
+  const inner = { padding: 16, gap: 12, paddingBottom: 120 } as const;
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <Glow />
       <View style={{ flex: 1, flexDirection: "row" }}>
         <ScrollView style={pane} contentContainerStyle={inner} keyboardShouldPersistTaps="handled">{left}</ScrollView>
         <View style={{ width: 32, alignItems: "center" }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -418,10 +491,10 @@ export function TwoPane({ left, right }: { left: ReactNode; right: ReactNode }) 
 export function useHeaderStyle() {
   const c = usePalette();
   return {
-    headerStyle: { backgroundColor: c.bg },
+    headerStyle: { backgroundColor: c.headerBg },
     headerShadowVisible: false,
     headerTintColor: c.text,
-    headerTitleStyle: { fontFamily: FONTS.condSemibold, fontSize: 21 },
+    headerTitleStyle: { fontFamily: FONTS.condBold, fontSize: 23 },
     headerBackTitleStyle: { fontFamily: FONTS.regular },
   } as const;
 }

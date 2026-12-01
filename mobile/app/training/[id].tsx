@@ -5,7 +5,7 @@ import { recordActivity } from "../../src/activity";
 import { Mastery } from "../../src/core/learning";
 import { choose, isFinished, RunState, Scenario, SCENARIOS, scoreRun, startRun } from "../../src/core/scenarios";
 import { K, useStored } from "../../src/store";
-import { RADIUS, usePalette } from "../../src/theme";
+import { elevation, RADIUS, usePalette } from "../../src/theme";
 import { Arrive, Bar, Button, Card, Empty, Group, GroupRow, H, Icon, IconName, Screen, tap, Text, TwoPane, useLayout } from "../../src/ui";
 
 type LogEntry = { scenario: string; at: string; results: Record<string, number> };
@@ -85,18 +85,18 @@ export default function ScenarioRun() {
         <Text style={{ color: c.text, fontSize: 20, lineHeight: 29 }}>{node.text}</Text>
       </View>
       {node.choices?.length ? (
-        <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, overflow: "hidden" }}>
+        <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel }, elevation(c)]}><View style={{ borderRadius: RADIUS.panel, overflow: "hidden" }}>
           <Text style={{ color: c.muted, fontSize: 13, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4 }}>What do you do?</Text>
           {node.choices.map((ch, i) => (
             <Pressable key={i} onPress={() => { tap(); pick(i); }} accessibilityRole="button" accessibilityLabel={`Choice ${String.fromCharCode(65 + i)}: ${ch.text}`}
-              style={({ pressed }) => ({ flexDirection: "row", gap: 12, alignItems: "flex-start", paddingHorizontal: 16, paddingVertical: 14, borderTopWidth: i ? 1 : 0, borderTopColor: c.border, backgroundColor: pressed ? c.cardAlt : "transparent" })}>
-              <View style={{ width: 28, height: 28, borderRadius: RADIUS.plate, backgroundColor: c.bg, alignItems: "center", justifyContent: "center", marginTop: -2 }}>
+              style={({ pressed }) => ({ flexDirection: "row", gap: 12, alignItems: "flex-start", paddingHorizontal: 16, paddingVertical: 14, borderTopWidth: i ? 1 : 0, borderTopColor: c.hairline, backgroundColor: pressed ? c.cardAlt : "transparent" })}>
+              <View style={{ width: 28, height: 28, borderRadius: RADIUS.plate, backgroundColor: c.accentSoft, alignItems: "center", justifyContent: "center", marginTop: -2 }}>
                 <Text condensed style={{ color: c.accentText, fontSize: 16, fontWeight: "600" }}>{String.fromCharCode(65 + i)}</Text>
               </View>
               <Text style={{ flex: 1, color: c.text, fontSize: 16, lineHeight: 23 }}>{ch.text}</Text>
             </Pressable>
           ))}
-        </View>
+        </View></View>
       ) : null}
     </>
   );
@@ -108,7 +108,7 @@ export default function ScenarioRun() {
           <H>After-action review</H>
           {Object.entries(results).map(([k, v]) => <Bar key={k} label={k} value={v} />)}
           <Group title="Your decisions" inset={56}>
-            {st.log.map((l, i) => { const v = verdictFor(s, l.choice); return <GroupRow key={i} icon={v.icon} title={l.choice} titleLines={4} sub={`${v.label}. ${l.feedback}`} />; })}
+            {st.log.map((l, i) => { const v = verdictFor(s, l.choice); return <GroupRow key={i} icon={v.icon} hue={v.tone === "success" ? "green" : v.tone === "danger" ? "rose" : "amber"} title={l.choice} titleLines={4} sub={`${v.label}. ${l.feedback}`} />; })}
           </Group>
           <Button label="Try again" onPress={() => { setSt(startRun(s)); setResults(null); }} />
           <Button kind="ghost" label="Back to training" onPress={() => router.back()} />

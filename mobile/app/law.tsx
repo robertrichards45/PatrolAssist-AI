@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Linking, Pressable, View } from "react-native";
 import { api } from "../src/api";
@@ -9,8 +9,10 @@ import { JURISDICTIONS } from "../src/jurisdictions";
 import { K, uid, useStored } from "../src/store";
 import { PACK_KEY, PackInfo, seedLawPack } from "../src/lawPack";
 import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Icon, Item, P, Row, Screen, Segmented, Status, tap, Text, TwoPane, useLayout } from "../src/ui";
-import { FONTS, RADIUS, usePalette } from "../src/theme";
+import { elevation, FONTS, RADIUS, usePalette } from "../src/theme";
+import { LawHero, MiniAction } from "../src/premium";
 import { lawParagraphs } from "../src/core/lawText";
+import { countLookup } from "../src/shift";
 
 const SIZES = [15, 16.5, 18.5, 21] as const;
 
@@ -66,7 +68,9 @@ export default function Law() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Search");
   const { wide } = useLayout();
   const [q, setQ] = useState("");
-  const [open, setOpen] = useState<LawEntry | null>(null);
+  const [open, setOpenRaw] = useState<LawEntry | null>(null);
+  // Opening a section counts as a lookup on the duty card; closing it doesn't.
+  const setOpen = (e: LawEntry | null) => { if (e && e !== open) void countLookup(); setOpenRaw(e); };
   const [asOf, setAsOf] = useState("");
   const [size, setSize] = useStored<number>(K.lawTextSize, 1);
   const [syncing, setSyncing] = useState(false);
@@ -100,17 +104,16 @@ export default function Law() {
     const st = open.current.legal_status as keyof typeof STATUS_TONE;
     return (
       <>
-        <View style={{ gap: 4 }}>
-          <Text condensed style={{ color: c.text, fontSize: 30, fontWeight: "600", lineHeight: 34 }} selectable>{open.current.citation}</Text>
-          <Text style={{ color: c.text, fontSize: 18, lineHeight: 24, fontWeight: "500" }}>{open.current.title}</Text>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14, marginTop: 6 }}>
-            <Status text={STATUS_TEXT[open.current.legal_status] ?? open.current.legal_status.replace(/_/g, " ")} tone={STATUS_TONE[st] ?? undefined} />
-            <Text style={{ color: c.muted, fontSize: 12.5 }}>{jName(open.current.jurisdiction)}</Text>
-            {open.current.effective_date ? <Text style={{ color: c.muted, fontSize: 12.5 }}>Effective {open.current.effective_date}</Text> : null}
-          </View>
+        <LawHero title={open.current.title || open.current.citation} citation={open.current.citation}
+          status={STATUS_TEXT[open.current.legal_status] ?? open.current.legal_status.replace(/_/g, " ")}
+          statusTone={st === "in_effect" ? "success" : (STATUS_TONE[st] as "warn" | "danger" | undefined) ?? "warn"}
+          place={jName(open.current.jurisdiction)} effective={open.current.effective_date ?? undefined} />
+        <View style={{ flexDirection: "row", gap: 10 }}>
+          <MiniAction label="Ask about this law" icon="sparkles" hue="violet" onPress={() => router.push({ pathname: "/assistant", params: { q: `Explain ${open.current.citation} (${open.current.title}) in plain words. When does it apply on patrol?` } })} />
+          <MiniAction label="Official source" icon="open-outline" hue="blue" onPress={() => Linking.openURL(open.current.official_source_url)} />
         </View>
         {v ? (
-          <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 18, gap: 10 }}>
+          <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 18, gap: 10 }, elevation(c)]}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
               <Text style={{ color: c.muted, fontSize: 13, flexShrink: 1 }}>Official text{open.history.length > 1 ? `, version ${v.version}` : ""}</Text>
               <View style={{ flexDirection: "row", gap: 4 }}>
@@ -146,8 +149,7 @@ export default function Law() {
           </Group>
         )}
         <Row wrap>
-          <Button kind="ghost" small icon="open-outline" label="Official source" onPress={() => Linking.openURL(open.current.official_source_url)} />
-          {open.changedAt && !open.reviewed && <Button small label="Mark change as reviewed" onPress={() => { const k = `${open.current.jurisdiction}|${open.current.citation}`; setLib({ ...lib, entries: { ...lib.entries, [k]: { ...open, reviewed: true } } }); setOpen({ ...open, reviewed: true }); }} />}
+          {open.changedAt && !open.reviewed && <Button small label="Mark change as reviewed" onPress={() => { const k = `${open.current.jurisdiction}|${open.current.citation}`; setLib({ ...lib, entries: { ...lib.entries, [k]: { ...open, reviewed: true } } }); setOpenRaw({ ...open, reviewed: true }); }} />}
         </Row>
         <P muted small>Reference only. Not legal advice and not a ruling on your enforcement authority. Verified {open.current.verified_at?.slice(0, 10) ?? "at packaging"}.</P>
       </>
@@ -203,8 +205,8 @@ export default function Law() {
               <Text style={{ color: c.muted, fontSize: 14 }}>Common searches</Text>
               <Row wrap>{(SUGGEST[juris[0]] ?? SUGGEST.default).map((t) => (
                 <Pressable key={t} onPress={() => { tap(); setQ(t); void recordActivity("law:search"); }} accessibilityRole="button"
-                  style={{ borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.plate, paddingHorizontal: 12, minHeight: 36, justifyContent: "center", backgroundColor: c.card }}>
-                  <Text style={{ color: c.text, fontSize: 14.5 }}>{t}</Text>
+                  style={{ borderRadius: 19, paddingHorizontal: 14, minHeight: 38, justifyContent: "center", backgroundColor: c.hues.amber.soft }}>
+                  <Text style={{ color: c.hues.amber.ink, fontSize: 14.5, fontWeight: "600" }}>{t}</Text>
                 </Pressable>))}
               </Row>
             </View>

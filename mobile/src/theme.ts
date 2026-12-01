@@ -1,64 +1,119 @@
 import { useColorScheme } from "react-native";
 
 /**
- * PatrolAssist identity — "dash light".
+ * PatrolAssist identity, two looks that follow the phone's appearance setting.
  *
- * Built for a patrol car at night: a deep blue-slate cab, warm off-white text that doesn't
- * glare, and amber (the color of dash and scene lighting, kind to night vision) reserved for
- * the one primary action on a screen. Daylight mode is concrete grey with ink text for glare.
- * Status colors are used for status only, never for decoration.
+ * Night watch (dark): a deep blue-black cab lit from above by a soft blue glow, raised panels
+ * with a faint top highlight, and amber — the color of dash and scene lighting, kind to night
+ * vision — for the one primary action. Each tool family has its own hue so you find it by color.
+ *
+ * Daylight (light): a navy header band like a uniform, white cards that float on soft shadows,
+ * pastel icon discs and the same amber for the primary action. Crisp in direct sun.
  */
+/** A tool family color: `solid` gradient for full-color cards (text `fg` on it), `soft` tint with `ink` icons for small plates. */
+type Hue = { solid: [string, string]; soft: string; fg: string; ink: string };
 const dark = {
-  bg: "#0F1720",        // cab
-  bgTop: "#141F2B",
-  card: "#16212D",      // panel
-  cardAlt: "#1C2937",   // raised panel / pressed
-  border: "#2A3949",    // rule
-  text: "#ECE7DC",      // ink (warm, low glare)
-  muted: "#A2ADBA",
-  faint: "#8390A0",     // ≥ 4.5:1 on every dark surface
-  accent: "#F2A541",    // dash amber — fills
-  accentText: "#F2A541",// amber used as text/icon
-  onAccent: "#1B1206",  // ink on amber
-  accentSoft: "rgba(242,165,65,0.14)",
-  gold: "#F2A541",
-  goldSoft: "rgba(242,165,65,0.14)",
-  info: "#8FB3D9",      // steel blue: links, neutral info
-  infoSoft: "rgba(143,179,217,0.14)",
-  warn: "#F2A541",
-  success: "#67C29A",
-  successSoft: "rgba(103,194,154,0.14)",
-  danger: "#E86B5C",
-  dangerSoft: "rgba(232,107,92,0.14)",
+  scheme: "dark" as "dark" | "light",
+  bg: "#0A1019",
+  bgTop: "#0F1824",
+  glow: "rgba(38,84,150,0.55)", // the blue wash at the top of every screen
+  card: "#121C29",
+  cardTop: "#152131",           // cards shade from cardTop to card
+  cardAlt: "#1A2636",           // pressed / inset
+  border: "#223043",
+  hairline: "rgba(255,255,255,0.07)",
+  highlight: "rgba(255,255,255,0.05)",
+  text: "#EEF2F7",
+  muted: "#8A98AC",
+  faint: "#7E8CA0",             // ≥ 4.5:1 on every dark surface
+  accent: "#F5A524",            // dash amber — fills
+  accent2: "#E8891A",           // amber gradient end
+  accentText: "#F5A524",
+  onAccent: "#1B1206",
+  accentSoft: "rgba(245,165,36,0.14)",
+  gold: "#F5A524",
+  goldSoft: "rgba(245,165,36,0.14)",
+  info: "#6EA1FF",
+  infoSoft: "rgba(110,161,255,0.14)",
+  warn: "#F5A524",
+  success: "#34D399",
+  successSoft: "rgba(52,211,153,0.14)",
+  danger: "#F87171",
+  dangerSoft: "rgba(248,113,113,0.14)",
   shadow: "#000000",
+  band: ["rgba(0,0,0,0)", "rgba(0,0,0,0)"] as [string, string], // no band at night: the glow does the job
+  bandText: "#EEF2F7",
+  bandMuted: "#8A98AC",
+  tabBar: "rgba(16,24,38,0.94)",
+  headerBg: "#182C4C",          // matches the top of the glow so the header melts into it
   statusBar: "light" as "light" | "dark",
+  hues: {
+    blue: { solid: ["#4FA3FF", "#1D5FE0"], soft: "rgba(79,163,255,0.16)", fg: "#FFFFFF", ink: "#7DB8FF" },
+    violet: { solid: ["#8B7BFF", "#4B2FD6"], soft: "rgba(139,123,255,0.18)", fg: "#FFFFFF", ink: "#A99CFF" },
+    green: { solid: ["#2FD9A0", "#0A8F6A"], soft: "rgba(47,217,160,0.16)", fg: "#FFFFFF", ink: "#5EE6B8" },
+    cyan: { solid: ["#38BDF8", "#0284C7"], soft: "rgba(56,189,248,0.16)", fg: "#FFFFFF", ink: "#6CCFFA" },
+    amber: { solid: ["#FFC24D", "#F07A16"], soft: "rgba(255,194,77,0.16)", fg: "#1B1206", ink: "#FFC24D" },
+    rose: { solid: ["#FB7185", "#E11D48"], soft: "rgba(251,113,133,0.16)", fg: "#FFFFFF", ink: "#FD8A9B" },
+    slate: { solid: ["#94A3B8", "#56657C"], soft: "rgba(148,163,184,0.16)", fg: "#FFFFFF", ink: "#B4C0D0" },
+  } as Record<HueKey, Hue>,
 };
+export type HueKey = "blue" | "violet" | "green" | "cyan" | "amber" | "rose" | "slate";
 
 const light: typeof dark = {
-  bg: "#E9EDF0",        // concrete
-  bgTop: "#E1E6EA",
+  scheme: "light",
+  bg: "#F3F5F9",
+  bgTop: "#F3F5F9",
+  glow: "rgba(0,0,0,0)",
   card: "#FFFFFF",
-  cardAlt: "#F3F5F7",
-  border: "#D0D8DF",
-  text: "#15202B",
-  muted: "#4B5763",
-  faint: "#606C78",     // ≥ 4.5:1 on every light surface
-  accent: "#E8982F",
-  accentText: "#9A5800", // amber dark enough to read on white
+  cardTop: "#FFFFFF",
+  cardAlt: "#EEF3FA",
+  border: "#E2E7EF",
+  hairline: "#E6EAF0",
+  highlight: "rgba(255,255,255,0)",
+  text: "#0F1B2E",
+  muted: "#5E6A7D",
+  faint: "#66728A",             // ≥ 4.5:1 on white and on the page
+  accent: "#F0A030",
+  accent2: "#E8891A",
+  accentText: "#A65A00",        // amber dark enough to read on white
   onAccent: "#1B1206",
-  accentSoft: "rgba(232,152,47,0.14)",
-  gold: "#9A5800",
-  goldSoft: "rgba(232,152,47,0.14)",
-  info: "#2F5F8F",
-  infoSoft: "rgba(47,95,143,0.10)",
-  warn: "#9A5800",
-  success: "#1E7F55",
-  successSoft: "rgba(30,127,85,0.10)",
-  danger: "#B9402E",
-  dangerSoft: "rgba(185,64,46,0.10)",
-  shadow: "#15202B",
+  accentSoft: "rgba(232,137,26,0.12)",
+  gold: "#A65A00",
+  goldSoft: "rgba(232,137,26,0.12)",
+  info: "#2F6FED",
+  infoSoft: "#E8F0FF",
+  warn: "#A65A00",
+  success: "#0E8A5F",
+  successSoft: "#E4F7EE",
+  danger: "#C9362B",
+  dangerSoft: "#FDECEA",
+  shadow: "#0F1B2E",
+  band: ["#13233B", "#0B1626"],
+  bandText: "#FFFFFF",
+  bandMuted: "#9FB0C8",
+  tabBar: "rgba(255,255,255,0.97)",
+  headerBg: "#F3F5F9",
   statusBar: "dark",
+  hues: {
+    blue: { solid: ["#4FA3FF", "#1D5FE0"], soft: "#E8F0FF", fg: "#FFFFFF", ink: "#1D5FE0" },
+    violet: { solid: ["#8B7BFF", "#4B2FD6"], soft: "#F0ECFF", fg: "#FFFFFF", ink: "#5B3FE0" },
+    green: { solid: ["#2FD9A0", "#0A8F6A"], soft: "#E2F7EF", fg: "#FFFFFF", ink: "#0A7F5E" },
+    cyan: { solid: ["#38BDF8", "#0284C7"], soft: "#E1F4FC", fg: "#FFFFFF", ink: "#0270AC" },
+    amber: { solid: ["#FFC24D", "#F07A16"], soft: "#FFF1DD", fg: "#1B1206", ink: "#A65A00" },
+    rose: { solid: ["#FB7185", "#E11D48"], soft: "#FDECEF", fg: "#FFFFFF", ink: "#C81E43" },
+    slate: { solid: ["#94A3B8", "#56657C"], soft: "#EEF1F5", fg: "#FFFFFF", ink: "#4B5B72" },
+  },
 };
+
+/** Lift for cards and panels: a soft shadow in daylight, a hairline and top highlight at night. */
+export function elevation(c: Palette, level: 1 | 2 = 1) {
+  if (c.scheme === "dark") return { borderWidth: 1, borderColor: c.hairline, borderTopColor: "rgba(255,255,255,0.10)" };
+  return {
+    borderWidth: 0,
+    shadowColor: c.shadow, shadowOpacity: level === 1 ? 0.07 : 0.13, shadowRadius: level === 1 ? 14 : 24, shadowOffset: { width: 0, height: level === 1 ? 6 : 12 },
+    elevation: level === 1 ? 2 : 6,
+  };
+}
 
 export type Palette = typeof dark;
 
@@ -92,12 +147,9 @@ export const TYPE = {
 } as const;
 
 /** Radius by role, not one radius for everything. */
-export const RADIUS = { plate: 6, control: 10, row: 12, panel: 14 } as const;
+export const RADIUS = { plate: 8, control: 14, row: 16, panel: 20 } as const;
 
-/**
- * Kept for older call sites. Tools are no longer color-coded (icons are monochrome; amber
- * marks the primary action), so every key resolves to the neutral icon tone.
- */
-export const TOOL_COLORS = {
-  blue: "", indigo: "", teal: "", green: "", gold: "", orange: "", red: "", pink: "", slate: "", cyan: "",
-} as const;
+/** Tool families by hue. Older call sites pass these names to Tile's color. */
+export const TOOL_COLORS: Record<string, HueKey> = {
+  blue: "blue", indigo: "violet", teal: "green", green: "green", gold: "amber", orange: "amber", red: "rose", pink: "rose", slate: "slate", cyan: "cyan",
+};

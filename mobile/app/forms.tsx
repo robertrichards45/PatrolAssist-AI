@@ -4,7 +4,7 @@ import { Alert, Pressable } from "react-native";
 import { esc, sharePdf } from "../src/pdf";
 import { SignaturePad, signatureSvg } from "../src/SignaturePad";
 import { K, uid, useStored } from "../src/store";
-import { usePalette } from "../src/theme";
+import { elevation, RADIUS, usePalette } from "../src/theme";
 import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Item, P, Screen, Text, Icon } from "../src/ui";
 
 type FieldDef = { key: string; label: string; type: "text" | "long" | "date" | "check" | "signature" };
@@ -43,7 +43,7 @@ export default function Forms() {
           <Card key={fd.key} title={fd.label}><SignaturePad value={draft.values[fd.key] ?? ""} onChange={(v) => setVal(fd.key, v)} /></Card>
         ) : fd.type === "check" ? (
           <Pressable key={fd.key} onPress={() => setVal(fd.key, draft.values[fd.key] === "yes" ? "" : "yes")} accessibilityRole="checkbox" accessibilityState={{ checked: draft.values[fd.key] === "yes" }}
-            style={{ flexDirection: "row", gap: 10, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.card }}>
+            style={[{ flexDirection: "row", gap: 10, padding: 14, borderRadius: RADIUS.row, backgroundColor: c.card }, elevation(c)]}>
             <Icon name={draft.values[fd.key] === "yes" ? "checkbox" : "square-outline"} size={22} color={draft.values[fd.key] === "yes" ? c.accentText : c.muted} /><Text style={{ color: c.text, fontSize: 15 }}>{fd.label}</Text>
           </Pressable>
         ) : (

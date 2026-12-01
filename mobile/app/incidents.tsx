@@ -6,7 +6,7 @@ import { guideFor, incidentLabel } from "../src/core/incidents";
 import { rank, recordUse, Usage } from "../src/core/learning";
 import { newReport, Report } from "../src/reports";
 import { K, uid, useStored } from "../src/store";
-import { usePalette } from "../src/theme";
+import { elevation, RADIUS, usePalette } from "../src/theme";
 import { Button, Card, Chips, Field, H, P, Screen, Text, Icon } from "../src/ui";
 
 type ChecklistState = Record<string, { checked: string[]; custom: string[] }>;
@@ -42,18 +42,18 @@ export default function Incidents() {
             <H>{guide.label}</H>
             <Text style={{ color: c.muted, fontSize: 14 }}>{st.checked.length} of {items.length + st.custom.length} covered</Text>
           </View>
-          <View style={{ backgroundColor: c.card, borderRadius: 14, borderWidth: 1, borderColor: c.border, overflow: "hidden" }}>
+          <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel }, elevation(c)]}><View style={{ borderRadius: RADIUS.panel, overflow: "hidden" }}>
             {[...items, ...st.custom.map((t) => ({ id: `custom:${t}`, text: `${t} (agency item)` }))].map((i, n) => {
               const on = st.checked.includes(i.id);
               return (
                 <Pressable key={i.id} onPress={() => toggle(i.id)} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
-                  style={({ pressed }) => ({ flexDirection: "row", gap: 12, paddingHorizontal: 14, paddingVertical: 13, alignItems: "center", backgroundColor: pressed ? c.cardAlt : "transparent", borderTopWidth: n ? 1 : 0, borderTopColor: c.border })}>
+                  style={({ pressed }) => ({ flexDirection: "row", gap: 12, paddingHorizontal: 14, paddingVertical: 13, alignItems: "center", backgroundColor: pressed ? c.cardAlt : "transparent", borderTopWidth: n ? 1 : 0, borderTopColor: c.hairline })}>
                   <Icon name={on ? "checkmark-circle" : "ellipse-outline"} size={22} color={on ? c.accentText : c.faint} />
                   <Text style={{ color: on ? c.muted : c.text, flex: 1, fontSize: 15, lineHeight: 21 }}>{i.text}</Text>
                 </Pressable>
               );
             })}
-          </View>
+          </View></View>
           <P muted small>A guide to complete reports, not your agency's required paperwork. Items you check most move up.</P>
           {guide.reportTips.length > 0 && <Card title="Report tips" body={guide.reportTips.map((t) => "• " + t).join("\n")} />}
           <Card title="Add your agency's item">

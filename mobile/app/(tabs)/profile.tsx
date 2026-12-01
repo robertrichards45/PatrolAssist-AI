@@ -7,6 +7,7 @@ import { JURISDICTIONS } from "../../src/jurisdictions";
 import { K, useStored } from "../../src/store";
 import { RADIUS, usePalette } from "../../src/theme";
 import { Group, GroupRow, Icon, Screen, Text } from "../../src/ui";
+import { BadgeEmblem } from "../../src/premium";
 
 export default function Profile() {
   const c = usePalette();
@@ -20,9 +21,7 @@ export default function Profile() {
     <Screen>
       {/* Identity header: a badge plate, the role in condensed type, and where they serve. */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 16, paddingVertical: 8 }}>
-        <View style={{ width: 64, height: 64, borderRadius: RADIUS.panel, backgroundColor: c.card, borderWidth: 1, borderColor: c.border, alignItems: "center", justifyContent: "center" }}>
-          <Icon name="shield-outline" size={30} color={c.accentText} />
-        </View>
+        <BadgeEmblem size={66} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text condensed style={{ color: c.text, fontSize: 28, fontWeight: "600" }}>{profile.role}</Text>
           <Text style={{ color: c.muted, fontSize: 15 }}>{pack.source === "imported" ? pack.label : profile.agencyType}{names[0] ? `, ${names[0]}` : ""}</Text>

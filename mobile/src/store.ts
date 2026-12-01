@@ -129,6 +129,7 @@ export const K = {
   statements: "statements",
   lawLibrary: "law_library",
   lawTextSize: "law_text_size",
+  shift: "shift",
   userRefs: "law_user_refs",
   settings: "settings",
   assistant: "assistant_history",
