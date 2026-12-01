@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont
 F="/home/claude/PatrolAssist-AI/mobile/node_modules/@expo-google-fonts/"
 HEAD=F+"barlow-condensed/600SemiBold/BarlowCondensed_600SemiBold.ttf"; BODY=F+"barlow/400Regular/Barlow_400Regular.ttf"
-BG=(15,23,32); INK=(236,231,220); MUTED=(162,173,186); AMBER=(242,165,65); LINE=(42,54,68)
+BG=(10,16,25); INK=(238,242,247); MUTED=(138,152,172); AMBER=(245,165,36); LINE=(40,54,72)
 CAP=[("The statute, in seconds","Official text for your state, on your phone. Works with no signal."),
      ("Your whole shift, one tap away","Law lookup, reports, diagrams and training in one place."),
      ("Ask in plain words","Answers point to the official text, with the citation."),
@@ -18,7 +18,16 @@ def wrap(d,text,font,maxw):
     lines.append(cur); return lines
 for name,(W,H,src) in TARGETS.items():
     for i,(h,s) in enumerate(CAP,1):
-        c=Image.new("RGB",(W,H),BG); d=ImageDraw.Draw(c)
+        c=Image.new("RGB",(W,H),BG)
+        # The light-bar glow: red from the top left, blue from the top right, fading into the night.
+        import numpy as np
+        yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+        def bloom(cx,cy,rx,ry,col,a):
+            f=np.clip(1-np.sqrt(((xx-cx)/rx)**2+((yy-cy)/ry)**2),0,1)**1.6*a
+            return f[...,None]*np.array(col,np.float32)
+        base=np.array(c,np.float32)
+        base=base+bloom(0,0,W*0.9,H*0.32,(239,68,68),0.32)+bloom(W,0,W*0.9,H*0.34,(59,130,246),0.42)
+        c=Image.fromarray(np.clip(base,0,255).astype("uint8")); d=ImageDraw.Draw(c)
         m=int(W*0.075); hs=int(W*(0.085 if src=="phone" else 0.058)); ss=int(hs*0.42)
         hf=ImageFont.truetype(HEAD,hs); sf=ImageFont.truetype(BODY,ss)
         y=int(H*0.055)

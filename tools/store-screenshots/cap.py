@@ -17,19 +17,19 @@ async def main():
             await pg.wait_for_timeout(1000)
             if not await pg.get_by_text("Loading the built-in law library", exact=False).count(): break
         # 1 law
-        await pg.get_by_text("Look up a law").click(); await pg.wait_for_timeout(1500)
+        await pg.goto(U+"/law", wait_until="networkidle"); await pg.wait_for_timeout(1500)
         await pg.locator("input").first.fill("robbery"); await pg.wait_for_timeout(1500)
         await pg.get_by_text("Tex. Penal Code § 29.02", exact=True).first.click(); await shot(pg, 1)
-        # 2 home
+        # 2 home, on duty
         await pg.goto(U+"/home", wait_until="networkidle")
         for _ in range(40):
             await pg.wait_for_timeout(1000)
             if not await pg.get_by_text("Loading the built-in law library", exact=False).count(): break
-        await shot(pg, 2)
+        if await pg.get_by_label("Start shift").count(): await pg.get_by_label("Start shift").click()
+        await pg.wait_for_timeout(3200); await shot(pg, 2)
         # 3 assistant
         await pg.get_by_text("Assistant", exact=True).click(); await pg.wait_for_timeout(1200)
-        await pg.get_by_text("What's the law on resisting arrest?").click(); await pg.wait_for_timeout(300)
-        await pg.get_by_label("Send").click(); await pg.wait_for_timeout(2500); await shot(pg, 3)
+        await pg.get_by_text("What's the law on resisting arrest?").click(); await pg.wait_for_timeout(2800); await shot(pg, 3)
         # 4 report
         await pg.goto(U+"/reports", wait_until="networkidle"); await pg.wait_for_timeout(1200)
         await pg.get_by_text("Theft", exact=True).click(); await pg.wait_for_timeout(1500)
@@ -39,7 +39,7 @@ async def main():
             await loc.first.fill(val)
         await pg.get_by_placeholder("Address, intersection or landmark").fill("1400 block of Main Street, Northgate Plaza")
         for role, name in [("Victim", "Dana Ortiz"), ("Witness", "Sam Reyes")]:
-            await pg.get_by_placeholder("Victim, witness, driver, complainant…").fill(role)
+            await pg.get_by_role("radio", name=role).first.click()
             await pg.get_by_placeholder("Leave blank if unknown").fill(name)
             await pg.get_by_role("button", name="Add person").click(); await pg.wait_for_timeout(200)
         facts = [("14:05", "Ortiz parked her gray Honda Civic in the north lot and locked it"),
@@ -61,7 +61,7 @@ async def main():
         await pg.goto(U+"/diagram", wait_until="networkidle"); await pg.wait_for_timeout(1200)
         await pg.get_by_role("button", name="New diagram").click(); await pg.wait_for_timeout(1200)
         for lab in ["Road, across", "Road, up and down", "Vehicle", "Vehicle", "Direction"]:
-            await pg.get_by_text(lab, exact=True).first.click(); await pg.wait_for_timeout(250)
+            await pg.get_by_label(f"Add {lab}").click(); await pg.wait_for_timeout(250)
         await shot(pg, 5)
         print(TAG, errs[:4])
         await b.close()
