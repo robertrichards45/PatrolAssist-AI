@@ -88,3 +88,7 @@
 ## Minnesota law pack (v0.9.0)
 
 - **Minnesota:** 1,026 sections of the 2026 Minnesota Statutes from revisor.mn.gov: the Criminal Code (609), controlled substances (152), weapons (624), arrest (629), the Domestic Abuse Act (518B), DWI (169A), traffic regulations (169), driver licenses (171) and liquor (340A). The site gives the edition year rather than per-section effective dates.
+
+## Apple Pencil
+- Pencil pressure and palm rejection use the touch force iOS reports (above zero for Apple Pencil, zero for a finger or palm on iPad). On older iPhones with 3D Touch a finger also reports force, so palm rejection never ignores a finger there.
+- Pencil hover, barrel roll and squeeze aren't used.
