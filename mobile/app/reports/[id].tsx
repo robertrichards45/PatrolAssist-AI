@@ -15,7 +15,9 @@ import { recordActivity } from "../../src/activity";
 import { Report, sourceText } from "../../src/reports";
 import { K, uid, useStored } from "../../src/store";
 import { elevation, HueKey, usePalette } from "../../src/theme";
-import { Arrive, Bar, Button, Card, Chips, Empty, Group, GroupRow, Segmented, Status, Field, H, P, Row, Screen, success, TwoPane, useLayout, Text, Icon, Glyph, IconName } from "../../src/ui";
+import { LinearGradient } from "expo-linear-gradient";
+import { BadgeEmblem, MiniAction } from "../../src/premium";
+import { Arrive, Bar, Button, Card, Chips, Empty, Group, GroupRow, Segmented, Status, Field, H, P, Row, Screen, success, TwoPane, useLayout, Text, Icon, Glyph, IconName, tap } from "../../src/ui";
 
 const TABS = ["Facts", "Narrative", "Review", "Export"] as const;
 const ATTR: Attribution[] = ["observed", "reported", "document", "estimate", "unknown"];
@@ -121,7 +123,23 @@ export default function ReportEditor() {
         );
       })()}
       <Segmented options={wide ? (["Narrative", "Review", "Export"] as const) : TABS} value={rightTab} onChange={setTab} />
-      {locked ? <Arrive><Card tone="success" icon="checkmark-circle" title="Final" body="This report is final. Reopen it to make changes."><Button small kind="ghost" label="Reopen as draft" onPress={() => save({ status: "draft", reviewedByOfficer: false })} /></Card></Arrive> : null}
+      {locked ? (
+        <Arrive>
+          <View style={{ borderRadius: 22, shadowColor: "#0A8F6A", shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 6 }}>
+            <LinearGradient colors={c.hues.green.solid} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 22, padding: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
+              <Icon name="shield-checkmark" size={30} color="#FFFFFF" />
+              <View style={{ flex: 1 }}>
+                <Text condensed style={{ color: "#FFFFFF", fontSize: 21, fontWeight: "700" }}>Signed and final</Text>
+                <Text style={{ color: "rgba(255,255,255,0.88)", fontSize: 13.5 }}>{r.updatedAt ? new Date(r.updatedAt).toLocaleString() : ""}</Text>
+              </View>
+              <Pressable onPress={() => Alert.alert("Reopen as a draft?", "You'll need to read and sign it again.", [{ text: "Cancel", style: "cancel" }, { text: "Reopen", onPress: () => save({ status: "draft", reviewedByOfficer: false }) }])}
+                accessibilityRole="button" style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 12, backgroundColor: "rgba(255,255,255,0.2)" }}>
+                <Text style={{ color: "#FFFFFF", fontSize: 13.5, fontWeight: "700" }}>Reopen</Text>
+              </Pressable>
+            </LinearGradient>
+          </View>
+        </Arrive>
+      ) : null}
     </>
   );
   const factsPane = (
@@ -225,17 +243,29 @@ export default function ReportEditor() {
 
       {rightTab === "Export" && (
         <>
-          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: r.reviewedByOfficer }} disabled={locked}
-            onPress={() => save({ reviewedByOfficer: !r.reviewedByOfficer })}
-            style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 14, borderRadius: 12, borderWidth: 1, borderColor: r.reviewedByOfficer ? c.accentText : c.border, backgroundColor: c.card }}>
-            <Icon name={r.reviewedByOfficer ? "checkbox" : "square-outline"} size={24} color={r.reviewedByOfficer ? c.accentText : c.muted} />
-            <Text style={{ color: c.text, flex: 1, fontSize: 15 }}>I have read the entire narrative and it accurately reflects what happened.</Text>
-          </Pressable>
-          {flags.length > 0 && <Card tone="warn" title="Details not in your facts" body={flags.map((f) => f.token).join(", ")} />}
-          {!locked && <Button label="Mark final" disabled={!r.reviewedByOfficer || tooShort} onPress={finalize} />}
-          {!locked && (tooShort ? <P muted small>Build the narrative before marking the report final.</P> : !r.reviewedByOfficer ? <P muted small>Check the box above after reading the whole narrative.</P> : null)}
-          <Button kind="ghost" label="Copy narrative" disabled={!r.narrative} onPress={async () => { await Clipboard.setStringAsync(r.narrative); Alert.alert("Copied"); }} />
-          <Button kind="ghost" label="Share as PDF" disabled={!r.narrative || !r.reviewedByOfficer} onPress={sharePdf} />
+          {/* The sign-off: who attests, when, and the statement they're making. */}
+          <View style={[{ backgroundColor: c.card, borderRadius: 24, padding: 18, gap: 14, borderWidth: 1.5, borderColor: r.reviewedByOfficer ? c.accent : "transparent" }, elevation(c)]}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+              <BadgeEmblem size={44} />
+              <View style={{ flex: 1 }}>
+                <Text condensed style={{ color: c.text, fontSize: 21, fontWeight: "700" }}>Officer attestation</Text>
+                <Text style={{ color: c.muted, fontSize: 13.5 }}>{[settings.officerName || `Reporting ${pack.terms.officer.toLowerCase()}`, new Date().toLocaleDateString()].join(" · ")}</Text>
+              </View>
+            </View>
+            <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: r.reviewedByOfficer, disabled: locked }} disabled={locked}
+              onPress={() => { tap(); save({ reviewedByOfficer: !r.reviewedByOfficer }); }}
+              style={({ pressed }) => ({ flexDirection: "row", gap: 12, alignItems: "center", padding: 14, borderRadius: 16, backgroundColor: r.reviewedByOfficer ? c.accentSoft : pressed ? c.cardAlt : c.bg })}>
+              <Icon name={r.reviewedByOfficer ? "checkmark-circle" : "ellipse-outline"} size={26} color={r.reviewedByOfficer ? c.accentText : c.faint} />
+              <Text style={{ color: c.text, flex: 1, fontSize: 15.5, lineHeight: 21 }}>I have read the entire narrative and it accurately reflects what happened.</Text>
+            </Pressable>
+            {flags.length > 0 && <Card tone="warn" icon="alert-circle" title="Details not in your facts" body={flags.map((f) => f.token).join(", ")} />}
+            {!locked && <Button icon="create" label="Sign and mark final" disabled={!r.reviewedByOfficer || tooShort} onPress={finalize} />}
+            {!locked && (tooShort ? <P muted small>Build the narrative before signing.</P> : !r.reviewedByOfficer ? <P muted small>Read the whole narrative, then check the statement above.</P> : null)}
+          </View>
+          <View style={{ flexDirection: "row", gap: 10, opacity: r.narrative ? 1 : 0.5 }} pointerEvents={r.narrative ? "auto" : "none"}>
+            <MiniAction label="Copy narrative" icon="copy-outline" hue="violet" onPress={async () => { await Clipboard.setStringAsync(r.narrative); Alert.alert("Copied", "Paste it into your records system."); }} />
+            <MiniAction label="Share as PDF" icon="share-outline" hue="blue" onPress={() => { if (r.reviewedByOfficer) void sharePdf(); else Alert.alert("Check the statement first", "Read the narrative and check the attestation before sharing a PDF."); }} />
+          </View>
           <P muted small>Only share through channels your agency approves. Don't enter real case information unless your agency has authorized this app.</P>
         </>
       )}

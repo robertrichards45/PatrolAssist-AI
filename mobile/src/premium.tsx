@@ -128,7 +128,7 @@ export function Ring({ value, label, fraction, color, size = 54 }: { value: stri
     Animated.timing(v, { toValue: f, duration: 1100, delay: 250, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
   }, [f, reduced, v]);
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }} accessible accessibilityLabel={`${label}: ${value}`}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }} accessible accessibilityLabel={label ? `${label}: ${value}` : value}>
       <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
         <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
           <Circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={c.scheme === "dark" ? "rgba(255,255,255,0.09)" : "#E8ECF2"} strokeWidth={6} />
@@ -137,7 +137,7 @@ export function Ring({ value, label, fraction, color, size = 54 }: { value: stri
         </Svg>
         <Text condensed style={{ color: c.text, fontSize: value.length > 3 ? 14 : 17, fontWeight: "700" }}>{value}</Text>
       </View>
-      <Text style={{ color: c.muted, fontSize: 12.5, fontWeight: "600" }}>{label}</Text>
+      {label ? <Text style={{ color: c.muted, fontSize: 12.5, fontWeight: "600" }}>{label}</Text> : null}
     </View>
   );
 }
