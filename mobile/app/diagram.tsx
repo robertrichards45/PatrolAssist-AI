@@ -1,11 +1,11 @@
 import { Stack } from "expo-router";
 import { useMemo, useRef, useState } from "react";
-import { Alert, PanResponder, View } from "react-native";
+import { Alert, PanResponder, Pressable, ScrollView, View } from "react-native";
 import Svg, { G, Line, Polygon, Rect, Text as SvgText } from "react-native-svg";
 import { esc, sharePdf } from "../src/pdf";
 import { K, uid, useStored } from "../src/store";
-import { usePalette } from "../src/theme";
-import { Button, Chips, Empty, Field, Group, GroupRow, Item, P, READ_MAX, Row, Screen, TwoPane, useLayout, Text } from "../src/ui";
+import { elevation, HueKey, usePalette } from "../src/theme";
+import { Button, Chips, Empty, Field, Group, GroupRow, Item, P, READ_MAX, Row, Screen, TwoPane, useLayout, Text, Glyph, IconName, tap } from "../src/ui";
 
 type Kind = "car" | "truck" | "road_h" | "road_v" | "arrow" | "label" | "sign" | "north";
 type Shape = { id: string; kind: Kind; x: number; y: number; rot: number; text: string; measured: boolean };
@@ -13,6 +13,10 @@ type Diagram = { id: string; title: string; shapes: Shape[]; scale: string; upda
 
 const W = 340, H = 420;
 const ADD: Kind[] = ["car", "truck", "road_h", "road_v", "arrow", "sign", "label", "north"];
+const ADD_ICON: Record<Kind, [IconName, HueKey]> = {
+  car: ["car-sport", "blue"], truck: ["bus", "cyan"], road_h: ["remove", "slate"], road_v: ["reorder-two", "slate"],
+  arrow: ["arrow-forward", "amber"], sign: ["warning", "rose"], label: ["text", "violet"], north: ["compass", "green"],
+};
 const ADD_LABEL: Record<Kind, string> = { car: "Vehicle", truck: "Truck", road_h: "Road, across", road_v: "Road, up and down", arrow: "Direction", sign: "Sign / signal", label: "Text / measurement", north: "North" };
 
 function ShapeSvg({ s, selected }: { s: Shape; selected: boolean }) {
@@ -117,17 +121,28 @@ export default function DiagramScreen() {
       <P muted small>Tap an item to select it, then drag to move.</P>
     </>
   );
-  const tools = (
-    <>
-      <Chips options={ADD} value={null} onChange={(k) => {
+  const add = (k: Kind) => {
             // Roads go through the middle; everything else lands around it (one per corner, then further out) so new items never stack.
             const isRoad = String(k).startsWith("road");
             const placed = d.shapes.filter((x) => !String(x.kind).startsWith("road") && x.kind !== "north").length;
             const ang = (Math.PI / 4) + (placed % 4) * (Math.PI / 2), rad = 62 + Math.floor(placed / 4) * 44;
-            const n: Shape = { id: uid(), kind: k, x: isRoad ? W / 2 : W / 2 + Math.cos(ang) * rad, y: isRoad ? H / 2 : H / 2 + Math.sin(ang) * rad, rot: 0, text: k === "car" ? `V${d.shapes.filter((x) => x.kind === "car" || x.kind === "truck").length + 1}` : "", measured: false }; commit([...d.shapes, n]); setSel(n.id); }} labels={ADD_LABEL} />
+            const n: Shape = { id: uid(), kind: k, x: isRoad ? W / 2 : W / 2 + Math.cos(ang) * rad, y: isRoad ? H / 2 : H / 2 + Math.sin(ang) * rad, rot: 0, text: k === "car" ? `V${d.shapes.filter((x) => x.kind === "car" || x.kind === "truck").length + 1}` : "", measured: false }; commit([...d.shapes, n]); setSel(n.id); };
+  const tools = (
+    <>
+      {/* The parts bin: one colored tile per item, swipe for more. */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 10, paddingHorizontal: 16, paddingVertical: 4 }}>
+        {ADD.map((k) => (
+          <Pressable key={k} accessibilityRole="button" accessibilityLabel={`Add ${ADD_LABEL[k]}`}
+            onPress={() => { tap(); add(k); }}
+            style={({ pressed }) => [{ width: 84, alignItems: "center", gap: 6, paddingVertical: 10, borderRadius: 18, backgroundColor: pressed ? c.cardAlt : c.card }, elevation(c)]}>
+            <Glyph icon={ADD_ICON[k][0]} hue={ADD_ICON[k][1]} size={38} />
+            <Text style={{ color: c.text, fontSize: 12, fontWeight: "600", textAlign: "center" }} numberOfLines={2}>{ADD_LABEL[k]}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
       <Row>
-        <Button small kind="ghost" label="Undo" disabled={!undo.length} onPress={() => { setRedo((r) => [...r, d.shapes]); commit(undo[undo.length - 1], false); setUndo(undo.slice(0, -1)); }} />
-        <Button small kind="ghost" label="Redo" disabled={!redo.length} onPress={() => { setUndo((u) => [...u, d.shapes]); commit(redo[redo.length - 1], false); setRedo(redo.slice(0, -1)); }} />
+        <Button small kind="ghost" icon="arrow-undo" label="Undo" disabled={!undo.length} onPress={() => { setRedo((r) => [...r, d.shapes]); commit(undo[undo.length - 1], false); setUndo(undo.slice(0, -1)); }} />
+        <Button small kind="ghost" icon="arrow-redo" label="Redo" disabled={!redo.length} onPress={() => { setUndo((u) => [...u, d.shapes]); commit(redo[redo.length - 1], false); setRedo(redo.slice(0, -1)); }} />
       </Row>
       {s && (
         <>

@@ -4,10 +4,13 @@ import { Alert, Pressable } from "react-native";
 import { esc, sharePdf } from "../src/pdf";
 import { SignaturePad, signatureSvg } from "../src/SignaturePad";
 import { K, uid, useStored } from "../src/store";
-import { elevation, RADIUS, usePalette } from "../src/theme";
-import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Item, P, Screen, Text, Icon } from "../src/ui";
+import { elevation, HueKey, RADIUS, usePalette } from "../src/theme";
+import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Item, P, Screen, Text, Icon, IconName } from "../src/ui";
 
 type FieldDef = { key: string; label: string; type: "text" | "long" | "date" | "check" | "signature" };
+const FORM_LOOK: Record<string, [IconName, HueKey]> = {
+  Property: ["cube-outline", "amber"], Evidence: ["finger-print-outline", "violet"], Vehicles: ["car-sport-outline", "blue"], Persons: ["people-outline", "green"], Admin: ["time-outline", "cyan"],
+};
 type Template = { id: string; name: string; category: string; fields: FieldDef[]; source: "built-in" | "custom" | "imported"; version: number };
 type Draft = { id: string; templateId: string; templateVersion: number; values: Record<string, string>; updatedAt: string };
 
@@ -59,7 +62,7 @@ export default function Forms() {
     <Screen>
       <Stack.Screen options={{ title: "Forms" }} />
       <Group title="Templates">
-        {all.map((t) => <GroupRow key={t.id} icon={t.source === "built-in" ? "document-outline" : "create-outline"} title={t.name} sub={`${t.category} · ${t.fields.length} fields${t.source === "built-in" ? "" : t.source === "imported" ? " · imported" : " · yours"}`} onPress={() => newDraft(t)}
+        {all.map((t) => <GroupRow key={t.id} icon={FORM_LOOK[t.category]?.[0] ?? (t.source === "built-in" ? "document-outline" : "create-outline")} hue={FORM_LOOK[t.category]?.[1]} title={t.name} sub={`${t.category} · ${t.fields.length} fields${t.source === "built-in" ? "" : t.source === "imported" ? " · imported" : " · yours"}`} onPress={() => newDraft(t)}
           onLongPress={t.source === "built-in" ? undefined : () => Alert.alert("Delete template?", t.name, [{ text: "Cancel" }, { text: "Delete", style: "destructive", onPress: () => setCustom(custom.filter((x) => x.id !== t.id)) }])} />)}
       </Group>
       {drafts.length > 0 ? (
