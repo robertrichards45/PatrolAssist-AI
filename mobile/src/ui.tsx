@@ -320,9 +320,12 @@ export function GroupRow({ title, sub, value, icon, onPress, onLongPress, toggle
       {onPress && !onToggle && !selected ? <Icon name="chevron-forward" size={17} color={c.faint} /> : null}
     </View>
   );
-  if (!onPress) return body(false);
+  if (!onPress && !onLongPress) return body(false);
   return (
-    <Pressable onPress={() => { tap(); onPress(); }} onLongPress={onLongPress} accessibilityRole="button" accessibilityLabel={title}>
+    <Pressable onPress={onPress ? () => { tap(); onPress(); } : undefined} onLongPress={onLongPress ? () => { tap(); onLongPress(); } : undefined}
+      accessibilityRole={onPress ? "button" : undefined} accessibilityLabel={sub ? `${title}, ${sub}` : title}
+      accessibilityActions={onLongPress ? [{ name: "longpress", label: "Remove" }] : undefined}
+      onAccessibilityAction={(e) => { if (e.nativeEvent.actionName === "longpress") onLongPress?.(); }}>
       {({ pressed }) => body(pressed)}
     </Pressable>
   );

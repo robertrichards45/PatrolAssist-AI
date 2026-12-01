@@ -20,6 +20,10 @@ import { Arrive, Bar, Button, Card, Chips, Empty, Group, GroupRow, Segmented, St
 const TABS = ["Facts", "Narrative", "Review", "Export"] as const;
 const ATTR: Attribution[] = ["observed", "reported", "document", "estimate", "unknown"];
 const ATTR_LABEL: Record<Attribution, string> = { observed: "I saw it", reported: "Someone told me", document: "From a document", estimate: "Estimate", unknown: "Unknown" };
+const ATTR_ICON: Record<Attribution, "eye-outline" | "chatbubble-outline" | "document-text-outline" | "pulse-outline" | "help-circle-outline"> = { observed: "eye-outline", reported: "chatbubble-outline", document: "document-text-outline", estimate: "pulse-outline", unknown: "help-circle-outline" };
+const ROLES = ["Victim", "Witness", "Complainant", "Suspect", "Driver", "Passenger"] as const;
+/** Ask before removing something the officer typed — a tap on a row shouldn't silently delete it. */
+const confirmRemove = (what: string, go: () => void) => Alert.alert(`Remove ${what}?`, undefined, [{ text: "Cancel", style: "cancel" }, { text: "Remove", style: "destructive", onPress: go }]);
 
 export default function ReportEditor() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -109,14 +113,18 @@ export default function ReportEditor() {
           <Field label={pack.terms.caseNumber} value={w.caseNumber} onChangeText={(v) => setW({ caseNumber: v })} editable={!locked} />
 
           <H>Who</H>
-          {w.who.map((p) => (
-            <Card key={p.id} title={`${p.name || "Unknown"} — ${p.role}`} body={p.details}>
-              {!locked && <Button small kind="ghost" label="Remove" onPress={() => setW({ who: w.who.filter((x) => x.id !== p.id) })} />}
-            </Card>
-          ))}
+          {w.who.length > 0 && (
+            <Group inset={56}>
+              {w.who.map((p) => (
+                <GroupRow key={p.id} icon="person-outline" title={p.name || "Name unknown"} sub={[p.role, p.details].filter(Boolean).join(", ")}
+                  onLongPress={locked ? undefined : () => confirmRemove(p.name || p.role, () => setW({ who: w.who.filter((x) => x.id !== p.id) }))} />
+              ))}
+            </Group>
+          )}
           {!locked && (
             <Card>
-              <Field label="Role" value={person.role} onChangeText={(v) => setPerson({ ...person, role: v })} placeholder="Victim, witness, driver, complainant…" />
+              <Chips scroll options={ROLES} value={(ROLES as readonly string[]).includes(person.role) ? person.role as (typeof ROLES)[number] : null} onChange={(r) => setPerson({ ...person, role: r })} />
+              <Field label="Role" value={person.role} onChangeText={(v) => setPerson({ ...person, role: v })} placeholder="Pick one above or type another" />
               <Field label="Name" value={person.name} onChangeText={(v) => setPerson({ ...person, name: v })} placeholder="Leave blank if unknown" />
               <Field label="Details (optional)" value={person.details} onChangeText={(v) => setPerson({ ...person, details: v })} placeholder="Description, contact" />
               <Button small label="Add person" disabled={!person.role.trim()} onPress={() => { setW({ who: [...w.who, { id: uid(), ...person }] }); setPerson({ role: "", name: "", details: "" }); }} />
@@ -124,16 +132,20 @@ export default function ReportEditor() {
           )}
 
           <H>What happened</H>
-          <P muted small>Add each fact separately and say how you know it. Tap the microphone on the keyboard to dictate.</P>
-          {[...w.facts].sort((a, b) => (a.time ?? "").localeCompare(b.time ?? "")).map((f) => (
-            <Card key={f.id} title={`${f.time ? f.time + " · " : ""}${ATTR_LABEL[f.attribution]}${f.source ? ` (${f.source})` : ""}`} body={f.text}>
-              {!locked && <Button small kind="ghost" label="Remove" onPress={() => setW({ facts: w.facts.filter((x) => x.id !== f.id) })} />}
-            </Card>
-          ))}
+          {w.facts.length > 0 && (
+            <Group inset={56} footer={locked ? undefined : "Press and hold a fact or person to remove it."}>
+              {[...w.facts].sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99")).map((f) => (
+                <GroupRow key={f.id} icon={ATTR_ICON[f.attribution]} title={f.text.charAt(0).toUpperCase() + f.text.slice(1)} titleLines={6}
+                  sub={[f.time, ATTR_LABEL[f.attribution] + (f.source ? `, ${f.source}` : "")].filter(Boolean).join(" · ")}
+                  onLongPress={locked ? undefined : () => confirmRemove("this fact", () => setW({ facts: w.facts.filter((x) => x.id !== f.id) }))} />
+              ))}
+            </Group>
+          )}
           {!locked && (
             <Card>
-              <Field label="Fact" value={newFact.text} onChangeText={(v) => setNewFact({ ...newFact, text: v })} multiline placeholder="e.g. the rear passenger window was broken" />
-              <Chips options={ATTR} value={newFact.attribution} onChange={(a) => setNewFact({ ...newFact, attribution: a })} labels={ATTR_LABEL} />
+              <Field label="Add a fact" hint="One fact at a time. Tap the keyboard mic to dictate." value={newFact.text} onChangeText={(v) => setNewFact({ ...newFact, text: v })} multiline placeholder="e.g. the rear passenger window was broken" />
+              <Text style={{ color: c.muted, fontSize: 13 }}>How do you know it?</Text>
+              <Chips scroll options={ATTR} value={newFact.attribution} onChange={(a) => setNewFact({ ...newFact, attribution: a })} labels={ATTR_LABEL} />
               {(newFact.attribution === "reported" || newFact.attribution === "document") && (
                 <Field label={newFact.attribution === "reported" ? "Who said it" : "Which document"} value={newFact.source} onChangeText={(v) => setNewFact({ ...newFact, source: v })} />
               )}
