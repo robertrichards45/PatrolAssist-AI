@@ -22,7 +22,7 @@ def build_manifest(pack_dir: Path, report_dir: Path | None) -> dict:
         packs[f.stem] = {
             "built_at": data["built_at"], "versions": len(data["versions"]), "bytes": f.stat().st_size,
             "publisher": data.get("publisher", ""), "path": f"packs/{f.name}",
-            "last_run": {"changed": len(rep["changed"]), "added": len(rep["added"]), "removed": len(rep["removed"])} if rep else None,
+            "last_run": {"changed": len(rep["changed"]), "added": len(rep["added"]), "missing": len(rep.get("missing", []))} if rep else None,
         }
     return {"format": 1, "updated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "packs": packs}
 

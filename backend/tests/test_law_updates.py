@@ -24,16 +24,27 @@ def test_unchanged_keeps_version_changed_bumps_new_starts_at_one():
     assert rep["changed"] == ["§ 2"] and rep["added"] == ["§ 99"] and rep["removed"] == []
 
 
-def test_section_dropped_from_code_is_marked_repealed_with_last_text():
+def test_missing_section_is_kept_unchanged_not_repealed():
     prev = pack([sec(f"§ {i}", text=f"text {i}") for i in range(1, 41)])
     new = pack([sec(f"§ {i}", text=f"text {i}") for i in range(1, 40)])
     out, rep = assign_versions(new, prev)
-    gone = next(v for v in out["versions"] if v["citation"] == "§ 40")
-    assert gone["legal_status"] == "repealed" and gone["version"] == 2 and gone["official_text"] == "text 40"
-    assert rep["removed"] == ["§ 40"]
-    # Next run: still absent, stays repealed at the same version (no new change every week).
-    out2, rep2 = assign_versions(pack([sec(f"§ {i}", text=f"text {i}") for i in range(1, 40)]), out)
-    assert next(v for v in out2["versions"] if v["citation"] == "§ 40")["version"] == 2 and rep2["removed"] == []
+    kept = next(v for v in out["versions"] if v["citation"] == "§ 40")
+    assert kept["legal_status"] == "in_effect" and kept["version"] == 1 and kept["official_text"] == "text 40"
+    assert rep["missing"] == ["§ 40"] and rep["changed"] == []
+
+
+def test_spacing_only_differences_are_not_changes():
+    prev = pack([sec("§ 1", text="as provided under section 565.033 .  Next")] + [sec(f"§ {i}") for i in range(2, 41)])
+    new = pack([sec("§ 1", text="as provided under section 565.033. Next")] + [sec(f"§ {i}") for i in range(2, 41)])
+    out, rep = assign_versions(new, prev)
+    assert rep["changed"] == [] and all(v["version"] == 1 for v in out["versions"])
+
+
+def test_publisher_repeal_is_a_change():
+    prev = pack([sec(f"§ {i}") for i in range(1, 41)])
+    new = pack([sec("§ 1", text="Repealed by L. 2026", status="repealed")] + [sec(f"§ {i}") for i in range(2, 41)])
+    out, rep = assign_versions(new, prev)
+    assert rep["changed"] == ["§ 1"] and out["versions"][0]["version"] == 2
 
 
 def test_short_download_is_refused():
@@ -52,3 +63,10 @@ def test_first_publication_and_manifest(tmp_path):
     m = build_manifest(tmp_path, tmp_path / "r")
     assert m["packs"]["tx"]["versions"] == 2 and m["packs"]["tx"]["path"] == "packs/tx.lawpack"
     assert m["packs"]["tx"]["built_at"] == out["built_at"]
+
+
+def test_retitled_section_is_held_for_review():
+    prev = pack([sec(f"§ {i}") for i in range(1, 41)])
+    wrong = {**sec("§ 1", text="water skis"), "title": "Unlawful use of water skis"}
+    out, rep = assign_versions(pack([wrong] + [sec(f"§ {i}") for i in range(2, 41)]), prev)
+    assert rep["held"] == ["§ 1"] and rep["changed"] == [] and out["versions"][0]["official_text"] == "t"

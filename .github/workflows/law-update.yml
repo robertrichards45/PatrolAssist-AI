@@ -47,7 +47,7 @@ jobs:
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json; r = json.load(open("../work/out/${{ matrix.pack }}.json"))
           print(f"### {r['pack']}: {r['sections']} sections")
-          for k in ("changed", "added", "removed"):
+          for k in ("changed", "added", "missing", "held"):
               if r[k]: print(f"- **{k}** ({len(r[k])}): " + ", ".join(r[k][:40]) + (" …" if len(r[k]) > 40 else ""))
           PY
       - uses: actions/upload-artifact@v4

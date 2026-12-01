@@ -7,7 +7,12 @@ published each section is compared with the previous pack:
   * same title, text, status and effective date  -> same version number (re-verified today)
   * anything different                           -> previous version + 1 (shows on the phone's Changes tab)
   * new section                                  -> version 1
-  * section no longer in the official code       -> previous version + 1, status "repealed", previous text kept
+  * section missing from this download           -> previous version carried over unchanged, listed as "missing"
+    (a missing section is far more often a download or parsing problem than a repeal; real repeals arrive
+    as the publisher's own "Repealed" text and status)
+  * section whose title changed                  -> previous version kept, listed as "held" for review
+    (statutes are almost never retitled; a new title usually means the page was parsed wrong)
+Differences in spacing only (e.g. "565.033 ." vs "565.033.") are not changes.
 
 Safety: an official site that is down or changed its layout can make a download come back short. If the
 new pack has fewer than 90% of the previous sections, or drops more than 5% of them, nothing is published
@@ -20,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -32,6 +38,16 @@ class SuspiciousPack(Exception):
     pass
 
 
+def norm(x):
+    if not isinstance(x, str):
+        return x
+    return re.sub(r"\s+([.,;:)])", r"\1", re.sub(r"\s+", " ", x)).strip()
+
+
+def same(a: dict, b: dict) -> bool:
+    return all(norm(a.get(f)) == norm(b.get(f)) for f in FIELDS)
+
+
 def key(v: dict) -> tuple[str, str]:
     return (v["jurisdiction"], v["citation"])
 
@@ -41,7 +57,7 @@ def assign_versions(new: dict, prev: dict | None) -> tuple[dict, dict]:
     built = new["built_at"]
     prev_by_key = {key(v): v for v in (prev or {}).get("versions", [])}
     seen: set[tuple[str, str]] = set()
-    out, added, changed = [], [], []
+    out, added, changed, held = [], [], [], []
     for v in new["versions"]:
         k = key(v)
         if k in seen:  # the same section listed twice in a source: keep the first
@@ -52,31 +68,29 @@ def assign_versions(new: dict, prev: dict | None) -> tuple[dict, dict]:
             out.append({**v, "version": 1})
             if prev is not None:
                 added.append(v["citation"])
-        elif all(p.get(f) == v.get(f) for f in FIELDS):
+        elif same(p, v):
             out.append({**v, "version": p["version"]})
+        elif norm(p.get("title")) != norm(v.get("title")) and p.get("legal_status") == v.get("legal_status"):
+            out.append(p)
+            held.append(v["citation"])
         else:
             out.append({**v, "version": p["version"] + 1})
             changed.append(v["citation"])
 
-    removed_keys = [k for k in prev_by_key if k not in seen and prev_by_key[k].get("legal_status") != "repealed"]
-    already_repealed = [prev_by_key[k] for k in prev_by_key if k not in seen and prev_by_key[k].get("legal_status") == "repealed"]
-    live_prev = len(prev_by_key) - len(already_repealed)
+    missing_keys = [k for k in prev_by_key if k not in seen]
+    live_prev = sum(1 for k in prev_by_key if prev_by_key[k].get("legal_status") != "repealed")
     if prev is not None and live_prev:
         if len(seen) < MIN_KEEP * live_prev:
             raise SuspiciousPack(f"only {len(seen)} sections, previous pack had {live_prev}")
-        if len(removed_keys) > MAX_REMOVED * live_prev:
-            raise SuspiciousPack(f"{len(removed_keys)} of {live_prev} sections disappeared")
-    removed = []
-    for k in removed_keys:
-        p = prev_by_key[k]
-        out.append({**p, "version": p["version"] + 1, "legal_status": "repealed", "verified_at": built,
-                    "summary": f"No longer in the official code as of {built[:10]}. The last published text is shown."})
-        removed.append(p["citation"])
-    out.extend(already_repealed)  # keep them so a phone that never saw the repeal still gets it
+        missing_live = [k for k in missing_keys if prev_by_key[k].get("legal_status") != "repealed"]
+        if len(missing_live) > MAX_REMOVED * live_prev:
+            raise SuspiciousPack(f"{len(missing_live)} of {live_prev} sections disappeared")
+    out.extend(prev_by_key[k] for k in missing_keys)  # carried over unchanged
+    removed = [prev_by_key[k]["citation"] for k in missing_keys if prev_by_key[k].get("legal_status") != "repealed"]
 
     pack = {**new, "versions": out}
     report = {"pack": new.get("pack"), "built_at": built, "sections": len(seen),
-              "added": added, "changed": changed, "removed": removed, "first_publication": prev is None}
+              "added": added, "changed": changed, "removed": [], "missing": removed, "held": held, "first_publication": prev is None}
     return pack, report
 
 
@@ -97,7 +111,8 @@ def main() -> None:  # pragma: no cover - CLI
     Path(a.out).write_text(json.dumps(pack, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     Path(a.report).write_text(json.dumps(report, indent=1), encoding="utf-8")
     print(f"{report['pack']}: {report['sections']} sections — {len(report['added'])} added, "
-          f"{len(report['changed'])} changed, {len(report['removed'])} no longer in the code")
+          f"{len(report['changed'])} changed, {len(report['missing'])} missing from this download (kept), "
+          f"{len(report['held'])} retitled (held for review)")
 
 
 if __name__ == "__main__":
