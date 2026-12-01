@@ -6,7 +6,7 @@ CAP=[("The statute, in seconds","Official text for your state, on your phone. Wo
      ("Your whole shift, one tap away","Law lookup, reports, diagrams and training in one place."),
      ("Ask in plain words","Answers point to the official text, with the citation."),
      ("Facts in, narrative out","Built only from what you recorded, in your agency's wording."),
-     ("Sketch the scene","Crash and scene diagrams that go straight into your report.")]
+     ("Sketch the scene","Crash and scene diagrams, freehand with Apple Pencil, straight into your report.")]
 TARGETS={"iPhone-6.9in":(1290,2796,"phone"),"iPhone-6.5in":(1242,2688,"phone"),"iPad-13in":(2064,2752,"tablet"),
          "Android-phone":(1080,2160,"phone"),"Android-tablet-10in":(1600,2560,"tablet")}
 def wrap(d,text,font,maxw):

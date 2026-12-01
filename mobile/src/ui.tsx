@@ -477,21 +477,21 @@ export function Bar({ label, value, empty }: { label: string; value: number; emp
  * 32-pt gutter so no text or button ever sits on a foldable's hinge/crease.
  * On narrow screens it falls back to one scrolling column (left, then right).
  */
-export function TwoPane({ left, right }: { left: ReactNode; right: ReactNode }) {
+/** Side-by-side panes on wide screens. `leftShare` is the left pane's share of the width (default half). */
+export function TwoPane({ left, right, leftShare = 0.5 }: { left: ReactNode; right: ReactNode; leftShare?: number }) {
   const c = usePalette();
   const { wide } = useLayout();
   if (!wide) return <Screen>{left}{right}</Screen>;
-  const pane = { flex: 1 } as const;
   const inner = { padding: 16, gap: 12, paddingBottom: 120 } as const;
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <Glow />
       <View style={{ flex: 1, flexDirection: "row" }}>
-        <ScrollView style={pane} contentContainerStyle={inner} keyboardShouldPersistTaps="handled">{left}</ScrollView>
+        <ScrollView style={{ flex: leftShare }} contentContainerStyle={inner} keyboardShouldPersistTaps="handled">{left}</ScrollView>
         <View style={{ width: 32, alignItems: "center" }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <View style={{ width: 1, flex: 1, backgroundColor: c.border, marginVertical: 16 }} />
         </View>
-        <ScrollView style={pane} contentContainerStyle={inner} keyboardShouldPersistTaps="handled">{right}</ScrollView>
+        <ScrollView style={{ flex: 1 - leftShare }} contentContainerStyle={inner} keyboardShouldPersistTaps="handled">{right}</ScrollView>
       </View>
     </KeyboardAvoidingView>
   );

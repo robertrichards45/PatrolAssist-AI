@@ -62,6 +62,16 @@ async def main():
         await pg.get_by_role("button", name="New diagram").click(); await pg.wait_for_timeout(1200)
         for lab in ["Road, across", "Road, up and down", "Vehicle", "Vehicle", "Direction"]:
             await pg.get_by_label(f"Add {lab}").click(); await pg.wait_for_timeout(250)
+        # Skid marks drawn freehand in red (what an Apple Pencil stroke looks like).
+        await pg.get_by_label("Draw with finger").click(); await pg.get_by_label("Red ink").click()
+        cv = await pg.locator("svg").first.bounding_box()
+        for dy in (0.0, 0.035):
+            await pg.mouse.move(cv["x"] + cv["width"] * 0.12, cv["y"] + cv["height"] * (0.40 + dy)); await pg.mouse.down()
+            for i in range(1, 26):
+                await pg.mouse.move(cv["x"] + cv["width"] * (0.12 + 0.013 * i), cv["y"] + cv["height"] * (0.40 + dy + 0.0016 * i * i / 6), steps=2)
+            await pg.mouse.up()
+        await pg.get_by_label("Draw with finger").click()
+        await pg.evaluate("document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})")
         await shot(pg, 5)
         print(TAG, errs[:4])
         await b.close()
