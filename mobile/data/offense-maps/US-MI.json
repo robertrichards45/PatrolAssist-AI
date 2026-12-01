@@ -1,0 +1,184 @@
+{
+ "dui": [
+  "Mich. Comp. Laws \u00a7 257.625"
+ ],
+ "assault": [
+  "Mich. Comp. Laws \u00a7 750.81"
+ ],
+ "aggravated assault": [
+  "Mich. Comp. Laws \u00a7 750.81a",
+  "Mich. Comp. Laws \u00a7 750.82",
+  "Mich. Comp. Laws \u00a7 750.84"
+ ],
+ "domestic": [
+  "Mich. Comp. Laws \u00a7 750.81",
+  "Mich. Comp. Laws \u00a7 750.81a",
+  "Mich. Comp. Laws \u00a7 764.15a"
+ ],
+ "theft": [
+  "Mich. Comp. Laws \u00a7 750.356",
+  "Mich. Comp. Laws \u00a7 750.356c",
+  "Mich. Comp. Laws \u00a7 750.356d"
+ ],
+ "burglary": [
+  "Mich. Comp. Laws \u00a7 750.110a",
+  "Mich. Comp. Laws \u00a7 750.110",
+  "Mich. Comp. Laws \u00a7 750.115"
+ ],
+ "vehicle burglary": [
+  "Mich. Comp. Laws \u00a7 750.356a"
+ ],
+ "auto theft": [
+  "Mich. Comp. Laws \u00a7 750.413",
+  "Mich. Comp. Laws \u00a7 750.414",
+  "Mich. Comp. Laws \u00a7 750.535"
+ ],
+ "robbery": [
+  "Mich. Comp. Laws \u00a7 750.530",
+  "Mich. Comp. Laws \u00a7 750.529"
+ ],
+ "trespass": [
+  "Mich. Comp. Laws \u00a7 750.552"
+ ],
+ "vandalism": [
+  "Mich. Comp. Laws \u00a7 750.377a",
+  "Mich. Comp. Laws \u00a7 750.380"
+ ],
+ "disorderly": [
+  "Mich. Comp. Laws \u00a7 750.167",
+  "Mich. Comp. Laws \u00a7 750.168"
+ ],
+ "resisting": [
+  "Mich. Comp. Laws \u00a7 750.81d",
+  "Mich. Comp. Laws \u00a7 750.479"
+ ],
+ "fleeing": [
+  "Mich. Comp. Laws \u00a7 257.602a",
+  "Mich. Comp. Laws \u00a7 750.479a"
+ ],
+ "public intox": [
+  "Mich. Comp. Laws \u00a7 750.167"
+ ],
+ "marijuana": [
+  "Mich. Comp. Laws \u00a7 333.7403",
+  "Mich. Comp. Laws \u00a7 750.474"
+ ],
+ "drug possession": [
+  "Mich. Comp. Laws \u00a7 333.7403",
+  "Mich. Comp. Laws \u00a7 333.7404"
+ ],
+ "paraphernalia": [
+  "Mich. Comp. Laws \u00a7 333.7453"
+ ],
+ "harassment": [
+  "Mich. Comp. Laws \u00a7 750.411h",
+  "Mich. Comp. Laws \u00a7 750.540e"
+ ],
+ "stalking": [
+  "Mich. Comp. Laws \u00a7 750.411h",
+  "Mich. Comp. Laws \u00a7 750.411i"
+ ],
+ "threats": [
+  "Mich. Comp. Laws \u00a7 750.543m",
+  "Mich. Comp. Laws \u00a7 750.411s"
+ ],
+ "weapons": [
+  "Mich. Comp. Laws \u00a7 750.227",
+  "Mich. Comp. Laws \u00a7 750.224f",
+  "Mich. Comp. Laws \u00a7 750.234a"
+ ],
+ "reckless driving": [
+  "Mich. Comp. Laws \u00a7 257.626",
+  "Mich. Comp. Laws \u00a7 257.626b"
+ ],
+ "suspended license": [
+  "Mich. Comp. Laws \u00a7 257.904",
+  "Mich. Comp. Laws \u00a7 257.301"
+ ],
+ "no insurance": [
+  "Mich. Comp. Laws \u00a7 257.328"
+ ],
+ "speeding": [
+  "Mich. Comp. Laws \u00a7 257.627"
+ ],
+ "hit and run": [
+  "Mich. Comp. Laws \u00a7 257.617",
+  "Mich. Comp. Laws \u00a7 257.618",
+  "Mich. Comp. Laws \u00a7 257.619"
+ ],
+ "open container": [
+  "Mich. Comp. Laws \u00a7 257.624a"
+ ],
+ "protective order": [
+  "Mich. Comp. Laws \u00a7 600.2950",
+  "Mich. Comp. Laws \u00a7 764.15b"
+ ],
+ "false info": [
+  "Mich. Comp. Laws \u00a7 750.479c",
+  "Mich. Comp. Laws \u00a7 750.411a"
+ ],
+ "child endangerment": [
+  "Mich. Comp. Laws \u00a7 750.136b"
+ ],
+ "indecent exposure": [
+  "Mich. Comp. Laws \u00a7 750.335a"
+ ],
+ "sexual assault": [
+  "Mich. Comp. Laws \u00a7 750.520b",
+  "Mich. Comp. Laws \u00a7 750.520c",
+  "Mich. Comp. Laws \u00a7 750.520d",
+  "Mich. Comp. Laws \u00a7 750.520e"
+ ],
+ "kidnapping": [
+  "Mich. Comp. Laws \u00a7 750.349",
+  "Mich. Comp. Laws \u00a7 750.349b"
+ ],
+ "forgery": [
+  "Mich. Comp. Laws \u00a7 750.248",
+  "Mich. Comp. Laws \u00a7 750.249"
+ ],
+ "prostitution": [
+  "Mich. Comp. Laws \u00a7 750.448",
+  "Mich. Comp. Laws \u00a7 750.449a"
+ ],
+ "seat belt": [
+  "Mich. Comp. Laws \u00a7 257.710e",
+  "Mich. Comp. Laws \u00a7 257.710d"
+ ],
+ "murder": [
+  "Mich. Comp. Laws \u00a7 750.316",
+  "Mich. Comp. Laws \u00a7 750.317",
+  "Mich. Comp. Laws \u00a7 750.321"
+ ],
+ "animal cruelty": [
+  "Mich. Comp. Laws \u00a7 750.50",
+  "Mich. Comp. Laws \u00a7 750.50b"
+ ],
+ "minor alcohol": [
+  "Mich. Comp. Laws \u00a7 436.1703",
+  "Mich. Comp. Laws \u00a7 436.1701"
+ ],
+ "fake id": [
+  "Mich. Comp. Laws \u00a7 257.324",
+  "Mich. Comp. Laws \u00a7 436.1703"
+ ],
+ "red light": [
+  "Mich. Comp. Laws \u00a7 257.612",
+  "Mich. Comp. Laws \u00a7 257.611"
+ ],
+ "texting": [
+  "Mich. Comp. Laws \u00a7 257.602b"
+ ],
+ "arrest without warrant": [
+  "Mich. Comp. Laws \u00a7 764.15"
+ ],
+ "littering": [
+  "Mich. Comp. Laws \u00a7 750.552a"
+ ],
+ "racing": [
+  "Mich. Comp. Laws \u00a7 257.626a"
+ ],
+ "window tint": [
+  "Mich. Comp. Laws \u00a7 257.709"
+ ]
+}

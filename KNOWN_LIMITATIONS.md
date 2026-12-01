@@ -3,7 +3,6 @@
 - **Law content arrives after deployment.** Federal (Titles 18 and 21) and military (UCMJ) monitors are pre-loaded and run as soon as the server is deployed. The first import lands in your review queue. **No state sources are registered yet.** Each state needs its sources added in the owner portal, plus an adapter if its format is new. Until then Law Lookup is empty for that state and says so.
 - **AI features need a server** with an Anthropic or OpenAI key. Without one, report writing works fully offline from the officer's facts, and the assistant can still open any tool.
 - **Not yet run on a physical iPhone.** Verified: TypeScript, 19 phone-logic tests, iOS bundle (3.3 MB), iOS native project generation. The IPA comes from the GitHub build (`IPHONE_SETUP.md`).
-- Law search is keyword plus exact citation. Semantic search is not built.
 - Voice input uses the iPhone keyboard's dictation microphone. There is no always-listening mode, by design.
 - Statements run in demonstration mode. Real criminal-justice data needs agency authorisation and CJIS review. No CJIS, accreditation or government-approval claims are made.
 - Lesson cards and scenario feedback are educational summaries awaiting qualified review. They are not accreditation.
@@ -92,3 +91,10 @@
 ## Apple Pencil
 - Pencil pressure and palm rejection use the touch force iOS reports (above zero for Apple Pencil, zero for a finger or palm on iPad). On older iPhones with 3D Touch a finger also reports force, so palm rejection never ignores a finger there.
 - Pencil hover, barrel roll and squeeze aren't used.
+
+## Law search and automatic law updates (v1.0.16)
+- **Search by call type.** 56 call types (DUI, hit and run, domestic, car break-in, ...) with about 1,000 everyday phrasings map to the governing sections in each of the 13 states with built-in law. On the test set (2,286 alias queries plus 1,772 phrasings written separately) the right statute comes up first 95-100% of the time; it was 38% before. `mobile/test/offenses.test.ts` fails the build if that drops.
+- Call types are curated per state in `mobile/data/offense-maps/`. Some sections officers need are not in the packs yet because their chapters aren't downloaded (listed in `GAPS.txt`), e.g. Missouri insurance (303.025) and animal cruelty (ch. 578), Wisconsin seat belt (347.48), Minnesota cannabis (ch. 342). For those, search falls back to the statute's own wording.
+- **Automatic updates.** `.github/workflows/law-update.yml` re-downloads every pack from the official publishers on Mondays and Thursdays, numbers changed sections, and publishes them to the `law-data` branch. Phones check every 12 hours when online and install newer packs in the background; amended sections appear on Law Lookup's Changes tab with the earlier version kept. A pack whose download comes back short (under 90% of the previous sections, or more than 5% missing) is not published, and phones keep the previous one.
+- Sections dropped from an official code are marked "repealed" with their last text kept. A renumbering shows as one repeal plus one new section.
+- If an official site blocks GitHub's servers, that pack stays at its last published date; the run summary shows which pack failed.

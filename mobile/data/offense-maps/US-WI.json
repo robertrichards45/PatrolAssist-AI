@@ -1,0 +1,150 @@
+{
+ "dui": [
+  "Wis. Stat. \u00a7 346.63",
+  "Wis. Stat. \u00a7 346.65"
+ ],
+ "domestic": [
+  "Wis. Stat. \u00a7 968.075",
+  "Wis. Stat. \u00a7 940.60",
+  "Wis. Stat. \u00a7 813.12"
+ ],
+ "theft": [
+  "Wis. Stat. \u00a7 943.20",
+  "Wis. Stat. \u00a7 943.50"
+ ],
+ "burglary": [
+  "Wis. Stat. \u00a7 943.10"
+ ],
+ "vehicle burglary": [
+  "Wis. Stat. \u00a7 943.11"
+ ],
+ "auto theft": [
+  "Wis. Stat. \u00a7 943.23"
+ ],
+ "robbery": [
+  "Wis. Stat. \u00a7 943.32"
+ ],
+ "trespass": [
+  "Wis. Stat. \u00a7 943.13",
+  "Wis. Stat. \u00a7 943.14"
+ ],
+ "vandalism": [
+  "Wis. Stat. \u00a7 943.01",
+  "Wis. Stat. \u00a7 943.017"
+ ],
+ "disorderly": [
+  "Wis. Stat. \u00a7 947.01"
+ ],
+ "resisting": [
+  "Wis. Stat. \u00a7 946.41"
+ ],
+ "fleeing": [
+  "Wis. Stat. \u00a7 346.04"
+ ],
+ "marijuana": [
+  "Wis. Stat. \u00a7 961.41"
+ ],
+ "drug possession": [
+  "Wis. Stat. \u00a7 961.41"
+ ],
+ "paraphernalia": [
+  "Wis. Stat. \u00a7 961.573"
+ ],
+ "harassment": [
+  "Wis. Stat. \u00a7 947.013",
+  "Wis. Stat. \u00a7 947.0125"
+ ],
+ "stalking": [
+  "Wis. Stat. \u00a7 940.32"
+ ],
+ "threats": [
+  "Wis. Stat. \u00a7 947.019",
+  "Wis. Stat. \u00a7 947.012"
+ ],
+ "weapons": [
+  "Wis. Stat. \u00a7 941.23",
+  "Wis. Stat. \u00a7 941.29",
+  "Wis. Stat. \u00a7 941.20"
+ ],
+ "reckless driving": [
+  "Wis. Stat. \u00a7 346.62"
+ ],
+ "suspended license": [
+  "Wis. Stat. \u00a7 343.44",
+  "Wis. Stat. \u00a7 343.05"
+ ],
+ "speeding": [
+  "Wis. Stat. \u00a7 346.57"
+ ],
+ "hit and run": [
+  "Wis. Stat. \u00a7 346.67",
+  "Wis. Stat. \u00a7 346.68",
+  "Wis. Stat. \u00a7 346.69"
+ ],
+ "open container": [
+  "Wis. Stat. \u00a7 346.935"
+ ],
+ "protective order": [
+  "Wis. Stat. \u00a7 813.12",
+  "Wis. Stat. \u00a7 813.125"
+ ],
+ "false info": [
+  "Wis. Stat. \u00a7 946.41",
+  "Wis. Stat. \u00a7 946.32"
+ ],
+ "child endangerment": [
+  "Wis. Stat. \u00a7 948.03",
+  "Wis. Stat. \u00a7 948.21"
+ ],
+ "indecent exposure": [
+  "Wis. Stat. \u00a7 944.20"
+ ],
+ "sexual assault": [
+  "Wis. Stat. \u00a7 940.225"
+ ],
+ "kidnapping": [
+  "Wis. Stat. \u00a7 940.31",
+  "Wis. Stat. \u00a7 940.30"
+ ],
+ "identity theft": [
+  "Wis. Stat. \u00a7 943.201"
+ ],
+ "forgery": [
+  "Wis. Stat. \u00a7 943.38"
+ ],
+ "prostitution": [
+  "Wis. Stat. \u00a7 944.30",
+  "Wis. Stat. \u00a7 944.32"
+ ],
+ "murder": [
+  "Wis. Stat. \u00a7 940.01",
+  "Wis. Stat. \u00a7 940.05",
+  "Wis. Stat. \u00a7 940.02"
+ ],
+ "minor alcohol": [
+  "Wis. Stat. \u00a7 125.07"
+ ],
+ "fake id": [
+  "Wis. Stat. \u00a7 125.085",
+  "Wis. Stat. \u00a7 343.43"
+ ],
+ "red light": [
+  "Wis. Stat. \u00a7 346.37"
+ ],
+ "texting": [
+  "Wis. Stat. \u00a7 346.89"
+ ],
+ "arrest without warrant": [
+  "Wis. Stat. \u00a7 968.07"
+ ],
+ "search": [
+  "Wis. Stat. \u00a7 968.12",
+  "Wis. Stat. \u00a7 968.11"
+ ],
+ "assault": [
+  "Wis. Stat. \u00a7 940.60"
+ ],
+ "aggravated assault": [
+  "Wis. Stat. \u00a7 940.60"
+ ]
+}

@@ -1,0 +1,109 @@
+name: Law updates
+# Re-downloads every state's statutes (and the U.S. Code) from the official publishers twice a week,
+# numbers what changed, and publishes the packs to the law-data branch. Phones check law-data/manifest.json
+# on their own and install changed packs in the background; the app never needs a new build for new law.
+on:
+  schedule:
+    - cron: "23 8 * * 1,4"   # Monday and Thursday, 08:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: law-update, cancel-in-progress: false }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        pack: [us-code, tx, fl, nc, va, wa, az, mn, wi, mi, mo, pa, co, oh]
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Previous published pack (or the one bundled in the app, the first time)
+        run: |
+          mkdir -p ../work
+          if git fetch --depth 1 origin law-data 2>/dev/null && git show "origin/law-data:packs/${{ matrix.pack }}.lawpack" > ../work/prev.lawpack 2>/dev/null; then
+            echo "Comparing with the last published pack"
+          else
+            cp "../mobile/assets/law/${{ matrix.pack }}.lawpack" ../work/prev.lawpack
+            echo "First publication: comparing with the bundled pack"
+          fi
+      - name: Download current official text
+        run: python -m scripts.build_lawpack --pack ${{ matrix.pack }} --out ../work/new.lawpack
+      - name: Number versions and check the download is complete
+        run: |
+          mkdir -p ../work/out
+          python -m scripts.version_lawpack --new ../work/new.lawpack --prev ../work/prev.lawpack \
+            --out ../work/out/${{ matrix.pack }}.lawpack --report ../work/out/${{ matrix.pack }}.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json; r = json.load(open("../work/out/${{ matrix.pack }}.json"))
+          print(f"### {r['pack']}: {r['sections']} sections")
+          for k in ("changed", "added", "removed"):
+              if r[k]: print(f"- **{k}** ({len(r[k])}): " + ", ".join(r[k][:40]) + (" …" if len(r[k]) > 40 else ""))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-${{ matrix.pack }}
+          path: work/out/
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: pack-*, path: fresh, merge-multiple: true }
+      - name: Assemble packs (a pack that failed this run keeps its last published copy)
+        run: |
+          mkdir -p site/packs reports
+          git fetch --depth 1 origin law-data 2>/dev/null || true
+          for p in us-code tx fl nc va wa az mn wi mi mo pa co oh; do
+            if [ -f "fresh/$p.lawpack" ]; then
+              cp "fresh/$p.lawpack" site/packs/; cp "fresh/$p.json" reports/
+            elif git show "origin/law-data:packs/$p.lawpack" > "site/packs/$p.lawpack" 2>/dev/null; then
+              echo "::warning::$p was not refreshed this run; keeping the last published pack"
+            else
+              cp "mobile/assets/law/$p.lawpack" site/packs/
+              echo "::warning::$p was not refreshed this run; publishing the bundled pack"
+            fi
+          done
+          cd backend && python -m scripts.law_manifest --dir ../site/packs --reports ../reports --out ../site/manifest.json
+      - name: Check call-type citations still exist (search accuracy guard)
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, glob, os
+          off = json.load(open("mobile/src/core/offenses.json"))["states"]
+          have = {}
+          for f in glob.glob("site/packs/*.lawpack"):
+              for v in json.load(open(f))["versions"]:
+                  have[(v["jurisdiction"], v["citation"])] = v["legal_status"]
+          bad = [f"{st} {c}: {cite} ({have.get((st, cite), 'missing')})" for st, m in off.items() for c, cites in m.items() for cite in cites if have.get((st, cite)) != "in_effect"]
+          print("### Call-type map check")
+          print("All mapped sections are in effect." if not bad else "These call-type sections changed status — update mobile/data/offense-maps:\n" + "\n".join(f"- {b}" for b in bad))
+          PY
+      - name: Publish to the law-data branch
+        run: |
+          cd site
+          git init -q -b law-data
+          git config user.name "patrolassist-law-bot"
+          git config user.email "patrolassist-law-bot@users.noreply.github.com"
+          cat > README.md <<'MD'
+          Law packs published automatically by .github/workflows/law-update.yml from the official publishers.
+          The PatrolAssist AI app reads manifest.json and downloads changed packs. Do not edit by hand.
+          MD
+          git add -A
+          git commit -q -m "Law packs $(date -u +%Y-%m-%d)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" law-data

@@ -1,0 +1,176 @@
+{
+ "dui": [
+  "Ariz. Rev. Stat. \u00a7 28-1381",
+  "Ariz. Rev. Stat. \u00a7 28-1382",
+  "Ariz. Rev. Stat. \u00a7 28-1383"
+ ],
+ "assault": [
+  "Ariz. Rev. Stat. \u00a7 13-1203"
+ ],
+ "aggravated assault": [
+  "Ariz. Rev. Stat. \u00a7 13-1204"
+ ],
+ "domestic": [
+  "Ariz. Rev. Stat. \u00a7 13-3601",
+  "Ariz. Rev. Stat. \u00a7 13-1203"
+ ],
+ "theft": [
+  "Ariz. Rev. Stat. \u00a7 13-1802",
+  "Ariz. Rev. Stat. \u00a7 13-1805"
+ ],
+ "burglary": [
+  "Ariz. Rev. Stat. \u00a7 13-1506",
+  "Ariz. Rev. Stat. \u00a7 13-1507",
+  "Ariz. Rev. Stat. \u00a7 13-1508"
+ ],
+ "vehicle burglary": [
+  "Ariz. Rev. Stat. \u00a7 13-1506"
+ ],
+ "auto theft": [
+  "Ariz. Rev. Stat. \u00a7 13-1814",
+  "Ariz. Rev. Stat. \u00a7 13-1803"
+ ],
+ "robbery": [
+  "Ariz. Rev. Stat. \u00a7 13-1902",
+  "Ariz. Rev. Stat. \u00a7 13-1904",
+  "Ariz. Rev. Stat. \u00a7 13-1903"
+ ],
+ "trespass": [
+  "Ariz. Rev. Stat. \u00a7 13-1502",
+  "Ariz. Rev. Stat. \u00a7 13-1503",
+  "Ariz. Rev. Stat. \u00a7 13-1504"
+ ],
+ "vandalism": [
+  "Ariz. Rev. Stat. \u00a7 13-1602",
+  "Ariz. Rev. Stat. \u00a7 13-1604"
+ ],
+ "disorderly": [
+  "Ariz. Rev. Stat. \u00a7 13-2904"
+ ],
+ "resisting": [
+  "Ariz. Rev. Stat. \u00a7 13-2508",
+  "Ariz. Rev. Stat. \u00a7 13-2402"
+ ],
+ "fleeing": [
+  "Ariz. Rev. Stat. \u00a7 28-622.01",
+  "Ariz. Rev. Stat. \u00a7 28-622"
+ ],
+ "marijuana": [
+  "Ariz. Rev. Stat. \u00a7 13-3405"
+ ],
+ "drug possession": [
+  "Ariz. Rev. Stat. \u00a7 13-3408",
+  "Ariz. Rev. Stat. \u00a7 13-3407"
+ ],
+ "paraphernalia": [
+  "Ariz. Rev. Stat. \u00a7 13-3415"
+ ],
+ "harassment": [
+  "Ariz. Rev. Stat. \u00a7 13-2921",
+  "Ariz. Rev. Stat. \u00a7 13-2916"
+ ],
+ "stalking": [
+  "Ariz. Rev. Stat. \u00a7 13-2923"
+ ],
+ "threats": [
+  "Ariz. Rev. Stat. \u00a7 13-1202"
+ ],
+ "weapons": [
+  "Ariz. Rev. Stat. \u00a7 13-3102",
+  "Ariz. Rev. Stat. \u00a7 13-3101"
+ ],
+ "reckless driving": [
+  "Ariz. Rev. Stat. \u00a7 28-693"
+ ],
+ "speeding": [
+  "Ariz. Rev. Stat. \u00a7 28-701",
+  "Ariz. Rev. Stat. \u00a7 28-701.02"
+ ],
+ "hit and run": [
+  "Ariz. Rev. Stat. \u00a7 28-661",
+  "Ariz. Rev. Stat. \u00a7 28-662",
+  "Ariz. Rev. Stat. \u00a7 28-663"
+ ],
+ "open container": [
+  "Ariz. Rev. Stat. \u00a7 4-251"
+ ],
+ "protective order": [
+  "Ariz. Rev. Stat. \u00a7 13-2810",
+  "Ariz. Rev. Stat. \u00a7 13-3602"
+ ],
+ "false info": [
+  "Ariz. Rev. Stat. \u00a7 13-2907.01",
+  "Ariz. Rev. Stat. \u00a7 13-2412"
+ ],
+ "child endangerment": [
+  "Ariz. Rev. Stat. \u00a7 13-3623",
+  "Ariz. Rev. Stat. \u00a7 13-3619"
+ ],
+ "indecent exposure": [
+  "Ariz. Rev. Stat. \u00a7 13-1402",
+  "Ariz. Rev. Stat. \u00a7 13-1403"
+ ],
+ "sexual assault": [
+  "Ariz. Rev. Stat. \u00a7 13-1406",
+  "Ariz. Rev. Stat. \u00a7 13-1404"
+ ],
+ "kidnapping": [
+  "Ariz. Rev. Stat. \u00a7 13-1304",
+  "Ariz. Rev. Stat. \u00a7 13-1303"
+ ],
+ "identity theft": [
+  "Ariz. Rev. Stat. \u00a7 13-2008",
+  "Ariz. Rev. Stat. \u00a7 13-2009"
+ ],
+ "forgery": [
+  "Ariz. Rev. Stat. \u00a7 13-2002",
+  "Ariz. Rev. Stat. \u00a7 13-2003"
+ ],
+ "prostitution": [
+  "Ariz. Rev. Stat. \u00a7 13-3214"
+ ],
+ "seat belt": [
+  "Ariz. Rev. Stat. \u00a7 28-909",
+  "Ariz. Rev. Stat. \u00a7 28-907"
+ ],
+ "murder": [
+  "Ariz. Rev. Stat. \u00a7 13-1105",
+  "Ariz. Rev. Stat. \u00a7 13-1104",
+  "Ariz. Rev. Stat. \u00a7 13-1103"
+ ],
+ "animal cruelty": [
+  "Ariz. Rev. Stat. \u00a7 13-2910"
+ ],
+ "minor alcohol": [
+  "Ariz. Rev. Stat. \u00a7 4-244"
+ ],
+ "fake id": [
+  "Ariz. Rev. Stat. \u00a7 4-241"
+ ],
+ "red light": [
+  "Ariz. Rev. Stat. \u00a7 28-645",
+  "Ariz. Rev. Stat. \u00a7 28-644"
+ ],
+ "texting": [
+  "Ariz. Rev. Stat. \u00a7 28-914"
+ ],
+ "arrest without warrant": [
+  "Ariz. Rev. Stat. \u00a7 13-3883"
+ ],
+ "use of force": [
+  "Ariz. Rev. Stat. \u00a7 13-409",
+  "Ariz. Rev. Stat. \u00a7 13-410"
+ ],
+ "loitering": [
+  "Ariz. Rev. Stat. \u00a7 13-2905"
+ ],
+ "littering": [
+  "Ariz. Rev. Stat. \u00a7 13-1603"
+ ],
+ "racing": [
+  "Ariz. Rev. Stat. \u00a7 28-708"
+ ],
+ "window tint": [
+  "Ariz. Rev. Stat. \u00a7 28-959.01"
+ ]
+}

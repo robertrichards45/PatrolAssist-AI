@@ -1,0 +1,170 @@
+{
+ "dui": [
+  "Minn. Stat. \u00a7 169A.20",
+  "Minn. Stat. \u00a7 169A.25",
+  "Minn. Stat. \u00a7 169A.26",
+  "Minn. Stat. \u00a7 169A.27"
+ ],
+ "assault": [
+  "Minn. Stat. \u00a7 609.224",
+  "Minn. Stat. \u00a7 609.223"
+ ],
+ "aggravated assault": [
+  "Minn. Stat. \u00a7 609.221",
+  "Minn. Stat. \u00a7 609.222"
+ ],
+ "domestic": [
+  "Minn. Stat. \u00a7 609.2242",
+  "Minn. Stat. \u00a7 609.2247",
+  "Minn. Stat. \u00a7 629.341"
+ ],
+ "theft": [
+  "Minn. Stat. \u00a7 609.52"
+ ],
+ "burglary": [
+  "Minn. Stat. \u00a7 609.582"
+ ],
+ "vehicle burglary": [
+  "Minn. Stat. \u00a7 609.582",
+  "Minn. Stat. \u00a7 609.52"
+ ],
+ "auto theft": [
+  "Minn. Stat. \u00a7 609.52"
+ ],
+ "robbery": [
+  "Minn. Stat. \u00a7 609.24",
+  "Minn. Stat. \u00a7 609.245"
+ ],
+ "trespass": [
+  "Minn. Stat. \u00a7 609.605"
+ ],
+ "vandalism": [
+  "Minn. Stat. \u00a7 609.595"
+ ],
+ "disorderly": [
+  "Minn. Stat. \u00a7 609.72"
+ ],
+ "resisting": [
+  "Minn. Stat. \u00a7 609.50"
+ ],
+ "fleeing": [
+  "Minn. Stat. \u00a7 609.487"
+ ],
+ "marijuana": [
+  "Minn. Stat. \u00a7 152.0263"
+ ],
+ "drug possession": [
+  "Minn. Stat. \u00a7 152.025",
+  "Minn. Stat. \u00a7 152.024",
+  "Minn. Stat. \u00a7 152.023"
+ ],
+ "harassment": [
+  "Minn. Stat. \u00a7 609.749",
+  "Minn. Stat. \u00a7 609.748"
+ ],
+ "stalking": [
+  "Minn. Stat. \u00a7 609.749"
+ ],
+ "threats": [
+  "Minn. Stat. \u00a7 609.713"
+ ],
+ "weapons": [
+  "Minn. Stat. \u00a7 609.66",
+  "Minn. Stat. \u00a7 624.714",
+  "Minn. Stat. \u00a7 609.165"
+ ],
+ "reckless driving": [
+  "Minn. Stat. \u00a7 169.13"
+ ],
+ "suspended license": [
+  "Minn. Stat. \u00a7 171.24"
+ ],
+ "no insurance": [
+  "Minn. Stat. \u00a7 169.791",
+  "Minn. Stat. \u00a7 169.797"
+ ],
+ "speeding": [
+  "Minn. Stat. \u00a7 169.14"
+ ],
+ "hit and run": [
+  "Minn. Stat. \u00a7 169.09"
+ ],
+ "open container": [
+  "Minn. Stat. \u00a7 169A.35"
+ ],
+ "protective order": [
+  "Minn. Stat. \u00a7 518B.01",
+  "Minn. Stat. \u00a7 629.75"
+ ],
+ "false info": [
+  "Minn. Stat. \u00a7 609.506"
+ ],
+ "child endangerment": [
+  "Minn. Stat. \u00a7 609.378",
+  "Minn. Stat. \u00a7 609.377"
+ ],
+ "sexual assault": [
+  "Minn. Stat. \u00a7 609.342",
+  "Minn. Stat. \u00a7 609.343",
+  "Minn. Stat. \u00a7 609.344",
+  "Minn. Stat. \u00a7 609.345"
+ ],
+ "kidnapping": [
+  "Minn. Stat. \u00a7 609.25",
+  "Minn. Stat. \u00a7 609.255"
+ ],
+ "identity theft": [
+  "Minn. Stat. \u00a7 609.527"
+ ],
+ "forgery": [
+  "Minn. Stat. \u00a7 609.63",
+  "Minn. Stat. \u00a7 609.625"
+ ],
+ "prostitution": [
+  "Minn. Stat. \u00a7 609.324",
+  "Minn. Stat. \u00a7 609.321"
+ ],
+ "seat belt": [
+  "Minn. Stat. \u00a7 169.686"
+ ],
+ "murder": [
+  "Minn. Stat. \u00a7 609.185",
+  "Minn. Stat. \u00a7 609.19",
+  "Minn. Stat. \u00a7 609.195"
+ ],
+ "minor alcohol": [
+  "Minn. Stat. \u00a7 340A.503"
+ ],
+ "fake id": [
+  "Minn. Stat. \u00a7 340A.503",
+  "Minn. Stat. \u00a7 171.22"
+ ],
+ "red light": [
+  "Minn. Stat. \u00a7 169.06"
+ ],
+ "texting": [
+  "Minn. Stat. \u00a7 169.475"
+ ],
+ "arrest without warrant": [
+  "Minn. Stat. \u00a7 629.34"
+ ],
+ "littering": [
+  "Minn. Stat. \u00a7 609.68"
+ ],
+ "fireworks": [
+  "Minn. Stat. \u00a7 624.21",
+  "Minn. Stat. \u00a7 624.20"
+ ],
+ "noise": [
+  "Minn. Stat. \u00a7 169.693"
+ ],
+ "racing": [
+  "Minn. Stat. \u00a7 169.14"
+ ],
+ "registration": [
+  "Minn. Stat. \u00a7 169.79"
+ ],
+ "window tint": [
+  "Minn. Stat. \u00a7 169.71"
+ ]
+}

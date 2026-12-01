@@ -7,6 +7,7 @@ import { api, onReachability } from "../../src/api";
 import { syncDepartment } from "../../src/department";
 import { autoSyncLaw } from "../../src/lawAutoSync";
 import { seedLawPack } from "../../src/lawPack";
+import { updateLawOnline } from "../../src/lawOnlineUpdate";
 import { registerPush } from "../../src/pushRegister";
 import { FONTS, usePalette } from "../../src/theme";
 import { Text, useHeaderStyle } from "../../src/ui";
@@ -46,8 +47,8 @@ export default function TabsLayout() {
   const header = useHeaderStyle();
   const insets = useSafeAreaInsets();
   useEffect(() => {
-    void seedLawPack().then(() => autoSyncLaw()); void syncDepartment(); void registerPush();
-    const sub = AppState.addEventListener("change", (st) => { if (st === "active") { void autoSyncLaw(); void syncDepartment(); } });
+    void seedLawPack().then(() => updateLawOnline()).then(() => autoSyncLaw()); void syncDepartment(); void registerPush();
+    const sub = AppState.addEventListener("change", (st) => { if (st === "active") { void updateLawOnline(); void autoSyncLaw(); void syncDepartment(); } });
     return () => sub.remove();
   }, []);
   return (

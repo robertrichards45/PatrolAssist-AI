@@ -32,7 +32,8 @@ test("common names point to the section officers mean, longest name first, only 
   assert.deepEqual(commonNameHits("aggravated assault", ["US-TX"]).slice(0, 2), ["US-TX|Tex. Penal Code § 22.02", "US-TX|Tex. Penal Code § 22.01"]);
   assert.equal(commonNameHits("Possession of marijuana?", ["US-NC"])[0], "US-NC|N.C. Gen. Stat. § 90-95");
   assert.deepEqual(commonNameHits("possession of marijuana", ["US-FED"]), []);
-  assert.deepEqual(commonNameHits("battery", ["US-TX"]), []); // a word inside another word ("battery" in TX) shouldn't match "theft" etc.
+  assert.equal(commonNameHits("battery", ["US-TX"])[0], "US-TX|Tex. Penal Code § 22.01"); // battery is charged as assault in Texas
+  assert.deepEqual(commonNameHits("weather radar", ["US-TX"]), []); // words, not substrings: nothing about "theft" in "the ft"
 });
 
 test("every common-name citation exists in the shipped law packs", async () => {

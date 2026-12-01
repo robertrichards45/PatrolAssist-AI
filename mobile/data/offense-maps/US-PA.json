@@ -1,0 +1,158 @@
+{
+ "dui": [
+  "75 Pa.C.S. \u00a7 3802"
+ ],
+ "assault": [
+  "18 Pa.C.S. \u00a7 2701"
+ ],
+ "aggravated assault": [
+  "18 Pa.C.S. \u00a7 2702"
+ ],
+ "domestic": [
+  "18 Pa.C.S. \u00a7 2701",
+  "18 Pa.C.S. \u00a7 2711"
+ ],
+ "theft": [
+  "18 Pa.C.S. \u00a7 3921",
+  "18 Pa.C.S. \u00a7 3929"
+ ],
+ "burglary": [
+  "18 Pa.C.S. \u00a7 3502"
+ ],
+ "vehicle burglary": [
+  "18 Pa.C.S. \u00a7 3502"
+ ],
+ "auto theft": [
+  "18 Pa.C.S. \u00a7 3928",
+  "18 Pa.C.S. \u00a7 3921"
+ ],
+ "robbery": [
+  "18 Pa.C.S. \u00a7 3701",
+  "18 Pa.C.S. \u00a7 3702"
+ ],
+ "trespass": [
+  "18 Pa.C.S. \u00a7 3503"
+ ],
+ "vandalism": [
+  "18 Pa.C.S. \u00a7 3304"
+ ],
+ "disorderly": [
+  "18 Pa.C.S. \u00a7 5503"
+ ],
+ "resisting": [
+  "18 Pa.C.S. \u00a7 5104",
+  "18 Pa.C.S. \u00a7 5101"
+ ],
+ "fleeing": [
+  "75 Pa.C.S. \u00a7 3733",
+  "18 Pa.C.S. \u00a7 5104.2"
+ ],
+ "public intox": [
+  "18 Pa.C.S. \u00a7 5505"
+ ],
+ "harassment": [
+  "18 Pa.C.S. \u00a7 2709"
+ ],
+ "stalking": [
+  "18 Pa.C.S. \u00a7 2709.1"
+ ],
+ "threats": [
+  "18 Pa.C.S. \u00a7 2706"
+ ],
+ "weapons": [
+  "18 Pa.C.S. \u00a7 6106",
+  "18 Pa.C.S. \u00a7 6105",
+  "18 Pa.C.S. \u00a7 6108"
+ ],
+ "reckless driving": [
+  "75 Pa.C.S. \u00a7 3736",
+  "75 Pa.C.S. \u00a7 3714"
+ ],
+ "suspended license": [
+  "75 Pa.C.S. \u00a7 1543",
+  "75 Pa.C.S. \u00a7 1501"
+ ],
+ "speeding": [
+  "75 Pa.C.S. \u00a7 3362",
+  "75 Pa.C.S. \u00a7 3361"
+ ],
+ "hit and run": [
+  "75 Pa.C.S. \u00a7 3742",
+  "75 Pa.C.S. \u00a7 3743",
+  "75 Pa.C.S. \u00a7 3744"
+ ],
+ "open container": [
+  "75 Pa.C.S. \u00a7 3809"
+ ],
+ "protective order": [
+  "23 Pa.C.S. \u00a7 6114"
+ ],
+ "false info": [
+  "18 Pa.C.S. \u00a7 4914",
+  "18 Pa.C.S. \u00a7 4906"
+ ],
+ "child endangerment": [
+  "18 Pa.C.S. \u00a7 4304"
+ ],
+ "indecent exposure": [
+  "18 Pa.C.S. \u00a7 3127",
+  "18 Pa.C.S. \u00a7 5901"
+ ],
+ "sexual assault": [
+  "18 Pa.C.S. \u00a7 3124.1",
+  "18 Pa.C.S. \u00a7 3121",
+  "18 Pa.C.S. \u00a7 3126"
+ ],
+ "kidnapping": [
+  "18 Pa.C.S. \u00a7 2901",
+  "18 Pa.C.S. \u00a7 2902",
+  "18 Pa.C.S. \u00a7 2903"
+ ],
+ "identity theft": [
+  "18 Pa.C.S. \u00a7 4120"
+ ],
+ "forgery": [
+  "18 Pa.C.S. \u00a7 4101"
+ ],
+ "prostitution": [
+  "18 Pa.C.S. \u00a7 5902"
+ ],
+ "murder": [
+  "18 Pa.C.S. \u00a7 2502",
+  "18 Pa.C.S. \u00a7 2503",
+  "18 Pa.C.S. \u00a7 2504"
+ ],
+ "animal cruelty": [
+  "18 Pa.C.S. \u00a7 5533",
+  "18 Pa.C.S. \u00a7 5534"
+ ],
+ "minor alcohol": [
+  "18 Pa.C.S. \u00a7 6308",
+  "18 Pa.C.S. \u00a7 6310.1"
+ ],
+ "fake id": [
+  "18 Pa.C.S. \u00a7 6310.3",
+  "18 Pa.C.S. \u00a7 6310.2"
+ ],
+ "red light": [
+  "75 Pa.C.S. \u00a7 3112",
+  "75 Pa.C.S. \u00a7 3111"
+ ],
+ "texting": [
+  "75 Pa.C.S. \u00a7 3316.1",
+  "75 Pa.C.S. \u00a7 3316"
+ ],
+ "arrest without warrant": [
+  "18 Pa.C.S. \u00a7 2711"
+ ],
+ "use of force": [
+  "18 Pa.C.S. \u00a7 508",
+  "18 Pa.C.S. \u00a7 505"
+ ],
+ "loitering": [
+  "18 Pa.C.S. \u00a7 5506"
+ ],
+ "racing": [
+  "75 Pa.C.S. \u00a7 3367"
+ ]
+}

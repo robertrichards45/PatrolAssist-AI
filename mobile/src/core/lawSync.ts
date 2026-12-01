@@ -7,6 +7,7 @@
  */
 import { buildIndex, rankIndexed, SearchIndex } from "./search";
 import COMMON from "./common_names.json";
+import { matchConcepts, sectionsFor, titlePattern, words } from "./offenses";
 
 export type LawVersion = {
   citation: string; jurisdiction: string; title: string; version: number; official_text: string;
@@ -47,7 +48,7 @@ export function staleDays(lib: LawLibrary, now = Date.now()): number | null {
   return lib.lastSync ? Math.floor((now - Date.parse(lib.lastSync)) / 86400000) : null;
 }
 
-let cached: { lib: LawLibrary; juris: string; entries: LawEntry[]; index: SearchIndex } | null = null;
+let cached: { lib: LawLibrary; juris: string; entries: LawEntry[]; index: SearchIndex; pos: Map<string, number> } | null = null;
 
 export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[]): LawEntry[] {
   if (!q.trim()) return [];
@@ -55,39 +56,80 @@ export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[])
   if (!cached || cached.lib !== lib || cached.juris !== juris) {
     // The library object changes only when laws are added/updated, so the index is built once and reused per query.
     const entries = Object.values(lib.entries).filter((e) => jurisdictions.includes(e.current.jurisdiction) && e.current.legal_status !== "introduced");
-    cached = { lib, juris, entries, index: buildIndex(entries.map((e) => ({ citation: e.current.citation, title: e.current.title, text: e.current.official_text }))) };
+    cached = { lib, juris, entries, pos: new Map(entries.map((e, i) => [key(e.current), i])), index: buildIndex(entries.map((e) => ({ citation: e.current.citation, title: e.current.title, text: e.current.official_text }))) };
   }
-  const { entries, index } = cached;
+  const { entries, index, pos } = cached;
   // The officer's primary jurisdiction (listed first) gets a modest lift, so state law isn't buried under similarly worded federal law.
   const primary = jurisdictions[0];
   const ranked = rankIndexed(q, index).map((r) => ({ ...r, score: r.score >= 1000 ? r.score : r.score * (entries[r.index].current.jurisdiction === primary ? 1.3 : 1) }));
-  // Common names ("marijuana possession", "assault on a female") pin the section officers mean, right after an exact citation.
-  const pinned = commonNameHits(q, jurisdictions);
-  if (pinned.length) {
-    const pos = new Map(entries.map((e, i) => [`${e.current.jurisdiction}|${e.current.citation}`, i]));
-    pinned.forEach((key, n) => {
-      const i = pos.get(key); if (i === undefined) return;
+  // Call types ("hit and run", "drunk driver") pin the sections officers mean, right after an exact citation.
+  const { pins, boosts } = callTypeHits(q, jurisdictions);
+  if (boosts.length) {
+    for (const r of ranked) {
+      const e = entries[r.index].current;
+      if (r.score < 1000 && boosts.some((b) => b.jurisdiction === e.jurisdiction && b.title.test(e.title))) r.score *= 1.8;
+    }
+  }
+  // A bare section number ("49.04", "§ 316.193") finds that section in the officer's jurisdictions.
+  const num = q.trim().replace(/^§+\s*/, "");
+  if (/^\d[\w.:-]*$/.test(num) && /[.\-:]/.test(num)) {
+    entries.forEach((e, i) => {
+      if (!e.current.citation.endsWith(` ${num}`)) return;
       const hit = ranked.find((r) => r.index === i);
-      const score = 950 - n;
-      if (hit) { if (hit.score < 1000) hit.score = score; } else ranked.push({ index: i, score });
+      if (hit) hit.score = Math.max(hit.score, 1000); else ranked.push({ index: i, score: 1000 });
     });
   }
+  // Sections whose title contains every word of the query ("insurance fraud") are the specific thing asked for;
+  // they stay above a call type that only explains part of the query.
+  const qWords = words(q);
+  const titled = new Set(qWords.length >= 2 ? ranked.slice(0, 60).filter((r) => { const tw = new Set(words(entries[r.index].current.title)); return qWords.every((w) => tw.has(w)); }).map((r) => r.index) : []);
+  const top = Math.max(1, ...ranked.filter((r) => r.score < 1000).map((r) => r.score));
+  for (const r of ranked) if (titled.has(r.index) && r.score < 1000) r.score = Math.max(r.score, top * 1.1);
+  pins.forEach((p, n) => {
+    const i = pos.get(p.key); if (i === undefined) return; // section not in this library (e.g. not downloaded yet)
+    // A query that is just the call type pins it on top; a call type mentioned among other words lifts it near the top.
+    const score = p.strong ? 950 - n : top * 1.05 - n * 0.01; // below a full title match (top * 1.1)
+    const hit = ranked.find((r) => r.index === i);
+    if (hit) { if (hit.score < 1000) hit.score = Math.max(hit.score, score); } else ranked.push({ index: i, score });
+  });
   return ranked.sort((a, b) => b.score - a.score).map((r) => entries[r.index]);
 }
 
-const normQ = (t: string) => ` ${t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim()} `;
+const wordSet = (t: string) => new Set(words(t));
 
-/** "jurisdiction|citation" keys whose common names appear in the query as whole phrases, longest alias first. */
-export function commonNameHits(q: string, jurisdictions: string[]): string[] {
-  const nq = normQ(q);
-  const hits: { key: string; len: number }[] = [];
+/**
+ * Sections pinned by the query's call type, best first: curated call-type maps (offenses.json) plus
+ * per-state common names (common_names.json). For a state or call type with no curated sections,
+ * returns a title pattern to lift matching sections instead.
+ */
+export function callTypeHits(q: string, jurisdictions: string[]) {
+  const qw = wordSet(q);
+  const groups: { covered: number; strong: boolean; keys: string[] }[] = [];
+  const boosts: { jurisdiction: string; title: RegExp }[] = [];
+  for (const m of matchConcepts(q)) {
+    // Strong: the query is essentially this call type. A lone generic word in a longer query ("insurance fraud") is only a hint.
+    const strong = m.coverage >= 0.5 && (m.covered >= 2 || words(q).length === 1);
+    for (const j of jurisdictions) {
+      const cites = sectionsFor(j, m.concept);
+      if (cites.length) groups.push({ covered: m.covered, strong, keys: cites.map((c) => `${j}|${c}`) });
+      else if (strong) { const t = titlePattern(m.concept); if (t) boosts.push({ jurisdiction: j, title: t }); }
+    }
+  }
   for (const j of jurisdictions) {
     const table = (COMMON as Record<string, Record<string, string[]> | string>)[j];
     if (!table || typeof table === "string") continue;
-    for (const [aliases, cites] of Object.entries(table)) {
-      const best = Math.max(0, ...aliases.split("|").map((a) => (nq.includes(normQ(a)) ? a.length : 0)));
-      if (best) cites.forEach((c) => hits.push({ key: `${j}|${c}`, len: best }));
+    for (const [names, cites] of Object.entries(table)) {
+      const covered = Math.max(0, ...names.split("|").map((a) => { const w = [...wordSet(a)]; return w.length && w.every((x) => qw.has(x)) ? w.length : 0; }));
+      if (covered) groups.push({ covered: covered + 0.5, strong: covered / Math.max(1, qw.size) >= 0.5, keys: cites.map((c) => `${j}|${c}`) });
     }
   }
-  return [...new Map(hits.sort((a, b) => b.len - a.len).map((h) => [h.key, h])).keys()];
+  groups.sort((a, b) => b.covered - a.covered || Number(b.strong) - Number(a.strong));
+  const seen = new Set<string>(); const pins: { key: string; strong: boolean }[] = [];
+  for (const g of groups) for (const key of g.keys) if (!seen.has(key)) { seen.add(key); pins.push({ key, strong: g.strong }); }
+  return { pins, boosts };
+}
+
+/** Pinned section keys for a query (kept for callers that only need the list). */
+export function commonNameHits(q: string, jurisdictions: string[]): string[] {
+  return callTypeHits(q, jurisdictions).pins.map((p) => p.key);
 }

@@ -1,0 +1,183 @@
+{
+ "dui": [
+  "Va. Code \u00a7 18.2-266",
+  "Va. Code \u00a7 18.2-270"
+ ],
+ "assault": [
+  "Va. Code \u00a7 18.2-57"
+ ],
+ "aggravated assault": [
+  "Va. Code \u00a7 18.2-51",
+  "Va. Code \u00a7 18.2-51.2",
+  "Va. Code \u00a7 18.2-53.1"
+ ],
+ "domestic": [
+  "Va. Code \u00a7 18.2-57.2"
+ ],
+ "theft": [
+  "Va. Code \u00a7 18.2-95",
+  "Va. Code \u00a7 18.2-96",
+  "Va. Code \u00a7 18.2-103"
+ ],
+ "burglary": [
+  "Va. Code \u00a7 18.2-89",
+  "Va. Code \u00a7 18.2-91",
+  "Va. Code \u00a7 18.2-92"
+ ],
+ "vehicle burglary": [
+  "Va. Code \u00a7 18.2-146",
+  "Va. Code \u00a7 18.2-147"
+ ],
+ "auto theft": [
+  "Va. Code \u00a7 18.2-102",
+  "Va. Code \u00a7 18.2-95"
+ ],
+ "robbery": [
+  "Va. Code \u00a7 18.2-58"
+ ],
+ "trespass": [
+  "Va. Code \u00a7 18.2-119",
+  "Va. Code \u00a7 18.2-134"
+ ],
+ "vandalism": [
+  "Va. Code \u00a7 18.2-137",
+  "Va. Code \u00a7 18.2-138"
+ ],
+ "disorderly": [
+  "Va. Code \u00a7 18.2-415"
+ ],
+ "resisting": [
+  "Va. Code \u00a7 18.2-460"
+ ],
+ "fleeing": [
+  "Va. Code \u00a7 46.2-817",
+  "Va. Code \u00a7 18.2-460"
+ ],
+ "public intox": [
+  "Va. Code \u00a7 18.2-388"
+ ],
+ "marijuana": [
+  "Va. Code \u00a7 4.1-1100",
+  "Va. Code \u00a7 18.2-248.1"
+ ],
+ "drug possession": [
+  "Va. Code \u00a7 18.2-250"
+ ],
+ "paraphernalia": [
+  "Va. Code \u00a7 18.2-265.3"
+ ],
+ "harassment": [
+  "Va. Code \u00a7 18.2-152.7:1",
+  "Va. Code \u00a7 18.2-427",
+  "Va. Code \u00a7 18.2-429"
+ ],
+ "stalking": [
+  "Va. Code \u00a7 18.2-60.3"
+ ],
+ "threats": [
+  "Va. Code \u00a7 18.2-60",
+  "Va. Code \u00a7 18.2-282"
+ ],
+ "weapons": [
+  "Va. Code \u00a7 18.2-308",
+  "Va. Code \u00a7 18.2-308.2",
+  "Va. Code \u00a7 18.2-282"
+ ],
+ "reckless driving": [
+  "Va. Code \u00a7 46.2-852",
+  "Va. Code \u00a7 46.2-862",
+  "Va. Code \u00a7 46.2-868"
+ ],
+ "suspended license": [
+  "Va. Code \u00a7 46.2-301",
+  "Va. Code \u00a7 46.2-300"
+ ],
+ "no insurance": [
+  "Va. Code \u00a7 46.2-707"
+ ],
+ "speeding": [
+  "Va. Code \u00a7 46.2-870",
+  "Va. Code \u00a7 46.2-874",
+  "Va. Code \u00a7 46.2-862"
+ ],
+ "hit and run": [
+  "Va. Code \u00a7 46.2-894",
+  "Va. Code \u00a7 46.2-896"
+ ],
+ "open container": [
+  "Va. Code \u00a7 18.2-323.1"
+ ],
+ "protective order": [
+  "Va. Code \u00a7 18.2-60.4"
+ ],
+ "false info": [
+  "Va. Code \u00a7 19.2-82.1",
+  "Va. Code \u00a7 18.2-461"
+ ],
+ "child endangerment": [
+  "Va. Code \u00a7 18.2-371.1",
+  "Va. Code \u00a7 18.2-371"
+ ],
+ "indecent exposure": [
+  "Va. Code \u00a7 18.2-387"
+ ],
+ "sexual assault": [
+  "Va. Code \u00a7 18.2-61",
+  "Va. Code \u00a7 18.2-67.4"
+ ],
+ "kidnapping": [
+  "Va. Code \u00a7 18.2-47",
+  "Va. Code \u00a7 18.2-48"
+ ],
+ "identity theft": [
+  "Va. Code \u00a7 18.2-186.3"
+ ],
+ "forgery": [
+  "Va. Code \u00a7 18.2-172"
+ ],
+ "prostitution": [
+  "Va. Code \u00a7 18.2-346",
+  "Va. Code \u00a7 18.2-346.01"
+ ],
+ "seat belt": [
+  "Va. Code \u00a7 46.2-1094",
+  "Va. Code \u00a7 46.2-1095"
+ ],
+ "murder": [
+  "Va. Code \u00a7 18.2-32",
+  "Va. Code \u00a7 18.2-33",
+  "Va. Code \u00a7 18.2-35"
+ ],
+ "minor alcohol": [
+  "Va. Code \u00a7 4.1-305",
+  "Va. Code \u00a7 4.1-304"
+ ],
+ "fake id": [
+  "Va. Code \u00a7 4.1-305",
+  "Va. Code \u00a7 46.2-347"
+ ],
+ "red light": [
+  "Va. Code \u00a7 46.2-833",
+  "Va. Code \u00a7 46.2-830"
+ ],
+ "texting": [
+  "Va. Code \u00a7 46.2-818.2"
+ ],
+ "arrest without warrant": [
+  "Va. Code \u00a7 19.2-81",
+  "Va. Code \u00a7 19.2-81.3"
+ ],
+ "search": [
+  "Va. Code \u00a7 19.2-59"
+ ],
+ "racing": [
+  "Va. Code \u00a7 46.2-865"
+ ],
+ "window tint": [
+  "Va. Code \u00a7 46.2-1052"
+ ],
+ "registration": [
+  "Va. Code \u00a7 46.2-613",
+  "Va. Code \u00a7 46.2-600"
+ ]
+}

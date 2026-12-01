@@ -1,0 +1,170 @@
+{
+ "dui": [
+  "Wash. Rev. Code \u00a7 46.61.502",
+  "Wash. Rev. Code \u00a7 46.61.504"
+ ],
+ "assault": [
+  "Wash. Rev. Code \u00a7 9A.36.041",
+  "Wash. Rev. Code \u00a7 9A.36.031"
+ ],
+ "aggravated assault": [
+  "Wash. Rev. Code \u00a7 9A.36.021",
+  "Wash. Rev. Code \u00a7 9A.36.011"
+ ],
+ "domestic": [
+  "Wash. Rev. Code \u00a7 10.99.020",
+  "Wash. Rev. Code \u00a7 9A.36.041",
+  "Wash. Rev. Code \u00a7 10.31.100"
+ ],
+ "theft": [
+  "Wash. Rev. Code \u00a7 9A.56.050",
+  "Wash. Rev. Code \u00a7 9A.56.040",
+  "Wash. Rev. Code \u00a7 9A.56.020",
+  "Wash. Rev. Code \u00a7 9A.56.360"
+ ],
+ "burglary": [
+  "Wash. Rev. Code \u00a7 9A.52.030",
+  "Wash. Rev. Code \u00a7 9A.52.025",
+  "Wash. Rev. Code \u00a7 9A.52.020"
+ ],
+ "vehicle burglary": [
+  "Wash. Rev. Code \u00a7 9A.52.100"
+ ],
+ "auto theft": [
+  "Wash. Rev. Code \u00a7 9A.56.065",
+  "Wash. Rev. Code \u00a7 9A.56.075",
+  "Wash. Rev. Code \u00a7 9A.56.068"
+ ],
+ "robbery": [
+  "Wash. Rev. Code \u00a7 9A.56.210",
+  "Wash. Rev. Code \u00a7 9A.56.200"
+ ],
+ "trespass": [
+  "Wash. Rev. Code \u00a7 9A.52.080",
+  "Wash. Rev. Code \u00a7 9A.52.070"
+ ],
+ "vandalism": [
+  "Wash. Rev. Code \u00a7 9A.48.090",
+  "Wash. Rev. Code \u00a7 9A.48.080",
+  "Wash. Rev. Code \u00a7 9A.48.070"
+ ],
+ "disorderly": [
+  "Wash. Rev. Code \u00a7 9A.84.030"
+ ],
+ "resisting": [
+  "Wash. Rev. Code \u00a7 9A.76.040",
+  "Wash. Rev. Code \u00a7 9A.76.020"
+ ],
+ "fleeing": [
+  "Wash. Rev. Code \u00a7 46.61.024"
+ ],
+ "marijuana": [
+  "Wash. Rev. Code \u00a7 69.50.4014",
+  "Wash. Rev. Code \u00a7 69.50.4013"
+ ],
+ "drug possession": [
+  "Wash. Rev. Code \u00a7 69.50.4013"
+ ],
+ "paraphernalia": [
+  "Wash. Rev. Code \u00a7 69.50.4121"
+ ],
+ "harassment": [
+  "Wash. Rev. Code \u00a7 9A.46.020",
+  "Wash. Rev. Code \u00a7 9A.90.120"
+ ],
+ "stalking": [
+  "Wash. Rev. Code \u00a7 9A.46.110"
+ ],
+ "threats": [
+  "Wash. Rev. Code \u00a7 9A.46.020"
+ ],
+ "weapons": [
+  "Wash. Rev. Code \u00a7 9.41.050",
+  "Wash. Rev. Code \u00a7 9.41.040",
+  "Wash. Rev. Code \u00a7 9.41.270"
+ ],
+ "reckless driving": [
+  "Wash. Rev. Code \u00a7 46.61.500",
+  "Wash. Rev. Code \u00a7 46.61.525"
+ ],
+ "suspended license": [
+  "Wash. Rev. Code \u00a7 46.20.342",
+  "Wash. Rev. Code \u00a7 46.20.005"
+ ],
+ "speeding": [
+  "Wash. Rev. Code \u00a7 46.61.400"
+ ],
+ "hit and run": [
+  "Wash. Rev. Code \u00a7 46.52.020"
+ ],
+ "open container": [
+  "Wash. Rev. Code \u00a7 46.61.519"
+ ],
+ "protective order": [
+  "Wash. Rev. Code \u00a7 7.105.450"
+ ],
+ "false info": [
+  "Wash. Rev. Code \u00a7 9A.76.175",
+  "Wash. Rev. Code \u00a7 9A.84.040"
+ ],
+ "child endangerment": [
+  "Wash. Rev. Code \u00a7 9A.42.035",
+  "Wash. Rev. Code \u00a7 9A.42.030",
+  "Wash. Rev. Code \u00a7 9A.42.100"
+ ],
+ "indecent exposure": [
+  "Wash. Rev. Code \u00a7 9A.88.010"
+ ],
+ "sexual assault": [
+  "Wash. Rev. Code \u00a7 9A.44.050",
+  "Wash. Rev. Code \u00a7 9A.44.040",
+  "Wash. Rev. Code \u00a7 9A.44.060"
+ ],
+ "kidnapping": [
+  "Wash. Rev. Code \u00a7 9A.40.030",
+  "Wash. Rev. Code \u00a7 9A.40.020",
+  "Wash. Rev. Code \u00a7 9A.40.040"
+ ],
+ "forgery": [
+  "Wash. Rev. Code \u00a7 9A.60.020"
+ ],
+ "prostitution": [
+  "Wash. Rev. Code \u00a7 9A.88.030",
+  "Wash. Rev. Code \u00a7 9A.88.110"
+ ],
+ "seat belt": [
+  "Wash. Rev. Code \u00a7 46.61.688",
+  "Wash. Rev. Code \u00a7 46.61.687"
+ ],
+ "murder": [
+  "Wash. Rev. Code \u00a7 9A.32.030",
+  "Wash. Rev. Code \u00a7 9A.32.050",
+  "Wash. Rev. Code \u00a7 9A.32.060"
+ ],
+ "minor alcohol": [
+  "Wash. Rev. Code \u00a7 66.44.270"
+ ],
+ "fake id": [
+  "Wash. Rev. Code \u00a7 46.20.0921",
+  "Wash. Rev. Code \u00a7 66.44.325"
+ ],
+ "red light": [
+  "Wash. Rev. Code \u00a7 46.61.055",
+  "Wash. Rev. Code \u00a7 46.61.050"
+ ],
+ "texting": [
+  "Wash. Rev. Code \u00a7 46.61.672"
+ ],
+ "arrest without warrant": [
+  "Wash. Rev. Code \u00a7 10.31.100"
+ ],
+ "use of force": [
+  "Wash. Rev. Code \u00a7 9A.16.020"
+ ],
+ "racing": [
+  "Wash. Rev. Code \u00a7 46.61.530"
+ ],
+ "registration": [
+  "Wash. Rev. Code \u00a7 46.16A.030"
+ ]
+}

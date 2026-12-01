@@ -5,6 +5,7 @@
   },
   "exclude": [
     "test",
+    "tools-eval",
     "node_modules"
   ]
 }

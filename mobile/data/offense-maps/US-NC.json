@@ -1,0 +1,187 @@
+{
+ "dui": [
+  "N.C. Gen. Stat. \u00a7 20-138.1",
+  "N.C. Gen. Stat. \u00a7 20-138.3"
+ ],
+ "assault": [
+  "N.C. Gen. Stat. \u00a7 14-33"
+ ],
+ "aggravated assault": [
+  "N.C. Gen. Stat. \u00a7 14-32",
+  "N.C. Gen. Stat. \u00a7 14-32.4"
+ ],
+ "domestic": [
+  "N.C. Gen. Stat. \u00a7 14-33",
+  "N.C. Gen. Stat. \u00a7 14-32.5",
+  "N.C. Gen. Stat. \u00a7 14-134.3"
+ ],
+ "theft": [
+  "N.C. Gen. Stat. \u00a7 14-72",
+  "N.C. Gen. Stat. \u00a7 14-72.1",
+  "N.C. Gen. Stat. \u00a7 14-70"
+ ],
+ "burglary": [
+  "N.C. Gen. Stat. \u00a7 14-51",
+  "N.C. Gen. Stat. \u00a7 14-54"
+ ],
+ "vehicle burglary": [
+  "N.C. Gen. Stat. \u00a7 14-56"
+ ],
+ "auto theft": [
+  "N.C. Gen. Stat. \u00a7 14-72.2"
+ ],
+ "robbery": [
+  "N.C. Gen. Stat. \u00a7 14-87",
+  "N.C. Gen. Stat. \u00a7 14-87.1"
+ ],
+ "trespass": [
+  "N.C. Gen. Stat. \u00a7 14-159.12",
+  "N.C. Gen. Stat. \u00a7 14-159.13"
+ ],
+ "vandalism": [
+  "N.C. Gen. Stat. \u00a7 14-160",
+  "N.C. Gen. Stat. \u00a7 14-127",
+  "N.C. Gen. Stat. \u00a7 14-127.1"
+ ],
+ "disorderly": [
+  "N.C. Gen. Stat. \u00a7 14-288.4",
+  "N.C. Gen. Stat. \u00a7 14-288.2"
+ ],
+ "resisting": [
+  "N.C. Gen. Stat. \u00a7 14-223"
+ ],
+ "fleeing": [
+  "N.C. Gen. Stat. \u00a7 20-141.5"
+ ],
+ "public intox": [
+  "N.C. Gen. Stat. \u00a7 14-444",
+  "N.C. Gen. Stat. \u00a7 14-445"
+ ],
+ "marijuana": [
+  "N.C. Gen. Stat. \u00a7 90-95"
+ ],
+ "drug possession": [
+  "N.C. Gen. Stat. \u00a7 90-95"
+ ],
+ "paraphernalia": [
+  "N.C. Gen. Stat. \u00a7 90-113.22",
+  "N.C. Gen. Stat. \u00a7 90-113.22A"
+ ],
+ "harassment": [
+  "N.C. Gen. Stat. \u00a7 14-196",
+  "N.C. Gen. Stat. \u00a7 14-277.3A"
+ ],
+ "stalking": [
+  "N.C. Gen. Stat. \u00a7 14-277.3A",
+  "N.C. Gen. Stat. \u00a7 14-196.3"
+ ],
+ "threats": [
+  "N.C. Gen. Stat. \u00a7 14-277.1"
+ ],
+ "weapons": [
+  "N.C. Gen. Stat. \u00a7 14-269",
+  "N.C. Gen. Stat. \u00a7 14-415.1",
+  "N.C. Gen. Stat. \u00a7 14-269.2"
+ ],
+ "reckless driving": [
+  "N.C. Gen. Stat. \u00a7 20-140"
+ ],
+ "suspended license": [
+  "N.C. Gen. Stat. \u00a7 20-28",
+  "N.C. Gen. Stat. \u00a7 20-7"
+ ],
+ "no insurance": [
+  "N.C. Gen. Stat. \u00a7 20-313"
+ ],
+ "speeding": [
+  "N.C. Gen. Stat. \u00a7 20-141"
+ ],
+ "hit and run": [
+  "N.C. Gen. Stat. \u00a7 20-166"
+ ],
+ "open container": [
+  "N.C. Gen. Stat. \u00a7 20-138.7"
+ ],
+ "protective order": [
+  "N.C. Gen. Stat. \u00a7 50B-4.1"
+ ],
+ "false info": [
+  "N.C. Gen. Stat. \u00a7 14-225",
+  "N.C. Gen. Stat. \u00a7 20-29"
+ ],
+ "child endangerment": [
+  "N.C. Gen. Stat. \u00a7 14-318.2",
+  "N.C. Gen. Stat. \u00a7 14-318.4",
+  "N.C. Gen. Stat. \u00a7 14-316.1"
+ ],
+ "indecent exposure": [
+  "N.C. Gen. Stat. \u00a7 14-190.9"
+ ],
+ "sexual assault": [
+  "N.C. Gen. Stat. \u00a7 14-27.21",
+  "N.C. Gen. Stat. \u00a7 14-27.22",
+  "N.C. Gen. Stat. \u00a7 14-27.33"
+ ],
+ "kidnapping": [
+  "N.C. Gen. Stat. \u00a7 14-39",
+  "N.C. Gen. Stat. \u00a7 14-43.3"
+ ],
+ "identity theft": [
+  "N.C. Gen. Stat. \u00a7 14-113.20"
+ ],
+ "forgery": [
+  "N.C. Gen. Stat. \u00a7 14-119",
+  "N.C. Gen. Stat. \u00a7 14-120"
+ ],
+ "prostitution": [
+  "N.C. Gen. Stat. \u00a7 14-204",
+  "N.C. Gen. Stat. \u00a7 14-205.1"
+ ],
+ "seat belt": [
+  "N.C. Gen. Stat. \u00a7 20-135.2A",
+  "N.C. Gen. Stat. \u00a7 20-137.1"
+ ],
+ "murder": [
+  "N.C. Gen. Stat. \u00a7 14-17",
+  "N.C. Gen. Stat. \u00a7 14-18"
+ ],
+ "animal cruelty": [
+  "N.C. Gen. Stat. \u00a7 14-360"
+ ],
+ "minor alcohol": [
+  "N.C. Gen. Stat. \u00a7 18B-302"
+ ],
+ "fake id": [
+  "N.C. Gen. Stat. \u00a7 20-30",
+  "N.C. Gen. Stat. \u00a7 18B-302"
+ ],
+ "red light": [
+  "N.C. Gen. Stat. \u00a7 20-158"
+ ],
+ "texting": [
+  "N.C. Gen. Stat. \u00a7 20-137.4A"
+ ],
+ "arrest without warrant": [
+  "N.C. Gen. Stat. \u00a7 15A-401"
+ ],
+ "search": [
+  "N.C. Gen. Stat. \u00a7 15A-221",
+  "N.C. Gen. Stat. \u00a7 15A-231"
+ ],
+ "use of force": [
+  "N.C. Gen. Stat. \u00a7 15A-401"
+ ],
+ "littering": [
+  "N.C. Gen. Stat. \u00a7 14-399"
+ ],
+ "racing": [
+  "N.C. Gen. Stat. \u00a7 20-141.3"
+ ],
+ "window tint": [
+  "N.C. Gen. Stat. \u00a7 20-127"
+ ],
+ "registration": [
+  "N.C. Gen. Stat. \u00a7 20-111",
+  "N.C. Gen. Stat. \u00a7 20-50"
+ ]
+}

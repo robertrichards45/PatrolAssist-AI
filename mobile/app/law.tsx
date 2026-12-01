@@ -4,10 +4,11 @@ import { Alert, Linking, Pressable, View } from "react-native";
 import { api } from "../src/api";
 import { recordActivity } from "../src/activity";
 import { useAgency } from "../src/context";
-import { applyUpdates, emptyLibrary, LawEntry, LawLibrary, searchLocal, staleDays, UserReference, versionOn } from "../src/core/lawSync";
+import { applyUpdates, emptyLibrary, LawEntry, LawLibrary, searchLocal, UserReference, versionOn } from "../src/core/lawSync";
 import { JURISDICTIONS } from "../src/jurisdictions";
-import { K, uid, useStored } from "../src/store";
+import { K, readKey, uid, useStored } from "../src/store";
 import { PACK_KEY, PackInfo, seedLawPack } from "../src/lawPack";
+import { lastOnlineCheck, updateLawOnline } from "../src/lawOnlineUpdate";
 import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Icon, Item, P, Row, Screen, Segmented, Status, tap, Text, TwoPane, useLayout } from "../src/ui";
 import { elevation, FONTS, RADIUS, usePalette } from "../src/theme";
 import { LawHero, MiniAction } from "../src/premium";
@@ -29,7 +30,7 @@ function packLines(pack: PackInfo): string {
     const when = j === "US-FED" ? `release ${latest}` : latest.startsWith("TLC ") ? `as of ${latest.slice(4)}` : latest; // "2026 Florida Statutes", "through S.L. 2026-40"
     return `${name}: ${ss.map((s) => s.title.split(" — ")[0]).join(", ")} (${when})`;
   });
-  return `Built-in official text. ${parts.join(". ")}. Packaged ${pack.builtAt.slice(0, 10)}.`;
+  return `Official text. ${parts.join(". ")}. Downloaded ${pack.builtAt.slice(0, 10)}.`;
 }
 
 /** Common searches, in each state's own statute wording so the first tap lands on the right law. */
@@ -75,7 +76,9 @@ export default function Law() {
   const [size, setSize] = useStored<number>(K.lawTextSize, 1);
   const [syncing, setSyncing] = useState(false);
   const [draft, setDraft] = useState({ jurisdiction: juris[0] ?? "", citation: "", title: "", notes: "", sourceUrl: "" });
-  const stale = staleDays(lib);
+  const [online, setOnline] = useState<{ checkedAt: string | null; lastResult?: string } | null>(null);
+  useEffect(() => { void lastOnlineCheck().then(setOnline); }, [about]);
+  const onlineChecked = online?.checkedAt ? (() => { const d = Math.floor((Date.now() - Date.parse(online.checkedAt!)) / 86400000); return d === 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; })() : null;
   useEffect(() => {
     if (cite && lib.entries[cite] && open?.current.citation !== lib.entries[cite].current.citation) setOpen(lib.entries[cite]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -90,10 +93,19 @@ export default function Law() {
   async function sync() {
     setSyncing(true);
     try {
-      const res = await api.lawChanges(juris, lib.lastSync);
-      const { library, added, changed } = applyUpdates({ ...lib, jurisdictions: juris }, res.versions, res.server_time);
-      setLib(library);
-      Alert.alert("Law library updated", `${added.length} new, ${changed.length} changed.`);
+      // Official packs republished from each legislature's site, twice a week.
+      const online = await updateLawOnline(true);
+      let msg = online ? (online.packs ? `${online.changed} changed, ${online.added} new.` : "Your laws are up to date.") : "";
+      const settings = await readKey<{ serverUrl?: string }>(K.settings, {});
+      if (settings.serverUrl) { // an agency server, if connected, can add its own verified updates
+        const res = await api.lawChanges(juris, lib.lastSync);
+        const cur = await readKey<LawLibrary>(K.lawLibrary, lib);
+        const { library, added, changed } = applyUpdates({ ...cur, jurisdictions: juris }, res.versions, res.server_time);
+        setLib(library);
+        msg = `${msg} Agency server: ${changed.length} changed, ${added.length} new.`.trim();
+      }
+      setOnline(await lastOnlineCheck());
+      Alert.alert(online || settings.serverUrl ? "Law library checked" : "Couldn't check for updates", msg || "No connection. Your built-in laws still work offline; try again when you have signal.");
     } catch (e) { Alert.alert("Couldn't update", (e as Error).message); }
     finally { setSyncing(false); }
   }
@@ -181,7 +193,7 @@ export default function Law() {
       {about && (
         <Card title="About this library" body={[
           pack ? packLines(pack) : "The built-in law pack is still loading.",
-          lib.lastSync ? `Server updates last checked ${stale === 0 ? "today" : `${stale} day(s) ago`}.` : "Laws update with each new app release until your agency connects a server.",
+          onlineChecked ? `Laws update automatically from the official publishers. Last checked ${onlineChecked}${online?.lastResult ? ` (${online.lastResult})` : ""}.` : "Laws update automatically from the official publishers whenever the phone is online.",
           count && missing.length ? `No built-in law yet for ${missing.map(jName).join(", ")}. Add your own references under My references.` : "",
         ].filter(Boolean).join("\n\n")}>
           <Row wrap>

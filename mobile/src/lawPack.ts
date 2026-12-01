@@ -72,14 +72,15 @@ export function seedLawPack(): Promise<void> {
           const raw = Platform.OS === "web" ? await (await fetch(asset.uri)).text() : await new File(asset.localUri!).text();
           const pack = JSON.parse(raw) as Pack;
           if (!pack.built_at || !pack.versions.length) continue;
-          if (prev?.builtAt === pack.built_at && intact) { // already have this build of the pack; remember its file hash
+          if (prev?.builtAt && prev.builtAt >= pack.built_at && intact) { // already have this build (or a newer one from an online update); remember its file hash
             if (asset.hash && prev.hash !== asset.hash) { loaded.set(def.id, { ...prev, hash: asset.hash }); changed = true; }
             continue;
           }
           // Versions are keyed by (jurisdiction, citation, version); a newer pack adds versions, never deletes.
           lib = { ...applyUpdates(lib, pack.versions, lib.lastSync ?? undefined).library, lastSync: lib.lastSync };
           sources = [...sources.filter((s) => !def.jurisdictions.includes(s.jurisdiction)), ...pack.sources];
-          loaded.set(def.id, { id: def.id, name: def.name, builtAt: pack.built_at, publisher: pack.publisher ?? "", hash: asset.hash ?? undefined });
+          // An online update may already have installed a newer build of this pack; remember the newer date.
+          loaded.set(def.id, { id: def.id, name: def.name, builtAt: prev?.builtAt && prev.builtAt > pack.built_at ? prev.builtAt : pack.built_at, publisher: pack.publisher ?? "", hash: asset.hash ?? undefined });
           changed = true;
         } catch {
           /* this pack isn't in this build — skip it */

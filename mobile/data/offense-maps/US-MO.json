@@ -1,0 +1,145 @@
+{
+ "dui": [
+  "Mo. Rev. Stat. \u00a7 577.010",
+  "Mo. Rev. Stat. \u00a7 577.012"
+ ],
+ "assault": [
+  "Mo. Rev. Stat. \u00a7 565.056",
+  "Mo. Rev. Stat. \u00a7 565.054"
+ ],
+ "aggravated assault": [
+  "Mo. Rev. Stat. \u00a7 565.050",
+  "Mo. Rev. Stat. \u00a7 565.052"
+ ],
+ "domestic": [
+  "Mo. Rev. Stat. \u00a7 565.076",
+  "Mo. Rev. Stat. \u00a7 565.074",
+  "Mo. Rev. Stat. \u00a7 565.073",
+  "Mo. Rev. Stat. \u00a7 565.072"
+ ],
+ "theft": [
+  "Mo. Rev. Stat. \u00a7 570.030"
+ ],
+ "burglary": [
+  "Mo. Rev. Stat. \u00a7 569.170",
+  "Mo. Rev. Stat. \u00a7 569.160"
+ ],
+ "vehicle burglary": [
+  "Mo. Rev. Stat. \u00a7 569.170",
+  "Mo. Rev. Stat. \u00a7 569.080"
+ ],
+ "auto theft": [
+  "Mo. Rev. Stat. \u00a7 570.030",
+  "Mo. Rev. Stat. \u00a7 569.080"
+ ],
+ "robbery": [
+  "Mo. Rev. Stat. \u00a7 570.025",
+  "Mo. Rev. Stat. \u00a7 570.023"
+ ],
+ "trespass": [
+  "Mo. Rev. Stat. \u00a7 569.150",
+  "Mo. Rev. Stat. \u00a7 569.140"
+ ],
+ "vandalism": [
+  "Mo. Rev. Stat. \u00a7 569.120",
+  "Mo. Rev. Stat. \u00a7 569.100",
+  "Mo. Rev. Stat. \u00a7 569.200"
+ ],
+ "disorderly": [
+  "Mo. Rev. Stat. \u00a7 574.010"
+ ],
+ "resisting": [
+  "Mo. Rev. Stat. \u00a7 575.150"
+ ],
+ "fleeing": [
+  "Mo. Rev. Stat. \u00a7 575.150",
+  "Mo. Rev. Stat. \u00a7 575.151"
+ ],
+ "marijuana": [
+  "Mo. Rev. Stat. \u00a7 579.015"
+ ],
+ "drug possession": [
+  "Mo. Rev. Stat. \u00a7 579.015"
+ ],
+ "paraphernalia": [
+  "Mo. Rev. Stat. \u00a7 579.074"
+ ],
+ "harassment": [
+  "Mo. Rev. Stat. \u00a7 565.091",
+  "Mo. Rev. Stat. \u00a7 565.090"
+ ],
+ "stalking": [
+  "Mo. Rev. Stat. \u00a7 565.227"
+ ],
+ "threats": [
+  "Mo. Rev. Stat. \u00a7 574.125",
+  "Mo. Rev. Stat. \u00a7 574.115"
+ ],
+ "weapons": [
+  "Mo. Rev. Stat. \u00a7 571.030",
+  "Mo. Rev. Stat. \u00a7 571.070"
+ ],
+ "suspended license": [
+  "Mo. Rev. Stat. \u00a7 302.321",
+  "Mo. Rev. Stat. \u00a7 302.020"
+ ],
+ "speeding": [
+  "Mo. Rev. Stat. \u00a7 304.009",
+  "Mo. Rev. Stat. \u00a7 304.010"
+ ],
+ "hit and run": [
+  "Mo. Rev. Stat. \u00a7 577.060"
+ ],
+ "protective order": [
+  "Mo. Rev. Stat. \u00a7 455.085"
+ ],
+ "false info": [
+  "Mo. Rev. Stat. \u00a7 575.080",
+  "Mo. Rev. Stat. \u00a7 575.150"
+ ],
+ "child endangerment": [
+  "Mo. Rev. Stat. \u00a7 568.045",
+  "Mo. Rev. Stat. \u00a7 568.050"
+ ],
+ "sexual assault": [
+  "Mo. Rev. Stat. \u00a7 566.031",
+  "Mo. Rev. Stat. \u00a7 566.030"
+ ],
+ "kidnapping": [
+  "Mo. Rev. Stat. \u00a7 565.110",
+  "Mo. Rev. Stat. \u00a7 565.120"
+ ],
+ "identity theft": [
+  "Mo. Rev. Stat. \u00a7 570.223"
+ ],
+ "forgery": [
+  "Mo. Rev. Stat. \u00a7 570.090"
+ ],
+ "murder": [
+  "Mo. Rev. Stat. \u00a7 565.020",
+  "Mo. Rev. Stat. \u00a7 565.021",
+  "Mo. Rev. Stat. \u00a7 565.024"
+ ],
+ "minor alcohol": [
+  "Mo. Rev. Stat. \u00a7 311.325",
+  "Mo. Rev. Stat. \u00a7 311.310"
+ ],
+ "fake id": [
+  "Mo. Rev. Stat. \u00a7 311.328",
+  "Mo. Rev. Stat. \u00a7 311.320"
+ ],
+ "red light": [
+  "Mo. Rev. Stat. \u00a7 304.281",
+  "Mo. Rev. Stat. \u00a7 304.271"
+ ],
+ "texting": [
+  "Mo. Rev. Stat. \u00a7 304.822"
+ ],
+ "arrest without warrant": [
+  "Mo. Rev. Stat. \u00a7 544.216",
+  "Mo. Rev. Stat. \u00a7 544.218"
+ ],
+ "littering": [
+  "Mo. Rev. Stat. \u00a7 577.070"
+ ]
+}

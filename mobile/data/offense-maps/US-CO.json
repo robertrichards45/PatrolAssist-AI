@@ -1,0 +1,179 @@
+{
+ "dui": [
+  "Colo. Rev. Stat. \u00a7 42-4-1301"
+ ],
+ "assault": [
+  "Colo. Rev. Stat. \u00a7 18-3-204"
+ ],
+ "aggravated assault": [
+  "Colo. Rev. Stat. \u00a7 18-3-202",
+  "Colo. Rev. Stat. \u00a7 18-3-203"
+ ],
+ "domestic": [
+  "Colo. Rev. Stat. \u00a7 18-6-800.3",
+  "Colo. Rev. Stat. \u00a7 18-6-801",
+  "Colo. Rev. Stat. \u00a7 18-6-803.6"
+ ],
+ "theft": [
+  "Colo. Rev. Stat. \u00a7 18-4-401"
+ ],
+ "burglary": [
+  "Colo. Rev. Stat. \u00a7 18-4-203",
+  "Colo. Rev. Stat. \u00a7 18-4-204",
+  "Colo. Rev. Stat. \u00a7 18-4-202"
+ ],
+ "vehicle burglary": [
+  "Colo. Rev. Stat. \u00a7 18-4-204"
+ ],
+ "auto theft": [
+  "Colo. Rev. Stat. \u00a7 18-4-409"
+ ],
+ "robbery": [
+  "Colo. Rev. Stat. \u00a7 18-4-301",
+  "Colo. Rev. Stat. \u00a7 18-4-302"
+ ],
+ "trespass": [
+  "Colo. Rev. Stat. \u00a7 18-4-504",
+  "Colo. Rev. Stat. \u00a7 18-4-503",
+  "Colo. Rev. Stat. \u00a7 18-4-502"
+ ],
+ "vandalism": [
+  "Colo. Rev. Stat. \u00a7 18-4-501",
+  "Colo. Rev. Stat. \u00a7 18-4-509"
+ ],
+ "disorderly": [
+  "Colo. Rev. Stat. \u00a7 18-9-106"
+ ],
+ "resisting": [
+  "Colo. Rev. Stat. \u00a7 18-8-103",
+  "Colo. Rev. Stat. \u00a7 18-8-104"
+ ],
+ "fleeing": [
+  "Colo. Rev. Stat. \u00a7 42-4-1413",
+  "Colo. Rev. Stat. \u00a7 18-9-116.5"
+ ],
+ "marijuana": [
+  "Colo. Rev. Stat. \u00a7 18-18-406"
+ ],
+ "drug possession": [
+  "Colo. Rev. Stat. \u00a7 18-18-403.5"
+ ],
+ "paraphernalia": [
+  "Colo. Rev. Stat. \u00a7 18-18-428"
+ ],
+ "harassment": [
+  "Colo. Rev. Stat. \u00a7 18-9-111"
+ ],
+ "stalking": [
+  "Colo. Rev. Stat. \u00a7 18-3-602"
+ ],
+ "threats": [
+  "Colo. Rev. Stat. \u00a7 18-3-206"
+ ],
+ "weapons": [
+  "Colo. Rev. Stat. \u00a7 18-12-105",
+  "Colo. Rev. Stat. \u00a7 18-12-108"
+ ],
+ "reckless driving": [
+  "Colo. Rev. Stat. \u00a7 42-4-1401",
+  "Colo. Rev. Stat. \u00a7 42-4-1402"
+ ],
+ "suspended license": [
+  "Colo. Rev. Stat. \u00a7 42-2-138",
+  "Colo. Rev. Stat. \u00a7 42-2-101"
+ ],
+ "no insurance": [
+  "Colo. Rev. Stat. \u00a7 42-4-1409"
+ ],
+ "speeding": [
+  "Colo. Rev. Stat. \u00a7 42-4-1101"
+ ],
+ "hit and run": [
+  "Colo. Rev. Stat. \u00a7 42-4-1601",
+  "Colo. Rev. Stat. \u00a7 42-4-1602",
+  "Colo. Rev. Stat. \u00a7 42-4-1603"
+ ],
+ "open container": [
+  "Colo. Rev. Stat. \u00a7 42-4-1305"
+ ],
+ "protective order": [
+  "Colo. Rev. Stat. \u00a7 18-6-803.5"
+ ],
+ "false info": [
+  "Colo. Rev. Stat. \u00a7 18-8-111",
+  "Colo. Rev. Stat. \u00a7 18-5-113"
+ ],
+ "child endangerment": [
+  "Colo. Rev. Stat. \u00a7 18-6-401"
+ ],
+ "indecent exposure": [
+  "Colo. Rev. Stat. \u00a7 18-7-302",
+  "Colo. Rev. Stat. \u00a7 18-7-301"
+ ],
+ "sexual assault": [
+  "Colo. Rev. Stat. \u00a7 18-3-402",
+  "Colo. Rev. Stat. \u00a7 18-3-404"
+ ],
+ "kidnapping": [
+  "Colo. Rev. Stat. \u00a7 18-3-302",
+  "Colo. Rev. Stat. \u00a7 18-3-301",
+  "Colo. Rev. Stat. \u00a7 18-3-303"
+ ],
+ "identity theft": [
+  "Colo. Rev. Stat. \u00a7 18-5-902"
+ ],
+ "forgery": [
+  "Colo. Rev. Stat. \u00a7 18-5-102",
+  "Colo. Rev. Stat. \u00a7 18-5-104"
+ ],
+ "prostitution": [
+  "Colo. Rev. Stat. \u00a7 18-7-201",
+  "Colo. Rev. Stat. \u00a7 18-7-202"
+ ],
+ "seat belt": [
+  "Colo. Rev. Stat. \u00a7 42-4-237",
+  "Colo. Rev. Stat. \u00a7 42-4-236"
+ ],
+ "murder": [
+  "Colo. Rev. Stat. \u00a7 18-3-102",
+  "Colo. Rev. Stat. \u00a7 18-3-103",
+  "Colo. Rev. Stat. \u00a7 18-3-104"
+ ],
+ "animal cruelty": [
+  "Colo. Rev. Stat. \u00a7 18-9-202"
+ ],
+ "minor alcohol": [
+  "Colo. Rev. Stat. \u00a7 18-13-122",
+  "Colo. Rev. Stat. \u00a7 44-3-901"
+ ],
+ "fake id": [
+  "Colo. Rev. Stat. \u00a7 42-2-309",
+  "Colo. Rev. Stat. \u00a7 18-5-113"
+ ],
+ "red light": [
+  "Colo. Rev. Stat. \u00a7 42-4-604",
+  "Colo. Rev. Stat. \u00a7 42-4-603"
+ ],
+ "texting": [
+  "Colo. Rev. Stat. \u00a7 42-4-239"
+ ],
+ "arrest without warrant": [
+  "Colo. Rev. Stat. \u00a7 16-3-102"
+ ],
+ "search": [
+  "Colo. Rev. Stat. \u00a7 16-3-103"
+ ],
+ "use of force": [
+  "Colo. Rev. Stat. \u00a7 18-1-707",
+  "Colo. Rev. Stat. \u00a7 18-8-803"
+ ],
+ "littering": [
+  "Colo. Rev. Stat. \u00a7 18-4-511"
+ ],
+ "racing": [
+  "Colo. Rev. Stat. \u00a7 42-4-1105"
+ ],
+ "window tint": [
+  "Colo. Rev. Stat. \u00a7 42-4-227"
+ ]
+}

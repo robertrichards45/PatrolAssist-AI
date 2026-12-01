@@ -23,6 +23,12 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Bundle the latest published law packs (falls back to the packs in the repo)
+        working-directory: .
+        continue-on-error: true
+        run: |
+          git fetch --depth 1 origin law-data && git checkout origin/law-data -- packs && cp packs/*.lawpack mobile/assets/law/ && rm -rf packs
+          ls -la mobile/assets/law
       - name: Generate native Android project
         run: npx expo prebuild --platform android --clean
         env: { CI: 1 }

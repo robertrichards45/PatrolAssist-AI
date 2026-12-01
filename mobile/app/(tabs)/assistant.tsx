@@ -18,7 +18,7 @@ const jName = (code: string) => code === "US-FED" ? "Federal" : code === "US-MIL
 /** Strip question framing so the law search sees the subject: "What's the law on resisting arrest?" -> "resisting arrest". */
 export const lawQuery = (q: string) => q.toLowerCase()
   .replace(/[?!.]/g, " ")
-  .replace(/\b(what('?s| is| are)|is it (illegal|legal|a crime) to|can (i|an officer|a person|someone)|tell me( about)?|explain|look ?up|find|the law (on|for|about)|laws? (on|for|about)|statute (on|for)|in (texas|florida|north carolina)|under (state|federal) law|please)\b/g, " ")
+  .replace(/\b(what('?s| is| are)|is it (illegal|legal|a crime) to|can (i|an officer|a person|someone)|tell me( about)?|explain|look ?up|find|the law (on|for|about)|laws? (on|for|about)|statute (on|for)|in (texas|florida|north carolina|virginia|washington|arizona|ohio|colorado|pennsylvania|missouri|michigan|wisconsin|minnesota)|under (state|federal) law|please)\b/g, " ")
   .replace(/\s+/g, " ").trim() || q;
 
 /** First words of the official text, verbatim, cut at a word boundary. */

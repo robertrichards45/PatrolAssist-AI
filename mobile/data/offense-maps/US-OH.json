@@ -1,0 +1,179 @@
+{
+ "dui": [
+  "Ohio Rev. Code \u00a7 4511.19",
+  "Ohio Rev. Code \u00a7 4511.194"
+ ],
+ "assault": [
+  "Ohio Rev. Code \u00a7 2903.13"
+ ],
+ "aggravated assault": [
+  "Ohio Rev. Code \u00a7 2903.11",
+  "Ohio Rev. Code \u00a7 2903.12"
+ ],
+ "domestic": [
+  "Ohio Rev. Code \u00a7 2919.25"
+ ],
+ "theft": [
+  "Ohio Rev. Code \u00a7 2913.02"
+ ],
+ "burglary": [
+  "Ohio Rev. Code \u00a7 2911.12",
+  "Ohio Rev. Code \u00a7 2911.13",
+  "Ohio Rev. Code \u00a7 2911.11"
+ ],
+ "vehicle burglary": [
+  "Ohio Rev. Code \u00a7 2911.13"
+ ],
+ "auto theft": [
+  "Ohio Rev. Code \u00a7 2913.03",
+  "Ohio Rev. Code \u00a7 2913.02"
+ ],
+ "robbery": [
+  "Ohio Rev. Code \u00a7 2911.02",
+  "Ohio Rev. Code \u00a7 2911.01"
+ ],
+ "trespass": [
+  "Ohio Rev. Code \u00a7 2911.21",
+  "Ohio Rev. Code \u00a7 2911.211"
+ ],
+ "vandalism": [
+  "Ohio Rev. Code \u00a7 2909.06",
+  "Ohio Rev. Code \u00a7 2909.05",
+  "Ohio Rev. Code \u00a7 2909.07"
+ ],
+ "disorderly": [
+  "Ohio Rev. Code \u00a7 2917.11"
+ ],
+ "resisting": [
+  "Ohio Rev. Code \u00a7 2921.33",
+  "Ohio Rev. Code \u00a7 2921.31"
+ ],
+ "fleeing": [
+  "Ohio Rev. Code \u00a7 2921.331"
+ ],
+ "public intox": [
+  "Ohio Rev. Code \u00a7 2917.11"
+ ],
+ "marijuana": [
+  "Ohio Rev. Code \u00a7 2925.11"
+ ],
+ "drug possession": [
+  "Ohio Rev. Code \u00a7 2925.11"
+ ],
+ "paraphernalia": [
+  "Ohio Rev. Code \u00a7 2925.14"
+ ],
+ "harassment": [
+  "Ohio Rev. Code \u00a7 2917.21",
+  "Ohio Rev. Code \u00a7 2903.211"
+ ],
+ "stalking": [
+  "Ohio Rev. Code \u00a7 2903.211"
+ ],
+ "threats": [
+  "Ohio Rev. Code \u00a7 2903.22",
+  "Ohio Rev. Code \u00a7 2903.21",
+  "Ohio Rev. Code \u00a7 2909.23"
+ ],
+ "weapons": [
+  "Ohio Rev. Code \u00a7 2923.12",
+  "Ohio Rev. Code \u00a7 2923.13",
+  "Ohio Rev. Code \u00a7 2923.16"
+ ],
+ "reckless driving": [
+  "Ohio Rev. Code \u00a7 4511.20",
+  "Ohio Rev. Code \u00a7 4511.202"
+ ],
+ "suspended license": [
+  "Ohio Rev. Code \u00a7 4510.11",
+  "Ohio Rev. Code \u00a7 4510.12",
+  "Ohio Rev. Code \u00a7 4510.14"
+ ],
+ "no insurance": [
+  "Ohio Rev. Code \u00a7 4510.16"
+ ],
+ "speeding": [
+  "Ohio Rev. Code \u00a7 4511.21"
+ ],
+ "hit and run": [
+  "Ohio Rev. Code \u00a7 4549.02",
+  "Ohio Rev. Code \u00a7 4549.021",
+  "Ohio Rev. Code \u00a7 4549.03"
+ ],
+ "open container": [
+  "Ohio Rev. Code \u00a7 4301.62"
+ ],
+ "protective order": [
+  "Ohio Rev. Code \u00a7 2919.27"
+ ],
+ "false info": [
+  "Ohio Rev. Code \u00a7 2921.29",
+  "Ohio Rev. Code \u00a7 2921.13",
+  "Ohio Rev. Code \u00a7 2917.32"
+ ],
+ "child endangerment": [
+  "Ohio Rev. Code \u00a7 2919.22"
+ ],
+ "indecent exposure": [
+  "Ohio Rev. Code \u00a7 2907.09"
+ ],
+ "sexual assault": [
+  "Ohio Rev. Code \u00a7 2907.02",
+  "Ohio Rev. Code \u00a7 2907.05",
+  "Ohio Rev. Code \u00a7 2907.03"
+ ],
+ "kidnapping": [
+  "Ohio Rev. Code \u00a7 2905.01",
+  "Ohio Rev. Code \u00a7 2905.02",
+  "Ohio Rev. Code \u00a7 2905.03"
+ ],
+ "identity theft": [
+  "Ohio Rev. Code \u00a7 2913.49"
+ ],
+ "forgery": [
+  "Ohio Rev. Code \u00a7 2913.31"
+ ],
+ "prostitution": [
+  "Ohio Rev. Code \u00a7 2907.231",
+  "Ohio Rev. Code \u00a7 2907.24"
+ ],
+ "seat belt": [
+  "Ohio Rev. Code \u00a7 4511.81"
+ ],
+ "murder": [
+  "Ohio Rev. Code \u00a7 2903.02",
+  "Ohio Rev. Code \u00a7 2903.01",
+  "Ohio Rev. Code \u00a7 2903.04"
+ ],
+ "minor alcohol": [
+  "Ohio Rev. Code \u00a7 4301.69"
+ ],
+ "fake id": [
+  "Ohio Rev. Code \u00a7 4301.633",
+  "Ohio Rev. Code \u00a7 4301.636",
+  "Ohio Rev. Code \u00a7 4507.30"
+ ],
+ "red light": [
+  "Ohio Rev. Code \u00a7 4511.13",
+  "Ohio Rev. Code \u00a7 4511.12"
+ ],
+ "texting": [
+  "Ohio Rev. Code \u00a7 4511.204"
+ ],
+ "arrest without warrant": [
+  "Ohio Rev. Code \u00a7 2935.03"
+ ],
+ "search": [
+  "Ohio Rev. Code \u00a7 2933.21"
+ ],
+ "littering": [
+  "Ohio Rev. Code \u00a7 4511.82"
+ ],
+ "racing": [
+  "Ohio Rev. Code \u00a7 4511.251"
+ ],
+ "registration": [
+  "Ohio Rev. Code \u00a7 4503.11",
+  "Ohio Rev. Code \u00a7 4503.21"
+ ]
+}
