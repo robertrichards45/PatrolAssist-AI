@@ -1,6 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import React, { ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { Animated, Easing, Pressable, StyleSheet, View } from "react-native";
+import { Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import Svg, { Circle, Defs, G, Path, RadialGradient, Rect, Stop, LinearGradient as SvgLinear } from "react-native-svg";
 import { elapsed, onDuty, Shift } from "./core/shift";
 import { HueKey, usePalette } from "./theme";
@@ -177,6 +177,8 @@ export function DutyCard({ shift, callSign, reports, mastery, onStart, onEnd }: 
   const c = usePalette();
   const dark = c.scheme === "dark";
   const on = onDuty(shift);
+  // With very large text the clock gets its own full-width row instead of sharing one with the badge.
+  const big = (useWindowDimensions().fontScale || 1) >= 1.3;
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     if (!on) return;
@@ -193,9 +195,9 @@ export function DutyCard({ shift, callSign, reports, mastery, onStart, onEnd }: 
         <LinearGradient colors={["rgba(255,120,120,0.10)", "rgba(120,170,255,0.14)", "rgba(120,255,200,0.08)", "rgba(255,220,120,0.10)"]} start={{ x: 0, y: 1 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
         <Sheen />
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-          <BadgeEmblem size={58} />
+          {!big ? <BadgeEmblem size={58} /> : null}
           <View style={{ flex: 1, minWidth: 0 }}>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 7, flexWrap: big ? "wrap" : "nowrap", rowGap: 8 }}>
               <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: on ? "#2FD9A0" : c.faint, shadowColor: "#2FD9A0", shadowOpacity: on ? 0.9 : 0, shadowRadius: 6 }} />
               <Text style={{ color: on ? (dark ? "#A7F3D0" : "#0A7F5E") : c.muted, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 }}>{status.toUpperCase()}</Text>
               {callSign ? <Text style={{ color: dark ? "#9FB0CC" : c.muted, fontSize: 12, fontWeight: "600", letterSpacing: 0.8, flexShrink: 1 }} numberOfLines={1}>· {callSign.toUpperCase()}</Text> : null}
@@ -213,7 +215,7 @@ export function DutyCard({ shift, callSign, reports, mastery, onStart, onEnd }: 
                 )}
               </Pressable>
             </View>
-            <Text condensed numberOfLines={1} adjustsFontSizeToFit style={{ color: c.text, fontSize: 46, lineHeight: 50, fontWeight: "700", letterSpacing: 1, fontVariant: ["tabular-nums"], opacity: on ? 1 : 0.45 }}
+            <Text condensed numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.25} style={{ color: c.text, fontSize: 46, lineHeight: 50, fontWeight: "700", letterSpacing: 1, fontVariant: ["tabular-nums"], opacity: on ? 1 : 0.45 }}
               accessibilityLabel={on ? `Shift time ${clock}` : "Off duty"}>{clock}</Text>
           </View>
         </View>

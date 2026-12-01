@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Alert, Pressable, ScrollView, View } from "react-native";
+import { Alert, Pressable, ScrollView, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAgency, useSettings } from "../../src/context";
 import { daysBetween } from "../../src/core/calculators";
@@ -41,6 +41,7 @@ export default function Home() {
   const c = usePalette();
   const insets = useSafeAreaInsets();
   const { wide } = useLayout();
+  const big = (useWindowDimensions().fontScale || 1) >= 1.3;
   const { profile, pack } = useAgency();
   const [settings] = useSettings();
   const [reports] = useStored<Report[]>(K.reports, []);
@@ -96,15 +97,18 @@ export default function Home() {
         <DutyCard shift={shift} callSign={settings.callSign} reports={reportsThisShift(shift, reports)} mastery={avgMastery}
           onStart={() => setShift(startShift())} onEnd={askEnd} />
 
-        <View style={{ gap: 12 }}>
-          <View style={{ flexDirection: "row", gap: 12 }}>
-            <ActionCard title="Look up a law" sub={lawCount ? `${lawCount.toLocaleString()} sections, offline` : "Loading the law library…"} icon="search" hue="amber" onPress={() => router.push("/law")} />
-            <ActionCard title="Ask PatrolAssist" sub="Plain answers, cited" icon="sparkles" hue="violet" onPress={() => router.push("/assistant")} />
-          </View>
-          <View style={{ flexDirection: "row", gap: 12 }}>
-            <ActionCard title="Write a report" sub="Facts to signed PDF" icon="document-text" hue="blue" onPress={() => openTool(TOOLS.find((t) => t.id === "reports")!)} />
-            <ActionCard title="Incident guide" sub="What to cover, by call" icon="clipboard" hue="green" onPress={() => openTool(TOOLS.find((t) => t.id === "incidents")!)} />
-          </View>
+        {/* Two across normally; one per row with very large text so titles never get cut off. */}
+        <View style={{ flexDirection: big ? "column" : "row", flexWrap: "wrap", gap: 12 }}>
+          {([
+            ["Look up a law", lawCount ? `${lawCount.toLocaleString()} sections, offline` : "Loading the law library…", "search", "amber", () => router.push("/law")],
+            ["Ask PatrolAssist", "Plain answers, cited", "sparkles", "violet", () => router.push("/assistant")],
+            ["Write a report", "Facts to signed PDF", "document-text", "blue", () => openTool(TOOLS.find((t) => t.id === "reports")!)],
+            ["Incident guide", "What to cover, by call", "clipboard", "green", () => openTool(TOOLS.find((t) => t.id === "incidents")!)],
+          ] as const).map(([title, sub, icon, hue, go]) => (
+            <View key={title} style={{ width: big ? "100%" : "48%", flexGrow: 1 }}>
+              <ActionCard title={title} sub={sub} icon={icon} hue={hue} onPress={go} />
+            </View>
+          ))}
         </View>
 
         {(lawChanged > 0 || expiring.length > 0) && <Section>Needs your attention</Section>}
