@@ -6,6 +6,7 @@ import {
   useWindowDimensions, View,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 import { elevation, FONTS, HueKey, Palette, RADIUS, TYPE, usePalette } from "./theme";
 
 export type IconName = keyof typeof Ionicons.glyphMap;
@@ -95,8 +96,17 @@ export function Glow({ height = 380 }: { height?: number }) {
   if (c.scheme !== "dark") return null;
   return (
     <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: 0, height }}>
-      <LinearGradient colors={["rgba(36,72,130,0.55)", "rgba(10,16,25,0)"]} style={StyleSheet.absoluteFill} />
-      <LinearGradient colors={["rgba(239,68,68,0.16)", "rgba(10,16,25,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0.55, y: 0.5 }} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={["rgba(36,72,130,0.55)", "rgba(36,72,130,0.22)", "rgba(36,72,130,0.06)", "rgba(10,16,25,0)"]} locations={[0, 0.35, 0.7, 1]} style={StyleSheet.absoluteFill} />
+      {/* The light bar's red, as a soft radial bloom from the top-left corner: it fades out in every direction, so it never leaves an edge. */}
+      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+        <Defs>
+          <RadialGradient id="glowRed" cx="0" cy="0" rx="0.75" ry="0.55" gradientUnits="objectBoundingBox">
+            <Stop offset="0" stopColor="#EF4444" stopOpacity={0.2} />
+            <Stop offset="1" stopColor="#EF4444" stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Rect width="100%" height="100%" fill="url(#glowRed)" />
+      </Svg>
     </View>
   );
 }

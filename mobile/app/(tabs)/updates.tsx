@@ -1,13 +1,13 @@
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Linking, RefreshControl, ScrollView } from "react-native";
+import { Linking, RefreshControl, ScrollView, View } from "react-native";
 import { api, OfflineError } from "../../src/api";
 import { useAgency } from "../../src/context";
 import { emptyLibrary, LawLibrary } from "../../src/core/lawSync";
 import { JURISDICTIONS } from "../../src/jurisdictions";
 import { K, useStored } from "../../src/store";
 import { usePalette } from "../../src/theme";
-import { Button, Card, Chips, Empty, Status } from "../../src/ui";
+import { Button, Card, Chips, Empty, Status, Glow } from "../../src/ui";
 
 type Update = Awaited<ReturnType<typeof api.updates>>["updates"][number];
 const CATS = ["All", "Legal update", "Court decision", "Training", "Certification", "Forms", "Standards", "App"] as const;
@@ -37,7 +37,9 @@ export default function Updates() {
 
   const shown = cached.filter((u) => cat === "All" || u.category === cat);
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, gap: 12 }} refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}>
+    <View style={{ flex: 1, backgroundColor: c.bg }}>
+    <Glow />
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 120 }} refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}>
       <Status text={offline ? `Law updates arrive with each app release · ${juris.map(jName).join(", ")}` : `Live for ${juris.map(jName).join(", ") || "your jurisdictions"} · pull down to refresh`} tone={offline ? undefined : "success"} />
       {lawChanges.length > 0 && <Card tone="warn" title={`${lawChanges.length} law change(s) in your library`} body={lawChanges.slice(0, 5).map((e) => `${e.current.citation}, now version ${e.current.version}`).join("\n")}><Button small label="Review in Law Lookup" onPress={() => router.push("/law")} /></Card>}
       {err && <Card tone="danger" icon="cloud-offline-outline" title="Couldn't refresh" body={`${err} Pull down to try again.`} />}
@@ -50,5 +52,6 @@ export default function Updates() {
         </Card>
       ))}
     </ScrollView>
+    </View>
   );
 }
