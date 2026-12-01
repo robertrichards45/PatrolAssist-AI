@@ -105,7 +105,7 @@ export default function Home() {
             ["Write a report", "Facts to signed PDF", "document-text", "blue", () => openTool(TOOLS.find((t) => t.id === "reports")!)],
             ["Incident guide", "What to cover, by call", "clipboard", "green", () => openTool(TOOLS.find((t) => t.id === "incidents")!)],
           ] as const).map(([title, sub, icon, hue, go]) => (
-            <View key={title} style={{ width: big ? "100%" : "48%", flexGrow: 1 }}>
+            <View key={title} style={{ width: big ? "100%" : wide ? "23%" : "48%", flexGrow: 1 }}>
               <ActionCard title={title} sub={sub} icon={icon} hue={hue} onPress={go} />
             </View>
           ))}

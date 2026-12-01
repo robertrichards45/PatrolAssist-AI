@@ -231,13 +231,14 @@ export function Tile({ title, sub, icon, onPress, badge, hue = "slate" }: { titl
 /** Tile grid: columns from the screen width (2 on phones, up to 5 unfolded/tablet); a last odd tile keeps its width. */
 export function Grid({ children }: { children: ReactNode }) {
   const { width } = useLayout();
+  // Columns come from the grid's own width (pages are narrower than the window on iPad), not the screen's.
+  const [box, setBox] = useState(Math.min(width, READ_MAX) - 32);
   // Larger text needs wider tiles: at the biggest accessibility sizes a phone shows one tile per row.
   const fontScale = Math.min(useWindowDimensions().fontScale || 1, 1.8);
-  const usable = Math.min(width, 1100) - 32;
-  const cols = Math.max(fontScale >= 1.3 ? 1 : 2, Math.min(5, Math.floor((usable + 10) / (170 * fontScale))));
+  const cols = Math.max(fontScale >= 1.3 ? 1 : 2, Math.min(5, Math.floor((box + 12) / (165 * fontScale))));
   const items = Array.isArray(children) ? children.flat().filter(Boolean) : [children];
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", marginHorizontal: -6 }}>
+    <View onLayout={(e) => { const w = Math.round(e.nativeEvent.layout.width); if (Math.abs(w - box) > 4) setBox(w); }} style={{ flexDirection: "row", flexWrap: "wrap", marginHorizontal: -6 }}>
       {items.map((ch, i) => <View key={i} style={{ width: `${100 / cols}%`, padding: 6 }}>{ch}</View>)}
     </View>
   );
