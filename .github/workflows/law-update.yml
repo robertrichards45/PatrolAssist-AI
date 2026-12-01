@@ -37,6 +37,7 @@ jobs:
             echo "First publication: comparing with the bundled pack"
           fi
       - name: Download current official text
+        env: { LAWPACK_PAUSE: "${{ matrix.pack == 'fl' && '1.5' || '0.4' }}" }
         run: python -m scripts.build_lawpack --pack ${{ matrix.pack }} --out ../work/new.lawpack
       - name: Number versions and check the download is complete
         run: |

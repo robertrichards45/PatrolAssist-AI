@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -40,15 +41,26 @@ UA = "PatrolAssistAI-lawpack/1.0 (+official-source download at build time)"
 
 
 def http_fetch(url: str) -> bytes:  # pragma: no cover - network
-    """Polite fetch: one request at a time with a short pause; 5 tries with growing waits for flaky connections."""
-    for attempt in range(5):
+    """Polite fetch: one request at a time with a short pause; retries with growing waits for flaky connections.
+    A publisher that rate-limits (HTTP 429/503, e.g. flsenate.gov) is waited out — Retry-After if it says, else up to minutes."""
+    import urllib.error
+    pause = float(os.environ.get("LAWPACK_PAUSE", "0.4"))
+    for attempt in range(8):
         try:
-            time.sleep(0.4)
+            time.sleep(pause)
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=180) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            if attempt == 7 or e.code not in (429, 500, 502, 503, 504):
+                raise
+            ra = e.headers.get("Retry-After", "") if e.headers else ""
+            wait = int(ra) if ra.isdigit() else 30 * (attempt + 1)
+            pause = max(pause, 2.0)  # slow down for the rest of the run
+            print(f"{e.code} from {url.split('/')[2]}; waiting {min(wait, 300)}s", file=sys.stderr)
+            time.sleep(min(wait, 300))
         except Exception:  # noqa: BLE001
-            if attempt == 4:
+            if attempt == 7:
                 raise
             time.sleep(5 * (attempt + 1))
     raise RuntimeError("unreachable")
