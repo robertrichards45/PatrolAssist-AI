@@ -1,7 +1,8 @@
 import { router } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { NightScene } from "../src/premium";
 import { JURISDICTIONS } from "../src/jurisdictions";
 import { STATES_WITH_PACKS } from "../src/lawPack";
 import { AGENCY_TYPES, loadProfile, ROLES, OfficerProfile, saveProfile } from "../src/profile";
@@ -21,6 +22,7 @@ export default function Onboarding() {
   const [role, setRole] = useState<OfficerProfile["role"] | null>(null);
   const [filter, setFilter] = useState("");
   const [editing, setEditing] = useState(false);
+  const insets = useSafeAreaInsets();
   // Coming from Settings to change something: start from the current choices, not a blank form.
   useEffect(() => { void loadProfile().then((p) => { if (p) { setAgency(p.agencyType); setJurisdictions(p.jurisdictions); setRole(p.role); setEditing(true); } }); }, []);
 
@@ -43,13 +45,28 @@ export default function Onboarding() {
   return (
     <SafeAreaView style={s.screen}>
       <View style={{ position: "absolute", left: 0, right: 0, top: 0 }}><Glow height={420} /></View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12 }}>
-        <Image source={require("../assets/icon.png")} style={{ width: 44, height: 44, borderRadius: 12 }} />
-        <View>
-          <Text condensed style={{ color: c.text, fontSize: 22, fontWeight: "600" }}>PatrolAssist AI</Text>
-          <Text style={{ color: c.muted, fontSize: 14 }}>Your partner on every shift</Text>
+      {step === 0 && !editing ? (
+        // Welcome: the night-patrol scene, full width, with the app's name over the street.
+        <View style={{ marginHorizontal: -20, marginTop: -insets.top }}>
+          <NightScene height={230 + insets.top}>
+            <View style={{ position: "absolute", left: 20, right: 20, bottom: 14, flexDirection: "row", alignItems: "center", gap: 12 }}>
+              <Image source={require("../assets/icon.png")} style={{ width: 52, height: 52, borderRadius: 14 }} />
+              <View style={{ flex: 1 }}>
+                <Text condensed style={{ color: c.scheme === "dark" ? "#FFFFFF" : c.text, fontSize: 30, fontWeight: "700", lineHeight: 32 }} accessibilityRole="header">PatrolAssist AI</Text>
+                <Text style={{ color: c.scheme === "dark" ? "#C3CFE2" : c.muted, fontSize: 15 }}>Your partner on every shift</Text>
+              </View>
+            </View>
+          </NightScene>
         </View>
-      </View>
+      ) : (
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12 }}>
+          <Image source={require("../assets/icon.png")} style={{ width: 44, height: 44, borderRadius: 12 }} />
+          <View>
+            <Text condensed style={{ color: c.text, fontSize: 22, fontWeight: "600" }}>PatrolAssist AI</Text>
+            <Text style={{ color: c.muted, fontSize: 14 }}>Your partner on every shift</Text>
+          </View>
+        </View>
+      )}
       <View style={{ flexDirection: "row", gap: 6, marginTop: 18 }}>
         {[0, 1, 2].map((i) => <View key={i} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i <= step ? c.accent : c.border }} />)}
       </View>

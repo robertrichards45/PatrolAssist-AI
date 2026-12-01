@@ -2,12 +2,20 @@ import { Stack } from "expo-router";
 import { useState } from "react";
 import { cancel, remindOn } from "../src/notify";
 import { K, uid, useStored } from "../src/store";
-import { Button, Card, Chips, Empty, Field, H, Item, P, Screen } from "../src/ui";
+import { Alert, Pressable, View } from "react-native";
+import { elevation, HueKey, usePalette } from "../src/theme";
+import { Button, Chips, Empty, Field, Glyph, H, Icon, IconName, P, Screen, tap, Text } from "../src/ui";
 
 type Note = { id: string; at: string; category: string; text: string; favorite: boolean; dueDate?: string; reminderId?: string | null };
 const CATS = ["Shift note", "Court date", "Training date", "Appointment", "Follow-up", "Personal"] as const;
+type Cat = (typeof CATS)[number];
+const CAT_LOOK: Record<Cat, [IconName, HueKey]> = {
+  "Shift note": ["document-text", "blue"], "Court date": ["hammer", "amber"], "Training date": ["school", "green"],
+  Appointment: ["calendar", "cyan"], "Follow-up": ["return-up-forward", "violet"], Personal: ["person", "rose"],
+};
 
 export default function Notebook() {
+  const c = usePalette();
   const [notes, setNotes] = useStored<Note[]>(K.notes, []);
   const [cat, setCat] = useState<(typeof CATS)[number]>("Shift note");
   const [text, setText] = useState("");
@@ -38,10 +46,26 @@ export default function Notebook() {
       <Field label="Search" value={q} onChangeText={setQ} />
       <Chips scroll options={["All", "Upcoming", "Favorites"] as const} value={filter} onChange={setFilter} />
       {list.length === 0 ? <Empty icon="book-outline" title="No notes here" text="Write a note above. Court dates and follow-ups with a date show under Upcoming." /> : list.map((n) => (
-        <Card key={n.id} title={`${n.category}${n.dueDate ? `, due ${n.dueDate}` : ""}${n.favorite ? " (starred)" : ""}`} body={`${n.text}\n${new Date(n.at).toLocaleString()}`}>
-          <Item title={n.favorite ? "Remove favorite" : "Favorite"} onPress={() => setNotes(notes.map((x) => (x.id === n.id ? { ...x, favorite: !x.favorite } : x)))} />
-          <Item title="Delete" onPress={async () => { if (n.reminderId) await cancel([n.reminderId]); setNotes(notes.filter((x) => x.id !== n.id)); }} />
-        </Card>
+        <View key={n.id} style={[{ backgroundColor: c.card, borderRadius: 20, padding: 16, gap: 10, borderLeftWidth: 4, borderLeftColor: c.hues[CAT_LOOK[n.category as Cat]?.[1] ?? "slate"].solid[0] }, elevation(c)]}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+            <Glyph icon={CAT_LOOK[n.category as Cat]?.[0] ?? "document-text"} hue={CAT_LOOK[n.category as Cat]?.[1] ?? "slate"} size={34} />
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={{ color: c.text, fontSize: 15.5, fontWeight: "700" }}>{n.category}</Text>
+              <Text style={{ color: n.dueDate && n.dueDate >= today ? c.hues[CAT_LOOK[n.category as Cat]?.[1] ?? "slate"].ink : c.muted, fontSize: 13, fontWeight: n.dueDate ? "600" : "400" }}>
+                {n.dueDate ? `Due ${n.dueDate}` : new Date(n.at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
+              </Text>
+            </View>
+            <Pressable onPress={() => { tap(); setNotes(notes.map((x) => (x.id === n.id ? { ...x, favorite: !x.favorite } : x))); }} hitSlop={10}
+              accessibilityRole="button" accessibilityLabel={n.favorite ? "Remove star" : "Star this note"} accessibilityState={{ selected: n.favorite }}>
+              <Icon name={n.favorite ? "star" : "star-outline"} size={22} color={n.favorite ? "#FFC24D" : c.faint} />
+            </Pressable>
+            <Pressable onPress={() => Alert.alert("Delete this note?", undefined, [{ text: "Cancel", style: "cancel" }, { text: "Delete", style: "destructive", onPress: async () => { if (n.reminderId) await cancel([n.reminderId]); setNotes(notes.filter((x) => x.id !== n.id)); } }])}
+              hitSlop={10} accessibilityRole="button" accessibilityLabel="Delete note">
+              <Icon name="trash-outline" size={20} color={c.faint} />
+            </Pressable>
+          </View>
+          <Text selectable style={{ color: c.text, fontSize: 16, lineHeight: 23 }}>{n.text}</Text>
+        </View>
       ))}
       <P muted small>Notes are timestamped and stay on this phone. Personal notes may be discoverable in court; follow your agency's rules.</P>
     </Screen>
