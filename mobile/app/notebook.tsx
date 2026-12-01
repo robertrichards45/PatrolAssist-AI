@@ -4,9 +4,10 @@ import { cancel, remindOn } from "../src/notify";
 import { K, uid, useStored } from "../src/store";
 import { Alert, Pressable, View } from "react-native";
 import { elevation, HueKey, usePalette } from "../src/theme";
-import { Button, Chips, Empty, Field, Glyph, H, Icon, IconName, P, Screen, tap, Text } from "../src/ui";
+import { Button, Chips, Empty, Field, Glyph, H, Icon, IconName, P, Screen, Segmented, tap, Text } from "../src/ui";
+import { InkView, SignaturePad } from "../src/SignaturePad";
 
-type Note = { id: string; at: string; category: string; text: string; favorite: boolean; dueDate?: string; reminderId?: string | null };
+type Note = { id: string; at: string; category: string; text: string; favorite: boolean; dueDate?: string; reminderId?: string | null; /** Handwriting (core/ink format), when written with Apple Pencil or a finger. */ ink?: string };
 const CATS = ["Shift note", "Court date", "Training date", "Appointment", "Follow-up", "Personal"] as const;
 type Cat = (typeof CATS)[number];
 const CAT_LOOK: Record<Cat, [IconName, HueKey]> = {
@@ -19,29 +20,39 @@ export default function Notebook() {
   const [notes, setNotes] = useStored<Note[]>(K.notes, []);
   const [cat, setCat] = useState<(typeof CATS)[number]>("Shift note");
   const [text, setText] = useState("");
+  const [how, setHow] = useState<"Type" | "Handwrite">("Type");
+  const [ink, setInk] = useState("");
+  const [padKey, setPadKey] = useState(0);
   const [due, setDue] = useState("");
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<"All" | "Upcoming" | "Favorites">("All");
   const today = new Date().toISOString().slice(0, 10);
   const list = notes
     .filter((n) => (filter === "Favorites" ? n.favorite : filter === "Upcoming" ? n.dueDate && n.dueDate >= today : true))
-    .filter((n) => !q || `${n.text} ${n.category}`.toLowerCase().includes(q.toLowerCase()))
+    .filter((n) => !q || `${n.text} ${n.category} ${n.ink ? "handwritten" : ""}`.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => (filter === "Upcoming" ? (a.dueDate ?? "").localeCompare(b.dueDate ?? "") : b.at.localeCompare(a.at)));
 
   async function add() {
     const dated = cat !== "Shift note" && cat !== "Personal" && /^\d{4}-\d{2}-\d{2}$/.test(due);
-    const reminderId = dated ? await remindOn(due, cat, text.slice(0, 120)) : null;
-    setNotes([{ id: uid(), at: new Date().toISOString(), category: cat, text: text.trim(), favorite: false, dueDate: dated ? due : undefined, reminderId }, ...notes]);
-    setText(""); setDue("");
+    const handwritten = how === "Handwrite" && !!ink;
+    const reminderId = dated ? await remindOn(due, cat, text.trim() ? text.slice(0, 120) : handwritten ? "Handwritten note" : cat) : null;
+    setNotes([{ id: uid(), at: new Date().toISOString(), category: cat, text: text.trim(), favorite: false, dueDate: dated ? due : undefined, reminderId, ink: handwritten ? ink : undefined }, ...notes]);
+    setText(""); setDue(""); setInk(""); setPadKey((k) => k + 1);
   }
 
   return (
     <Screen>
       <Stack.Screen options={{ title: "Shift notebook" }} />
       <Chips scroll options={CATS} value={cat} onChange={setCat} />
-      <Field label="Note" value={text} onChangeText={setText} multiline />
+      <Segmented options={["Type", "Handwrite"] as const} value={how} onChange={setHow} />
+      {how === "Type" ? <Field label="Note" value={text} onChangeText={setText} multiline /> : (
+        <>
+          <SignaturePad key={padKey} page value={ink} onChange={setInk} label="Handwriting page" />
+          <Field label="Title (optional, makes it searchable)" value={text} onChangeText={setText} placeholder="e.g. Plate from the Elm St stop" />
+        </>
+      )}
       {cat !== "Shift note" && cat !== "Personal" && <Field label="Date (reminder at 9:00 AM)" value={due} onChangeText={setDue} placeholder="YYYY-MM-DD" />}
-      <Button label="Save note" disabled={!text.trim()} onPress={add} />
+      <Button label="Save note" disabled={how === "Type" ? !text.trim() : !ink} onPress={add} />
       <H>Notes</H>
       <Field label="Search" value={q} onChangeText={setQ} />
       <Chips scroll options={["All", "Upcoming", "Favorites"] as const} value={filter} onChange={setFilter} />
@@ -64,7 +75,8 @@ export default function Notebook() {
               <Icon name="trash-outline" size={20} color={c.faint} />
             </Pressable>
           </View>
-          <Text selectable style={{ color: c.text, fontSize: 16, lineHeight: 23 }}>{n.text}</Text>
+          {n.text ? <Text selectable style={{ color: c.text, fontSize: n.ink ? 15 : 16, lineHeight: 23, fontWeight: n.ink ? "600" : "400" }}>{n.text}</Text> : null}
+          {n.ink ? <InkView value={n.ink} /> : null}
         </View>
       ))}
       <P muted small>Notes are timestamped and stay on this phone. Personal notes may be discoverable in court; follow your agency's rules.</P>

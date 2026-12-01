@@ -6,7 +6,7 @@ import { usePalette } from "./theme";
 import { Button, Icon, tap, Text } from "./ui";
 
 /** Signatures are drawn in a 320×140 space, so the PDF shows exactly what was signed at any pad size. */
-const VW = 320, VH = 140;
+const VW = 320, SIG_H = 140, PAGE_H = 240;
 
 /**
  * Once an Apple Pencil has touched any pad, the app treats touches without pressure (a resting
@@ -24,7 +24,12 @@ const forceOf = (e: GestureResponderEvent) => {
  * Signature pad with Apple Pencil support: line weight follows pencil pressure, curves are
  * smoothed, and a resting palm doesn't draw once the pencil is in use. Fingers work as before.
  */
-export function SignaturePad({ value, onChange, label = "Signature pad" }: { value: string; onChange: (d: string) => void; label?: string }) {
+export function SignaturePad({ value, onChange, label = "Signature pad", page = false }: {
+  value: string; onChange: (d: string) => void; label?: string;
+  /** A ruled notebook page for handwriting instead of a sign-here line. */
+  page?: boolean;
+}) {
+  const VH = page ? PAGE_H : SIG_H;
   const c = usePalette();
   const initial = useMemo(() => parse(value), []); // eslint-disable-line react-hooks/exhaustive-deps
   const [legacy, setLegacy] = useState(initial.legacy);
@@ -87,10 +92,21 @@ export function SignaturePad({ value, onChange, label = "Signature pad" }: { val
       <View {...pan.panHandlers} accessible accessibilityLabel={label} accessibilityHint="Sign with a finger or Apple Pencil"
         onLayout={(e) => { scale.current = VW / Math.max(1, e.nativeEvent.layout.width); }}
         style={{ width: "100%", aspectRatio: VW / VH, borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
-        {/* Sign-here line and mark, like a paper form. */}
-        <View pointerEvents="none" style={{ position: "absolute", left: "6%", right: "6%", bottom: "24%", height: 1, backgroundColor: "#C9D1DC" }} />
-        <Text pointerEvents="none" style={{ position: "absolute", left: "6%", bottom: "26%", color: "#9AA5B4", fontSize: 18, fontWeight: "700" }}>×</Text>
-        {empty ? <Text pointerEvents="none" style={{ position: "absolute", right: "6%", bottom: "10%", color: "#9AA5B4", fontSize: 12.5 }}>Sign above the line</Text> : null}
+        {page ? (
+          // Ruled like a pocket notebook.
+          <>
+            {[1, 2, 3, 4, 5, 6, 7].map((i) => <View key={i} pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: `${(i * 100) / 8}%`, height: 1, backgroundColor: "#E2E8F0" }} />)}
+            <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, left: "9%", width: 1, backgroundColor: "#F5B5B5" }} />
+            {empty ? <Text pointerEvents="none" style={{ position: "absolute", right: "5%", top: "3%", color: "#9AA5B4", fontSize: 12.5 }}>Write with Apple Pencil or a finger</Text> : null}
+          </>
+        ) : (
+          <>
+            {/* Sign-here line and mark, like a paper form. */}
+            <View pointerEvents="none" style={{ position: "absolute", left: "6%", right: "6%", bottom: "24%", height: 1, backgroundColor: "#C9D1DC" }} />
+            <Text pointerEvents="none" style={{ position: "absolute", left: "6%", bottom: "26%", color: "#9AA5B4", fontSize: 18, fontWeight: "700" }}>×</Text>
+            {empty ? <Text pointerEvents="none" style={{ position: "absolute", right: "6%", bottom: "10%", color: "#9AA5B4", fontSize: 12.5 }}>Sign above the line</Text> : null}
+          </>
+        )}
         <Svg width="100%" height="100%" viewBox={`0 0 ${VW} ${VH}`} pointerEvents="none">
           {legacy ? <Path d={legacy} stroke="#0B1426" strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
           {strokes.flatMap((s, i) => segments(s).map((g, j) => <Path key={`${i}-${j}`} d={g.d} stroke="#0B1426" strokeWidth={g.w} fill="none" strokeLinecap="round" />))}
@@ -112,4 +128,18 @@ export function SignaturePad({ value, onChange, label = "Signature pad" }: { val
   );
 }
 
-export const signatureSvg = (d: string) => (d ? inkSvg(d, VW, VH) : "<i>Not signed</i>");
+export const signatureSvg = (d: string) => (d ? inkSvg(d, VW, SIG_H) : "<i>Not signed</i>");
+
+/** Shows saved handwriting (a notebook page) at the card's width. */
+export function InkView({ value, page = true }: { value: string; page?: boolean }) {
+  const VH = page ? PAGE_H : SIG_H;
+  const { strokes, legacy } = parse(value);
+  return (
+    <View style={{ width: "100%", aspectRatio: VW / VH, borderRadius: 12, backgroundColor: "#FFFFFF", overflow: "hidden" }} accessible accessibilityLabel="Handwritten note">
+      <Svg width="100%" height="100%" viewBox={`0 0 ${VW} ${VH}`}>
+        {legacy ? <Path d={legacy} stroke="#0B1426" strokeWidth={2.5} fill="none" strokeLinecap="round" /> : null}
+        {strokes.flatMap((s, i) => segments(s).map((g, j) => <Path key={`${i}-${j}`} d={g.d} stroke="#0B1426" strokeWidth={g.w} fill="none" strokeLinecap="round" />))}
+      </Svg>
+    </View>
+  );
+}

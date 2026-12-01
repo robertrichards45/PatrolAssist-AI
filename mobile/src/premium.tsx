@@ -1,6 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import React, { ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Animated, Dimensions, Easing, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import Svg, { Circle, Defs, G, Path, RadialGradient, Rect, Stop, LinearGradient as SvgLinear } from "react-native-svg";
 import { elapsed, onDuty, Shift } from "./core/shift";
 import { HueKey, usePalette } from "./theme";
@@ -39,35 +39,41 @@ export function NightScene({ height = 300, children }: { height?: number; childr
   const day = c.scheme === "light";
   const { red, blue } = useLightBar();
   const road = height - 114;
+  // Drawn 1:1 at the screen's width: the skyline repeats on wide screens instead of being blown up and cropped.
+  const [vw, setVw] = useState(Math.max(W, Math.round(Dimensions.get("window").width)));
   const sky = day ? ["#1B3A6B", "#2C4F86", "#E79A5B"] : ["#050914", "#0D1A33", "#1B2E57"];
   const towers = useMemo(() => {
     const spec: [number, number, number][] = [[0, 48, 120], [52, 36, 170], [92, 60, 90], [156, 40, 200], [200, 70, 130], [274, 34, 160], [312, 50, 105], [366, 40, 140]];
-    return spec.map(([x, w, h], k) => {
+    const reps = Math.ceil(vw / 410);
+    const all: [number, number, number][] = [];
+    for (let r = 0; r < reps; r++) for (const [x, w, h] of spec) all.push([x + r * 410, w, (h * (r % 2 ? 0.85 : 1) + (r % 3) * 14) | 0]);
+    return all.map(([x, w, h], k) => {
       const windows: { x: number; y: number; lit: boolean }[] = [];
       for (let i = 0; i < Math.max(1, Math.floor((w - 8) / 11)); i++)
         for (let j = 0; j < Math.max(1, Math.floor(h / 14)); j++) windows.push({ x: x + 6 + i * 11, y: road - h + 10 + j * 14, lit: (i * 7 + j * 3 + x + k) % 5 === 0 });
       return { x, w, h, windows };
     });
-  }, [road]);
-  const svgProps = { width: "100%" as const, height, viewBox: `0 0 ${W} ${height}`, preserveAspectRatio: "xMidYMax slice" as const };
-  const car = `translate(150,${height - 168}) scale(.82)`;
+  }, [road, vw]);
+  const svgProps = { width: "100%" as const, height, viewBox: `0 0 ${vw} ${height}`, preserveAspectRatio: "xMidYMax slice" as const };
+  const carX = vw / 2 - 45; // centered (on a phone this lands where the original drawing had it)
+  const car = `translate(${carX},${height - 168}) scale(.82)`;
+  const moonX = vw - 118; // low between the towers, clear of the top-right buttons
   return (
-    <View style={{ height, overflow: "hidden" }}>
+    <View style={{ height, overflow: "hidden" }} onLayout={(e) => { const w = Math.max(W, Math.round(e.nativeEvent.layout.width)); if (w !== vw) setVw(w); }}>
       <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <Svg {...svgProps}>
           <Defs>
             <SvgLinear id="sky" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={sky[0]} /><Stop offset="0.6" stopColor={sky[1]} /><Stop offset="1" stopColor={sky[2]} /></SvgLinear>
           </Defs>
-          <Rect width={W} height={height} fill="url(#sky)" />
-          <Circle cx={320} cy={70} r={60} fill={day ? "#FFD08A" : "#9DB4DA"} opacity={0.12} />
-          <Circle cx={320} cy={70} r={22} fill={day ? "#FFE3B3" : "#E8EEF8"} opacity={0.9} />
+          <Rect width={vw} height={height} fill="url(#sky)" />
+          <Circle cx={moonX} cy={112} r={70} fill={day ? "#FFD08A" : "#9DB4DA"} opacity={0.1} />
           {towers.map((t) => (
             <G key={t.x}>
               <Rect x={t.x} y={road - t.h} width={t.w} height={t.h + 30} fill={day ? "#22385F" : "#0F1E3A"} />
               {t.windows.map((w, i) => <Rect key={i} x={w.x} y={w.y} width={5} height={7} fill={w.lit ? "#F6C86B" : day ? "#30486F" : "#1B2D50"} opacity={0.9} />)}
             </G>
           ))}
-          <Rect y={road} width={W} height={114} fill={day ? "#1A2B48" : "#070C18"} />
+          <Rect y={road} width={vw} height={114} fill={day ? "#1A2B48" : "#070C18"} />
           <G transform={car}>
             <Path d="M8 46 L22 24 Q28 14 44 13 L110 13 Q126 14 134 24 L150 40 Q160 42 162 52 L162 60 L0 60 L0 52 Q0 46 8 46Z" fill="#0A0F1A" />
             <Path d="M30 26 L44 17 L74 17 L74 33 L24 33Z M80 17 L108 17 Q120 18 128 33 L80 33Z" fill="#2B4A7A" opacity={0.8} />
@@ -78,13 +84,13 @@ export function NightScene({ height = 300, children }: { height?: number; childr
           </G>
         </Svg>
         {/* Light bar: each color is its own layer so it can flash without redrawing the city. */}
-        {([["r", red, "#EF4444", 0.28, 58, "#FF4D4D"], ["b", blue, "#3B82F6", 0.72, 82, "#4D8DFF"]] as const).map(([id, op, col, cx, lampX, lamp]) => (
+        {([["r", red, "#EF4444", -0.22, 58, "#FF4D4D"], ["b", blue, "#3B82F6", 0.22, 82, "#4D8DFF"]] as const).map(([id, op, col, off, lampX, lamp]) => (
           <Animated.View key={id} style={[StyleSheet.absoluteFill, { opacity: op }]}>
             <Svg {...svgProps}>
               <Defs>
-                <RadialGradient id={`g${id}`} cx={cx} cy={0.78} r={0.5}><Stop offset="0" stopColor={col} stopOpacity={day ? 0.6 : 0.75} /><Stop offset="1" stopColor={col} stopOpacity={0} /></RadialGradient>
+                <RadialGradient id={`g${id}`} cx={(carX + 81) / vw + off * (W / vw)} cy={0.78} r={0.5 * Math.min(1, W / vw) + 0.1 * (1 - Math.min(1, W / vw))}><Stop offset="0" stopColor={col} stopOpacity={day ? 0.6 : 0.75} /><Stop offset="1" stopColor={col} stopOpacity={0} /></RadialGradient>
               </Defs>
-              <Rect width={W} height={height} fill={`url(#g${id})`} />
+              <Rect width={vw} height={height} fill={`url(#g${id})`} />
               <G transform={car}><Rect x={lampX} y={5} width={22} height={8} rx={2} fill={lamp} /></G>
             </Svg>
           </Animated.View>
