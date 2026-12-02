@@ -3,7 +3,7 @@ import { GestureResponderEvent, PanResponder, PixelRatio, Pressable, View } from
 import Svg, { Path } from "react-native-svg";
 import { addPoint, FINGER_PRESSURE, inkSvg, parse, segments, serialize, Stroke } from "./core/ink";
 import { PAPER, usePalette } from "./theme";
-import { Button, Icon, tap, Text } from "./ui";
+import { Button, Icon, IconName, tap, Text } from "./ui";
 
 /** Signatures are drawn in a 320×140 space, so the PDF shows exactly what was signed at any pad size. */
 const VW = 320, SIG_H = 140, PAGE_H = 240;
@@ -113,6 +113,15 @@ export function SignaturePad({ value, onChange, label = "Signature pad", page = 
           {strokes.flatMap((s, i) => segments(s).map((g, j) => <Path key={`${i}-${j}`} d={g.d} stroke={page ? PAPER.ink : "#0B1426"} strokeWidth={g.w} fill="none" strokeLinecap="round" />))}
         </Svg>
       </View>
+      {page ? (
+        // On the notepad: quiet pencil-colored actions written along the bottom of the page.
+        <View style={{ flexDirection: "row", gap: 18, alignItems: "center", paddingLeft: 52, paddingRight: 14, backgroundColor: PAPER.sheet, minHeight: 44 }}>
+          {strokes.length > 0 ? <PageAction icon="arrow-undo" label="Undo" onPress={undo} /> : null}
+          {strokes.length > 0 ? <PageAction icon="trash-outline" label="Erase page" onPress={clear} /> : null}
+          <View style={{ flex: 1 }} />
+          {pencilOnly ? <PageAction icon="pencil" label="Pencil only" a11y="Apple Pencil mode is on: a resting hand won't draw. Tap to allow finger drawing again." onPress={() => { pencilSeen = false; setPencilOnly(false); }} /> : null}
+        </View>
+      ) : (
       <View style={{ flexDirection: "row", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
         <View style={{ flex: 1, minWidth: 120 }}><Button small kind="ghost" icon="trash-outline" label="Clear" onPress={clear} /></View>
         {strokes.length > 0 && <View style={{ flex: 1, minWidth: 120 }}><Button small kind="ghost" icon="arrow-undo" label="Undo stroke" onPress={undo} /></View>}
@@ -125,6 +134,7 @@ export function SignaturePad({ value, onChange, label = "Signature pad", page = 
           </Pressable>
         )}
       </View>
+      )}
     </View>
   );
 }
@@ -143,6 +153,16 @@ export function InkView({ value, page = true }: { value: string; page?: boolean 
         {strokes.flatMap((s, i) => segments(s).map((g, j) => <Path key={`${i}-${j}`} d={g.d} stroke={page ? PAPER.ink : "#0B1426"} strokeWidth={g.w} fill="none" strokeLinecap="round" />))}
       </Svg>
     </View>
+  );
+}
+
+function PageAction({ icon, label, a11y, onPress }: { icon: IconName; label: string; a11y?: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={() => { tap(); onPress(); }} hitSlop={10} accessibilityRole="button" accessibilityLabel={a11y ?? label}
+      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 5, minHeight: 44, opacity: pressed ? 0.6 : 1 })}>
+      <Icon name={icon} size={16} color={PAPER.pencil} />
+      <Text style={{ color: PAPER.pencil, fontFamily: "Kalam_700Bold", fontSize: 15 }}>{label}</Text>
+    </Pressable>
   );
 }
 

@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Alert, Linking, Pressable, View } from "react-native";
 import { api } from "../src/api";
 import { recordActivity } from "../src/activity";
@@ -9,10 +9,12 @@ import { JURISDICTIONS } from "../src/jurisdictions";
 import { K, readKey, uid, useStored } from "../src/store";
 import { PACK_KEY, PackInfo, seedLawPack } from "../src/lawPack";
 import { lastOnlineCheck, updateLawOnline } from "../src/lawOnlineUpdate";
-import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Icon, Item, P, Row, Screen, Segmented, Status, tap, Text, TwoPane, useLayout } from "../src/ui";
+import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Icon, IconName, Item, P, Row, Screen, Segmented, Status, tap, Text, TwoPane, useLayout } from "../src/ui";
 import { elevation, FONTS, RADIUS, usePalette } from "../src/theme";
 import { LawHero, MiniAction } from "../src/premium";
-import { lawParagraphs } from "../src/core/lawText";
+import { keySentence, lawParagraphs, offenseLevels, snippet } from "../src/core/lawText";
+import { matchConcepts } from "../src/core/offenses";
+import { weightedTerms } from "../src/core/search";
 import { countLookup } from "../src/shift";
 
 const SIZES = [15, 16.5, 18.5, 21] as const;
@@ -33,23 +35,14 @@ function packLines(pack: PackInfo): string {
   return `Official text. ${parts.join(". ")}. Downloaded ${pack.builtAt.slice(0, 10)}.`;
 }
 
-/** Common searches, in each state's own statute wording so the first tap lands on the right law. */
-const SUGGEST: Record<string, string[]> = {
-  "US-TX": ["dwi", "assault", "evading arrest", "resisting arrest", "possession of marihuana", "theft", "criminal trespass", "terroristic threat", "unlawful carry", "violation of protective order"],
-  "US-FL": ["dui", "battery", "resisting officer", "possession of cannabis", "theft", "trespass", "carrying concealed weapon", "domestic violence", "fleeing or attempting to elude", "arrest without warrant"],
-  "US-NC": ["impaired driving", "assault on a female", "resist delay obstruct", "possession of marijuana", "larceny", "trespass", "carrying concealed weapon", "domestic violence protective order", "speeding", "arrest without warrant"],
-  "US-WA": ["dui", "assault", "obstructing", "resisting arrest", "theft", "criminal trespass", "malicious mischief", "protection order violation", "eluding", "arrest without warrant"],
-  "US-VA": ["dwi", "assault and battery", "obstruction of justice", "reckless driving", "larceny", "trespass", "concealed weapon", "protective order", "eluding police", "possession of marijuana"],
-  "US-AZ": ["dui", "extreme dui", "assault", "aggravated assault", "resisting arrest", "shoplifting", "criminal trespass", "domestic violence", "unlawful flight", "refusing to provide name"],
-  "US-MN": ["dwi", "domestic assault", "fifth degree assault", "obstructing legal process", "theft", "trespass", "disorderly conduct", "ofp violation", "driving after revocation", "fleeing a peace officer"],
-  "US-WI": ["owi", "battery", "disorderly conduct", "resisting or obstructing an officer", "retail theft", "trespass to land", "domestic abuse arrest", "operating while suspended", "fleeing an officer", "underage drinking"],
-  "US-MI": ["owi", "assault and battery", "domestic assault", "resisting and obstructing", "retail fraud", "home invasion", "fleeing and eluding", "ppo", "dwls", "minor in possession"],
-  "US-MO": ["dwi", "fourth degree assault", "domestic assault", "resisting arrest", "stealing", "trespass", "peace disturbance", "order of protection", "driving while revoked", "unlawful use of weapons"],
-  "US-PA": ["dui", "simple assault", "harassment", "disorderly conduct", "resisting arrest", "retail theft", "criminal trespass", "pfa violation", "fleeing or eluding", "public drunkenness"],
-  "US-CO": ["dui", "third degree assault", "menacing", "harassment", "resisting arrest", "theft", "criminal trespass", "protection order", "eluding", "driving under restraint"],
-  "US-OH": ["ovi", "assault", "domestic violence", "resisting arrest", "obstructing official business", "theft", "criminal trespass", "drug possession", "failure to comply", "concealed weapon"],
-  default: ["dui", "assault", "resisting arrest", "possession", "theft", "trespass", "arrest without warrant", "protective order", "weapons", "speeding"],
-};
+/** Common searches in everyday words. Each runs through the call-type layer, so it finds the right section in every state. */
+const COMMON: [string, string, IconName][] = [
+  ["DWI / DUI", "dui", "wine"], ["Hit and run", "hit and run", "car-sport"], ["Domestic", "domestic violence", "home"],
+  ["Shoplifting", "shoplifting", "bag-handle"], ["Car break-in", "car break in", "key"], ["Ran from police", "fled from police", "walk"],
+  ["Resisting", "resisting arrest", "hand-left"], ["Trespass", "refused to leave", "remove-circle"], ["Drugs", "drug possession", "medkit"],
+  ["Gun charges", "carrying a gun", "warning"], ["Open container", "open container", "beer"], ["Minor with alcohol", "minor in possession", "person"],
+  ["Protective order", "violated protective order", "shield"], ["Arrest without warrant", "arrest without warrant", "hand-right"],
+];
 
 const STATUS_TONE = { in_effect: "success", repealed: "danger", superseded: "danger", enjoined: "danger", introduced: "warn" } as const;
 const STATUS_TEXT: Record<string, string> = { in_effect: "In effect", enjoined: "Held unconstitutional" };
@@ -86,7 +79,12 @@ export default function Law() {
   const [pack] = useStored<PackInfo | null>(PACK_KEY, null);
   const count = Object.values(lib.entries).filter((e) => juris.includes(e.current.jurisdiction)).length;
   const missing = juris.filter((j) => !Object.values(lib.entries).some((e) => e.current.jurisdiction === j));
-  const results = q.trim() ? searchLocal(lib, q, juris) : [];
+  const allResults = q.trim() ? searchLocal(lib, q, juris) : [];
+  const [more, setMore] = useState(0);
+  useEffect(() => setMore(0), [q]);
+  const results = allResults.slice(0, 25 + more);
+  const concept = q.trim() ? matchConcepts(q).find((m) => m.coverage >= 0.5) : undefined;
+  const qWords = q.trim() ? [...weightedTerms(q).entries()].filter(([w, wt]) => wt === 1 && w.length >= 3).map(([w]) => w) : [];
   const myHits = q.trim() ? refs.filter((r) => `${r.citation} ${r.title} ${r.notes}`.toLowerCase().includes(q.toLowerCase())) : [];
   const changes = Object.values(lib.entries).filter((e) => e.changedAt).sort((a, b) => (b.changedAt ?? "").localeCompare(a.changedAt ?? ""));
 
@@ -124,6 +122,7 @@ export default function Law() {
           <MiniAction label="Ask about this law" icon="sparkles" hue="violet" onPress={() => router.push({ pathname: "/assistant", params: { q: `Explain ${open.current.citation} (${open.current.title}) in plain words. When does it apply on patrol?` } })} />
           <MiniAction label="Official source" icon="open-outline" hue="blue" onPress={() => Linking.openURL(open.current.official_source_url)} />
         </View>
+        {v ? <AtAGlance text={v.official_text} /> : null}
         {v ? (
           <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 18, gap: 10 }, elevation(c)]}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
@@ -184,7 +183,7 @@ export default function Law() {
   const list = (
     <>
       <Stack.Screen options={{ title: "Law Lookup" }} />
-      <Field label="Search the law" value={q} onChangeText={(t) => { setQ(t); if (tab !== "Search") setTab("Search"); }} onSubmitEditing={() => void recordActivity("law:search")} placeholder="Citation, keyword or plain words" returnKeyType="search" autoCorrect={false} />
+      <Field label="Search the law" value={q} onChangeText={(t) => { setQ(t); if (tab !== "Search") setTab("Search"); }} onSubmitEditing={() => void recordActivity("law:search")} placeholder="e.g. guy ran from me after a crash" returnKeyType="search" autoCorrect={false} />
       <Pressable onPress={() => { tap(); setAbout(!about); }} accessibilityRole="button" accessibilityState={{ expanded: about }} style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 2 }}>
         <Status text={count ? `${count.toLocaleString()} sections on this phone` : "Loading the law library"} tone={count ? "success" : "warn"} />
         <Text style={{ color: c.muted, fontSize: 12.5, flex: 1 }} numberOfLines={1}>{juris.filter((j) => !missing.includes(j)).map(jName).join(", ")}</Text>
@@ -206,24 +205,40 @@ export default function Law() {
 
       {tab === "Search" && (
         <>
-          {results.length + myHits.length > 0 ? (
-            <Group inset={14}>
-              {results.map((e) => <GroupRow key={e.current.jurisdiction + e.current.citation} titleLines={2} title={e.current.title || e.current.citation} sub={`${e.current.citation}${juris.length > 2 ? ` · ${jName(e.current.jurisdiction)}` : ""}`} value={e.changedAt && !e.reviewed ? "Changed" : undefined} onPress={() => setOpen(e)} />)}
+          {concept ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <Text style={{ color: c.muted, fontSize: 14 }}>Showing laws for</Text>
+              <View style={{ borderRadius: 14, paddingHorizontal: 12, paddingVertical: 5, backgroundColor: c.hues.amber.soft }}>
+                <Text style={{ color: c.hues.amber.ink, fontSize: 14, fontWeight: "700" }}>{concept.concept === "dui" ? "DWI / DUI" : concept.concept === "dui death" ? "DWI causing death" : concept.concept === "dui child" ? "DWI with a child passenger" : concept.concept[0].toUpperCase() + concept.concept.slice(1)}</Text>
+              </View>
+            </View>
+          ) : null}
+          {results.length > 0 ? (
+            <View style={{ gap: 10 }}>
+              {results.map((e, i) => <LawResult key={e.current.jurisdiction + e.current.citation} e={e} best={i === 0} words={qWords} place={juris.length > 2 ? jName(e.current.jurisdiction) : undefined} onPress={() => setOpen(e)} />)}
+              {allResults.length > results.length ? <Button kind="ghost" label={`Show more results (${allResults.length - results.length})`} onPress={() => setMore(more + 25)} /> : null}
+            </View>
+          ) : null}
+          {myHits.length > 0 ? (
+            <Group title="Your references" inset={14}>
               {myHits.map((r) => <GroupRow key={r.id} icon="bookmark-outline" title={r.title || r.citation} sub={`${r.citation} · your reference`} onPress={() => setTab("My references")} />)}
             </Group>
           ) : null}
           {!q.trim() && count > 0 && (
-            <View style={{ gap: 8, marginTop: 4 }}>
-              <Text style={{ color: c.muted, fontSize: 14 }}>Common searches</Text>
-              <Row wrap>{(SUGGEST[juris[0]] ?? SUGGEST.default).map((t) => (
-                <Pressable key={t} onPress={() => { tap(); setQ(t); void recordActivity("law:search"); }} accessibilityRole="button"
-                  style={{ borderRadius: 19, paddingHorizontal: 14, minHeight: 38, justifyContent: "center", backgroundColor: c.hues.amber.soft }}>
-                  <Text style={{ color: c.hues.amber.ink, fontSize: 14.5, fontWeight: "600" }}>{t}</Text>
-                </Pressable>))}
-              </Row>
+            <View style={{ gap: 10, marginTop: 4 }}>
+              <Text style={{ color: c.muted, fontSize: 14 }}>Describe what happened in your own words, or tap a common call</Text>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                {COMMON.map(([label, query, icon]) => (
+                  <Pressable key={label} onPress={() => { tap(); setQ(query); void recordActivity("law:search"); }} accessibilityRole="button" accessibilityLabel={`Search ${label}`}
+                    style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 7, borderRadius: 22, paddingHorizontal: 14, minHeight: 44, backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border })}>
+                    <Icon name={icon} size={16} color={c.accentText} />
+                    <Text style={{ color: c.text, fontSize: 14.5, fontWeight: "600" }}>{label}</Text>
+                  </Pressable>
+                ))}
+              </View>
             </View>
           )}
-          {q.trim() && !results.length && !myHits.length && <Empty text={Object.keys(lib.entries).length ? "No matches. Try fewer words, a plain-language term like “dui”, or a citation." : "The law library is still loading."} />}
+          {q.trim() && !results.length && !myHits.length && <Empty text={Object.keys(lib.entries).length ? "No matches. Try fewer words, describe it another way (“left the scene”), or type a section number." : "The law library is still loading."} />}
         </>
       )}
 
@@ -255,4 +270,68 @@ export default function Law() {
   // Unfolded / tablet: search and lists on the left, the selected law's official text on the right.
   if (wide) return <TwoPane left={list} right={open ? detail(open) : <Card title="Select a law" body="Search or pick a change on the left. The official text, version history and law-as-of-date appear here." />} />;
   return <Screen>{list}</Screen>;
+}
+
+/** Severity chips read from the statute's own wording. */
+function Levels({ levels, max = 3 }: { levels: string[]; max?: number }) {
+  const c = usePalette();
+  if (!levels.length) return null;
+  const tone = (l: string) => (/felony/i.test(l) ? c.hues.rose : /infraction|petty|summary|class c misdemeanor/i.test(l) ? c.hues.slate : c.hues.amber);
+  return (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+      {levels.slice(0, max).map((l) => (
+        <View key={l} style={{ borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: tone(l).soft }}>
+          <Text style={{ color: tone(l).ink, fontSize: 12, fontWeight: "700" }}>{l}</Text>
+        </View>
+      ))}
+      {levels.length > max ? <Text style={{ color: c.muted, fontSize: 12, alignSelf: "center" }}>+{levels.length - max} more</Text> : null}
+    </View>
+  );
+}
+
+/** One search result: what the law is, how serious, and the passage that matched the officer's words. */
+function LawResult({ e, best, words, place, onPress }: { e: LawEntry; best: boolean; words: string[]; place?: string; onPress: () => void }) {
+  const c = usePalette();
+  const text = e.current.official_text;
+  const levels = useMemo(() => offenseLevels(text), [text]);
+  const snip = useMemo(() => snippet(keySentence(text) ?? text, words, best ? 230 : 150), [text, words, best]);
+  const parts: { t: string; b: boolean }[] = [];
+  let at = 0;
+  for (const [a, b] of snip.marks) { if (a > at) parts.push({ t: snip.text.slice(at, a), b: false }); parts.push({ t: snip.text.slice(a, b), b: true }); at = b; }
+  if (at < snip.text.length) parts.push({ t: snip.text.slice(at), b: false });
+  return (
+    <Pressable onPress={() => { tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={`${e.current.title}, ${e.current.citation}${levels.length ? `, ${levels.join(", ")}` : ""}`}
+      style={({ pressed }) => [{ backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.row, padding: 14, gap: 8, borderWidth: best ? 1.5 : 1, borderColor: best ? c.accent : c.border }, best ? elevation(c) : null]}>
+      {best ? <Text style={{ color: c.accentText, fontSize: 12, fontWeight: "800", letterSpacing: 0.4 }}>Best match</Text> : null}
+      <View style={{ flexDirection: "row", gap: 10, alignItems: "flex-start" }}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ color: c.text, fontSize: best ? 17.5 : 16, fontWeight: "700", lineHeight: best ? 23 : 21 }} numberOfLines={3}>{e.current.title || e.current.citation}</Text>
+          <Text style={{ color: c.accentText, fontSize: 13.5, fontWeight: "600" }}>{e.current.citation}{place ? <Text style={{ color: c.muted, fontWeight: "400" }}>{`  ·  ${place}`}</Text> : null}</Text>
+        </View>
+        {e.changedAt && !e.reviewed ? <View style={{ borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: c.hues.blue.soft }}><Text style={{ color: c.hues.blue.ink, fontSize: 12, fontWeight: "700" }}>Changed</Text></View> : <Icon name="chevron-forward" size={18} color={c.faint} />}
+      </View>
+      <Levels levels={levels} />
+      {snip.text ? (
+        <Text style={{ color: c.muted, fontSize: 14, lineHeight: 20 }} numberOfLines={best ? 5 : 3}>
+          {parts.map((p, i) => <Text key={i} style={p.b ? { color: c.text, fontWeight: "700" } : undefined}>{p.t}</Text>)}
+        </Text>
+      ) : null}
+    </Pressable>
+  );
+}
+
+/** Top of a section: how serious it is and the sentence that defines the offense, both quoted from the official text. */
+function AtAGlance({ text }: { text: string }) {
+  const c = usePalette();
+  const levels = offenseLevels(text, 6);
+  const key = keySentence(text, 420);
+  if (!levels.length && !key) return null;
+  return (
+    <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel, padding: 16, gap: 10, borderLeftWidth: 4, borderLeftColor: c.accent }, elevation(c)]}>
+      <Text style={{ color: c.muted, fontSize: 13, fontWeight: "700" }}>At a glance</Text>
+      {key ? <Text selectable style={{ color: c.text, fontSize: 16.5, lineHeight: 24, fontWeight: "600" }}>{key}</Text> : null}
+      {levels.length ? <View style={{ gap: 6 }}><Text style={{ color: c.muted, fontSize: 13 }}>Offense levels named in this section</Text><Levels levels={levels} max={6} /></View> : null}
+      <Text style={{ color: c.faint, fontSize: 12 }}>Quoted from the official text below. Which level applies depends on the facts and the full section.</Text>
+    </View>
+  );
 }
