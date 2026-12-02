@@ -88,7 +88,7 @@ export default function Statements() {
            <p><b>Case:</b> ${esc(st.caseNumber || "not given")}<br/><b>Role:</b> ${esc(st.role)}<br/><b>Recorded:</b> ${esc(new Date(st.createdAt).toLocaleString())}${st.signedAt ? `<br/><b>Signed:</b> ${esc(new Date(st.signedAt).toLocaleString())}` : ""}</p>
            <p><b>${st.kind === "Verbatim" ? "Verbatim statement" : "Officer's summary (not the person's words)"}:</b></p><p style="white-space:pre-wrap">${esc(st.text)}</p>
            ${st.amendments.map((a, i) => `<p><b>Amendment ${i + 1} (${esc(new Date(a.at).toLocaleString())}):</b> ${esc(a.text)}</p>`).join("")}
-           <p>Signature:</p>${signatureSvg(st.signature)}<p>Witnessing officer:</p>${signatureSvg(st.witness)}`)} />
+           <p>Signature:</p>${signatureSvg(st.signature)}<p>Witnessing officer:</p>${signatureSvg(st.witness)}`).catch((e) => Alert.alert("Couldn't share the PDF", String((e as Error)?.message ?? e)))} />
         <Button kind="ghost" icon="chevron-back" label="All statements" onPress={() => setOpenId(null)} />
       </Screen>
     );

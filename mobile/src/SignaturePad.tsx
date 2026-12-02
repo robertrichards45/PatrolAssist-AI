@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from "react";
-import { GestureResponderEvent, PanResponder, Pressable, View } from "react-native";
+import { GestureResponderEvent, PanResponder, PixelRatio, Pressable, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { addPoint, FINGER_PRESSURE, inkSvg, parse, segments, serialize, Stroke } from "./core/ink";
-import { usePalette } from "./theme";
+import { PAPER, usePalette } from "./theme";
 import { Button, Icon, tap, Text } from "./ui";
 
 /** Signatures are drawn in a 320×140 space, so the PDF shows exactly what was signed at any pad size. */
@@ -91,13 +91,14 @@ export function SignaturePad({ value, onChange, label = "Signature pad", page = 
     <View style={{ gap: 8 }}>
       <View {...pan.panHandlers} accessible accessibilityLabel={label} accessibilityHint="Sign with a finger or Apple Pencil"
         onLayout={(e) => { scale.current = VW / Math.max(1, e.nativeEvent.layout.width); }}
-        style={{ width: "100%", aspectRatio: VW / VH, borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
+        style={page
+          ? { width: "100%", aspectRatio: VW / VH, backgroundColor: PAPER.sheet, overflow: "hidden" }
+          : { width: "100%", aspectRatio: VW / VH, borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
         {page ? (
-          // Ruled like a pocket notebook.
+          // A sheet of the yellow ruled pad: blue rules, red margin.
           <>
-            {[1, 2, 3, 4, 5, 6, 7].map((i) => <View key={i} pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: `${(i * 100) / 8}%`, height: 1, backgroundColor: "#E2E8F0" }} />)}
-            <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, left: "9%", width: 1, backgroundColor: "#F5B5B5" }} />
-            {empty ? <Text pointerEvents="none" style={{ position: "absolute", right: "5%", top: "3%", color: "#9AA5B4", fontSize: 12.5 }}>Write with Apple Pencil or a finger</Text> : null}
+            <PageRules />
+            {empty ? <Text pointerEvents="none" style={{ position: "absolute", right: "5%", top: "2.5%", color: PAPER.pencil, fontSize: 15, fontFamily: "Kalam_400Regular" }}>Write with Apple Pencil or a finger</Text> : null}
           </>
         ) : (
           <>
@@ -108,8 +109,8 @@ export function SignaturePad({ value, onChange, label = "Signature pad", page = 
           </>
         )}
         <Svg width="100%" height="100%" viewBox={`0 0 ${VW} ${VH}`} pointerEvents="none">
-          {legacy ? <Path d={legacy} stroke="#0B1426" strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
-          {strokes.flatMap((s, i) => segments(s).map((g, j) => <Path key={`${i}-${j}`} d={g.d} stroke="#0B1426" strokeWidth={g.w} fill="none" strokeLinecap="round" />))}
+          {legacy ? <Path d={legacy} stroke={page ? PAPER.ink : "#0B1426"} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
+          {strokes.flatMap((s, i) => segments(s).map((g, j) => <Path key={`${i}-${j}`} d={g.d} stroke={page ? PAPER.ink : "#0B1426"} strokeWidth={g.w} fill="none" strokeLinecap="round" />))}
         </Svg>
       </View>
       <View style={{ flexDirection: "row", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -135,11 +136,25 @@ export function InkView({ value, page = true }: { value: string; page?: boolean 
   const VH = page ? PAGE_H : SIG_H;
   const { strokes, legacy } = parse(value);
   return (
-    <View style={{ width: "100%", aspectRatio: VW / VH, borderRadius: 12, backgroundColor: "#FFFFFF", overflow: "hidden" }} accessible accessibilityLabel="Handwritten note">
+    <View style={{ width: "100%", aspectRatio: VW / VH, borderRadius: page ? 0 : 12, backgroundColor: page ? PAPER.sheet : "#FFFFFF", overflow: "hidden" }} accessible accessibilityLabel="Handwritten note">
+      {page ? <PageRules /> : null}
       <Svg width="100%" height="100%" viewBox={`0 0 ${VW} ${VH}`}>
-        {legacy ? <Path d={legacy} stroke="#0B1426" strokeWidth={2.5} fill="none" strokeLinecap="round" /> : null}
-        {strokes.flatMap((s, i) => segments(s).map((g, j) => <Path key={`${i}-${j}`} d={g.d} stroke="#0B1426" strokeWidth={g.w} fill="none" strokeLinecap="round" />))}
+        {legacy ? <Path d={legacy} stroke={page ? PAPER.ink : "#0B1426"} strokeWidth={2.5} fill="none" strokeLinecap="round" /> : null}
+        {strokes.flatMap((s, i) => segments(s).map((g, j) => <Path key={`${i}-${j}`} d={g.d} stroke={page ? PAPER.ink : "#0B1426"} strokeWidth={g.w} fill="none" strokeLinecap="round" />))}
       </Svg>
+    </View>
+  );
+}
+
+/** Blue rules and the red double margin, drawn behind handwriting at the same spacing as the typed notepad. */
+function PageRules() {
+  const [h, setH] = useState(0);
+  const step = Math.round(Math.min(PixelRatio.getFontScale(), 1.6) * 18 * 1.62);
+  return (
+    <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }} onLayout={(e) => setH(e.nativeEvent.layout.height)}>
+      {Array.from({ length: Math.max(0, Math.floor(h / step)) }, (_, i) => <View key={i} style={{ position: "absolute", left: 0, right: 0, top: (i + 1) * step - 5, height: 1, backgroundColor: PAPER.rule }} />)}
+      <View style={{ position: "absolute", top: 0, bottom: 0, left: 40, width: 1, backgroundColor: PAPER.margin }} />
+      <View style={{ position: "absolute", top: 0, bottom: 0, left: 43, width: 1, backgroundColor: PAPER.margin, opacity: 0.55 }} />
     </View>
   );
 }

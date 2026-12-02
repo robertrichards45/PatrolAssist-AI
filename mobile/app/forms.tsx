@@ -52,7 +52,7 @@ export default function Forms() {
         ) : (
           <Field key={fd.key} label={fd.label} value={draft.values[fd.key] ?? ""} onChangeText={(v) => setVal(fd.key, v)} multiline={fd.type === "long"} placeholder={fd.type === "date" ? "YYYY-MM-DD" : undefined} />
         ))}
-        <Button label="Share as PDF" onPress={() => sharePdf(tpl.name, `<table style="width:100%;border-collapse:collapse">${tpl.fields.map((fd) => `<tr><td style="border:1px solid #ccc;padding:6px;width:35%"><b>${esc(fd.label)}</b></td><td style="border:1px solid #ccc;padding:6px;white-space:pre-wrap">${fd.type === "signature" ? signatureSvg(draft.values[fd.key] ?? "") : fd.type === "check" ? (draft.values[fd.key] === "yes" ? "☑" : "☐") : esc(draft.values[fd.key] ?? "")}</td></tr>`).join("")}</table>`)} />
+        <Button label="Share as PDF" onPress={() => sharePdf(tpl.name, `<table style="width:100%;border-collapse:collapse">${tpl.fields.map((fd) => `<tr><td style="border:1px solid #ccc;padding:6px;width:35%"><b>${esc(fd.label)}</b></td><td style="border:1px solid #ccc;padding:6px;white-space:pre-wrap">${fd.type === "signature" ? signatureSvg(draft.values[fd.key] ?? "") : fd.type === "check" ? (draft.values[fd.key] === "yes" ? "☑" : "☐") : esc(draft.values[fd.key] ?? "")}</td></tr>`).join("")}</table>`).catch((e) => Alert.alert("Couldn't share the PDF", String((e as Error)?.message ?? e)))} />
         <Button kind="ghost" label="Back to forms" onPress={() => setOpenDraft(null)} />
       </Screen>
     );

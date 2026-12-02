@@ -61,8 +61,10 @@ export default function Scanner() {
   }
 
   async function exportPdf() {
+    try {
     const imgs = scan!.pages.map((p) => `data:image/jpeg;base64,${new File(p.uri).base64Sync()}`);
     await sharePdf(scan!.title, imgs.map((src, i) => `<div style="page-break-after:${i < imgs.length - 1 ? "always" : "auto"};text-align:center"><img src="${src}" style="max-width:100%;max-height:9.5in"/><p style="font-size:9pt;color:#666">${esc(scan!.title)} — page ${i + 1} of ${imgs.length}</p></div>`).join(""));
+    } catch (e) { Alert.alert("Couldn't share the PDF", (e as Error).message); }
   }
 
   if (scan) {

@@ -13,7 +13,8 @@ async function getJson(url: string, timeoutMs: number): Promise<unknown> {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), timeoutMs);
   try {
-    const r = await fetch(url, { signal: ctl.signal, headers: { "Cache-Control": "no-cache" } });
+    // No custom headers: they force a CORS preflight that raw.githubusercontent.com refuses (web build). The ?t= query already skips caches.
+    const r = await fetch(url, { signal: ctl.signal });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return await r.json();
   } finally { clearTimeout(t); }

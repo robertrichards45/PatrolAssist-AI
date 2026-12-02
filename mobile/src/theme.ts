@@ -134,7 +134,12 @@ export const FONTS = {
   condMedium: "BarlowCondensed_500Medium",
   condSemibold: "BarlowCondensed_600SemiBold",
   condBold: "BarlowCondensed_700Bold",
+  hand: "Kalam_400Regular",
+  handBold: "Kalam_700Bold",
 } as const;
+
+/** The notepad: a yellow ruled pad, the same in dark and light mode (paper is paper). */
+export const PAPER = { sheet: "#FFF7CC", sheetEdge: "#E9DC9C", rule: "#A9C7E8", margin: "#E9898B", ink: "#1E2A55", inkSoft: "#4A5578", pencil: "#7A6F45", binding: "#2B2F36", coil: "#B9BEC7" } as const;
 
 /** Type scale (pt). Ratio ~1.2 for text; titles step up in condensed. */
 export const TYPE = {

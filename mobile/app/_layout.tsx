@@ -6,6 +6,8 @@ import { Barlow_700Bold } from "@expo-google-fonts/barlow/700Bold";
 import { BarlowCondensed_500Medium } from "@expo-google-fonts/barlow-condensed/500Medium";
 import { BarlowCondensed_600SemiBold } from "@expo-google-fonts/barlow-condensed/600SemiBold";
 import { BarlowCondensed_700Bold } from "@expo-google-fonts/barlow-condensed/700Bold";
+import { Kalam_400Regular } from "@expo-google-fonts/kalam/400Regular";
+import { Kalam_700Bold } from "@expo-google-fonts/kalam/700Bold";
 import { useFonts } from "expo-font";
 import * as LocalAuthentication from "expo-local-authentication";
 import * as SplashScreen from "expo-splash-screen";
@@ -30,7 +32,7 @@ export default function RootLayout() {
   const [unlocked, setUnlocked] = useState(false);
   const header = useHeaderStyle();
   // Fonts ship inside the app (no network). If loading fails we fall back to the system font rather than block.
-  const [fontsLoaded, fontError] = useFonts({ Barlow_400Regular, Barlow_500Medium, Barlow_600SemiBold, Barlow_700Bold, BarlowCondensed_500Medium, BarlowCondensed_600SemiBold, BarlowCondensed_700Bold });
+  const [fontsLoaded, fontError] = useFonts({ Barlow_400Regular, Barlow_500Medium, Barlow_600SemiBold, Barlow_700Bold, BarlowCondensed_500Medium, BarlowCondensed_600SemiBold, BarlowCondensed_700Bold, Kalam_400Regular, Kalam_700Bold });
   const ready = fontsLoaded || !!fontError;
   useEffect(() => { if (ready) void SplashScreen.hideAsync().catch(() => undefined); }, [ready]);
 
