@@ -295,8 +295,7 @@
     "crack",
     "pills",
     "controlled substance",
-    "narcotics",
-    "possession with intent"
+    "narcotics"
    ],
    "title": "possess\\w* (of )?(a )?controlled substance|controlled substance|prohibited acts|drug"
   },
@@ -362,8 +361,6 @@
     "concealed carry",
     "carrying concealed",
     "carry a gun",
-    "felon in possession",
-    "felon with a gun",
     "brandishing",
     "firearm",
     "handgun",
@@ -789,6 +786,85 @@
     "unregistered"
    ],
    "title": "registration|registered|license plate|tags"
+  },
+  "dui death": {
+   "aliases": [
+    "drunk driver killed someone",
+    "dui death",
+    "intoxication manslaughter",
+    "dui manslaughter",
+    "vehicular homicide",
+    "vehicular manslaughter",
+    "fatal dui",
+    "drunk driving crash killed",
+    "killed someone driving drunk"
+   ],
+   "title": "intoxication manslaughter|dui manslaughter|vehicular (homicide|manslaughter)|homicide by (motor )?vehicle|homicide by vehicle|criminal vehicular|aggravated vehicular|vehicular assault|manslaughter|negligent homicide"
+  },
+  "dui child": {
+   "aliases": [
+    "drunk driver with a child",
+    "dui with a child",
+    "dui with kids in the car",
+    "drunk driving with a kid",
+    "dwi with child passenger"
+   ],
+   "title": "child passenger|with child|minor passenger|child endanger"
+  },
+  "felon with gun": {
+   "aliases": [
+    "felon with a gun",
+    "felon in possession",
+    "felon in possession of a firearm",
+    "convicted felon had a gun",
+    "felon with a firearm",
+    "prohibited possessor",
+    "felon caught with a gun"
+   ],
+   "title": "felon|convicted of a felony|prohibited (person|possessor)|persons? (not to|prohibited)|unlawful possession of (a )?firearm|ineligible|disqualified"
+  },
+  "gun at school": {
+   "aliases": [
+    "gun at school",
+    "brought a gun to school",
+    "weapon at school",
+    "weapon on school grounds",
+    "gun on campus",
+    "knife at school"
+   ],
+   "title": "school|campus|educational"
+  },
+  "drug sale": {
+   "aliases": [
+    "selling drugs",
+    "sold drugs",
+    "drug dealing",
+    "drug dealer",
+    "possession with intent",
+    "intent to distribute",
+    "intent to deliver",
+    "selling crack",
+    "selling meth",
+    "selling weed",
+    "selling pills",
+    "drug deal",
+    "trafficking"
+   ],
+   "title": "deliver|distribut|manufactur|sale|sell|trafficking|dispens"
+  },
+  "hit parked car": {
+   "aliases": [
+    "hit a parked car",
+    "hit an unattended car",
+    "struck a parked car",
+    "hit a parked vehicle",
+    "hit a mailbox",
+    "ran over a mailbox",
+    "hit a fence",
+    "struck a fixture",
+    "hit a light pole"
+   ],
+   "title": "unattended|fixture|landscaping|property adjacent|unattended vehicle|damage to (unattended|property)"
   }
  },
  "states": {
@@ -966,6 +1042,26 @@
    ],
    "window tint": [
     "Ariz. Rev. Stat. § 28-959.01"
+   ],
+   "dui death": [
+    "Ariz. Rev. Stat. § 13-1103",
+    "Ariz. Rev. Stat. § 13-1102"
+   ],
+   "felon with gun": [
+    "Ariz. Rev. Stat. § 13-3102",
+    "Ariz. Rev. Stat. § 13-3101"
+   ],
+   "gun at school": [
+    "Ariz. Rev. Stat. § 13-3102"
+   ],
+   "drug sale": [
+    "Ariz. Rev. Stat. § 13-3408",
+    "Ariz. Rev. Stat. § 13-3405",
+    "Ariz. Rev. Stat. § 13-3407"
+   ],
+   "hit parked car": [
+    "Ariz. Rev. Stat. § 28-662",
+    "Ariz. Rev. Stat. § 28-664"
    ]
   },
   "US-CO": {
@@ -1145,6 +1241,22 @@
    ],
    "window tint": [
     "Colo. Rev. Stat. § 42-4-227"
+   ],
+   "dui death": [
+    "Colo. Rev. Stat. § 18-3-106"
+   ],
+   "felon with gun": [
+    "Colo. Rev. Stat. § 18-12-108"
+   ],
+   "gun at school": [
+    "Colo. Rev. Stat. § 18-12-105.5"
+   ],
+   "drug sale": [
+    "Colo. Rev. Stat. § 18-18-405"
+   ],
+   "hit parked car": [
+    "Colo. Rev. Stat. § 42-4-1604",
+    "Colo. Rev. Stat. § 42-4-1605"
    ]
   },
   "US-FL": {
@@ -1346,6 +1458,27 @@
    "registration": [
     "Fla. Stat. § 320.07",
     "Fla. Stat. § 320.02"
+   ],
+   "dui death": [
+    "Fla. Stat. § 316.193",
+    "Fla. Stat. § 782.071"
+   ],
+   "dui child": [
+    "Fla. Stat. § 316.193"
+   ],
+   "felon with gun": [
+    "Fla. Stat. § 790.23"
+   ],
+   "gun at school": [
+    "Fla. Stat. § 790.115"
+   ],
+   "drug sale": [
+    "Fla. Stat. § 893.13",
+    "Fla. Stat. § 893.135"
+   ],
+   "hit parked car": [
+    "Fla. Stat. § 316.063",
+    "Fla. Stat. § 316.061"
    ]
   },
   "US-MI": {
@@ -1530,6 +1663,22 @@
    ],
    "window tint": [
     "Mich. Comp. Laws § 257.709"
+   ],
+   "dui death": [
+    "Mich. Comp. Laws § 257.625"
+   ],
+   "felon with gun": [
+    "Mich. Comp. Laws § 750.224f"
+   ],
+   "gun at school": [
+    "Mich. Comp. Laws § 750.237a"
+   ],
+   "drug sale": [
+    "Mich. Comp. Laws § 333.7401"
+   ],
+   "hit parked car": [
+    "Mich. Comp. Laws § 257.620",
+    "Mich. Comp. Laws § 257.621"
    ]
   },
   "US-MN": {
@@ -1700,6 +1849,24 @@
    ],
    "window tint": [
     "Minn. Stat. § 169.71"
+   ],
+   "dui death": [
+    "Minn. Stat. § 609.2112"
+   ],
+   "felon with gun": [
+    "Minn. Stat. § 609.165",
+    "Minn. Stat. § 624.713"
+   ],
+   "gun at school": [
+    "Minn. Stat. § 609.66"
+   ],
+   "drug sale": [
+    "Minn. Stat. § 152.022",
+    "Minn. Stat. § 152.023",
+    "Minn. Stat. § 152.024"
+   ],
+   "hit parked car": [
+    "Minn. Stat. § 169.09"
    ]
   },
   "US-MO": {
@@ -1845,6 +2012,19 @@
    ],
    "littering": [
     "Mo. Rev. Stat. § 577.070"
+   ],
+   "dui death": [
+    "Mo. Rev. Stat. § 565.024"
+   ],
+   "felon with gun": [
+    "Mo. Rev. Stat. § 571.070"
+   ],
+   "gun at school": [
+    "Mo. Rev. Stat. § 571.030"
+   ],
+   "drug sale": [
+    "Mo. Rev. Stat. § 579.055",
+    "Mo. Rev. Stat. § 579.020"
    ]
   },
   "US-NC": {
@@ -2032,6 +2212,21 @@
    "registration": [
     "N.C. Gen. Stat. § 20-111",
     "N.C. Gen. Stat. § 20-50"
+   ],
+   "dui death": [
+    "N.C. Gen. Stat. § 20-141.4"
+   ],
+   "felon with gun": [
+    "N.C. Gen. Stat. § 14-415.1"
+   ],
+   "gun at school": [
+    "N.C. Gen. Stat. § 14-269.2"
+   ],
+   "drug sale": [
+    "N.C. Gen. Stat. § 90-95"
+   ],
+   "hit parked car": [
+    "N.C. Gen. Stat. § 20-166"
    ]
   },
   "US-OH": {
@@ -2211,6 +2406,22 @@
    "registration": [
     "Ohio Rev. Code § 4503.11",
     "Ohio Rev. Code § 4503.21"
+   ],
+   "dui death": [
+    "Ohio Rev. Code § 2903.06"
+   ],
+   "felon with gun": [
+    "Ohio Rev. Code § 2923.13"
+   ],
+   "gun at school": [
+    "Ohio Rev. Code § 2923.122"
+   ],
+   "drug sale": [
+    "Ohio Rev. Code § 2925.03"
+   ],
+   "hit parked car": [
+    "Ohio Rev. Code § 4549.03",
+    "Ohio Rev. Code § 4549.01"
    ]
   },
   "US-PA": {
@@ -2369,6 +2580,20 @@
    ],
    "racing": [
     "75 Pa.C.S. § 3367"
+   ],
+   "dui death": [
+    "75 Pa.C.S. § 3735",
+    "75 Pa.C.S. § 3732"
+   ],
+   "felon with gun": [
+    "18 Pa.C.S. § 6105"
+   ],
+   "gun at school": [
+    "18 Pa.C.S. § 912"
+   ],
+   "hit parked car": [
+    "75 Pa.C.S. § 3745",
+    "75 Pa.C.S. § 3746"
    ]
   },
   "US-TX": {
@@ -2557,6 +2782,28 @@
    "registration": [
     "Tex. Transp. Code § 502.407",
     "Tex. Transp. Code § 502.472"
+   ],
+   "dui death": [
+    "Tex. Penal Code § 49.08",
+    "Tex. Penal Code § 49.07"
+   ],
+   "dui child": [
+    "Tex. Penal Code § 49.045"
+   ],
+   "felon with gun": [
+    "Tex. Penal Code § 46.04"
+   ],
+   "gun at school": [
+    "Tex. Penal Code § 46.03"
+   ],
+   "drug sale": [
+    "Tex. Health & Safety Code § 481.112",
+    "Tex. Health & Safety Code § 481.113",
+    "Tex. Health & Safety Code § 481.120"
+   ],
+   "hit parked car": [
+    "Tex. Transp. Code § 550.024",
+    "Tex. Transp. Code § 550.025"
    ]
   },
   "US-VA": {
@@ -2740,6 +2987,24 @@
    "registration": [
     "Va. Code § 46.2-613",
     "Va. Code § 46.2-600"
+   ],
+   "dui death": [
+    "Va. Code § 18.2-36.1",
+    "Va. Code § 18.2-36.2"
+   ],
+   "felon with gun": [
+    "Va. Code § 18.2-308.2"
+   ],
+   "gun at school": [
+    "Va. Code § 18.2-308.1"
+   ],
+   "drug sale": [
+    "Va. Code § 18.2-248",
+    "Va. Code § 18.2-248.1"
+   ],
+   "hit parked car": [
+    "Va. Code § 46.2-896",
+    "Va. Code § 46.2-895"
    ]
   },
   "US-WA": {
@@ -2910,6 +3175,21 @@
    ],
    "registration": [
     "Wash. Rev. Code § 46.16A.030"
+   ],
+   "dui death": [
+    "Wash. Rev. Code § 46.61.520"
+   ],
+   "felon with gun": [
+    "Wash. Rev. Code § 9.41.040"
+   ],
+   "gun at school": [
+    "Wash. Rev. Code § 9.41.280"
+   ],
+   "drug sale": [
+    "Wash. Rev. Code § 69.50.401"
+   ],
+   "hit parked car": [
+    "Wash. Rev. Code § 46.52.010"
    ]
   },
   "US-WI": {
@@ -3060,6 +3340,22 @@
    ],
    "aggravated assault": [
     "Wis. Stat. § 940.60"
+   ],
+   "dui death": [
+    "Wis. Stat. § 940.09"
+   ],
+   "felon with gun": [
+    "Wis. Stat. § 941.29"
+   ],
+   "gun at school": [
+    "Wis. Stat. § 948.605"
+   ],
+   "drug sale": [
+    "Wis. Stat. § 961.41"
+   ],
+   "hit parked car": [
+    "Wis. Stat. § 346.68",
+    "Wis. Stat. § 346.69"
    ]
   }
  }

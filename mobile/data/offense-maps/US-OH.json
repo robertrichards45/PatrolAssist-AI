@@ -175,5 +175,21 @@
  "registration": [
   "Ohio Rev. Code \u00a7 4503.11",
   "Ohio Rev. Code \u00a7 4503.21"
+ ],
+ "dui death": [
+  "Ohio Rev. Code \u00a7 2903.06"
+ ],
+ "felon with gun": [
+  "Ohio Rev. Code \u00a7 2923.13"
+ ],
+ "gun at school": [
+  "Ohio Rev. Code \u00a7 2923.122"
+ ],
+ "drug sale": [
+  "Ohio Rev. Code \u00a7 2925.03"
+ ],
+ "hit parked car": [
+  "Ohio Rev. Code \u00a7 4549.03",
+  "Ohio Rev. Code \u00a7 4549.01"
  ]
 }

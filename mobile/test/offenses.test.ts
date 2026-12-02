@@ -63,3 +63,22 @@ test("specific queries aren't hijacked by a call type", () => {
   assert.equal(top("49.04"), "Tex. Penal Code § 49.04");
   assert.equal(top("money laundering").includes("34.02") || top("money laundering").includes("13A.265"), true);
 });
+
+import { PLAIN_TX } from "./plain-tx";
+import { PLAIN_FL } from "./plain-fl";
+
+test("plain-language situations (no statute words) find the right law near the top", () => {
+  const have = new Set(Object.values(lib.entries).map((e) => e.current.citation));
+  const score = (st: string, set: [string, string[]][]) => {
+    let n = 0, t1 = 0, t3 = 0;
+    for (const [q, want] of set) {
+      if (!want.some((w) => have.has(w))) continue;
+      const r = searchLocal(lib, q, [st, "US-FED"]).slice(0, 3).map((e) => e.current.citation);
+      n++; if (want.includes(r[0])) t1++; if (r.some((c) => want.includes(c))) t3++;
+    }
+    return { t1: t1 / n, t3: t3 / n };
+  };
+  const tx = score("US-TX", PLAIN_TX), fl = score("US-FL", PLAIN_FL); // Florida set is held out (never tuned against)
+  assert.ok(tx.t1 >= 0.53 && tx.t3 >= 0.78, `TX plain top1 ${tx.t1} top3 ${tx.t3}`);
+  assert.ok(fl.t1 >= 0.40 && fl.t3 >= 0.68, `FL plain top1 ${fl.t1} top3 ${fl.t3}`);
+});

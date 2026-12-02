@@ -157,7 +157,7 @@ test("phone search ranks with plain-language synonyms like the server", () => {
     { citation: "18 U.S.C. 2119", title: "Motor vehicles", text: "Whoever takes a motor vehicle from the person of another by force and violence." },
     { citation: "18 U.S.C. 922", title: "Unlawful acts", text: "It shall be unlawful for any person to ship a firearm in interstate commerce." },
   ];
-  assert.ok(expandQuery("DUI stop").includes("intoxicated"));
+  assert.ok(expandQuery("DUI stop").includes("intoxicat")); // stems
   assert.equal(docs[rankSearch("lying to federal agents", docs)[0].index].citation, "18 U.S.C. 1001");
   assert.equal(docs[rankSearch("carjacking", docs)[0].index].citation, "18 U.S.C. 2119");
   assert.equal(docs[rankSearch("gun", docs)[0].index].citation, "18 U.S.C. 922");

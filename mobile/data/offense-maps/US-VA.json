@@ -179,5 +179,23 @@
  "registration": [
   "Va. Code \u00a7 46.2-613",
   "Va. Code \u00a7 46.2-600"
+ ],
+ "dui death": [
+  "Va. Code \u00a7 18.2-36.1",
+  "Va. Code \u00a7 18.2-36.2"
+ ],
+ "felon with gun": [
+  "Va. Code \u00a7 18.2-308.2"
+ ],
+ "gun at school": [
+  "Va. Code \u00a7 18.2-308.1"
+ ],
+ "drug sale": [
+  "Va. Code \u00a7 18.2-248",
+  "Va. Code \u00a7 18.2-248.1"
+ ],
+ "hit parked car": [
+  "Va. Code \u00a7 46.2-896",
+  "Va. Code \u00a7 46.2-895"
  ]
 }

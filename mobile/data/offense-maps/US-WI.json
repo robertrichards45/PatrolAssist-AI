@@ -146,5 +146,21 @@
  ],
  "aggravated assault": [
   "Wis. Stat. \u00a7 940.60"
+ ],
+ "dui death": [
+  "Wis. Stat. \u00a7 940.09"
+ ],
+ "felon with gun": [
+  "Wis. Stat. \u00a7 941.29"
+ ],
+ "gun at school": [
+  "Wis. Stat. \u00a7 948.605"
+ ],
+ "drug sale": [
+  "Wis. Stat. \u00a7 961.41"
+ ],
+ "hit parked car": [
+  "Wis. Stat. \u00a7 346.68",
+  "Wis. Stat. \u00a7 346.69"
  ]
 }

@@ -1,55 +1,222 @@
 {
- "dui": ["Fla. Stat. § 316.193"],
- "assault": ["Fla. Stat. § 784.011", "Fla. Stat. § 784.03"],
- "aggravated assault": ["Fla. Stat. § 784.021", "Fla. Stat. § 784.045"],
- "domestic": ["Fla. Stat. § 784.03", "Fla. Stat. § 741.28", "Fla. Stat. § 741.2801", "Fla. Stat. § 784.041"],
- "theft": ["Fla. Stat. § 812.014", "Fla. Stat. § 812.015"],
- "burglary": ["Fla. Stat. § 810.02"],
- "vehicle burglary": ["Fla. Stat. § 810.02"],
- "auto theft": ["Fla. Stat. § 812.014"],
- "robbery": ["Fla. Stat. § 812.13", "Fla. Stat. § 812.131"],
- "trespass": ["Fla. Stat. § 810.09", "Fla. Stat. § 810.08"],
- "vandalism": ["Fla. Stat. § 806.13"],
- "disorderly": ["Fla. Stat. § 877.03", "Fla. Stat. § 870.01"],
- "resisting": ["Fla. Stat. § 843.02", "Fla. Stat. § 843.01"],
- "fleeing": ["Fla. Stat. § 316.1935"],
- "public intox": ["Fla. Stat. § 856.011"],
- "marijuana": ["Fla. Stat. § 893.13"],
- "drug possession": ["Fla. Stat. § 893.13"],
- "paraphernalia": ["Fla. Stat. § 893.147"],
- "harassment": ["Fla. Stat. § 836.12", "Fla. Stat. § 784.048"],
- "stalking": ["Fla. Stat. § 784.048"],
- "threats": ["Fla. Stat. § 836.10", "Fla. Stat. § 836.05", "Fla. Stat. § 836.12"],
- "weapons": ["Fla. Stat. § 790.01", "Fla. Stat. § 790.053", "Fla. Stat. § 790.23"],
- "reckless driving": ["Fla. Stat. § 316.192", "Fla. Stat. § 316.1925"],
- "suspended license": ["Fla. Stat. § 322.34", "Fla. Stat. § 322.03"],
- "no insurance": ["Fla. Stat. § 316.646", "Fla. Stat. § 324.022"],
- "speeding": ["Fla. Stat. § 316.183", "Fla. Stat. § 316.1922", "Fla. Stat. § 316.187"],
- "hit and run": ["Fla. Stat. § 316.027", "Fla. Stat. § 316.061", "Fla. Stat. § 316.062"],
- "open container": ["Fla. Stat. § 316.1936"],
- "protective order": ["Fla. Stat. § 741.31", "Fla. Stat. § 784.047", "Fla. Stat. § 784.0487"],
- "false info": ["Fla. Stat. § 901.36", "Fla. Stat. § 837.055", "Fla. Stat. § 837.05"],
- "child endangerment": ["Fla. Stat. § 827.03", "Fla. Stat. § 316.6135"],
- "indecent exposure": ["Fla. Stat. § 800.03", "Fla. Stat. § 798.02"],
- "sexual assault": ["Fla. Stat. § 794.011"],
- "kidnapping": ["Fla. Stat. § 787.01", "Fla. Stat. § 787.02"],
- "identity theft": ["Fla. Stat. § 817.568"],
- "forgery": ["Fla. Stat. § 831.01", "Fla. Stat. § 831.02"],
- "prostitution": ["Fla. Stat. § 796.07"],
- "seat belt": ["Fla. Stat. § 316.614", "Fla. Stat. § 316.613"],
- "murder": ["Fla. Stat. § 782.04", "Fla. Stat. § 782.07"],
- "animal cruelty": ["Fla. Stat. § 828.12", "Fla. Stat. § 828.13"],
- "minor alcohol": ["Fla. Stat. § 562.111", "Fla. Stat. § 562.11"],
- "fake id": ["Fla. Stat. § 322.212", "Fla. Stat. § 562.11"],
- "red light": ["Fla. Stat. § 316.075", "Fla. Stat. § 316.123"],
- "texting": ["Fla. Stat. § 316.305"],
- "arrest without warrant": ["Fla. Stat. § 901.15"],
- "search": ["Fla. Stat. § 901.151", "Fla. Stat. § 901.21"],
- "use of force": ["Fla. Stat. § 776.05", "Fla. Stat. § 776.012"],
- "loitering": ["Fla. Stat. § 856.021"],
- "noise": ["Fla. Stat. § 316.3045"],
- "fireworks": ["Fla. Stat. § 791.02"],
- "racing": ["Fla. Stat. § 316.191"],
- "window tint": ["Fla. Stat. § 316.2953", "Fla. Stat. § 316.2954"],
- "registration": ["Fla. Stat. § 320.07", "Fla. Stat. § 320.02"]
+ "dui": [
+  "Fla. Stat. \u00a7 316.193"
+ ],
+ "assault": [
+  "Fla. Stat. \u00a7 784.011",
+  "Fla. Stat. \u00a7 784.03"
+ ],
+ "aggravated assault": [
+  "Fla. Stat. \u00a7 784.021",
+  "Fla. Stat. \u00a7 784.045"
+ ],
+ "domestic": [
+  "Fla. Stat. \u00a7 784.03",
+  "Fla. Stat. \u00a7 741.28",
+  "Fla. Stat. \u00a7 741.2801",
+  "Fla. Stat. \u00a7 784.041"
+ ],
+ "theft": [
+  "Fla. Stat. \u00a7 812.014",
+  "Fla. Stat. \u00a7 812.015"
+ ],
+ "burglary": [
+  "Fla. Stat. \u00a7 810.02"
+ ],
+ "vehicle burglary": [
+  "Fla. Stat. \u00a7 810.02"
+ ],
+ "auto theft": [
+  "Fla. Stat. \u00a7 812.014"
+ ],
+ "robbery": [
+  "Fla. Stat. \u00a7 812.13",
+  "Fla. Stat. \u00a7 812.131"
+ ],
+ "trespass": [
+  "Fla. Stat. \u00a7 810.09",
+  "Fla. Stat. \u00a7 810.08"
+ ],
+ "vandalism": [
+  "Fla. Stat. \u00a7 806.13"
+ ],
+ "disorderly": [
+  "Fla. Stat. \u00a7 877.03",
+  "Fla. Stat. \u00a7 870.01"
+ ],
+ "resisting": [
+  "Fla. Stat. \u00a7 843.02",
+  "Fla. Stat. \u00a7 843.01"
+ ],
+ "fleeing": [
+  "Fla. Stat. \u00a7 316.1935"
+ ],
+ "public intox": [
+  "Fla. Stat. \u00a7 856.011"
+ ],
+ "marijuana": [
+  "Fla. Stat. \u00a7 893.13"
+ ],
+ "drug possession": [
+  "Fla. Stat. \u00a7 893.13"
+ ],
+ "paraphernalia": [
+  "Fla. Stat. \u00a7 893.147"
+ ],
+ "harassment": [
+  "Fla. Stat. \u00a7 836.12",
+  "Fla. Stat. \u00a7 784.048"
+ ],
+ "stalking": [
+  "Fla. Stat. \u00a7 784.048"
+ ],
+ "threats": [
+  "Fla. Stat. \u00a7 836.10",
+  "Fla. Stat. \u00a7 836.05",
+  "Fla. Stat. \u00a7 836.12"
+ ],
+ "weapons": [
+  "Fla. Stat. \u00a7 790.01",
+  "Fla. Stat. \u00a7 790.053",
+  "Fla. Stat. \u00a7 790.23"
+ ],
+ "reckless driving": [
+  "Fla. Stat. \u00a7 316.192",
+  "Fla. Stat. \u00a7 316.1925"
+ ],
+ "suspended license": [
+  "Fla. Stat. \u00a7 322.34",
+  "Fla. Stat. \u00a7 322.03"
+ ],
+ "no insurance": [
+  "Fla. Stat. \u00a7 316.646",
+  "Fla. Stat. \u00a7 324.022"
+ ],
+ "speeding": [
+  "Fla. Stat. \u00a7 316.183",
+  "Fla. Stat. \u00a7 316.1922",
+  "Fla. Stat. \u00a7 316.187"
+ ],
+ "hit and run": [
+  "Fla. Stat. \u00a7 316.027",
+  "Fla. Stat. \u00a7 316.061",
+  "Fla. Stat. \u00a7 316.062"
+ ],
+ "open container": [
+  "Fla. Stat. \u00a7 316.1936"
+ ],
+ "protective order": [
+  "Fla. Stat. \u00a7 741.31",
+  "Fla. Stat. \u00a7 784.047",
+  "Fla. Stat. \u00a7 784.0487"
+ ],
+ "false info": [
+  "Fla. Stat. \u00a7 901.36",
+  "Fla. Stat. \u00a7 837.055",
+  "Fla. Stat. \u00a7 837.05"
+ ],
+ "child endangerment": [
+  "Fla. Stat. \u00a7 827.03",
+  "Fla. Stat. \u00a7 316.6135"
+ ],
+ "indecent exposure": [
+  "Fla. Stat. \u00a7 800.03",
+  "Fla. Stat. \u00a7 798.02"
+ ],
+ "sexual assault": [
+  "Fla. Stat. \u00a7 794.011"
+ ],
+ "kidnapping": [
+  "Fla. Stat. \u00a7 787.01",
+  "Fla. Stat. \u00a7 787.02"
+ ],
+ "identity theft": [
+  "Fla. Stat. \u00a7 817.568"
+ ],
+ "forgery": [
+  "Fla. Stat. \u00a7 831.01",
+  "Fla. Stat. \u00a7 831.02"
+ ],
+ "prostitution": [
+  "Fla. Stat. \u00a7 796.07"
+ ],
+ "seat belt": [
+  "Fla. Stat. \u00a7 316.614",
+  "Fla. Stat. \u00a7 316.613"
+ ],
+ "murder": [
+  "Fla. Stat. \u00a7 782.04",
+  "Fla. Stat. \u00a7 782.07"
+ ],
+ "animal cruelty": [
+  "Fla. Stat. \u00a7 828.12",
+  "Fla. Stat. \u00a7 828.13"
+ ],
+ "minor alcohol": [
+  "Fla. Stat. \u00a7 562.111",
+  "Fla. Stat. \u00a7 562.11"
+ ],
+ "fake id": [
+  "Fla. Stat. \u00a7 322.212",
+  "Fla. Stat. \u00a7 562.11"
+ ],
+ "red light": [
+  "Fla. Stat. \u00a7 316.075",
+  "Fla. Stat. \u00a7 316.123"
+ ],
+ "texting": [
+  "Fla. Stat. \u00a7 316.305"
+ ],
+ "arrest without warrant": [
+  "Fla. Stat. \u00a7 901.15"
+ ],
+ "search": [
+  "Fla. Stat. \u00a7 901.151",
+  "Fla. Stat. \u00a7 901.21"
+ ],
+ "use of force": [
+  "Fla. Stat. \u00a7 776.05",
+  "Fla. Stat. \u00a7 776.012"
+ ],
+ "loitering": [
+  "Fla. Stat. \u00a7 856.021"
+ ],
+ "noise": [
+  "Fla. Stat. \u00a7 316.3045"
+ ],
+ "fireworks": [
+  "Fla. Stat. \u00a7 791.02"
+ ],
+ "racing": [
+  "Fla. Stat. \u00a7 316.191"
+ ],
+ "window tint": [
+  "Fla. Stat. \u00a7 316.2953",
+  "Fla. Stat. \u00a7 316.2954"
+ ],
+ "registration": [
+  "Fla. Stat. \u00a7 320.07",
+  "Fla. Stat. \u00a7 320.02"
+ ],
+ "dui death": [
+  "Fla. Stat. \u00a7 316.193",
+  "Fla. Stat. \u00a7 782.071"
+ ],
+ "dui child": [
+  "Fla. Stat. \u00a7 316.193"
+ ],
+ "felon with gun": [
+  "Fla. Stat. \u00a7 790.23"
+ ],
+ "gun at school": [
+  "Fla. Stat. \u00a7 790.115"
+ ],
+ "drug sale": [
+  "Fla. Stat. \u00a7 893.13",
+  "Fla. Stat. \u00a7 893.135"
+ ],
+ "hit parked car": [
+  "Fla. Stat. \u00a7 316.063",
+  "Fla. Stat. \u00a7 316.061"
+ ]
 }
