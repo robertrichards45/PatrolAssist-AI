@@ -14,6 +14,8 @@ import { elevation, FONTS, RADIUS, usePalette } from "../src/theme";
 import { LawHero, MiniAction } from "../src/premium";
 import { keySentence, lawParagraphs, offenseLevels, snippet } from "../src/core/lawText";
 import { matchConcepts } from "../src/core/offenses";
+import { Found, searchLaw } from "../src/core/lawSearch";
+import type { Match } from "../src/core/mcpd/engine";
 import { weightedTerms } from "../src/core/search";
 import { countLookup } from "../src/shift";
 
@@ -49,14 +51,16 @@ const STATUS_TEXT: Record<string, string> = { in_effect: "In effect", enjoined: 
 
 export default function Law() {
   const c = usePalette();
-  const { profile } = useAgency();
+  const { profile, pack: agencyPack } = useAgency();
   const [about, setAbout] = useState(false);
   // Opened from a link or notification before the tabs loaded? Load the built-in laws here too (no-op if already loaded).
   useEffect(() => { void seedLawPack(); }, []);
   // Deep link from the Assistant or a notification: /law?cite=<jurisdiction>|<citation>
   const { cite } = useLocalSearchParams<{ cite?: string }>();
   // Federal law applies everywhere in the U.S., so it's always searchable.
-  const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED"])];
+  // Military police and DoD police also need the UCMJ (and, at MCLB Albany, the base orders).
+  const military = (agencyPack?.suggestedJurisdictions ?? []).includes("US-MIL");
+  const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED", ...(military ? ["US-MIL"] : [])])];
   const [lib, setLib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
   const [refs, setRefs] = useStored<UserReference[]>(K.userRefs, []);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Search");
@@ -79,7 +83,9 @@ export default function Law() {
   const [pack] = useStored<PackInfo | null>(PACK_KEY, null);
   const count = Object.values(lib.entries).filter((e) => juris.includes(e.current.jurisdiction)).length;
   const missing = juris.filter((j) => !Object.values(lib.entries).some((e) => e.current.jurisdiction === j));
-  const allResults = q.trim() ? searchLocal(lib, q, juris) : [];
+  const allResults = useMemo(() => (q.trim() ? searchLaw(lib, q, juris) : []), [lib, q, juris.join(",")]);
+  const [cur, setCur] = useState<Match | null>(null);
+  const openFound = (f: Found) => { setCur(f.curated ?? null); if (f.entry) setOpen(f.entry); else { setOpenRaw(null); void countLookup(); } };
   const [more, setMore] = useState(0);
   useEffect(() => setMore(0), [q]);
   const results = allResults.slice(0, 25 + more);
@@ -122,7 +128,7 @@ export default function Law() {
           <MiniAction label="Ask about this law" icon="sparkles" hue="violet" onPress={() => router.push({ pathname: "/assistant", params: { q: `Explain ${open.current.citation} (${open.current.title}) in plain words. When does it apply on patrol?` } })} />
           <MiniAction label="Official source" icon="open-outline" hue="blue" onPress={() => Linking.openURL(open.current.official_source_url)} />
         </View>
-        {v ? <AtAGlance text={v.official_text} /> : null}
+        {cur && cur.entry.cite === `${open.current.jurisdiction}|${open.current.citation}` ? <CuratedCard m={cur} /> : v ? <AtAGlance text={v.official_text} /> : null}
         {v ? (
           <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 18, gap: 10 }, elevation(c)]}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
@@ -166,6 +172,27 @@ export default function Law() {
       </>
     );
   };
+
+  const curOnly = !open && cur ? (
+    <>
+      <LawHero title={cur.entry.title} citation={cur.entry.code} status="Reference" statusTone="warn" place={cur.entry.source === "BASE_ORDER" ? "MCLB Albany base order" : jName(cur.entry.jurisdiction ?? "")} />
+      <CuratedCard m={cur} />
+      <P muted small>This reference comes from your department's lookup data; its official text isn't in the app. Check the order or code itself before acting.</P>
+    </>
+  ) : null;
+
+  if (curOnly && !wide) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: "Law Lookup" }} />
+        <Pressable onPress={() => { tap(); setCur(null); }} accessibilityRole="button" accessibilityLabel="Back to results" hitSlop={10} style={{ flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start" }}>
+          <Icon name="chevron-back" size={18} color={c.accentText} />
+          <Text style={{ color: c.accentText, fontSize: 15, fontWeight: "600" }}>Results</Text>
+        </Pressable>
+        {curOnly}
+      </Screen>
+    );
+  }
 
   if (open && !wide) {
     return (
@@ -215,7 +242,7 @@ export default function Law() {
           ) : null}
           {results.length > 0 ? (
             <View style={{ gap: 10 }}>
-              {results.map((e, i) => <LawResult key={e.current.jurisdiction + e.current.citation} e={e} best={i === 0} words={qWords} place={juris.length > 2 ? jName(e.current.jurisdiction) : undefined} onPress={() => setOpen(e)} />)}
+              {results.map((f, i) => <LawResult key={f.key} f={f} best={i === 0} words={qWords} place={(() => { if (f.curated?.entry.source === "BASE_ORDER") return "MCLB Albany base order"; const j = f.entry?.current.jurisdiction ?? f.curated?.entry.jurisdiction; return juris.length > 2 && j ? jName(j) : undefined; })()} onPress={() => openFound(f)} />)}
               {allResults.length > results.length ? <Button kind="ghost" label={`Show more results (${allResults.length - results.length})`} onPress={() => setMore(more + 25)} /> : null}
             </View>
           ) : null}
@@ -268,7 +295,7 @@ export default function Law() {
   );
 
   // Unfolded / tablet: search and lists on the left, the selected law's official text on the right.
-  if (wide) return <TwoPane left={list} right={open ? detail(open) : <Card title="Select a law" body="Search or pick a change on the left. The official text, version history and law-as-of-date appear here." />} />;
+  if (wide) return <TwoPane left={list} right={open ? detail(open) : curOnly ? curOnly : <Card title="Select a law" body="Search or pick a change on the left. The official text, version history and law-as-of-date appear here." />} />;
   return <Screen>{list}</Screen>;
 }
 
@@ -289,34 +316,83 @@ function Levels({ levels, max = 3 }: { levels: string[]; max?: number }) {
   );
 }
 
-/** One search result: what the law is, how serious, and the passage that matched the officer's words. */
-function LawResult({ e, best, words, place, onPress }: { e: LawEntry; best: boolean; words: string[]; place?: string; onPress: () => void }) {
+const CERTAINTY: Record<Match["certainty"], [string, "green" | "amber" | "slate"]> = { strong: ["Strong match", "green"], probable: ["Likely match", "amber"], possible: ["Possible match", "slate"] };
+
+/** One search result: what the law is, how serious, and either the curated summary or the passage that matched. */
+function LawResult({ f, best, words, place, onPress }: { f: Found; best: boolean; words: string[]; place?: string; onPress: () => void }) {
   const c = usePalette();
-  const text = e.current.official_text;
-  const levels = useMemo(() => offenseLevels(text), [text]);
-  const snip = useMemo(() => snippet(keySentence(text) ?? text, words, best ? 230 : 150), [text, words, best]);
+  const e = f.entry, m = f.curated;
+  const text = e?.current.official_text ?? "";
+  const title = e?.current.title || m?.entry.title || e?.current.citation || "";
+  const cite = e?.current.citation ?? m?.entry.code ?? "";
+  const levels = useMemo(() => (text ? offenseLevels(text) : []), [text]);
+  const summary = m ? (m.entry.summary || m.entry.plain_language_summary || "") : "";
+  const snip = useMemo(() => (summary ? { text: summary, marks: [] as [number, number][] } : snippet(keySentence(text) ?? text, words, best ? 230 : 150)), [text, words, best, summary]);
   const parts: { t: string; b: boolean }[] = [];
   let at = 0;
   for (const [a, b] of snip.marks) { if (a > at) parts.push({ t: snip.text.slice(at, a), b: false }); parts.push({ t: snip.text.slice(a, b), b: true }); at = b; }
   if (at < snip.text.length) parts.push({ t: snip.text.slice(at), b: false });
+  const cert = m ? CERTAINTY[m.certainty] : null;
   return (
-    <Pressable onPress={() => { tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={`${e.current.title}, ${e.current.citation}${levels.length ? `, ${levels.join(", ")}` : ""}`}
+    <Pressable onPress={() => { tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={`${title}, ${cite}${cert ? `, ${cert[0]}` : ""}${levels.length ? `, ${levels.join(", ")}` : ""}`}
       style={({ pressed }) => [{ backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.row, padding: 14, gap: 8, borderWidth: best ? 1.5 : 1, borderColor: best ? c.accent : c.border }, best ? elevation(c) : null]}>
-      {best ? <Text style={{ color: c.accentText, fontSize: 12, fontWeight: "800", letterSpacing: 0.4 }}>Best match</Text> : null}
+      {best || cert ? (
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          {best ? <Text style={{ color: c.accentText, fontSize: 12, fontWeight: "800", letterSpacing: 0.4 }}>Best match</Text> : null}
+          {cert ? <View style={{ borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, backgroundColor: c.hues[cert[1]].soft }}><Text style={{ color: c.hues[cert[1]].ink, fontSize: 11.5, fontWeight: "700" }}>{cert[0]}</Text></View> : null}
+        </View>
+      ) : null}
       <View style={{ flexDirection: "row", gap: 10, alignItems: "flex-start" }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ color: c.text, fontSize: best ? 17.5 : 16, fontWeight: "700", lineHeight: best ? 23 : 21 }} numberOfLines={3}>{e.current.title || e.current.citation}</Text>
-          <Text style={{ color: c.accentText, fontSize: 13.5, fontWeight: "600" }}>{e.current.citation}{place ? <Text style={{ color: c.muted, fontWeight: "400" }}>{`  ·  ${place}`}</Text> : null}</Text>
+          <Text style={{ color: c.text, fontSize: best ? 17.5 : 16, fontWeight: "700", lineHeight: best ? 23 : 21 }} numberOfLines={3}>{title}</Text>
+          <Text style={{ color: c.accentText, fontSize: 13.5, fontWeight: "600" }}>{cite}{place ? <Text style={{ color: c.muted, fontWeight: "400" }}>{`  ·  ${place}`}</Text> : null}</Text>
         </View>
-        {e.changedAt && !e.reviewed ? <View style={{ borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: c.hues.blue.soft }}><Text style={{ color: c.hues.blue.ink, fontSize: 12, fontWeight: "700" }}>Changed</Text></View> : <Icon name="chevron-forward" size={18} color={c.faint} />}
+        {e?.changedAt && !e.reviewed ? <View style={{ borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: c.hues.blue.soft }}><Text style={{ color: c.hues.blue.ink, fontSize: 12, fontWeight: "700" }}>Changed</Text></View> : <Icon name="chevron-forward" size={18} color={c.faint} />}
       </View>
       <Levels levels={levels} />
       {snip.text ? (
-        <Text style={{ color: c.muted, fontSize: 14, lineHeight: 20 }} numberOfLines={best ? 5 : 3}>
+        <Text style={{ color: summary ? c.text : c.muted, fontSize: 14, lineHeight: 20 }} numberOfLines={best ? 5 : 3}>
           {parts.map((p, i) => <Text key={i} style={p.b ? { color: c.text, fontWeight: "700" } : undefined}>{p.t}</Text>)}
         </Text>
       ) : null}
     </Pressable>
+  );
+}
+
+/** The department's reference entry (the website's data): plain summary, elements to prove, punishment. */
+function CuratedCard({ m }: { m: Match }) {
+  const c = usePalette();
+  const e = m.entry;
+  const elements = (e.required_elements?.length ? e.required_elements : e.elements) ?? [];
+  const cert = CERTAINTY[m.certainty];
+  return (
+    <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel, padding: 16, gap: 12, borderLeftWidth: 4, borderLeftColor: c.accent }, elevation(c)]}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <Text style={{ color: c.muted, fontSize: 13, fontWeight: "700" }}>At a glance</Text>
+        <View style={{ borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, backgroundColor: c.hues[cert[1]].soft }}><Text style={{ color: c.hues[cert[1]].ink, fontSize: 11.5, fontWeight: "700" }}>{cert[0]}</Text></View>
+      </View>
+      {e.summary ? <Text selectable style={{ color: c.text, fontSize: 16.5, lineHeight: 24, fontWeight: "600" }}>{e.summary}</Text> : null}
+      {elements.length ? (
+        <View style={{ gap: 6 }}>
+          <Text style={{ color: c.muted, fontSize: 13, fontWeight: "700" }}>Elements to prove</Text>
+          {elements.map((el, i) => (
+            <View key={i} style={{ flexDirection: "row", gap: 8 }}>
+              <Text style={{ color: c.accentText, fontWeight: "800", width: 18 }}>{i + 1}.</Text>
+              <Text selectable style={{ color: c.text, fontSize: 15, lineHeight: 21, flex: 1 }}>{el}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+      {e.minimum_punishment || e.maximum_punishment ? (
+        <View style={{ gap: 4 }}>
+          <Text style={{ color: c.muted, fontSize: 13, fontWeight: "700" }}>Punishment</Text>
+          {e.minimum_punishment ? <Text selectable style={{ color: c.text, fontSize: 14.5, lineHeight: 20 }}>Minimum: {e.minimum_punishment}</Text> : null}
+          {e.maximum_punishment ? <Text selectable style={{ color: c.text, fontSize: 14.5, lineHeight: 20 }}>Maximum: {e.maximum_punishment}</Text> : null}
+        </View>
+      ) : null}
+      {m.warning ? <Text style={{ color: c.hues.amber.ink, fontSize: 13, lineHeight: 18 }}>{m.warning}</Text> : null}
+      <Text style={{ color: c.faint, fontSize: 12 }}>From the department reference used by the MCPD website. The official text, where the app has it, follows below.</Text>
+    </View>
   );
 }
 

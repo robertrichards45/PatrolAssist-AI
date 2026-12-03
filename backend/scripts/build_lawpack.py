@@ -93,6 +93,8 @@ PUBLISHERS = {
            "Michigan Compiled Laws from legislature.mi.gov, with each section's latest effective date from its history line. Reference only."),
     "oh": ("Ohio Legislative Service Commission",
            "Ohio Revised Code from codes.ohio.gov, with each section's effective date. Authenticated PDFs are on codes.ohio.gov. Reference only."),
+    "ga": ("Georgia Code Revision Commission (via Public.Resource.Org)",
+           "Official Code of Georgia statute text from the State's release files, republished by Public.Resource.Org. The release date is shown on every section; Georgia's newest bulk release is from November 2022, so recent amendments may be missing. Check the official code before charging. Reference only."),
     "nc": ("North Carolina General Assembly",
            "North Carolina General Statutes from ncleg.gov, current through the session law shown. The website copy is not the official printed set. Reference only."),
 }

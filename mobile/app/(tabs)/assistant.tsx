@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 import { api, NetworkError, OfflineError } from "../../src/api";
 import { useAgency } from "../../src/context";
-import { emptyLibrary, LawLibrary, searchLocal } from "../../src/core/lawSync";
+import { emptyLibrary, LawLibrary } from "../../src/core/lawSync";
+import { searchLaw } from "../../src/core/lawSearch";
 import { K, useStored } from "../../src/store";
 import { JURISDICTIONS } from "../../src/jurisdictions";
 import { elevation, FONTS, RADIUS, usePalette } from "../../src/theme";
@@ -44,7 +45,8 @@ function route(q: string): Msg | null {
 export default function Assistant() {
   const { profile, pack } = useAgency();
   // Federal law applies everywhere in the U.S., so it's always searchable.
-  const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED"])];
+  const military = (pack?.suggestedJurisdictions ?? []).includes("US-MIL");
+  const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED", ...(military ? ["US-MIL"] : [])])];
   const [lib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
   const [msgs, setMsgs] = useStored<Msg[]>(K.assistant, []);
   const [q, setQ] = useState("");
@@ -62,7 +64,8 @@ export default function Assistant() {
     const local = route(text);
     if (local) return setMsgs([...history, local]);
 
-    const laws = searchLocal(lib, lawQuery(text), juris).slice(0, 3);
+    // Same search as Law Lookup (the MCPD website's engine for Georgia/military, call types elsewhere).
+    const laws = searchLaw(lib, lawQuery(text), juris).map((f) => f.entry).filter((e): e is NonNullable<typeof e> => !!e).slice(0, 3);
     const hits: LawHit[] = laws.map((l) => ({ key: `${l.current.jurisdiction}|${l.current.citation}`, citation: l.current.citation, title: l.current.title, jurisdiction: l.current.jurisdiction, excerpt: excerpt(l.current.official_text) }));
     setBusy(true);
     try {

@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        pack: [us-code, tx, fl, nc, va, wa, az, mn, wi, mi, mo, pa, co, oh]
+        pack: [us-code, tx, fl, nc, va, wa, az, mn, wi, mi, mo, pa, co, oh, ga]
     defaults: { run: { working-directory: backend } }
     steps:
       - uses: actions/checkout@v4
@@ -71,7 +71,7 @@ jobs:
         run: |
           mkdir -p site/packs reports
           git fetch --depth 1 origin law-data 2>/dev/null || true
-          for p in us-code tx fl nc va wa az mn wi mi mo pa co oh; do
+          for p in us-code tx fl nc va wa az mn wi mi mo pa co oh ga; do
             if [ -f "fresh/$p.lawpack" ]; then
               cp "fresh/$p.lawpack" site/packs/; cp "fresh/$p.json" reports/
             elif git show "origin/law-data:packs/$p.lawpack" > "site/packs/$p.lawpack" 2>/dev/null; then

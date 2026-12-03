@@ -1,0 +1,992 @@
+{
+ "SYNONYM_MAP": {
+  "speed": [
+   "speeding",
+   "over limit"
+  ],
+  "speeding": [
+   "speed restriction",
+   "over limit"
+  ],
+  "dui": [
+   "impaired",
+   "drunk driving",
+   "refusal"
+  ],
+  "drunk": [
+   "dui",
+   "impaired"
+  ],
+  "handicap": [
+   "disabled",
+   "placard"
+  ],
+  "disabled": [
+   "handicap",
+   "placard"
+  ],
+  "tailgating": [
+   "following too closely",
+   "following too close"
+  ],
+  "tailgater": [
+   "following too closely",
+   "following too close"
+  ],
+  "awol": [
+   "absence without leave",
+   "failure to go"
+  ],
+  "disrespect": [
+   "insubordinate",
+   "insubordination"
+  ],
+  "assault": [
+   "battery",
+   "bodily harm"
+  ],
+  "fight": [
+   "assault",
+   "battery"
+  ],
+  "yelling": [
+   "disrespect",
+   "insubordinate"
+  ],
+  "refused": [
+   "failure to obey",
+   "refusal"
+  ],
+  "refusal": [
+   "dui refusal",
+   "failure to obey"
+  ],
+  "missing": [
+   "awol",
+   "absence"
+  ],
+  "plate": [
+   "tag",
+   "registration"
+  ],
+  "registration": [
+   "tag",
+   "plate"
+  ],
+  "driving": [
+   "vehicle",
+   "motor vehicle"
+  ],
+  "beat": [
+   "battery",
+   "assault",
+   "physical harm"
+  ],
+  "beating": [
+   "battery",
+   "assault",
+   "physical harm"
+  ],
+  "wife": [
+   "spouse",
+   "domestic violence",
+   "family violence"
+  ],
+  "husband": [
+   "spouse",
+   "domestic violence",
+   "family violence"
+  ],
+  "girlfriend": [
+   "dating partner",
+   "domestic violence",
+   "family violence"
+  ],
+  "boyfriend": [
+   "dating partner",
+   "domestic violence",
+   "family violence"
+  ],
+  "spouse": [
+   "domestic violence",
+   "family violence"
+  ],
+  "domestic": [
+   "family violence",
+   "battery",
+   "assault"
+  ],
+  "violence": [
+   "family violence",
+   "battery",
+   "assault"
+  ],
+  "stole": [
+   "theft",
+   "robbery",
+   "larceny"
+  ],
+  "stolen": [
+   "theft",
+   "auto theft",
+   "vehicle theft"
+  ],
+  "theft": [
+   "stole",
+   "shoplifting",
+   "robbery"
+  ],
+  "drugs": [
+   "controlled substance",
+   "narcotics",
+   "possession"
+  ],
+  "narcotics": [
+   "drugs",
+   "controlled substance"
+  ],
+  "fentanyl": [
+   "controlled substance",
+   "opioid",
+   "schedule ii drug"
+  ],
+  "opioid": [
+   "controlled substance",
+   "narcotics"
+  ],
+  "prescription": [
+   "rx",
+   "controlled substance",
+   "fraud"
+  ],
+  "rx": [
+   "prescription",
+   "controlled substance"
+  ],
+  "meth": [
+   "methamphetamine",
+   "controlled substance"
+  ],
+  "methamphetamine": [
+   "meth",
+   "schedule ii drug"
+  ],
+  "gun": [
+   "firearm",
+   "weapon"
+  ],
+  "weapon": [
+   "firearm",
+   "armed"
+  ],
+  "killed": [
+   "homicide",
+   "murder"
+  ],
+  "homicide": [
+   "murder",
+   "manslaughter"
+  ],
+  "mclb": [
+   "mclb albany",
+   "installation",
+   "base"
+  ],
+  "installation": [
+   "military installation",
+   "federal installation",
+   "base"
+  ],
+  "base": [
+   "military installation",
+   "federal installation",
+   "mclb"
+  ],
+  "raped": [
+   "rape",
+   "sexual assault",
+   "nonconsensual sex"
+  ],
+  "raping": [
+   "rape",
+   "sexual assault",
+   "nonconsensual sex"
+  ],
+  "rape": [
+   "sexual assault",
+   "forcible rape",
+   "nonconsensual sex"
+  ],
+  "sexual": [
+   "sexual assault",
+   "sex offense",
+   "nonconsensual"
+  ],
+  "nonconsensual": [
+   "sexual assault",
+   "rape"
+  ],
+  "usc": [
+   "federal code",
+   "united states code"
+  ],
+  "federal": [
+   "usc",
+   "united states code"
+  ],
+  "government property": [
+   "federal property",
+   "u s property"
+  ]
+ },
+ "STOPWORDS": [
+  "a",
+  "an",
+  "and",
+  "are",
+  "at",
+  "be",
+  "but",
+  "by",
+  "can",
+  "during",
+  "for",
+  "from",
+  "he",
+  "her",
+  "hers",
+  "him",
+  "his",
+  "how",
+  "i",
+  "if",
+  "in",
+  "is",
+  "it",
+  "me",
+  "my",
+  "of",
+  "on",
+  "or",
+  "she",
+  "so",
+  "subject",
+  "suspect",
+  "that",
+  "the",
+  "their",
+  "them",
+  "they",
+  "this",
+  "to",
+  "victim",
+  "was",
+  "we",
+  "what",
+  "when",
+  "where",
+  "which",
+  "while",
+  "who",
+  "with",
+  "would",
+  "you",
+  "your"
+ ],
+ "AMBIGUOUS_TERMS": [
+  "base",
+  "car",
+  "incident",
+  "message",
+  "officer",
+  "person",
+  "phone",
+  "property",
+  "public",
+  "report",
+  "store",
+  "subject",
+  "suspect",
+  "text",
+  "vehicle",
+  "victim"
+ ],
+ "MISSPELLING_MAP": {
+  "hancicap": "handicap",
+  "handicapp": "handicap",
+  "disrepect": "disrespect",
+  "disrespekt": "disrespect",
+  "wepon": "weapon",
+  "wepons": "weapons",
+  "felonn": "felon",
+  "shopliftng": "shoplifting",
+  "reckles": "reckless",
+  "drving": "driving",
+  "lisence": "license",
+  "suspened": "suspended",
+  "obstrution": "obstruction",
+  "posassion": "possession",
+  "posession": "possession",
+  "possion": "possession",
+  "marjauana": "marijuana",
+  "marajuana": "marijuana",
+  "marijuanna": "marijuana",
+  "textingg": "texting",
+  "tresspass": "trespass",
+  "shop lift": "shoplift",
+  "marihuana": "marijuana",
+  "vicitm": "victim"
+ },
+ "SHORTHAND_MAP": {
+  "subj": "subject",
+  "susp": "suspect",
+  "vic": "victim",
+  "comp": "complainant",
+  "dv": "domestic violence",
+  "tpo": "protective order",
+  "px": "exchange store",
+  "uo": "under investigation",
+  "w/": "with",
+  "w/o": "without",
+  "u/s": "under suspicion",
+  "dwi": "dui",
+  "mva": "vehicle accident"
+ },
+ "PHRASE_ALIASES": {
+  "following too close": [
+   "tailgating",
+   "following too closely"
+  ],
+  "65 in a 25": [
+   "speeding",
+   "over speed limit"
+  ],
+  "refused breath test": [
+   "dui refusal",
+   "implied consent",
+   "dui"
+  ],
+  "refused blood test": [
+   "dui refusal",
+   "implied consent",
+   "dui"
+  ],
+  "refused test": [
+   "dui refusal",
+   "implied consent",
+   "dui"
+  ],
+  "smelled of alcohol": [
+   "dui",
+   "impaired"
+  ],
+  "weaving": [
+   "failure to maintain lane",
+   "dui"
+  ],
+  "ran a red light": [
+   "traffic control device",
+   "signal violation"
+  ],
+  "no turn signal": [
+   "failed to signal"
+  ],
+  "expired registration": [
+   "tag expired",
+   "no valid registration"
+  ],
+  "license suspended": [
+   "driving while suspended"
+  ],
+  "left the scene": [
+   "hit and run"
+  ],
+  "failure to obey order": [
+   "disobeyed order",
+   "disobeyed command"
+  ],
+  "refused command": [
+   "willfully disobeyed"
+  ],
+  "absent from duty": [
+   "awol",
+   "failure to go"
+  ],
+  "beat up": [
+   "battery",
+   "assault",
+   "domestic violence",
+   "family violence"
+  ],
+  "beat his wife": [
+   "battery",
+   "domestic violence",
+   "family violence"
+  ],
+  "beat her": [
+   "battery",
+   "assault"
+  ],
+  "beat up his wife": [
+   "domestic violence",
+   "family violence",
+   "battery",
+   "spouse assault"
+  ],
+  "man beat up his wife": [
+   "domestic violence",
+   "family violence",
+   "battery"
+  ],
+  "hit his wife": [
+   "domestic violence",
+   "family violence",
+   "battery"
+  ],
+  "boyfriend hit girlfriend": [
+   "domestic violence",
+   "family violence",
+   "battery"
+  ],
+  "husband raped his wife": [
+   "rape",
+   "sexual assault",
+   "domestic violence",
+   "family violence"
+  ],
+  "raped his wife": [
+   "rape",
+   "sexual assault"
+  ],
+  "raped her": [
+   "rape",
+   "sexual assault"
+  ],
+  "wife reports husband forced sex": [
+   "forced sex",
+   "rape",
+   "sexual assault"
+  ],
+  "sex in public": [
+   "public indecency",
+   "indecent exposure"
+  ],
+  "public sex": [
+   "public indecency",
+   "indecent exposure"
+  ],
+  "indecent exposure": [
+   "public indecency"
+  ],
+  "streaking": [
+   "public indecency",
+   "indecent exposure",
+   "public nudity"
+  ],
+  "public nudity": [
+   "public indecency",
+   "indecent exposure",
+   "streaking"
+  ],
+  "public defecation": [
+   "disorderly conduct",
+   "public indecency",
+   "public nuisance"
+  ],
+  "defecating in public": [
+   "disorderly conduct",
+   "public indecency",
+   "public nuisance"
+  ],
+  "pooping in public": [
+   "disorderly conduct",
+   "public indecency",
+   "public nuisance"
+  ],
+  "pooping in the street": [
+   "disorderly conduct",
+   "public indecency",
+   "public nuisance"
+  ],
+  "parking in handicap without sticker": [
+   "handicap parking",
+   "disabled parking"
+  ],
+  "ran stop sign": [
+   "stop sign",
+   "traffic control device"
+  ],
+  "mclb traffic": [
+   "base traffic",
+   "installation traffic"
+  ],
+  "base traffic": [
+   "mclb traffic",
+   "installation traffic"
+  ],
+  "on base speeding": [
+   "mclb speed limit",
+   "base speed limit"
+  ],
+  "base speed limit": [
+   "mclb speed limit"
+  ],
+  "mclb albany traffic": [
+   "base traffic",
+   "mclb traffic"
+  ],
+  "car stolen": [
+   "theft",
+   "auto theft",
+   "vehicle theft"
+  ],
+  "vehicle stolen": [
+   "theft",
+   "auto theft",
+   "vehicle theft"
+  ],
+  "stolen vehicle": [
+   "theft",
+   "auto theft",
+   "vehicle theft"
+  ],
+  "home owner had the car stolen": [
+   "theft",
+   "auto theft",
+   "vehicle theft"
+  ],
+  "vehicle was taken": [
+   "theft",
+   "vehicle theft",
+   "car taken"
+  ],
+  "car was taken": [
+   "theft",
+   "vehicle theft",
+   "car taken"
+  ],
+  "homeowner says vehicle was taken overnight": [
+   "theft",
+   "vehicle theft",
+   "car taken"
+  ],
+  "stealing from the store": [
+   "shoplifting",
+   "retail theft",
+   "theft"
+  ],
+  "store theft": [
+   "shoplifting",
+   "retail theft",
+   "theft"
+  ],
+  "retail theft": [
+   "shoplifting",
+   "store theft",
+   "theft"
+  ],
+  "stole wallet by force": [
+   "robbery",
+   "armed robbery",
+   "theft from person"
+  ],
+  "carjacking": [
+   "robbery",
+   "vehicle theft",
+   "armed robbery"
+  ],
+  "broke into home and stole tv": [
+   "burglary",
+   "theft",
+   "entered home to steal"
+  ],
+  "burglary": [
+   "entered home to steal",
+   "forced entry and theft"
+  ],
+  "juvenile with weed in school parking lot": [
+   "marijuana possession",
+   "drug free zone",
+   "school zone narcotics"
+  ],
+  "possession of methamphetamine": [
+   "drug possession",
+   "meth",
+   "schedule ii drug"
+  ],
+  "sold cocaine near a school": [
+   "cocaine",
+   "drug free zone",
+   "school zone narcotics"
+  ],
+  "used a child to run narcotics": [
+   "minor in drug",
+   "drug trafficking",
+   "controlled substance"
+  ],
+  "drug pipe with residue": [
+   "drug paraphernalia",
+   "drug related object"
+  ],
+  "forged prescription for oxycodone": [
+   "forged prescription",
+   "prescription fraud",
+   "schedule ii drug"
+  ],
+  "meth lab precursor chemicals": [
+   "meth lab",
+   "precursor",
+   "drug manufacturing"
+  ],
+  "doctor writing unlawful narcotic scripts": [
+   "pill mill",
+   "unlawful prescribing",
+   "prescription fraud"
+  ],
+  "possession of controlled substance": [
+   "drug possession",
+   "controlled substance possession"
+  ],
+  "controlled substance possession": [
+   "drug possession",
+   "controlled substance possession"
+  ],
+  "possessing pills": [
+   "drug possession",
+   "prescription pill possession"
+  ],
+  "possess pills": [
+   "drug possession",
+   "prescription pill possession"
+  ],
+  "illegal pills": [
+   "drug possession",
+   "controlled substance possession"
+  ],
+  "posession of prescription pills": [
+   "drug possession",
+   "controlled substance possession",
+   "prescription pill possession"
+  ],
+  "marijuana possession": [
+   "drug possession",
+   "marijuana",
+   "weed",
+   "cannabis"
+  ],
+  "possession of marijuana": [
+   "drug possession",
+   "marijuana",
+   "weed",
+   "cannabis"
+  ],
+  "weed possession": [
+   "drug possession",
+   "marijuana",
+   "weed",
+   "cannabis"
+  ],
+  "marine used cocaine": [
+   "wrongful use of controlled substance",
+   "article 112a",
+   "drug use military"
+  ],
+  "service member drug use": [
+   "wrongful use of controlled substance",
+   "article 112a",
+   "drug use military"
+  ],
+  "introduced drugs on base": [
+   "article 112a",
+   "introduced drugs on base"
+  ],
+  "high on duty": [
+   "drunk on duty",
+   "incapacitated for duty",
+   "article 112"
+  ]
+ },
+ "SEARCH_FIELD_WEIGHTS": {
+  "code": 28,
+  "title": 20,
+  "summary": 12,
+  "elements": 11,
+  "keywords": 17,
+  "aliases": 16,
+  "synonyms": 13,
+  "narrative_triggers": 16,
+  "examples": 14,
+  "context": 10,
+  "category": 8,
+  "official_text": 8
+ },
+ "CONCEPT_TERMS": {
+  "traffic": [
+   "traffic",
+   "vehicle",
+   "driving",
+   "speed",
+   "lane",
+   "signal",
+   "dui",
+   "crash",
+   "accident",
+   "roadway"
+  ],
+  "trespass": [
+   "trespass",
+   "unlawful entry",
+   "unauthorized entry",
+   "without permission",
+   "without authority",
+   "refused to leave"
+  ],
+  "federal_installation": [
+   "federal installation",
+   "military installation",
+   "barred from base",
+   "barred from installation",
+   "restricted area",
+   "debarred",
+   "barment"
+  ],
+  "restricted_area": [
+   "restricted area",
+   "secure area",
+   "installation gate",
+   "without permission",
+   "suspicious person in restricted area"
+  ],
+  "lawful_order": [
+   "lawful order",
+   "lawful command",
+   "direct order",
+   "disobeyed",
+   "refused command",
+   "failure to obey"
+  ],
+  "controlled_substance": [
+   "drug",
+   "drugs",
+   "controlled substance",
+   "narcotic",
+   "marijuana",
+   "weed",
+   "cannabis",
+   "cocaine",
+   "meth",
+   "fentanyl",
+   "pill",
+   "prescription"
+  ],
+  "domestic_violence": [
+   "domestic",
+   "family violence",
+   "spouse",
+   "wife",
+   "husband",
+   "boyfriend",
+   "girlfriend",
+   "dating partner"
+  ],
+  "false_identity": [
+   "false name",
+   "fake id",
+   "false identification",
+   "fraudulent identification",
+   "identity document",
+   "gave false name"
+  ],
+  "threats": [
+   "threat",
+   "threatened",
+   "threatening",
+   "harassing",
+   "stalking",
+   "terroristic",
+   "text message",
+   "by text"
+  ],
+  "government_property": [
+   "government property",
+   "federal property",
+   "military property",
+   "stole government property",
+   "damaged government property"
+  ],
+  "weapons": [
+   "weapon",
+   "weapons",
+   "firearm",
+   "gun",
+   "knife",
+   "felon in possession",
+   "prohibited person"
+  ],
+  "property_crime": [
+   "theft",
+   "stole",
+   "stolen",
+   "shoplifting",
+   "burglary",
+   "robbery",
+   "larceny",
+   "property"
+  ],
+  "violent_contact": [
+   "assault",
+   "battery",
+   "pushed",
+   "slapped",
+   "grabbed",
+   "hit",
+   "struck",
+   "fight",
+   "fighting"
+  ],
+  "military_status": [
+   "marine",
+   "service member",
+   "barracks",
+   "on duty",
+   "military",
+   "ucmj"
+  ],
+  "public_sanitation": [
+   "public defecation",
+   "defecating in public",
+   "pooping in public",
+   "pooping in the street",
+   "feces",
+   "urinating in public",
+   "public indecency",
+   "public nuisance"
+  ]
+ },
+ "CONCEPT_EXPANSIONS": {
+  "traffic": [
+   "traffic offense",
+   "vehicle offense",
+   "roadway violation"
+  ],
+  "trespass": [
+   "trespass",
+   "unlawful entry",
+   "unauthorized entry",
+   "refused to leave"
+  ],
+  "federal_installation": [
+   "military installation",
+   "federal property",
+   "barred from installation",
+   "reentry after removal",
+   "restricted area"
+  ],
+  "restricted_area": [
+   "restricted area",
+   "secure area",
+   "installation gate",
+   "without permission"
+  ],
+  "lawful_order": [
+   "lawful order",
+   "direct order",
+   "disobeyed order",
+   "refused lawful order"
+  ],
+  "controlled_substance": [
+   "drug possession",
+   "drug distribution",
+   "controlled substance",
+   "narcotics"
+  ],
+  "domestic_violence": [
+   "domestic violence",
+   "family violence",
+   "intimate partner violence"
+  ],
+  "false_identity": [
+   "false identification",
+   "fraudulent identification",
+   "identity document offense"
+  ],
+  "threats": [
+   "threat by text",
+   "harassing messages",
+   "terroristic threats"
+  ],
+  "government_property": [
+   "government property",
+   "federal property",
+   "public property offense"
+  ],
+  "weapons": [
+   "firearm offense",
+   "weapon possession",
+   "prohibited person firearm"
+  ],
+  "property_crime": [
+   "theft offense",
+   "stolen property",
+   "shoplifting",
+   "burglary"
+  ],
+  "violent_contact": [
+   "assault",
+   "battery",
+   "offensive contact",
+   "physical altercation"
+  ],
+  "military_status": [
+   "service member misconduct",
+   "military offense",
+   "barracks incident"
+  ],
+  "public_sanitation": [
+   "disorderly conduct",
+   "public indecency",
+   "public nuisance",
+   "sanitation offense"
+  ]
+ },
+ "SOURCE_HINT_TERMS": {
+  "GEORGIA": [
+   "ocga",
+   "georgia",
+   "state law",
+   "traffic",
+   "roadway"
+  ],
+  "UCMJ": [
+   "article",
+   "ucmj",
+   "marine",
+   "service member",
+   "lawful order",
+   "barracks",
+   "on duty"
+  ],
+  "BASE_ORDER": [
+   "mclb",
+   "base order",
+   "installation",
+   "gate",
+   "post order",
+   "on base"
+  ],
+  "FEDERAL_USC": [
+   "usc",
+   "federal",
+   "interstate",
+   "government property",
+   "federal facility",
+   "military installation"
+  ]
+ },
+ "SOURCE_DISPLAY_LABELS": {
+  "GEORGIA": "Georgia Code",
+  "UCMJ": "UCMJ",
+  "BASE_ORDER": "Base Orders",
+  "FEDERAL_USC": "United States Code"
+ }
+}

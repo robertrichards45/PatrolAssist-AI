@@ -37,6 +37,7 @@ const PACKS: { id: string; name: string; jurisdictions: string[]; always?: boole
   { id: "pa", name: "Pennsylvania Consolidated Statutes", jurisdictions: ["US-PA"], module: () => require("../assets/law/pa.lawpack") },
   { id: "co", name: "Colorado Revised Statutes", jurisdictions: ["US-CO"], module: () => require("../assets/law/co.lawpack") },
   { id: "oh", name: "Ohio Revised Code", jurisdictions: ["US-OH"], module: () => require("../assets/law/oh.lawpack") },
+  { id: "ga", name: "Official Code of Georgia", jurisdictions: ["US-GA"], module: () => require("../assets/law/ga.lawpack") },
 ];
 
 /** Which packs this profile should have. Exported for tests. */

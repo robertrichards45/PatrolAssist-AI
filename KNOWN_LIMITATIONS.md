@@ -23,7 +23,8 @@
 - One section, Code of Criminal Procedure art. 38.435, has no heading link in the Council's file and is skipped.
 
 ## Georgia
-- Not included. The only free official copy of the Official Code of Georgia (on LexisNexis) forbids reproduction, and the only bulk copy (Public.Resource.Org) dates from 2019, too old to rely on for penalties. Georgia needs a license from LexisNexis or the Georgia Code Revision Commission, or a future official open-data release.
+- Included from Public.Resource.Org's republication of the State's own release files (release 86, November 2022): Title 16 (crimes), Title 40 chs. 1, 2, 5, 6, 8, Title 17 chs. 4–7, Title 19 ch. 13 and Title 42 ch. 1, 1,556 sections. Statute text is public domain (Georgia v. Public.Resource.Org, 2020). The State's free LexisNexis copy forbids reproduction, so this is the newest copy the app may carry. Laws passed after November 2022 are missing; every Georgia section shows its release date. The weekly update picks up any newer release automatically.
+- Georgia, military and federal searches use the MCPD website's legal lookup engine, ported line for line with its 121 department reference entries (82 Georgia, 19 UCMJ, 16 U.S. Code, 4 MCLB Albany base orders). On all 648 searches from the website's log and test suite, the app returns the same results in the same order. Base orders show only when the profile includes Georgia and Military.
 
 ## Phone storage and search
 - The offline law library is kept in its own file on the phone, not in AsyncStorage (Android caps a single entry at about 2 MB). Each version is stored once.

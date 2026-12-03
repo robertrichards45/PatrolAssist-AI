@@ -1,53 +1,886 @@
 [
-  {"source_id": "uscode", "jurisdiction": "US-FED", "url": "https://uscode.house.gov/download.html", "adapter": "uscode_release", "title_hint": "Title 18 — Crimes and Criminal Procedure", "options": {"title": "18"}, "interval_minutes": 1440, "pack": "us-code"},
-  {"source_id": "uscode", "jurisdiction": "US-FED", "url": "https://uscode.house.gov/download.html", "adapter": "uscode_release", "title_hint": "Title 21 — Food and Drugs (Controlled Substances Act, ch. 13)", "options": {"title": "21", "from": 801, "to": 971}, "interval_minutes": 1440, "pack": "us-code"},
-  {"source_id": "uscode", "jurisdiction": "US-MIL", "url": "https://uscode.house.gov/download.html", "adapter": "uscode_release", "title_hint": "Title 10, ch. 47 — Uniform Code of Military Justice", "options": {"title": "10", "from": 801, "to": 946}, "interval_minutes": 1440, "pack": "us-code"},
-  {"source_id": "tx-tlc", "jurisdiction": "US-TX", "url": "https://tcss.legis.texas.gov/resources/zips/PE.htm.zip", "adapter": "tx_statutes", "title_hint": "Penal Code", "options": {"code": "PE"}, "pack": "tx", "interval_minutes": 1440},
-  {"source_id": "tx-tlc", "jurisdiction": "US-TX", "url": "https://tcss.legis.texas.gov/resources/zips/CR.htm.zip", "adapter": "tx_statutes", "title_hint": "Code of Criminal Procedure", "options": {"code": "CR"}, "pack": "tx", "interval_minutes": 1440},
-  {"source_id": "tx-tlc", "jurisdiction": "US-TX", "url": "https://tcss.legis.texas.gov/resources/zips/TN.htm.zip", "adapter": "tx_statutes", "title_hint": "Transportation Code, Title 7 — Vehicles and Traffic", "options": {"code": "TN", "chapter_ranges": [[501, 799]]}, "pack": "tx", "interval_minutes": 1440},
-  {"source_id": "tx-tlc", "jurisdiction": "US-TX", "url": "https://tcss.legis.texas.gov/resources/zips/HS.htm.zip", "adapter": "tx_statutes", "title_hint": "Health and Safety Code — controlled substances, dangerous drugs, inhalants, tobacco (chs. 161, 481–486)", "options": {"code": "HS", "chapters": ["161", "481", "482", "483", "484", "485", "486"]}, "pack": "tx", "interval_minutes": 1440},
-  {"source_id": "tx-tlc", "jurisdiction": "US-TX", "url": "https://tcss.legis.texas.gov/resources/zips/AL.htm.zip", "adapter": "tx_statutes", "title_hint": "Alcoholic Beverage Code", "options": {"code": "AL"}, "pack": "tx", "interval_minutes": 1440},
-  {"source_id": "tx-tlc", "jurisdiction": "US-TX", "url": "https://tcss.legis.texas.gov/resources/zips/FA.htm.zip", "adapter": "tx_statutes", "title_hint": "Family Code — family violence, protective orders, child abuse reporting (chs. 71–88, 261)", "options": {"code": "FA", "chapters": ["71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "261"]}, "pack": "tx", "interval_minutes": 1440},
-  {"source_id": "fl-senate", "jurisdiction": "US-FL", "url": "https://www.flsenate.gov/Laws/Statutes", "adapter": "fl_statutes", "title_hint": "Title XLVI — Crimes (chs. 775–896)", "options": {"titles": ["46"]}, "pack": "fl", "interval_minutes": 1440},
-  {"source_id": "fl-senate", "jurisdiction": "US-FL", "url": "https://www.flsenate.gov/Laws/Statutes", "adapter": "fl_statutes", "title_hint": "Criminal procedure — arrest, bail, search warrants, interception (chs. 900–939, selected)", "options": {"chapters": ["900", "901", "902", "903", "907", "914", "918", "925", "933", "934", "939"]}, "pack": "fl", "interval_minutes": 1440},
-  {"source_id": "fl-senate", "jurisdiction": "US-FL", "url": "https://www.flsenate.gov/Laws/Statutes", "adapter": "fl_statutes", "title_hint": "Traffic — uniform traffic control, licenses, registration, insurance (chs. 316, 318, 320, 322, 324)", "options": {"chapters": ["316", "318", "320", "322", "324"]}, "pack": "fl", "interval_minutes": 1440},
-  {"source_id": "fl-senate", "jurisdiction": "US-FL", "url": "https://www.flsenate.gov/Laws/Statutes", "adapter": "fl_statutes", "title_hint": "Alcoholic beverages — offenses (ch. 562) and domestic relations incl. domestic violence (ch. 741)", "options": {"chapters": ["562", "741"]}, "pack": "fl", "interval_minutes": 1440},
-  {"source_id": "nc-ga", "jurisdiction": "US-NC", "url": "https://www.ncleg.gov/Laws/GeneralStatutes", "adapter": "nc_statutes", "title_hint": "Chapter 14 — Criminal Law", "options": {"chapters": ["14"]}, "pack": "nc", "interval_minutes": 1440},
-  {"source_id": "nc-ga", "jurisdiction": "US-NC", "url": "https://www.ncleg.gov/Laws/GeneralStatutes", "adapter": "nc_statutes", "title_hint": "Chapter 15A — Criminal Procedure Act", "options": {"chapters": ["15A"]}, "pack": "nc", "interval_minutes": 1440},
-  {"source_id": "nc-ga", "jurisdiction": "US-NC", "url": "https://www.ncleg.gov/Laws/GeneralStatutes", "adapter": "nc_statutes", "title_hint": "Chapter 20 — Motor Vehicles", "options": {"chapters": ["20"]}, "pack": "nc", "interval_minutes": 1440},
-  {"source_id": "nc-ga", "jurisdiction": "US-NC", "url": "https://www.ncleg.gov/Laws/GeneralStatutes", "adapter": "nc_statutes", "title_hint": "Chapter 90, Art. 5 — Controlled Substances Act (§§ 90-86 to 90-113.99)", "options": {"chapters": ["90"], "section_ranges": {"90": [86, 113.99]}}, "pack": "nc", "interval_minutes": 1440},
-  {"source_id": "nc-ga", "jurisdiction": "US-NC", "url": "https://www.ncleg.gov/Laws/GeneralStatutes", "adapter": "nc_statutes", "title_hint": "Chapter 18B — Alcoholic Beverages; 50B — Domestic Violence; 19A — Animals", "options": {"chapters": ["18B", "50B", "19A"]}, "pack": "nc", "interval_minutes": 1440},
-  {"source_id": "va-dlas", "jurisdiction": "US-VA", "url": "https://law.lis.virginia.gov/api/CoVTitlesGetListOfJson", "adapter": "va_statutes", "title_hint": "Title 18.2 — Crimes and Offenses Generally", "options": {"titles": ["18.2"]}, "pack": "va", "interval_minutes": 1440},
-  {"source_id": "va-dlas", "jurisdiction": "US-VA", "url": "https://law.lis.virginia.gov/api/CoVTitlesGetListOfJson", "adapter": "va_statutes", "title_hint": "Title 19.2 — Criminal Procedure (incl. protective orders, ch. 9.1)", "options": {"titles": ["19.2"]}, "pack": "va", "interval_minutes": 1440},
-  {"source_id": "va-dlas", "jurisdiction": "US-VA", "url": "https://law.lis.virginia.gov/api/CoVTitlesGetListOfJson", "adapter": "va_statutes", "title_hint": "Title 46.2 — Motor Vehicles: definitions, driver licensing, titling and registration, traffic, equipment (chs. 1, 3, 6, 8, 10)", "options": {"chapters": {"46.2": ["1", "3", "6", "8", "10"]}}, "pack": "va", "interval_minutes": 1440},
-  {"source_id": "va-dlas", "jurisdiction": "US-VA", "url": "https://law.lis.virginia.gov/api/CoVTitlesGetListOfJson", "adapter": "va_statutes", "title_hint": "Title 4.1 — Alcoholic Beverage Control Act: prohibited practices and penalties (ch. 3); cannabis possession and penalties (ch. 11)", "options": {"chapters": {"4.1": ["3", "11"]}}, "pack": "va", "interval_minutes": 1440},
-  {"source_id": "az-leg", "jurisdiction": "US-AZ", "url": "https://www.azleg.gov/arsDetail/?title=13", "adapter": "az_statutes", "title_hint": "Title 13 — Criminal Code (incl. drug offenses ch. 34, domestic violence ch. 36, arrest ch. 38)", "options": {"title": "13"}, "pack": "az", "interval_minutes": 1440},
-  {"source_id": "az-leg", "jurisdiction": "US-AZ", "url": "https://www.azleg.gov/arsDetail/?title=28", "adapter": "az_statutes", "title_hint": "Title 28, chs. 3–4 — Traffic and vehicle regulation, DUI (§§ 28-601 to 28-1599)", "options": {"title": "28", "ranges": [[601, 1599]]}, "pack": "az", "interval_minutes": 1440},
-  {"source_id": "az-leg", "jurisdiction": "US-AZ", "url": "https://www.azleg.gov/arsDetail/?title=4", "adapter": "az_statutes", "title_hint": "Title 4 — Alcoholic beverages: unlawful acts and minors (§§ 4-241 to 4-251)", "options": {"title": "4", "ranges": [[241, 251]]}, "pack": "az", "interval_minutes": 1440},
-  {"source_id": "wa-leg", "jurisdiction": "US-WA", "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=9A", "adapter": "wa_statutes", "title_hint": "Title 9A — Washington Criminal Code", "options": {"titles": ["9A"]}, "pack": "wa", "interval_minutes": 1440},
-  {"source_id": "wa-leg", "jurisdiction": "US-WA", "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=10.31", "adapter": "wa_statutes", "title_hint": "Patrol chapters — firearms (9.41), arrest (10.31), domestic violence (10.99), protection orders (7.105), rules of the road (46.61), licenses (46.20), registration (46.16A), collisions (46.52), controlled substances (69.50), alcohol (66.44)", "options": {"chapters": ["9.41", "10.31", "10.99", "7.105", "46.61", "46.20", "46.16A", "46.52", "69.50", "66.44"]}, "pack": "wa", "interval_minutes": 1440},
-  {"source_id": "oh-lsc", "jurisdiction": "US-OH", "url": "https://codes.ohio.gov/ohio-revised-code/title-29", "adapter": "oh_statutes", "title_hint": "Title 29 — Crimes and Procedure", "options": {"titles": ["29"]}, "pack": "oh", "interval_minutes": 1440},
-  {"source_id": "oh-lsc", "jurisdiction": "US-OH", "url": "https://codes.ohio.gov/ohio-revised-code/chapter-4511", "adapter": "oh_statutes", "title_hint": "Traffic and vehicles — traffic laws (4511), driver licenses (4507), suspensions (4510), registration (4503), motor vehicle crimes (4549); liquor control (4301)", "options": {"chapters": ["4511", "4507", "4510", "4503", "4549", "4301"]}, "pack": "oh", "interval_minutes": 1440},
-  {"source_id": "mi-leg", "jurisdiction": "US-MI", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-328-of-1931", "adapter": "mi_statutes", "title_hint": "Michigan Penal Code (Act 328 of 1931, ch. 750)", "options": {}, "pack": "mi", "interval_minutes": 1440},
-  {"source_id": "mi-leg", "jurisdiction": "US-MI", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-300-of-1949", "adapter": "mi_statutes", "title_hint": "Michigan Vehicle Code — definitions, licensing, rules of the road incl. OWI, penalties (ch. 257)", "options": {"ranges": [["257.1", "257.82"], ["257.301", "257.329"], ["257.601", "257.750"], ["257.901", "257.923"]]}, "pack": "mi", "interval_minutes": 1440},
-  {"source_id": "mi-leg", "jurisdiction": "US-MI", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-175-of-1927", "adapter": "mi_statutes", "title_hint": "Code of Criminal Procedure — arrest (ch. 764)", "options": {"ranges": [["764.1", "764.29"]]}, "pack": "mi", "interval_minutes": 1440},
-  {"source_id": "mi-leg", "jurisdiction": "US-MI", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-368-of-1978", "adapter": "mi_statutes", "title_hint": "Public Health Code, Article 7 — controlled substances (333.7101–333.7545)", "options": {"ranges": [["333.7101", "333.7545"]]}, "pack": "mi", "interval_minutes": 1440},
-  {"source_id": "mi-leg", "jurisdiction": "US-MI", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-58-of-1998", "adapter": "mi_statutes", "title_hint": "Liquor Control Code — minors and unlawful acts (436.1701–436.1709)", "options": {"ranges": [["436.1701", "436.1709"]]}, "pack": "mi", "interval_minutes": 1440},
-  {"source_id": "mi-leg", "jurisdiction": "US-MI", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-236-of-1961", "adapter": "mi_statutes", "title_hint": "Revised Judicature Act — personal protection orders", "options": {"sections": ["600.2950", "600.2950a", "600.2950b"]}, "pack": "mi", "interval_minutes": 1440},
-  {"source_id": "co-olls", "jurisdiction": "US-CO", "url": "https://olls.info/crs/crs2026-title-18.htm", "adapter": "co_statutes", "title_hint": "Title 18 — Criminal Code (incl. controlled substances art. 18, domestic violence, protection orders)", "options": {}, "pack": "co", "interval_minutes": 1440},
-  {"source_id": "co-olls", "jurisdiction": "US-CO", "url": "https://olls.info/crs/crs2026-title-42.htm", "adapter": "co_statutes", "title_hint": "Title 42 — Vehicles and Traffic: definitions, licenses (art. 2), regulation of vehicles and traffic incl. DUI (art. 4)", "options": {"articles": ["2", "4"], "sections": ["42-1-102"]}, "pack": "co", "interval_minutes": 1440},
-  {"source_id": "co-olls", "jurisdiction": "US-CO", "url": "https://olls.info/crs/crs2026-title-16.htm", "adapter": "co_statutes", "title_hint": "Title 16 — Criminal Proceedings: arrest (art. 3)", "options": {"articles": ["3"]}, "pack": "co", "interval_minutes": 1440},
-  {"source_id": "co-olls", "jurisdiction": "US-CO", "url": "https://olls.info/crs/crs2026-title-44.htm", "adapter": "co_statutes", "title_hint": "Title 44 — Liquor: unlawful acts (44-3-901)", "options": {"sections": ["44-3-901"]}, "pack": "co", "interval_minutes": 1440},
-  {"source_id": "pa-lrb", "jurisdiction": "US-PA", "url": "https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=18", "adapter": "pa_statutes", "title_hint": "Title 18 — Crimes and Offenses", "options": {}, "pack": "pa", "interval_minutes": 1440},
-  {"source_id": "pa-lrb", "jurisdiction": "US-PA", "url": "https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=75", "adapter": "pa_statutes", "title_hint": "Title 75 — Vehicles: definitions (ch. 1), licensing (15), rules of the road (31, 33, 35, 37), DUI (38)", "options": {"title": "75", "chapters": ["1", "15", "31", "33", "35", "37", "38"]}, "pack": "pa", "interval_minutes": 1440},
-  {"source_id": "pa-lrb", "jurisdiction": "US-PA", "url": "https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=23", "adapter": "pa_statutes", "title_hint": "Title 23 — Protection From Abuse (ch. 61)", "options": {"title": "23", "chapters": ["61"]}, "pack": "pa", "interval_minutes": 1440},
-  {"source_id": "pa-lrb", "jurisdiction": "US-PA", "url": "https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=42", "adapter": "pa_statutes", "title_hint": "Title 42 — Statewide municipal police jurisdiction (ch. 89)", "options": {"title": "42", "chapters": ["89"]}, "pack": "pa", "interval_minutes": 1440},
-  {"source_id": "mo-revisor", "jurisdiction": "US-MO", "url": "https://revisor.mo.gov/main/OneChapter.aspx?chapter=565", "adapter": "mo_statutes", "title_hint": "Crimes: offenses against the person, sexual, family, property, robbery/burglary/trespass, stealing, weapons, public order, obstruction, drugs, DWI (chs. 565–579)", "options": {"chapters": ["565", "566", "568", "569", "570", "571", "574", "575", "577", "579"]}, "pack": "mo", "interval_minutes": 1440},
-  {"source_id": "mo-revisor", "jurisdiction": "US-MO", "url": "https://revisor.mo.gov/main/OneChapter.aspx?chapter=455", "adapter": "mo_statutes", "title_hint": "Orders of protection (455), arrest (544)", "options": {"chapters": ["455", "544"]}, "pack": "mo", "interval_minutes": 1440},
-  {"source_id": "mo-revisor", "jurisdiction": "US-MO", "url": "https://revisor.mo.gov/main/OneChapter.aspx?chapter=302", "adapter": "mo_statutes", "title_hint": "Drivers' licenses (302), traffic regulations (304), liquor control — minors (311)", "options": {"chapters": ["302", "304", "311"]}, "pack": "mo", "interval_minutes": 1440},
-  {"source_id": "wi-lrb", "jurisdiction": "US-WI", "url": "https://docs.legis.wisconsin.gov/statutes/statutes/939", "adapter": "wi_statutes", "title_hint": "Criminal Code: general (939), life and safety (940), public peace (941), property (943), morality (944), government (946), public order (947), children (948)", "options": {"chapters": ["939", "940", "941", "943", "944", "946", "947", "948"]}, "pack": "wi", "interval_minutes": 1440},
-  {"source_id": "wi-lrb", "jurisdiction": "US-WI", "url": "https://docs.legis.wisconsin.gov/statutes/statutes/961", "adapter": "wi_statutes", "title_hint": "Controlled substances (961), arrest and search (968)", "options": {"chapters": ["961", "968"]}, "pack": "wi", "interval_minutes": 1440},
-  {"source_id": "wi-lrb", "jurisdiction": "US-WI", "url": "https://docs.legis.wisconsin.gov/statutes/statutes/343", "adapter": "wi_statutes", "title_hint": "Vehicles: licenses (343), rules of the road incl. OWI (346); alcohol beverages (125); injunctions (813)", "options": {"chapters": ["343", "346", "125", "813"]}, "pack": "wi", "interval_minutes": 1440},
-  {"source_id": "mn-revisor", "jurisdiction": "US-MN", "url": "https://www.revisor.mn.gov/statutes/cite/609/full", "adapter": "mn_statutes", "title_hint": "Criminal Code (609), controlled substances (152), weapons (624), arrest (629), domestic abuse (518B)", "options": {"chapters": ["609", "152", "624", "629", "518B"]}, "pack": "mn", "interval_minutes": 1440},
-  {"source_id": "mn-revisor", "jurisdiction": "US-MN", "url": "https://www.revisor.mn.gov/statutes/cite/169A/full", "adapter": "mn_statutes", "title_hint": "DWI (169A), traffic regulations (169), drivers' licenses (171), liquor (340A)", "options": {"chapters": ["169A", "169", "171", "340A"]}, "pack": "mn", "interval_minutes": 1440}
+ {
+  "source_id": "uscode",
+  "jurisdiction": "US-FED",
+  "url": "https://uscode.house.gov/download.html",
+  "adapter": "uscode_release",
+  "title_hint": "Title 18 — Crimes and Criminal Procedure",
+  "options": {
+   "title": "18"
+  },
+  "interval_minutes": 1440,
+  "pack": "us-code"
+ },
+ {
+  "source_id": "uscode",
+  "jurisdiction": "US-FED",
+  "url": "https://uscode.house.gov/download.html",
+  "adapter": "uscode_release",
+  "title_hint": "Title 21 — Food and Drugs (Controlled Substances Act, ch. 13)",
+  "options": {
+   "title": "21",
+   "from": 801,
+   "to": 971
+  },
+  "interval_minutes": 1440,
+  "pack": "us-code"
+ },
+ {
+  "source_id": "uscode",
+  "jurisdiction": "US-MIL",
+  "url": "https://uscode.house.gov/download.html",
+  "adapter": "uscode_release",
+  "title_hint": "Title 10, ch. 47 — Uniform Code of Military Justice",
+  "options": {
+   "title": "10",
+   "from": 801,
+   "to": 946
+  },
+  "interval_minutes": 1440,
+  "pack": "us-code"
+ },
+ {
+  "source_id": "tx-tlc",
+  "jurisdiction": "US-TX",
+  "url": "https://tcss.legis.texas.gov/resources/zips/PE.htm.zip",
+  "adapter": "tx_statutes",
+  "title_hint": "Penal Code",
+  "options": {
+   "code": "PE"
+  },
+  "pack": "tx",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "tx-tlc",
+  "jurisdiction": "US-TX",
+  "url": "https://tcss.legis.texas.gov/resources/zips/CR.htm.zip",
+  "adapter": "tx_statutes",
+  "title_hint": "Code of Criminal Procedure",
+  "options": {
+   "code": "CR"
+  },
+  "pack": "tx",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "tx-tlc",
+  "jurisdiction": "US-TX",
+  "url": "https://tcss.legis.texas.gov/resources/zips/TN.htm.zip",
+  "adapter": "tx_statutes",
+  "title_hint": "Transportation Code, Title 7 — Vehicles and Traffic",
+  "options": {
+   "code": "TN",
+   "chapter_ranges": [
+    [
+     501,
+     799
+    ]
+   ]
+  },
+  "pack": "tx",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "tx-tlc",
+  "jurisdiction": "US-TX",
+  "url": "https://tcss.legis.texas.gov/resources/zips/HS.htm.zip",
+  "adapter": "tx_statutes",
+  "title_hint": "Health and Safety Code — controlled substances, dangerous drugs, inhalants, tobacco (chs. 161, 481–486)",
+  "options": {
+   "code": "HS",
+   "chapters": [
+    "161",
+    "481",
+    "482",
+    "483",
+    "484",
+    "485",
+    "486"
+   ]
+  },
+  "pack": "tx",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "tx-tlc",
+  "jurisdiction": "US-TX",
+  "url": "https://tcss.legis.texas.gov/resources/zips/AL.htm.zip",
+  "adapter": "tx_statutes",
+  "title_hint": "Alcoholic Beverage Code",
+  "options": {
+   "code": "AL"
+  },
+  "pack": "tx",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "tx-tlc",
+  "jurisdiction": "US-TX",
+  "url": "https://tcss.legis.texas.gov/resources/zips/FA.htm.zip",
+  "adapter": "tx_statutes",
+  "title_hint": "Family Code — family violence, protective orders, child abuse reporting (chs. 71–88, 261)",
+  "options": {
+   "code": "FA",
+   "chapters": [
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "261"
+   ]
+  },
+  "pack": "tx",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "fl-senate",
+  "jurisdiction": "US-FL",
+  "url": "https://www.flsenate.gov/Laws/Statutes",
+  "adapter": "fl_statutes",
+  "title_hint": "Title XLVI — Crimes (chs. 775–896)",
+  "options": {
+   "titles": [
+    "46"
+   ]
+  },
+  "pack": "fl",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "fl-senate",
+  "jurisdiction": "US-FL",
+  "url": "https://www.flsenate.gov/Laws/Statutes",
+  "adapter": "fl_statutes",
+  "title_hint": "Criminal procedure — arrest, bail, search warrants, interception (chs. 900–939, selected)",
+  "options": {
+   "chapters": [
+    "900",
+    "901",
+    "902",
+    "903",
+    "907",
+    "914",
+    "918",
+    "925",
+    "933",
+    "934",
+    "939"
+   ]
+  },
+  "pack": "fl",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "fl-senate",
+  "jurisdiction": "US-FL",
+  "url": "https://www.flsenate.gov/Laws/Statutes",
+  "adapter": "fl_statutes",
+  "title_hint": "Traffic — uniform traffic control, licenses, registration, insurance (chs. 316, 318, 320, 322, 324)",
+  "options": {
+   "chapters": [
+    "316",
+    "318",
+    "320",
+    "322",
+    "324"
+   ]
+  },
+  "pack": "fl",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "fl-senate",
+  "jurisdiction": "US-FL",
+  "url": "https://www.flsenate.gov/Laws/Statutes",
+  "adapter": "fl_statutes",
+  "title_hint": "Alcoholic beverages — offenses (ch. 562) and domestic relations incl. domestic violence (ch. 741)",
+  "options": {
+   "chapters": [
+    "562",
+    "741"
+   ]
+  },
+  "pack": "fl",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "nc-ga",
+  "jurisdiction": "US-NC",
+  "url": "https://www.ncleg.gov/Laws/GeneralStatutes",
+  "adapter": "nc_statutes",
+  "title_hint": "Chapter 14 — Criminal Law",
+  "options": {
+   "chapters": [
+    "14"
+   ]
+  },
+  "pack": "nc",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "nc-ga",
+  "jurisdiction": "US-NC",
+  "url": "https://www.ncleg.gov/Laws/GeneralStatutes",
+  "adapter": "nc_statutes",
+  "title_hint": "Chapter 15A — Criminal Procedure Act",
+  "options": {
+   "chapters": [
+    "15A"
+   ]
+  },
+  "pack": "nc",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "nc-ga",
+  "jurisdiction": "US-NC",
+  "url": "https://www.ncleg.gov/Laws/GeneralStatutes",
+  "adapter": "nc_statutes",
+  "title_hint": "Chapter 20 — Motor Vehicles",
+  "options": {
+   "chapters": [
+    "20"
+   ]
+  },
+  "pack": "nc",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "nc-ga",
+  "jurisdiction": "US-NC",
+  "url": "https://www.ncleg.gov/Laws/GeneralStatutes",
+  "adapter": "nc_statutes",
+  "title_hint": "Chapter 90, Art. 5 — Controlled Substances Act (§§ 90-86 to 90-113.99)",
+  "options": {
+   "chapters": [
+    "90"
+   ],
+   "section_ranges": {
+    "90": [
+     86,
+     113.99
+    ]
+   }
+  },
+  "pack": "nc",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "nc-ga",
+  "jurisdiction": "US-NC",
+  "url": "https://www.ncleg.gov/Laws/GeneralStatutes",
+  "adapter": "nc_statutes",
+  "title_hint": "Chapter 18B — Alcoholic Beverages; 50B — Domestic Violence; 19A — Animals",
+  "options": {
+   "chapters": [
+    "18B",
+    "50B",
+    "19A"
+   ]
+  },
+  "pack": "nc",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "va-dlas",
+  "jurisdiction": "US-VA",
+  "url": "https://law.lis.virginia.gov/api/CoVTitlesGetListOfJson",
+  "adapter": "va_statutes",
+  "title_hint": "Title 18.2 — Crimes and Offenses Generally",
+  "options": {
+   "titles": [
+    "18.2"
+   ]
+  },
+  "pack": "va",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "va-dlas",
+  "jurisdiction": "US-VA",
+  "url": "https://law.lis.virginia.gov/api/CoVTitlesGetListOfJson",
+  "adapter": "va_statutes",
+  "title_hint": "Title 19.2 — Criminal Procedure (incl. protective orders, ch. 9.1)",
+  "options": {
+   "titles": [
+    "19.2"
+   ]
+  },
+  "pack": "va",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "va-dlas",
+  "jurisdiction": "US-VA",
+  "url": "https://law.lis.virginia.gov/api/CoVTitlesGetListOfJson",
+  "adapter": "va_statutes",
+  "title_hint": "Title 46.2 — Motor Vehicles: definitions, driver licensing, titling and registration, traffic, equipment (chs. 1, 3, 6, 8, 10)",
+  "options": {
+   "chapters": {
+    "46.2": [
+     "1",
+     "3",
+     "6",
+     "8",
+     "10"
+    ]
+   }
+  },
+  "pack": "va",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "va-dlas",
+  "jurisdiction": "US-VA",
+  "url": "https://law.lis.virginia.gov/api/CoVTitlesGetListOfJson",
+  "adapter": "va_statutes",
+  "title_hint": "Title 4.1 — Alcoholic Beverage Control Act: prohibited practices and penalties (ch. 3); cannabis possession and penalties (ch. 11)",
+  "options": {
+   "chapters": {
+    "4.1": [
+     "3",
+     "11"
+    ]
+   }
+  },
+  "pack": "va",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "az-leg",
+  "jurisdiction": "US-AZ",
+  "url": "https://www.azleg.gov/arsDetail/?title=13",
+  "adapter": "az_statutes",
+  "title_hint": "Title 13 — Criminal Code (incl. drug offenses ch. 34, domestic violence ch. 36, arrest ch. 38)",
+  "options": {
+   "title": "13"
+  },
+  "pack": "az",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "az-leg",
+  "jurisdiction": "US-AZ",
+  "url": "https://www.azleg.gov/arsDetail/?title=28",
+  "adapter": "az_statutes",
+  "title_hint": "Title 28, chs. 3–4 — Traffic and vehicle regulation, DUI (§§ 28-601 to 28-1599)",
+  "options": {
+   "title": "28",
+   "ranges": [
+    [
+     601,
+     1599
+    ]
+   ]
+  },
+  "pack": "az",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "az-leg",
+  "jurisdiction": "US-AZ",
+  "url": "https://www.azleg.gov/arsDetail/?title=4",
+  "adapter": "az_statutes",
+  "title_hint": "Title 4 — Alcoholic beverages: unlawful acts and minors (§§ 4-241 to 4-251)",
+  "options": {
+   "title": "4",
+   "ranges": [
+    [
+     241,
+     251
+    ]
+   ]
+  },
+  "pack": "az",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "wa-leg",
+  "jurisdiction": "US-WA",
+  "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=9A",
+  "adapter": "wa_statutes",
+  "title_hint": "Title 9A — Washington Criminal Code",
+  "options": {
+   "titles": [
+    "9A"
+   ]
+  },
+  "pack": "wa",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "wa-leg",
+  "jurisdiction": "US-WA",
+  "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=10.31",
+  "adapter": "wa_statutes",
+  "title_hint": "Patrol chapters — firearms (9.41), arrest (10.31), domestic violence (10.99), protection orders (7.105), rules of the road (46.61), licenses (46.20), registration (46.16A), collisions (46.52), controlled substances (69.50), alcohol (66.44)",
+  "options": {
+   "chapters": [
+    "9.41",
+    "10.31",
+    "10.99",
+    "7.105",
+    "46.61",
+    "46.20",
+    "46.16A",
+    "46.52",
+    "69.50",
+    "66.44"
+   ]
+  },
+  "pack": "wa",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "oh-lsc",
+  "jurisdiction": "US-OH",
+  "url": "https://codes.ohio.gov/ohio-revised-code/title-29",
+  "adapter": "oh_statutes",
+  "title_hint": "Title 29 — Crimes and Procedure",
+  "options": {
+   "titles": [
+    "29"
+   ]
+  },
+  "pack": "oh",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "oh-lsc",
+  "jurisdiction": "US-OH",
+  "url": "https://codes.ohio.gov/ohio-revised-code/chapter-4511",
+  "adapter": "oh_statutes",
+  "title_hint": "Traffic and vehicles — traffic laws (4511), driver licenses (4507), suspensions (4510), registration (4503), motor vehicle crimes (4549); liquor control (4301)",
+  "options": {
+   "chapters": [
+    "4511",
+    "4507",
+    "4510",
+    "4503",
+    "4549",
+    "4301"
+   ]
+  },
+  "pack": "oh",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mi-leg",
+  "jurisdiction": "US-MI",
+  "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-328-of-1931",
+  "adapter": "mi_statutes",
+  "title_hint": "Michigan Penal Code (Act 328 of 1931, ch. 750)",
+  "options": {},
+  "pack": "mi",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mi-leg",
+  "jurisdiction": "US-MI",
+  "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-300-of-1949",
+  "adapter": "mi_statutes",
+  "title_hint": "Michigan Vehicle Code — definitions, licensing, rules of the road incl. OWI, penalties (ch. 257)",
+  "options": {
+   "ranges": [
+    [
+     "257.1",
+     "257.82"
+    ],
+    [
+     "257.301",
+     "257.329"
+    ],
+    [
+     "257.601",
+     "257.750"
+    ],
+    [
+     "257.901",
+     "257.923"
+    ]
+   ]
+  },
+  "pack": "mi",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mi-leg",
+  "jurisdiction": "US-MI",
+  "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-175-of-1927",
+  "adapter": "mi_statutes",
+  "title_hint": "Code of Criminal Procedure — arrest (ch. 764)",
+  "options": {
+   "ranges": [
+    [
+     "764.1",
+     "764.29"
+    ]
+   ]
+  },
+  "pack": "mi",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mi-leg",
+  "jurisdiction": "US-MI",
+  "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-368-of-1978",
+  "adapter": "mi_statutes",
+  "title_hint": "Public Health Code, Article 7 — controlled substances (333.7101–333.7545)",
+  "options": {
+   "ranges": [
+    [
+     "333.7101",
+     "333.7545"
+    ]
+   ]
+  },
+  "pack": "mi",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mi-leg",
+  "jurisdiction": "US-MI",
+  "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-58-of-1998",
+  "adapter": "mi_statutes",
+  "title_hint": "Liquor Control Code — minors and unlawful acts (436.1701–436.1709)",
+  "options": {
+   "ranges": [
+    [
+     "436.1701",
+     "436.1709"
+    ]
+   ]
+  },
+  "pack": "mi",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mi-leg",
+  "jurisdiction": "US-MI",
+  "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-236-of-1961",
+  "adapter": "mi_statutes",
+  "title_hint": "Revised Judicature Act — personal protection orders",
+  "options": {
+   "sections": [
+    "600.2950",
+    "600.2950a",
+    "600.2950b"
+   ]
+  },
+  "pack": "mi",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "co-olls",
+  "jurisdiction": "US-CO",
+  "url": "https://olls.info/crs/crs2026-title-18.htm",
+  "adapter": "co_statutes",
+  "title_hint": "Title 18 — Criminal Code (incl. controlled substances art. 18, domestic violence, protection orders)",
+  "options": {},
+  "pack": "co",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "co-olls",
+  "jurisdiction": "US-CO",
+  "url": "https://olls.info/crs/crs2026-title-42.htm",
+  "adapter": "co_statutes",
+  "title_hint": "Title 42 — Vehicles and Traffic: definitions, licenses (art. 2), regulation of vehicles and traffic incl. DUI (art. 4)",
+  "options": {
+   "articles": [
+    "2",
+    "4"
+   ],
+   "sections": [
+    "42-1-102"
+   ]
+  },
+  "pack": "co",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "co-olls",
+  "jurisdiction": "US-CO",
+  "url": "https://olls.info/crs/crs2026-title-16.htm",
+  "adapter": "co_statutes",
+  "title_hint": "Title 16 — Criminal Proceedings: arrest (art. 3)",
+  "options": {
+   "articles": [
+    "3"
+   ]
+  },
+  "pack": "co",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "co-olls",
+  "jurisdiction": "US-CO",
+  "url": "https://olls.info/crs/crs2026-title-44.htm",
+  "adapter": "co_statutes",
+  "title_hint": "Title 44 — Liquor: unlawful acts (44-3-901)",
+  "options": {
+   "sections": [
+    "44-3-901"
+   ]
+  },
+  "pack": "co",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "pa-lrb",
+  "jurisdiction": "US-PA",
+  "url": "https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=18",
+  "adapter": "pa_statutes",
+  "title_hint": "Title 18 — Crimes and Offenses",
+  "options": {},
+  "pack": "pa",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "pa-lrb",
+  "jurisdiction": "US-PA",
+  "url": "https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=75",
+  "adapter": "pa_statutes",
+  "title_hint": "Title 75 — Vehicles: definitions (ch. 1), licensing (15), rules of the road (31, 33, 35, 37), DUI (38)",
+  "options": {
+   "title": "75",
+   "chapters": [
+    "1",
+    "15",
+    "31",
+    "33",
+    "35",
+    "37",
+    "38"
+   ]
+  },
+  "pack": "pa",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "pa-lrb",
+  "jurisdiction": "US-PA",
+  "url": "https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=23",
+  "adapter": "pa_statutes",
+  "title_hint": "Title 23 — Protection From Abuse (ch. 61)",
+  "options": {
+   "title": "23",
+   "chapters": [
+    "61"
+   ]
+  },
+  "pack": "pa",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "pa-lrb",
+  "jurisdiction": "US-PA",
+  "url": "https://www.palegis.us/statutes/consolidated/view-statute?23&iFrame=true&txtType=HTM&ttl=42",
+  "adapter": "pa_statutes",
+  "title_hint": "Title 42 — Statewide municipal police jurisdiction (ch. 89)",
+  "options": {
+   "title": "42",
+   "chapters": [
+    "89"
+   ]
+  },
+  "pack": "pa",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mo-revisor",
+  "jurisdiction": "US-MO",
+  "url": "https://revisor.mo.gov/main/OneChapter.aspx?chapter=565",
+  "adapter": "mo_statutes",
+  "title_hint": "Crimes: offenses against the person, sexual, family, property, robbery/burglary/trespass, stealing, weapons, public order, obstruction, drugs, DWI (chs. 565–579)",
+  "options": {
+   "chapters": [
+    "565",
+    "566",
+    "568",
+    "569",
+    "570",
+    "571",
+    "574",
+    "575",
+    "577",
+    "579"
+   ]
+  },
+  "pack": "mo",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mo-revisor",
+  "jurisdiction": "US-MO",
+  "url": "https://revisor.mo.gov/main/OneChapter.aspx?chapter=455",
+  "adapter": "mo_statutes",
+  "title_hint": "Orders of protection (455), arrest (544)",
+  "options": {
+   "chapters": [
+    "455",
+    "544"
+   ]
+  },
+  "pack": "mo",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mo-revisor",
+  "jurisdiction": "US-MO",
+  "url": "https://revisor.mo.gov/main/OneChapter.aspx?chapter=302",
+  "adapter": "mo_statutes",
+  "title_hint": "Drivers' licenses (302), traffic regulations (304), liquor control — minors (311)",
+  "options": {
+   "chapters": [
+    "302",
+    "304",
+    "311"
+   ]
+  },
+  "pack": "mo",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "wi-lrb",
+  "jurisdiction": "US-WI",
+  "url": "https://docs.legis.wisconsin.gov/statutes/statutes/939",
+  "adapter": "wi_statutes",
+  "title_hint": "Criminal Code: general (939), life and safety (940), public peace (941), property (943), morality (944), government (946), public order (947), children (948)",
+  "options": {
+   "chapters": [
+    "939",
+    "940",
+    "941",
+    "943",
+    "944",
+    "946",
+    "947",
+    "948"
+   ]
+  },
+  "pack": "wi",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "wi-lrb",
+  "jurisdiction": "US-WI",
+  "url": "https://docs.legis.wisconsin.gov/statutes/statutes/961",
+  "adapter": "wi_statutes",
+  "title_hint": "Controlled substances (961), arrest and search (968)",
+  "options": {
+   "chapters": [
+    "961",
+    "968"
+   ]
+  },
+  "pack": "wi",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "wi-lrb",
+  "jurisdiction": "US-WI",
+  "url": "https://docs.legis.wisconsin.gov/statutes/statutes/343",
+  "adapter": "wi_statutes",
+  "title_hint": "Vehicles: licenses (343), rules of the road incl. OWI (346); alcohol beverages (125); injunctions (813)",
+  "options": {
+   "chapters": [
+    "343",
+    "346",
+    "125",
+    "813"
+   ]
+  },
+  "pack": "wi",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mn-revisor",
+  "jurisdiction": "US-MN",
+  "url": "https://www.revisor.mn.gov/statutes/cite/609/full",
+  "adapter": "mn_statutes",
+  "title_hint": "Criminal Code (609), controlled substances (152), weapons (624), arrest (629), domestic abuse (518B)",
+  "options": {
+   "chapters": [
+    "609",
+    "152",
+    "624",
+    "629",
+    "518B"
+   ]
+  },
+  "pack": "mn",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "mn-revisor",
+  "jurisdiction": "US-MN",
+  "url": "https://www.revisor.mn.gov/statutes/cite/169A/full",
+  "adapter": "mn_statutes",
+  "title_hint": "DWI (169A), traffic regulations (169), drivers' licenses (171), liquor (340A)",
+  "options": {
+   "chapters": [
+    "169A",
+    "169",
+    "171",
+    "340A"
+   ]
+  },
+  "pack": "mn",
+  "interval_minutes": 1440
+ },
+ {
+  "source_id": "ga-ocga-pro",
+  "jurisdiction": "US-GA",
+  "url": "https://archive.org/metadata/gov.ga.ocga.2018",
+  "adapter": "ga_statutes",
+  "title_hint": "Official Code of Georgia: Title 16 (crimes), Title 40 chs. 1, 2, 5, 6, 8 (vehicles, licenses, rules of the road, equipment), Title 17 chs. 4–7 (arrest, search, bond, accusations), Title 19 ch. 13 (family violence), Title 42 ch. 1 (sex offender registration)",
+  "options": {
+   "titles": [
+    "16",
+    "40",
+    "17",
+    "19",
+    "42"
+   ],
+   "chapters": {
+    "40": [
+     "1",
+     "2",
+     "5",
+     "6",
+     "8"
+    ],
+    "17": [
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "19": [
+     "13"
+    ],
+    "42": [
+     "1"
+    ]
+   }
+  },
+  "pack": "ga",
+  "interval_minutes": 10080
+ }
 ]

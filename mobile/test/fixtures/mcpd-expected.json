@@ -1,0 +1,13366 @@
+{
+"65 in a 25": [
+[
+"OCGA 40-6-181",
+163,
+99,
+"strong"
+]
+],
+"sex in public": [
+[
+"OCGA 16-6-8",
+311,
+99,
+"strong"
+]
+],
+"indecent exposure": [
+[
+"OCGA 16-6-8",
+274,
+99,
+"strong"
+]
+],
+"husband raped his wife": [
+[
+"OCGA 16-6-1",
+150,
+99,
+"strong"
+],
+[
+"Article 128b",
+150,
+99,
+"strong"
+],
+[
+"Article 120",
+147,
+98,
+"strong"
+],
+[
+"18 USC 2261",
+101,
+73,
+"probable"
+]
+],
+"home owner had the car stolen": [
+[
+"OCGA 16-8-2",
+168,
+99,
+"strong"
+],
+[
+"OCGA 16-8-7",
+168,
+99,
+"strong"
+],
+[
+"18 USC 1708",
+163,
+97,
+"strong"
+],
+[
+"OCGA 16-8-14",
+119,
+80,
+"probable"
+],
+[
+"18 USC 641",
+105,
+71,
+"probable"
+],
+[
+"Article 121",
+105,
+71,
+"probable"
+],
+[
+"18 USC 1028A",
+103,
+70,
+"probable"
+],
+[
+"OCGA 16-7-22",
+100,
+68,
+"probable"
+]
+],
+"dui refusal": [
+[
+"OCGA 40-6-391",
+258,
+99,
+"strong"
+],
+[
+"OCGA 40-5-67.1",
+182,
+80,
+"probable"
+]
+],
+"driver was weaving and refused breath test": [
+[
+"OCGA 40-6-391",
+136,
+99,
+"strong"
+],
+[
+"OCGA 40-6-392",
+136,
+99,
+"strong"
+],
+[
+"OCGA 40-5-67.1",
+133,
+97,
+"strong"
+],
+[
+"OCGA 40-6-48",
+127,
+95,
+"strong"
+]
+],
+"driver was weaving and refused breath test and ran stop sign": [
+[
+"OCGA 40-6-72",
+354,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+354,
+99,
+"strong"
+],
+[
+"OCGA 40-5-67.1",
+351,
+99,
+"strong"
+],
+[
+"OCGA 40-6-392",
+348,
+98,
+"strong"
+],
+[
+"OCGA 40-6-48",
+345,
+97,
+"strong"
+],
+[
+"OCGA 40-6-20",
+342,
+97,
+"strong"
+]
+],
+"awol": [
+[
+"Article 86",
+225,
+99,
+"strong"
+]
+],
+"disrespect to officer": [
+[
+"Article 89",
+167,
+99,
+"strong"
+],
+[
+"Article 91",
+157,
+95,
+"strong"
+]
+],
+"mclb traffic court": [
+[
+"MCLBAO 5560.9G CH6",
+548,
+99,
+"strong"
+]
+],
+"texting while driving": [
+[
+"OCGA 40-6-241",
+455,
+99,
+"strong"
+]
+],
+"felon in possession of a firearm": [
+[
+"OCGA 16-11-131",
+215,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+204,
+95,
+"strong"
+],
+[
+"18 USC 930",
+152,
+80,
+"probable"
+],
+[
+"OCGA 16-11-132",
+142,
+77,
+"probable"
+]
+],
+"drug trafficking": [
+[
+"OCGA 16-13-31",
+392,
+99,
+"strong"
+]
+],
+"possession of methamphetamine": [
+[
+"Article 112a",
+198,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+195,
+98,
+"strong"
+],
+[
+"OCGA 16-13-58",
+186,
+95,
+"strong"
+],
+[
+"OCGA 16-13-37",
+145,
+82,
+"probable"
+],
+[
+"OCGA 16-13-45",
+140,
+80,
+"probable"
+],
+[
+"OCGA 16-13-75",
+131,
+77,
+"probable"
+],
+[
+"18 USC 922(g)",
+123,
+74,
+"probable"
+],
+[
+"OCGA 16-13-57",
+114,
+70,
+"probable"
+]
+],
+"sold cocaine near a school": [
+[
+"OCGA 16-13-30.1",
+226,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+117,
+67,
+"probable"
+],
+[
+"OCGA 16-13-58",
+117,
+67,
+"probable"
+]
+],
+"fake pills being sold": [
+[
+"OCGA 16-13-32.4",
+127,
+99,
+"strong"
+],
+[
+"OCGA 16-13-32.5",
+117,
+94,
+"strong"
+],
+[
+"OCGA 16-13-33",
+113,
+90,
+"strong"
+],
+[
+"OCGA 16-13-31",
+101,
+81,
+"probable"
+],
+[
+"Article 112a",
+100,
+80,
+"probable"
+],
+[
+"OCGA 16-13-30",
+95,
+76,
+"probable"
+],
+[
+"OCGA 16-13-39",
+95,
+76,
+"probable"
+],
+[
+"OCGA 16-13-58",
+95,
+76,
+"probable"
+]
+],
+"used a child to run narcotics": [
+[
+"OCGA 16-13-30.3",
+168,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.4",
+143,
+89,
+"strong"
+],
+[
+"OCGA 16-13-37",
+124,
+82,
+"probable"
+],
+[
+"OCGA 16-13-45",
+124,
+82,
+"probable"
+],
+[
+"OCGA 16-13-31",
+122,
+81,
+"probable"
+],
+[
+"OCGA 16-13-57",
+114,
+77,
+"probable"
+],
+[
+"Article 112a",
+113,
+77,
+"probable"
+],
+[
+"OCGA 16-13-30.1",
+112,
+76,
+"probable"
+]
+],
+"drug pipe with residue": [
+[
+"OCGA 16-13-32.2",
+207,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.3",
+149,
+80,
+"probable"
+],
+[
+"OCGA 16-13-49",
+149,
+80,
+"probable"
+],
+[
+"Article 112a",
+145,
+80,
+"probable"
+],
+[
+"OCGA 16-13-30.1",
+142,
+78,
+"probable"
+],
+[
+"OCGA 16-13-30.2",
+131,
+75,
+"probable"
+],
+[
+"OCGA 16-13-31",
+125,
+73,
+"probable"
+],
+[
+"OCGA 16-13-30",
+122,
+72,
+"probable"
+]
+],
+"forged prescription for oxycodone": [
+[
+"OCGA 16-13-33",
+233,
+99,
+"strong"
+],
+[
+"OCGA 16-13-37",
+166,
+80,
+"probable"
+],
+[
+"OCGA 16-13-58",
+136,
+72,
+"probable"
+],
+[
+"OCGA 16-13-33.1",
+122,
+68,
+"probable"
+]
+],
+"possession of prescription pills": [
+[
+"OCGA 16-13-30",
+190,
+99,
+"strong"
+],
+[
+"Article 112a",
+190,
+99,
+"strong"
+],
+[
+"OCGA 16-13-58",
+187,
+98,
+"strong"
+],
+[
+"OCGA 16-13-75",
+128,
+78,
+"probable"
+],
+[
+"OCGA 16-13-32.4",
+127,
+77,
+"probable"
+],
+[
+"18 USC 922(g)",
+120,
+75,
+"probable"
+],
+[
+"OCGA 16-13-39",
+109,
+69,
+"probable"
+],
+[
+"OCGA 16-13-57",
+109,
+69,
+"probable"
+]
+],
+"posassion of prescription pills": [
+[
+"OCGA 16-13-30",
+190,
+99,
+"strong"
+],
+[
+"Article 112a",
+190,
+99,
+"strong"
+],
+[
+"OCGA 16-13-58",
+187,
+98,
+"strong"
+],
+[
+"OCGA 16-13-75",
+128,
+78,
+"probable"
+],
+[
+"OCGA 16-13-32.4",
+127,
+77,
+"probable"
+],
+[
+"18 USC 922(g)",
+120,
+75,
+"probable"
+],
+[
+"OCGA 16-13-39",
+109,
+69,
+"probable"
+],
+[
+"OCGA 16-13-57",
+109,
+69,
+"probable"
+]
+],
+"posession of prescription pills": [
+[
+"OCGA 16-13-30",
+190,
+99,
+"strong"
+],
+[
+"Article 112a",
+190,
+99,
+"strong"
+],
+[
+"OCGA 16-13-58",
+187,
+98,
+"strong"
+],
+[
+"OCGA 16-13-75",
+128,
+78,
+"probable"
+],
+[
+"OCGA 16-13-32.4",
+127,
+77,
+"probable"
+],
+[
+"18 USC 922(g)",
+120,
+75,
+"probable"
+],
+[
+"OCGA 16-13-39",
+109,
+69,
+"probable"
+],
+[
+"OCGA 16-13-57",
+109,
+69,
+"probable"
+]
+],
+"possession of controlled substance": [
+[
+"Article 112a",
+306,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+289,
+95,
+"strong"
+],
+[
+"OCGA 16-13-58",
+203,
+77,
+"probable"
+],
+[
+"OCGA 16-13-32.5",
+191,
+74,
+"probable"
+],
+[
+"OCGA 16-13-57",
+191,
+74,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+167,
+69,
+"probable"
+],
+[
+"OCGA 16-13-59",
+167,
+69,
+"probable"
+],
+[
+"OCGA 16-13-60",
+167,
+69,
+"probable"
+]
+],
+"meth lab precursor chemicals": [
+[
+"OCGA 16-13-45",
+238,
+99,
+"strong"
+]
+],
+"doctor writing unlawful narcotic scripts": [
+[
+"OCGA 16-13-39",
+203,
+99,
+"strong"
+],
+[
+"OCGA 16-13-37",
+175,
+90,
+"strong"
+],
+[
+"OCGA 16-13-33",
+161,
+86,
+"strong"
+],
+[
+"OCGA 16-13-33.1",
+153,
+83,
+"probable"
+],
+[
+"OCGA 16-13-34",
+143,
+80,
+"probable"
+],
+[
+"OCGA 16-13-30.1",
+139,
+78,
+"probable"
+],
+[
+"OCGA 16-13-30.3",
+139,
+78,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+139,
+78,
+"probable"
+]
+],
+"possession of marijuana": [
+[
+"OCGA 16-13-75",
+272,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+269,
+98,
+"strong"
+],
+[
+"OCGA 16-13-71",
+229,
+89,
+"strong"
+],
+[
+"Article 112a",
+199,
+82,
+"probable"
+],
+[
+"OCGA 16-13-32",
+184,
+78,
+"probable"
+],
+[
+"OCGA 16-13-37",
+145,
+69,
+"probable"
+],
+[
+"OCGA 16-13-58",
+141,
+67,
+"probable"
+]
+],
+"possion of marjauana": [
+[
+"OCGA 16-13-75",
+272,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+269,
+98,
+"strong"
+],
+[
+"OCGA 16-13-71",
+229,
+89,
+"strong"
+],
+[
+"Article 112a",
+199,
+82,
+"probable"
+],
+[
+"OCGA 16-13-32",
+184,
+78,
+"probable"
+],
+[
+"OCGA 16-13-37",
+145,
+69,
+"probable"
+],
+[
+"OCGA 16-13-58",
+141,
+67,
+"probable"
+]
+],
+"marijuana": [
+[
+"OCGA 16-13-71",
+175,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+175,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+172,
+98,
+"strong"
+],
+[
+"OCGA 16-13-32",
+168,
+97,
+"strong"
+],
+[
+"Article 112a",
+112,
+74,
+"probable"
+],
+[
+"OCGA 16-13-58",
+100,
+66,
+"probable"
+],
+[
+"OCGA 16-13-30.1",
+93,
+62,
+"probable"
+],
+[
+"OCGA 16-13-30.3",
+93,
+62,
+"probable"
+]
+],
+"marine used cocaine": [
+[
+"Article 112a",
+164,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.3",
+114,
+78,
+"probable"
+],
+[
+"OCGA 16-13-34",
+110,
+76,
+"probable"
+],
+[
+"OCGA 16-13-30",
+108,
+74,
+"probable"
+],
+[
+"OCGA 16-13-58",
+108,
+74,
+"probable"
+],
+[
+"OCGA 16-13-37",
+100,
+68,
+"probable"
+],
+[
+"OCGA 16-13-45",
+100,
+68,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+96,
+66,
+"probable"
+]
+],
+"service member drug use": [
+[
+"Article 112a",
+242,
+99,
+"strong"
+],
+[
+"Article 128b",
+159,
+76,
+"probable"
+],
+[
+"OCGA 16-13-30.3",
+127,
+68,
+"probable"
+]
+],
+"introduced drugs on base": [
+[
+"Article 112a",
+370,
+99,
+"strong"
+]
+],
+"high on duty": [
+[
+"Article 112",
+317,
+99,
+"strong"
+],
+[
+"Article 112a",
+314,
+99,
+"strong"
+]
+],
+"shoplifting from store": [
+[
+"OCGA 16-8-14",
+115,
+98,
+"strong"
+],
+[
+"OCGA 16-8-2",
+111,
+95,
+"strong"
+],
+[
+"OCGA 16-8-7",
+87,
+74,
+"probable"
+]
+],
+"stealing from the store": [
+[
+"OCGA 16-8-14",
+84,
+89,
+"strong"
+],
+[
+"OCGA 16-7-22",
+79,
+84,
+"probable"
+],
+[
+"OCGA 16-8-60",
+79,
+84,
+"probable"
+],
+[
+"18 USC 1708",
+45,
+47,
+"possible"
+],
+[
+"18 USC 641",
+45,
+47,
+"possible"
+],
+[
+"OCGA 16-8-40",
+45,
+47,
+"possible"
+]
+],
+"stealing from the store and then resisted officer": [
+[
+"OCGA 16-10-24",
+93,
+92,
+"strong"
+],
+[
+"OCGA 16-8-14",
+92,
+91,
+"strong"
+],
+[
+"OCGA 16-7-22",
+86,
+85,
+"strong"
+],
+[
+"OCGA 16-8-60",
+85,
+84,
+"probable"
+],
+[
+"Article 89",
+64,
+63,
+"probable"
+],
+[
+"Article 90",
+64,
+63,
+"probable"
+],
+[
+"Article 91",
+52,
+51,
+"possible"
+],
+[
+"18 USC 1708",
+50,
+49,
+"possible"
+]
+],
+"retail theft": [
+[
+"OCGA 16-8-14",
+287,
+99,
+"strong"
+],
+[
+"OCGA 16-8-2",
+284,
+98,
+"strong"
+],
+[
+"18 USC 641",
+163,
+71,
+"probable"
+],
+[
+"18 USC 1708",
+162,
+71,
+"probable"
+]
+],
+"stole merchandise from store": [
+[
+"18 USC 641",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-8-14",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-8-2",
+211,
+98,
+"strong"
+],
+[
+"18 USC 1708",
+147,
+78,
+"probable"
+]
+],
+"armed robbery with gun": [
+[
+"OCGA 16-8-41",
+357,
+99,
+"strong"
+],
+[
+"OCGA 16-8-40",
+235,
+76,
+"probable"
+]
+],
+"driver ran red light": [
+[
+"OCGA 40-6-20",
+126,
+99,
+"strong"
+],
+[
+"OCGA 40-6-72",
+123,
+97,
+"strong"
+]
+],
+"following too close": [
+[
+"OCGA 40-6-49",
+388,
+99,
+"strong"
+]
+],
+"no turn signal lane change": [
+[
+"OCGA 40-6-123",
+290,
+99,
+"strong"
+]
+],
+"suspended license traffic stop": [
+[
+"OCGA 40-5-121",
+170,
+99,
+"strong"
+],
+[
+"OCGA 40-6-397",
+135,
+86,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH6",
+123,
+81,
+"probable"
+],
+[
+"OCGA 40-5-20",
+115,
+77,
+"probable"
+],
+[
+"OCGA 40-6-20",
+115,
+77,
+"probable"
+]
+],
+"no valid license": [
+[
+"OCGA 40-5-20",
+251,
+99,
+"strong"
+]
+],
+"parking in handicap without sticker": [
+[
+"OCGA 40-6-221",
+267,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+168,
+74,
+"probable"
+]
+],
+"ran stop sign": [
+[
+"OCGA 40-6-72",
+346,
+99,
+"strong"
+],
+[
+"OCGA 40-6-20",
+346,
+99,
+"strong"
+]
+],
+"homeowner says vehicle was taken overnight": [
+[
+"OCGA 16-8-2",
+126,
+99,
+"strong"
+],
+[
+"OCGA 16-8-60",
+126,
+99,
+"strong"
+],
+[
+"OCGA 40-6-271",
+102,
+82,
+"probable"
+],
+[
+"OCGA 40-6-397",
+100,
+81,
+"probable"
+],
+[
+"OCGA 16-8-7",
+97,
+78,
+"probable"
+],
+[
+"OCGA 40-6-270",
+91,
+73,
+"probable"
+],
+[
+"OCGA 16-7-22",
+83,
+66,
+"probable"
+],
+[
+"OCGA 40-5-121",
+82,
+66,
+"probable"
+]
+],
+"public sex in parking lot": [
+[
+"OCGA 16-6-8",
+155,
+99,
+"strong"
+]
+],
+"streaking": [
+[
+"OCGA 16-6-8",
+54,
+80,
+"probable"
+]
+],
+"wife reports husband forced sex": [
+[
+"OCGA 16-6-1",
+140,
+99,
+"strong"
+],
+[
+"Article 128b",
+140,
+99,
+"strong"
+],
+[
+"Article 120",
+137,
+97,
+"strong"
+],
+[
+"18 USC 2261",
+91,
+69,
+"probable"
+]
+],
+"base speed limit mclb": [
+[
+"MCLBAO 5560.9G CH3-11",
+365,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+242,
+77,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH6",
+220,
+73,
+"probable"
+]
+],
+"mclb seat belt violation": [
+[
+"MCLBAO 5560.9G CH3-18",
+331,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH6",
+181,
+69,
+"probable"
+]
+],
+"fleeing and eluding police": [
+[
+"OCGA 40-6-395",
+147,
+99,
+"strong"
+]
+],
+"obstruction pulled away from officer": [
+[
+"OCGA 16-10-24",
+46,
+78,
+"probable"
+]
+],
+"false name to officer": [
+[
+"OCGA 16-10-25",
+188,
+99,
+"strong"
+],
+[
+"OCGA 16-10-20",
+113,
+72,
+"probable"
+],
+[
+"Article 107",
+97,
+61,
+"probable"
+],
+[
+"Article 131",
+97,
+61,
+"probable"
+]
+],
+"parking in hancicap without sticker": [
+[
+"OCGA 40-6-221",
+267,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+168,
+74,
+"probable"
+]
+],
+"disrepect to officer": [
+[
+"Article 89",
+167,
+99,
+"strong"
+],
+[
+"Article 91",
+157,
+95,
+"strong"
+]
+],
+"felonn in posession of wepon": [
+[
+"OCGA 16-11-131",
+197,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+194,
+98,
+"strong"
+],
+[
+"18 USC 930",
+193,
+97,
+"strong"
+],
+[
+"OCGA 16-11-132",
+136,
+79,
+"probable"
+],
+[
+"OCGA 16-11-126",
+105,
+65,
+"probable"
+],
+[
+"OCGA 16-11-127",
+105,
+65,
+"probable"
+]
+],
+"he slapped her during an argument": [
+[
+"OCGA 16-5-23",
+84,
+89,
+"strong"
+],
+[
+"OCGA 16-5-20",
+81,
+86,
+"strong"
+],
+[
+"Article 128",
+52,
+55,
+"possible"
+],
+[
+"OCGA 16-5-21",
+50,
+53,
+"possible"
+],
+[
+"OCGA 16-5-24",
+45,
+47,
+"possible"
+]
+],
+"pushed spouse during domestic argument": [
+[
+"OCGA 16-5-23",
+246,
+99,
+"strong"
+],
+[
+"Article 128b",
+246,
+99,
+"strong"
+],
+[
+"OCGA 16-5-20",
+243,
+98,
+"strong"
+],
+[
+"OCGA 16-5-23.1",
+240,
+97,
+"strong"
+],
+[
+"18 USC 2261",
+193,
+85,
+"strong"
+]
+],
+"simple assault no injury": [
+[
+"OCGA 16-5-20",
+287,
+99,
+"strong"
+],
+[
+"Article 128",
+232,
+86,
+"strong"
+],
+[
+"OCGA 16-5-21",
+170,
+73,
+"probable"
+]
+],
+"marine disobeyed direct order": [
+[
+"Article 92",
+174,
+99,
+"strong"
+],
+[
+"Article 91",
+171,
+98,
+"strong"
+],
+[
+"Article 134",
+122,
+80,
+"probable"
+],
+[
+"Article 90",
+117,
+78,
+"probable"
+],
+[
+"18 USC 1382",
+103,
+68,
+"probable"
+],
+[
+"Article 130",
+94,
+62,
+"probable"
+]
+],
+"refused lawful command": [
+[
+"Article 90",
+243,
+99,
+"strong"
+],
+[
+"Article 92",
+243,
+99,
+"strong"
+],
+[
+"Article 91",
+239,
+98,
+"strong"
+]
+],
+"drunk in barracks and fighting": [
+[
+"18 USC 1382",
+150,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+150,
+99,
+"strong"
+],
+[
+"Article 112",
+137,
+93,
+"strong"
+],
+[
+"Article 128",
+126,
+89,
+"strong"
+],
+[
+"OCGA 16-5-24",
+99,
+72,
+"probable"
+],
+[
+"Article 128b",
+95,
+68,
+"probable"
+],
+[
+"Article 91",
+87,
+62,
+"probable"
+],
+[
+"OCGA 16-5-21",
+86,
+62,
+"probable"
+]
+],
+"shoplifting from px": [
+[
+"OCGA 16-8-14",
+111,
+97,
+"strong"
+],
+[
+"OCGA 16-8-2",
+107,
+93,
+"strong"
+],
+[
+"OCGA 16-8-7",
+86,
+75,
+"probable"
+]
+],
+"weed found in vehicle": [
+[
+"OCGA 16-13-58",
+136,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+136,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+133,
+97,
+"strong"
+],
+[
+"OCGA 16-13-30.4",
+131,
+97,
+"strong"
+],
+[
+"OCGA 16-13-31",
+120,
+91,
+"strong"
+],
+[
+"OCGA 16-13-30.1",
+109,
+84,
+"probable"
+],
+[
+"OCGA 16-13-30.3",
+109,
+84,
+"probable"
+],
+[
+"OCGA 16-13-39",
+109,
+84,
+"probable"
+]
+],
+"drove on base while intoxicated": [
+[
+"18 USC 1382",
+566,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+566,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+563,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH6",
+560,
+98,
+"strong"
+]
+],
+"false statement to police": [
+[
+"Article 107",
+228,
+99,
+"strong"
+],
+[
+"OCGA 16-10-20",
+204,
+92,
+"strong"
+],
+[
+"Article 131",
+184,
+86,
+"strong"
+]
+],
+"trespassing after being told to leave": [
+[
+"18 USC 1382",
+244,
+99,
+"strong"
+]
+],
+"federal felon in possession": [
+[
+"18 USC 922(g)",
+433,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+346,
+86,
+"strong"
+],
+[
+"18 USC 930",
+246,
+71,
+"probable"
+]
+],
+"stole government property": [
+[
+"18 USC 641",
+507,
+99,
+"strong"
+]
+],
+"damaged government property": [
+[
+"18 USC 1361",
+409,
+99,
+"strong"
+],
+[
+"18 USC 641",
+409,
+99,
+"strong"
+],
+[
+"Article 108",
+246,
+73,
+"probable"
+],
+[
+"18 USC 1382",
+235,
+71,
+"probable"
+]
+],
+"wire fraud over interstate communications": [
+[
+"18 USC 1343",
+385,
+99,
+"strong"
+]
+],
+"identity theft with stolen ids": [
+[
+"18 USC 1028",
+199,
+99,
+"strong"
+],
+[
+"18 USC 1708",
+199,
+99,
+"strong"
+],
+[
+"18 USC 1028A",
+198,
+99,
+"strong"
+],
+[
+"OCGA 16-8-7",
+170,
+89,
+"strong"
+],
+[
+"18 USC 641",
+123,
+74,
+"probable"
+]
+],
+"mail theft from mailbox": [
+[
+"18 USC 1708",
+229,
+99,
+"strong"
+],
+[
+"18 USC 641",
+132,
+71,
+"probable"
+]
+],
+"threat sent across state lines": [
+[
+"18 USC 875(c)",
+166,
+99,
+"strong"
+],
+[
+"18 USC 2261A",
+120,
+81,
+"probable"
+],
+[
+"OCGA 16-5-102",
+113,
+77,
+"probable"
+]
+],
+"unauthorized access to government computer": [
+[
+"18 USC 1382",
+247,
+99,
+"strong"
+],
+[
+"18 USC 1030",
+242,
+97,
+"strong"
+],
+[
+"18 USC 641",
+193,
+85,
+"strong"
+]
+],
+"counterfeit money passed at store": [
+[
+"18 USC 471",
+113,
+98,
+"strong"
+]
+],
+"firearm in federal facility": [
+[
+"18 USC 930",
+473,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+346,
+82,
+"probable"
+],
+[
+"18 USC 922(g)",
+283,
+73,
+"probable"
+]
+],
+"service member stole government property on base": [
+[
+"18 USC 1382",
+349,
+99,
+"strong"
+],
+[
+"18 USC 641",
+349,
+99,
+"strong"
+],
+[
+"18 USC 1361",
+225,
+76,
+"probable"
+],
+[
+"Article 108",
+211,
+73,
+"probable"
+]
+],
+"driver on base drunk and speeding 65 in a 25": [
+[
+"18 USC 1382",
+556,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+556,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+553,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH6",
+550,
+98,
+"strong"
+],
+[
+"OCGA 40-6-181",
+547,
+98,
+"strong"
+]
+],
+"barred from base and came back": [
+[
+"18 USC 1382",
+688,
+99,
+"strong"
+]
+],
+"subject refused lawful order": [
+[
+"Article 92",
+219,
+99,
+"strong"
+],
+[
+"Article 91",
+215,
+98,
+"strong"
+],
+[
+"Article 90",
+140,
+75,
+"probable"
+]
+],
+"weed in vehicle on base": [
+[
+"MCLBAO 5560.9G CH3-11",
+199,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+199,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+196,
+98,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH6",
+193,
+97,
+"strong"
+],
+[
+"18 USC 1382",
+188,
+95,
+"strong"
+],
+[
+"Article 112a",
+166,
+88,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+164,
+87,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-16/17",
+156,
+85,
+"strong"
+]
+],
+"pushed spouse during argument": [
+[
+"OCGA 16-5-23",
+202,
+99,
+"strong"
+],
+[
+"Article 128b",
+202,
+99,
+"strong"
+],
+[
+"OCGA 16-5-20",
+199,
+98,
+"strong"
+],
+[
+"OCGA 16-5-23.1",
+196,
+97,
+"strong"
+],
+[
+"18 USC 2261",
+137,
+78,
+"probable"
+],
+[
+"Article 128",
+107,
+65,
+"probable"
+]
+],
+"fake id": [
+[
+"18 USC 1028",
+250,
+99,
+"strong"
+]
+],
+"gave false name to police": [
+[
+"OCGA 16-10-25",
+190,
+99,
+"strong"
+]
+],
+"entered room without permission": [
+[
+"18 USC 1382",
+243,
+99,
+"strong"
+],
+[
+"OCGA 16-7-22",
+159,
+76,
+"probable"
+],
+[
+"OCGA 16-8-60",
+159,
+76,
+"probable"
+],
+[
+"OCGA 16-7-21",
+158,
+76,
+"probable"
+]
+],
+"threatened by text": [
+[
+"18 USC 2261A",
+129,
+99,
+"strong"
+],
+[
+"OCGA 16-5-102",
+125,
+97,
+"strong"
+],
+[
+"Article 130",
+114,
+90,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-16/17",
+87,
+69,
+"probable"
+],
+[
+"OCGA 40-6-241",
+77,
+61,
+"probable"
+]
+],
+"drunk in barracks": [
+[
+"OCGA 40-6-391",
+125,
+99,
+"strong"
+],
+[
+"Article 112",
+125,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+74,
+60,
+"probable"
+]
+],
+"suspicious person in restricted area": [
+[
+"18 USC 1382",
+280,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+148,
+68,
+"probable"
+]
+],
+"Rape": [
+[
+"OCGA 16-6-1",
+329,
+99,
+"strong"
+],
+[
+"Article 120",
+326,
+99,
+"strong"
+]
+],
+"Possession of marijuana less than an ounce": [
+[
+"OCGA 16-13-75",
+237,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+234,
+98,
+"strong"
+],
+[
+"OCGA 16-13-71",
+204,
+90,
+"strong"
+],
+[
+"Article 112a",
+179,
+83,
+"probable"
+],
+[
+"OCGA 16-13-32",
+165,
+79,
+"probable"
+],
+[
+"OCGA 16-13-37",
+139,
+72,
+"probable"
+],
+[
+"OCGA 16-13-58",
+133,
+71,
+"probable"
+]
+],
+"OCGA 16-13-30": [
+[
+"OCGA 16-13-30",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Someone was stealing something from the store": [
+[
+"Article 112a",
+108,
+96,
+"strong"
+],
+[
+"OCGA 16-13-58",
+96,
+85,
+"strong"
+],
+[
+"OCGA 16-13-30",
+95,
+84,
+"probable"
+],
+[
+"OCGA 16-13-30.1",
+90,
+80,
+"probable"
+],
+[
+"OCGA 16-13-30.3",
+90,
+80,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+90,
+80,
+"probable"
+],
+[
+"OCGA 16-13-39",
+90,
+80,
+"probable"
+],
+[
+"OCGA 16-13-49",
+90,
+80,
+"probable"
+]
+],
+"Possession of marijuana less than 1 ounce": [
+[
+"OCGA 16-13-75",
+237,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+234,
+98,
+"strong"
+],
+[
+"OCGA 16-13-71",
+204,
+90,
+"strong"
+],
+[
+"Article 112a",
+179,
+83,
+"probable"
+],
+[
+"OCGA 16-13-32",
+165,
+79,
+"probable"
+],
+[
+"OCGA 16-13-37",
+139,
+72,
+"probable"
+],
+[
+"OCGA 16-13-58",
+133,
+71,
+"probable"
+]
+],
+"Possession of prescription pills that are not registered to them": [
+[
+"OCGA 16-13-30",
+174,
+99,
+"strong"
+],
+[
+"Article 112a",
+174,
+99,
+"strong"
+],
+[
+"OCGA 16-13-58",
+171,
+98,
+"strong"
+],
+[
+"OCGA 16-13-75",
+113,
+75,
+"probable"
+],
+[
+"OCGA 16-13-32.4",
+112,
+74,
+"probable"
+],
+[
+"OCGA 16-13-57",
+108,
+72,
+"probable"
+],
+[
+"18 USC 922(g)",
+105,
+70,
+"probable"
+],
+[
+"OCGA 16-13-39",
+94,
+62,
+"probable"
+]
+],
+"Possession of prescription pill pills": [
+[
+"OCGA 16-13-30",
+190,
+99,
+"strong"
+],
+[
+"Article 112a",
+190,
+99,
+"strong"
+],
+[
+"OCGA 16-13-58",
+187,
+98,
+"strong"
+],
+[
+"OCGA 16-13-75",
+128,
+78,
+"probable"
+],
+[
+"OCGA 16-13-32.4",
+127,
+77,
+"probable"
+],
+[
+"18 USC 922(g)",
+120,
+75,
+"probable"
+],
+[
+"OCGA 16-13-39",
+109,
+69,
+"probable"
+],
+[
+"OCGA 16-13-57",
+109,
+69,
+"probable"
+]
+],
+"Running around the neighborhood, naked": [],
+"neighborhood, naked": [],
+"Possessionmarijuana": [
+[
+"Article 112a",
+112,
+98,
+"strong"
+],
+[
+"OCGA 16-13-58",
+100,
+87,
+"strong"
+],
+[
+"OCGA 16-13-30",
+98,
+85,
+"strong"
+],
+[
+"OCGA 16-13-30.1",
+93,
+81,
+"probable"
+],
+[
+"OCGA 16-13-30.3",
+93,
+81,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+93,
+81,
+"probable"
+],
+[
+"OCGA 16-13-39",
+93,
+81,
+"probable"
+],
+[
+"OCGA 16-13-49",
+93,
+81,
+"probable"
+]
+],
+"Wife beat up her husband": [
+[
+"Article 128b",
+166,
+99,
+"strong"
+],
+[
+"Article 128",
+124,
+82,
+"probable"
+],
+[
+"18 USC 2261",
+117,
+80,
+"probable"
+]
+],
+"Husband beat Wife": [
+[
+"Article 128b",
+147,
+99,
+"strong"
+],
+[
+"18 USC 2261",
+98,
+71,
+"probable"
+]
+],
+"Domestic dispute": [
+[
+"Article 128b",
+214,
+99,
+"strong"
+],
+[
+"18 USC 2261",
+170,
+86,
+"strong"
+]
+],
+"Ucmj Domestic dispute": [
+[
+"Article 128b",
+245,
+99,
+"strong"
+],
+[
+"18 USC 2261",
+164,
+77,
+"probable"
+],
+[
+"Article 130",
+156,
+75,
+"probable"
+]
+],
+"Husband beat up his wife": [
+[
+"Article 128b",
+166,
+99,
+"strong"
+],
+[
+"Article 128",
+124,
+82,
+"probable"
+],
+[
+"18 USC 2261",
+117,
+80,
+"probable"
+]
+],
+"Husband beats Wife": [
+[
+"Article 128b",
+147,
+99,
+"strong"
+],
+[
+"18 USC 2261",
+98,
+71,
+"probable"
+]
+],
+"felon in possession federal": [
+[
+"18 USC 1382",
+346,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+301,
+90,
+"strong"
+],
+[
+"18 USC 930",
+246,
+80,
+"probable"
+],
+[
+"18 USC 641",
+200,
+71,
+"probable"
+],
+[
+"18 USC 2113",
+179,
+67,
+"probable"
+]
+],
+"possession": [
+[
+"18 USC 922(g)",
+193,
+99,
+"strong"
+],
+[
+"18 USC 930",
+156,
+86,
+"strong"
+],
+[
+"OCGA 16-11-131",
+156,
+86,
+"strong"
+],
+[
+"OCGA 16-13-75",
+154,
+86,
+"strong"
+],
+[
+"Article 112a",
+147,
+84,
+"probable"
+],
+[
+"OCGA 16-13-30",
+146,
+83,
+"probable"
+],
+[
+"OCGA 16-11-132",
+128,
+77,
+"probable"
+],
+[
+"OCGA 16-13-37",
+119,
+74,
+"probable"
+]
+],
+"Trespassing on a federal installation": [
+[
+"18 USC 1382",
+638,
+99,
+"strong"
+]
+],
+"Unauthorized access to a Military installation": [
+[
+"18 USC 1382",
+529,
+99,
+"strong"
+]
+],
+"Sideswipe a barrier": [],
+"Hit a barrier": [
+[
+"OCGA 16-5-20",
+77,
+87,
+"strong"
+],
+[
+"OCGA 16-5-23",
+77,
+87,
+"strong"
+],
+[
+"OCGA 40-6-271",
+60,
+67,
+"probable"
+],
+[
+"OCGA 40-6-270",
+54,
+61,
+"probable"
+],
+[
+"Article 128",
+52,
+58,
+"possible"
+],
+[
+"OCGA 16-5-21",
+50,
+56,
+"possible"
+],
+[
+"OCGA 16-5-24",
+45,
+51,
+"possible"
+],
+[
+"OCGA 16-5-23.1",
+40,
+45,
+"possible"
+]
+],
+"Car accident": [
+[
+"OCGA 40-6-397",
+91,
+91,
+"strong"
+],
+[
+"OCGA 16-8-60",
+60,
+60,
+"probable"
+],
+[
+"OCGA 16-8-7",
+60,
+60,
+"probable"
+],
+[
+"OCGA 40-6-271",
+60,
+60,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH6",
+54,
+54,
+"possible"
+]
+],
+"Husband beats his wife": [
+[
+"Article 128b",
+147,
+99,
+"strong"
+],
+[
+"18 USC 2261",
+98,
+71,
+"probable"
+]
+],
+"sexual assault": [
+[
+"OCGA 16-6-1",
+393,
+99,
+"strong"
+],
+[
+"Article 120",
+393,
+99,
+"strong"
+],
+[
+"Article 128",
+242,
+74,
+"probable"
+]
+],
+"hit a dog": [
+[
+"OCGA 16-5-20",
+77,
+87,
+"strong"
+],
+[
+"OCGA 16-5-23",
+77,
+87,
+"strong"
+],
+[
+"OCGA 40-6-271",
+60,
+67,
+"probable"
+],
+[
+"OCGA 40-6-270",
+54,
+61,
+"probable"
+],
+[
+"Article 128",
+52,
+58,
+"possible"
+],
+[
+"OCGA 16-5-21",
+50,
+56,
+"possible"
+],
+[
+"OCGA 16-5-24",
+45,
+51,
+"possible"
+],
+[
+"OCGA 16-5-23.1",
+40,
+45,
+"possible"
+]
+],
+"animal abuse": [
+[
+"Article 93",
+38,
+76,
+"probable"
+]
+],
+"trespass after warning": [
+[
+"18 USC 1382",
+370,
+99,
+"strong"
+]
+],
+"damage to government property": [
+[
+"18 USC 641",
+306,
+99,
+"strong"
+],
+[
+"18 USC 1361",
+293,
+96,
+"strong"
+],
+[
+"18 USC 1382",
+235,
+84,
+"probable"
+],
+[
+"Article 108",
+223,
+81,
+"probable"
+]
+],
+"Dog bit owner": [],
+"domestic": [
+[
+"Article 128b",
+262,
+99,
+"strong"
+],
+[
+"18 USC 2261",
+217,
+87,
+"strong"
+]
+],
+"traffic": [
+[
+"MCLBAO 5560.9G CH6",
+193,
+99,
+"strong"
+],
+[
+"OCGA 40-6-20",
+181,
+95,
+"strong"
+],
+[
+"OCGA 40-6-397",
+157,
+87,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+102,
+63,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+102,
+63,
+"probable"
+]
+],
+"leave policy": [
+[
+"18 USC 1382",
+108,
+96,
+"strong"
+],
+[
+"OCGA 16-7-21",
+77,
+68,
+"probable"
+]
+],
+"OCGA 16-5-1": [
+[
+"OCGA 16-5-1",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Murder": [
+[
+"OCGA 16-5-1",
+378,
+99,
+"strong"
+]
+],
+"Unlawful killing of another human being under malice": [
+[
+"OCGA 16-5-1",
+297,
+99,
+"strong"
+],
+[
+"OCGA 16-5-2",
+186,
+74,
+"probable"
+]
+],
+"homicide": [
+[
+"OCGA 16-5-1",
+194,
+99,
+"strong"
+]
+],
+"Murder murder": [
+[
+"OCGA 16-5-1",
+232,
+99,
+"strong"
+]
+],
+"OCGA 16-5-2": [
+[
+"OCGA 16-5-2",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Voluntary Manslaughter": [
+[
+"OCGA 16-5-2",
+386,
+99,
+"strong"
+]
+],
+"Killing another under sudden, violent, irresistible passion from": [
+[
+"OCGA 16-5-2",
+288,
+99,
+"strong"
+]
+],
+"heat of passion": [
+[
+"OCGA 16-5-2",
+224,
+99,
+"strong"
+]
+],
+"Voluntary Manslaughter voluntary manslaughter": [
+[
+"OCGA 16-5-2",
+241,
+99,
+"strong"
+]
+],
+"OCGA 16-5-20": [
+[
+"OCGA 16-5-20",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Simple Assault": [
+[
+"OCGA 16-5-20",
+420,
+99,
+"strong"
+],
+[
+"Article 128",
+230,
+69,
+"probable"
+]
+],
+"Attempted violent injury or placing another in reasonable": [
+[
+"OCGA 16-5-20",
+254,
+99,
+"strong"
+]
+],
+"threatened to hit": [
+[
+"OCGA 16-5-20",
+222,
+99,
+"strong"
+],
+[
+"OCGA 16-5-23",
+222,
+99,
+"strong"
+],
+[
+"OCGA 16-5-102",
+116,
+68,
+"probable"
+]
+],
+"Simple Assault simple assault": [
+[
+"OCGA 16-5-20",
+275,
+99,
+"strong"
+],
+[
+"Article 128",
+222,
+86,
+"strong"
+],
+[
+"OCGA 16-5-21",
+192,
+79,
+"probable"
+]
+],
+"OCGA 16-5-21": [
+[
+"OCGA 16-5-21",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Aggravated Assault": [
+[
+"OCGA 16-5-21",
+453,
+99,
+"strong"
+],
+[
+"Article 128",
+255,
+71,
+"probable"
+]
+],
+"Assault with aggravating factors such as deadly weapon,": [
+[
+"OCGA 16-5-21",
+378,
+99,
+"strong"
+],
+[
+"Article 128",
+277,
+82,
+"probable"
+]
+],
+"deadly weapon assault": [
+[
+"OCGA 16-5-21",
+371,
+99,
+"strong"
+],
+[
+"Article 128",
+261,
+80,
+"probable"
+]
+],
+"Aggravated Assault aggravated assault": [
+[
+"OCGA 16-5-21",
+308,
+99,
+"strong"
+],
+[
+"Article 128",
+255,
+87,
+"strong"
+]
+],
+"OCGA 16-5-23": [
+[
+"OCGA 16-5-23",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Simple Battery": [
+[
+"OCGA 16-5-23",
+436,
+99,
+"strong"
+]
+],
+"Intentional insulting/provoking contact or intentional physical harm.": [
+[
+"OCGA 16-5-23",
+297,
+99,
+"strong"
+],
+[
+"OCGA 16-5-23.1",
+166,
+70,
+"probable"
+]
+],
+"pushed": [
+[
+"OCGA 16-5-23",
+231,
+99,
+"strong"
+],
+[
+"OCGA 16-5-20",
+228,
+98,
+"strong"
+]
+],
+"Simple Battery simple battery": [
+[
+"OCGA 16-5-23",
+291,
+99,
+"strong"
+],
+[
+"OCGA 16-5-23.1",
+199,
+78,
+"probable"
+]
+],
+"OCGA 16-5-23.1": [
+[
+"OCGA 16-5-23.1",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Battery": [
+[
+"OCGA 16-5-23.1",
+361,
+99,
+"strong"
+],
+[
+"Article 128",
+202,
+70,
+"probable"
+]
+],
+"Intentionally causing substantial physical harm or visible bodily": [
+[
+"OCGA 16-5-23.1",
+338,
+99,
+"strong"
+],
+[
+"OCGA 16-5-23",
+178,
+68,
+"probable"
+]
+],
+"visible injury": [
+[
+"OCGA 16-5-23.1",
+254,
+99,
+"strong"
+]
+],
+"Battery battery": [
+[
+"OCGA 16-5-23.1",
+216,
+99,
+"strong"
+],
+[
+"OCGA 16-5-24",
+121,
+71,
+"probable"
+],
+[
+"OCGA 16-5-23",
+119,
+70,
+"probable"
+]
+],
+"OCGA 16-5-24": [
+[
+"OCGA 16-5-24",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Aggravated Battery": [
+[
+"OCGA 16-5-24",
+432,
+99,
+"strong"
+]
+],
+"Maliciously causing bodily harm by depriving body member,": [
+[
+"OCGA 16-5-24",
+281,
+99,
+"strong"
+]
+],
+"disfigurement": [
+[
+"OCGA 16-5-24",
+200,
+99,
+"strong"
+]
+],
+"Aggravated Battery aggravated battery": [
+[
+"OCGA 16-5-24",
+287,
+99,
+"strong"
+],
+[
+"OCGA 16-5-23.1",
+199,
+79,
+"probable"
+],
+[
+"OCGA 16-5-21",
+151,
+68,
+"probable"
+]
+],
+"OCGA 16-6-1": [
+[
+"OCGA 16-6-1",
+226,
+99,
+"strong"
+],
+[
+"OCGA 16-6-22",
+124,
+69,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+69,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-11-102",
+112,
+65,
+"probable"
+]
+],
+"Carnal knowledge of a female forcibly and against": [
+[
+"OCGA 16-6-1",
+254,
+99,
+"strong"
+]
+],
+"forcible rape": [
+[
+"OCGA 16-6-1",
+317,
+99,
+"strong"
+],
+[
+"Article 120",
+314,
+99,
+"strong"
+]
+],
+"Rape rape": [
+[
+"OCGA 16-6-1",
+184,
+99,
+"strong"
+],
+[
+"Article 120",
+181,
+98,
+"strong"
+]
+],
+"OCGA 16-6-22": [
+[
+"OCGA 16-6-22",
+226,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+69,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+69,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-11-102",
+112,
+65,
+"probable"
+]
+],
+"Aggravated Sexual Battery": [
+[
+"OCGA 16-6-22",
+514,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+511,
+99,
+"strong"
+],
+[
+"Article 120",
+508,
+98,
+"strong"
+]
+],
+"Intentional penetration with a foreign object of another": [
+[
+"OCGA 16-6-22",
+270,
+99,
+"strong"
+]
+],
+"sexual battery": [
+[
+"OCGA 16-6-22",
+350,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+347,
+99,
+"strong"
+],
+[
+"Article 120",
+344,
+98,
+"strong"
+],
+[
+"OCGA 16-5-23.1",
+220,
+74,
+"probable"
+]
+],
+"Aggravated Sexual Battery aggravated sexual battery": [
+[
+"OCGA 16-6-22",
+333,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+330,
+99,
+"strong"
+],
+[
+"Article 120",
+327,
+98,
+"strong"
+],
+[
+"OCGA 16-5-23.1",
+198,
+73,
+"probable"
+]
+],
+"OCGA 16-6-8": [
+[
+"OCGA 16-6-8",
+226,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+69,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+69,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+65,
+"probable"
+],
+[
+"OCGA 16-11-102",
+112,
+65,
+"probable"
+]
+],
+"Public Indecency": [
+[
+"OCGA 16-6-8",
+452,
+99,
+"strong"
+]
+],
+"Performing lewd exposure or sexual acts in public": [
+[
+"OCGA 16-6-8",
+291,
+99,
+"strong"
+]
+],
+"public sex": [
+[
+"OCGA 16-6-8",
+318,
+99,
+"strong"
+]
+],
+"Public Indecency sex in public": [
+[
+"OCGA 16-6-8",
+338,
+99,
+"strong"
+]
+],
+"OCGA 16-5-40": [
+[
+"OCGA 16-5-40",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Kidnapping": [
+[
+"OCGA 16-5-40",
+318,
+99,
+"strong"
+]
+],
+"Abducting or stealing away another person without lawful": [
+[
+"OCGA 16-5-40",
+359,
+99,
+"strong"
+],
+[
+"18 USC 1028A",
+246,
+78,
+"probable"
+],
+[
+"OCGA 16-5-90",
+213,
+73,
+"probable"
+],
+[
+"18 USC 1382",
+207,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+189,
+68,
+"probable"
+]
+],
+"abduction": [
+[
+"OCGA 16-5-40",
+134,
+99,
+"strong"
+]
+],
+"Kidnapping kidnapping": [
+[
+"OCGA 16-5-40",
+173,
+99,
+"strong"
+]
+],
+"OCGA 16-5-41": [
+[
+"OCGA 16-5-41",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"False Imprisonment": [
+[
+"OCGA 16-5-41",
+404,
+99,
+"strong"
+]
+],
+"Unlawful detention of another that violates personal liberty.": [
+[
+"OCGA 16-5-41",
+293,
+99,
+"strong"
+]
+],
+"unlawful detention": [
+[
+"OCGA 16-5-41",
+308,
+99,
+"strong"
+]
+],
+"False Imprisonment false imprisonment": [
+[
+"OCGA 16-5-41",
+259,
+99,
+"strong"
+]
+],
+"OCGA 16-5-60": [
+[
+"OCGA 16-5-60",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Reckless Conduct": [
+[
+"OCGA 16-5-60",
+402,
+99,
+"strong"
+]
+],
+"Causing bodily harm or endangering safety by conscious": [
+[
+"OCGA 16-5-60",
+214,
+99,
+"strong"
+]
+],
+"unsafe handling": [
+[
+"OCGA 16-5-60",
+180,
+99,
+"strong"
+]
+],
+"Reckless Conduct reckless conduct": [
+[
+"OCGA 16-5-60",
+257,
+99,
+"strong"
+],
+[
+"OCGA 40-6-390",
+145,
+71,
+"probable"
+]
+],
+"OCGA 16-5-70": [
+[
+"OCGA 16-5-70",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Cruelty to Children": [
+[
+"OCGA 16-5-70",
+394,
+99,
+"strong"
+]
+],
+"Criminal conduct involving harm, pain, deprivation, or violence": [
+[
+"Article 128b",
+291,
+99,
+"strong"
+],
+[
+"OCGA 16-5-70",
+268,
+94,
+"strong"
+],
+[
+"18 USC 2261",
+226,
+84,
+"probable"
+]
+],
+"child abuse": [
+[
+"OCGA 16-5-70",
+242,
+99,
+"strong"
+]
+],
+"Cruelty to Children cruelty to children": [
+[
+"OCGA 16-5-70",
+224,
+99,
+"strong"
+]
+],
+"OCGA 16-5-90": [
+[
+"OCGA 16-5-90",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Stalking": [
+[
+"OCGA 16-5-90",
+359,
+99,
+"strong"
+],
+[
+"Article 130",
+293,
+87,
+"strong"
+]
+],
+"Following, placing under surveillance, or contacting another person": [
+[
+"OCGA 16-5-90",
+292,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+255,
+91,
+"strong"
+],
+[
+"18 USC 922(g)",
+221,
+83,
+"probable"
+],
+[
+"18 USC 1028A",
+186,
+75,
+"probable"
+],
+[
+"OCGA 16-6-22",
+176,
+73,
+"probable"
+],
+[
+"OCGA 40-6-49",
+162,
+70,
+"probable"
+],
+[
+"OCGA 16-5-23",
+159,
+69,
+"probable"
+],
+[
+"OCGA 16-5-20",
+155,
+69,
+"probable"
+]
+],
+"followed victim": [
+[
+"OCGA 16-5-90",
+212,
+99,
+"strong"
+],
+[
+"OCGA 40-6-49",
+110,
+65,
+"probable"
+]
+],
+"Stalking stalking": [
+[
+"Article 130",
+270,
+99,
+"strong"
+],
+[
+"OCGA 16-5-90",
+214,
+86,
+"strong"
+],
+[
+"18 USC 2261A",
+144,
+69,
+"probable"
+]
+],
+"OCGA 16-5-91": [
+[
+"OCGA 16-5-91",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Aggravated Stalking": [
+[
+"OCGA 16-5-91",
+433,
+99,
+"strong"
+],
+[
+"Article 130",
+258,
+73,
+"probable"
+]
+],
+"Stalking conduct in violation of protective condition, order,": [
+[
+"OCGA 16-5-91",
+357,
+99,
+"strong"
+],
+[
+"Article 130",
+301,
+89,
+"strong"
+],
+[
+"OCGA 16-5-90",
+220,
+74,
+"probable"
+],
+[
+"18 USC 2261A",
+204,
+71,
+"probable"
+],
+[
+"18 USC 2262",
+202,
+71,
+"probable"
+]
+],
+"protective order violation stalking": [
+[
+"OCGA 16-5-91",
+299,
+99,
+"strong"
+],
+[
+"Article 130",
+268,
+92,
+"strong"
+],
+[
+"18 USC 2262",
+226,
+83,
+"probable"
+],
+[
+"OCGA 16-5-90",
+191,
+75,
+"probable"
+],
+[
+"Article 92",
+183,
+74,
+"probable"
+]
+],
+"Aggravated Stalking aggravated stalking": [
+[
+"OCGA 16-5-91",
+288,
+99,
+"strong"
+],
+[
+"Article 130",
+250,
+90,
+"strong"
+],
+[
+"OCGA 16-5-90",
+198,
+78,
+"probable"
+]
+],
+"OCGA 16-5-102": [
+[
+"OCGA 16-5-102",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Terroristic Threats and Acts": [
+[
+"OCGA 16-5-102",
+375,
+99,
+"strong"
+]
+],
+"Threatening to commit violence or offense listed by": [
+[
+"OCGA 16-5-102",
+272,
+99,
+"strong"
+],
+[
+"Article 128b",
+183,
+78,
+"probable"
+],
+[
+"18 USC 2261",
+144,
+68,
+"probable"
+]
+],
+"terroristic threats": [
+[
+"OCGA 16-5-102",
+369,
+99,
+"strong"
+]
+],
+"threatened to kill": [
+[
+"OCGA 16-5-102",
+271,
+99,
+"strong"
+]
+],
+"Terroristic Threats and Acts terroristic threats": [
+[
+"OCGA 16-5-102",
+375,
+99,
+"strong"
+]
+],
+"OCGA 16-7-1": [
+[
+"OCGA 16-7-1",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Criminal Damage to Property": [
+[
+"OCGA 16-7-1",
+365,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+217,
+73,
+"probable"
+],
+[
+"18 USC 641",
+205,
+71,
+"probable"
+],
+[
+"18 USC 1361",
+203,
+70,
+"probable"
+]
+],
+"Intentional damage/destruction of another's property under statutory forms": [
+[
+"OCGA 16-7-1",
+370,
+99,
+"strong"
+],
+[
+"18 USC 641",
+263,
+80,
+"probable"
+],
+[
+"18 USC 1361",
+245,
+77,
+"probable"
+],
+[
+"OCGA 16-7-21",
+243,
+76,
+"probable"
+]
+],
+"criminal damage": [
+[
+"OCGA 16-7-1",
+326,
+99,
+"strong"
+]
+],
+"vandalism": [
+[
+"OCGA 16-7-1",
+134,
+99,
+"strong"
+]
+],
+"Criminal Damage to Property criminal damage": [
+[
+"OCGA 16-7-1",
+313,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+196,
+74,
+"probable"
+],
+[
+"18 USC 641",
+193,
+74,
+"probable"
+],
+[
+"18 USC 1361",
+191,
+74,
+"probable"
+]
+],
+"OCGA 16-7-21": [
+[
+"OCGA 16-7-21",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Criminal Trespass": [
+[
+"OCGA 16-7-21",
+432,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+432,
+99,
+"strong"
+]
+],
+"Knowingly and without authority entering or remaining on": [
+[
+"18 USC 1382",
+488,
+99,
+"strong"
+],
+[
+"OCGA 16-7-21",
+299,
+74,
+"probable"
+]
+],
+"no trespass": [
+[
+"OCGA 16-7-21",
+248,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+209,
+89,
+"strong"
+]
+],
+"Criminal Trespass criminal trespass": [
+[
+"OCGA 16-7-21",
+287,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+287,
+99,
+"strong"
+]
+],
+"OCGA 16-7-22": [
+[
+"OCGA 16-7-22",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Burglary": [
+[
+"OCGA 16-7-22",
+377,
+99,
+"strong"
+]
+],
+"Entering or remaining within listed structure without authority": [
+[
+"OCGA 16-7-22",
+343,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+298,
+90,
+"strong"
+],
+[
+"OCGA 16-7-21",
+237,
+79,
+"probable"
+],
+[
+"OCGA 16-8-60",
+219,
+75,
+"probable"
+]
+],
+"broke into house": [
+[
+"OCGA 16-7-22",
+229,
+99,
+"strong"
+]
+],
+"Burglary burglary": [
+[
+"OCGA 16-7-22",
+232,
+99,
+"strong"
+]
+],
+"OCGA 16-8-2": [
+[
+"OCGA 16-8-2",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Theft by Taking": [
+[
+"OCGA 16-8-2",
+422,
+99,
+"strong"
+]
+],
+"Unlawfully taking or appropriating property of another with": [
+[
+"18 USC 1382",
+285,
+99,
+"strong"
+],
+[
+"OCGA 16-8-2",
+233,
+87,
+"strong"
+],
+[
+"18 USC 641",
+207,
+81,
+"probable"
+]
+],
+"stole property": [
+[
+"18 USC 641",
+293,
+99,
+"strong"
+],
+[
+"OCGA 16-8-2",
+268,
+93,
+"strong"
+],
+[
+"18 USC 1382",
+209,
+80,
+"probable"
+],
+[
+"OCGA 16-8-7",
+179,
+74,
+"probable"
+],
+[
+"18 USC 1361",
+155,
+68,
+"probable"
+],
+[
+"18 USC 1708",
+152,
+67,
+"probable"
+]
+],
+"Theft by Taking theft by taking": [
+[
+"OCGA 16-8-2",
+253,
+99,
+"strong"
+],
+[
+"OCGA 16-8-40",
+145,
+71,
+"probable"
+]
+],
+"OCGA 16-8-7": [
+[
+"OCGA 16-8-7",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Theft by Receiving Stolen Property": [
+[
+"OCGA 16-8-7",
+435,
+99,
+"strong"
+],
+[
+"18 USC 641",
+280,
+76,
+"probable"
+],
+[
+"18 USC 1708",
+243,
+70,
+"probable"
+]
+],
+"Receiving, disposing of, or retaining stolen property which": [
+[
+"OCGA 16-8-7",
+349,
+99,
+"strong"
+],
+[
+"18 USC 641",
+322,
+94,
+"strong"
+],
+[
+"18 USC 1382",
+272,
+84,
+"probable"
+],
+[
+"18 USC 1708",
+214,
+74,
+"probable"
+]
+],
+"receiving stolen property": [
+[
+"OCGA 16-8-7",
+462,
+99,
+"strong"
+],
+[
+"18 USC 641",
+246,
+69,
+"probable"
+]
+],
+"stolen vehicle recovered": [
+[
+"OCGA 16-8-7",
+370,
+99,
+"strong"
+]
+],
+"Theft by Receiving Stolen Property receiving stolen property": [
+[
+"OCGA 16-8-7",
+419,
+99,
+"strong"
+],
+[
+"18 USC 641",
+273,
+76,
+"probable"
+],
+[
+"18 USC 1708",
+236,
+71,
+"probable"
+]
+],
+"OCGA 16-8-14": [
+[
+"OCGA 16-8-14",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Theft by Shoplifting": [
+[
+"OCGA 16-8-14",
+300,
+99,
+"strong"
+],
+[
+"OCGA 16-8-2",
+297,
+99,
+"strong"
+]
+],
+"Concealing/taking merchandise with intent to deprive owner or": [
+[
+"OCGA 16-8-14",
+242,
+99,
+"strong"
+],
+[
+"OCGA 16-8-2",
+202,
+88,
+"strong"
+]
+],
+"shoplifting": [
+[
+"OCGA 16-8-14",
+259,
+99,
+"strong"
+],
+[
+"OCGA 16-8-2",
+255,
+98,
+"strong"
+]
+],
+"concealed merchandise": [
+[
+"OCGA 16-8-14",
+247,
+99,
+"strong"
+]
+],
+"Theft by Shoplifting shoplifting": [
+[
+"OCGA 16-8-14",
+284,
+99,
+"strong"
+],
+[
+"OCGA 16-8-2",
+281,
+98,
+"strong"
+]
+],
+"OCGA 16-8-40": [
+[
+"OCGA 16-8-40",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Robbery": [
+[
+"OCGA 16-8-40",
+386,
+99,
+"strong"
+]
+],
+"Taking property from another by force, intimidation, sudden": [
+[
+"OCGA 16-8-40",
+277,
+99,
+"strong"
+],
+[
+"18 USC 641",
+261,
+95,
+"strong"
+],
+[
+"18 USC 1382",
+251,
+93,
+"strong"
+],
+[
+"18 USC 1361",
+194,
+80,
+"probable"
+],
+[
+"18 USC 2113",
+187,
+78,
+"probable"
+]
+],
+"forceful theft": [
+[
+"OCGA 16-8-40",
+297,
+99,
+"strong"
+]
+],
+"Robbery robbery": [
+[
+"OCGA 16-8-40",
+241,
+99,
+"strong"
+],
+[
+"OCGA 16-8-41",
+132,
+69,
+"probable"
+]
+],
+"OCGA 16-8-41": [
+[
+"OCGA 16-8-41",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Armed Robbery": [
+[
+"OCGA 16-8-41",
+438,
+99,
+"strong"
+],
+[
+"OCGA 16-8-40",
+230,
+68,
+"probable"
+]
+],
+"Robbery using an offensive weapon or replica/article appearing": [
+[
+"OCGA 16-8-41",
+374,
+99,
+"strong"
+],
+[
+"OCGA 16-8-40",
+196,
+68,
+"probable"
+]
+],
+"gunpoint robbery": [
+[
+"OCGA 16-8-41",
+286,
+99,
+"strong"
+],
+[
+"OCGA 16-8-40",
+245,
+89,
+"strong"
+]
+],
+"Armed Robbery armed robbery": [
+[
+"OCGA 16-8-41",
+292,
+99,
+"strong"
+],
+[
+"OCGA 16-8-40",
+224,
+84,
+"probable"
+]
+],
+"OCGA 16-8-60": [
+[
+"OCGA 16-8-60",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Entering Automobile": [
+[
+"OCGA 16-8-60",
+272,
+99,
+"strong"
+]
+],
+"Entering another's vehicle without authority with intent to": [
+[
+"OCGA 16-8-60",
+408,
+99,
+"strong"
+],
+[
+"OCGA 16-7-22",
+301,
+82,
+"probable"
+],
+[
+"OCGA 16-7-21",
+242,
+73,
+"probable"
+],
+[
+"OCGA 40-5-20",
+241,
+73,
+"probable"
+],
+[
+"18 USC 1382",
+232,
+71,
+"probable"
+]
+],
+"entering auto": [
+[
+"OCGA 16-8-60",
+300,
+99,
+"strong"
+]
+],
+"car break in": [
+[
+"OCGA 16-8-60",
+175,
+99,
+"strong"
+]
+],
+"Entering Automobile entering auto": [
+[
+"OCGA 16-8-60",
+267,
+99,
+"strong"
+]
+],
+"OCGA 16-9-1": [
+[
+"OCGA 16-9-1",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Forgery": [
+[
+"OCGA 16-9-1",
+366,
+99,
+"strong"
+]
+],
+"Knowingly making/altering/possessing/writing listed instruments with intent to defraud.": [
+[
+"OCGA 16-9-1",
+289,
+99,
+"strong"
+]
+],
+"fake check": [
+[
+"OCGA 16-9-1",
+193,
+99,
+"strong"
+]
+],
+"Forgery forgery": [
+[
+"OCGA 16-9-1",
+220,
+99,
+"strong"
+]
+],
+"OCGA 16-10-20": [
+[
+"OCGA 16-10-20",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-11-102",
+112,
+67,
+"probable"
+]
+],
+"False Statements and Writings": [
+[
+"OCGA 16-10-20",
+389,
+99,
+"strong"
+],
+[
+"Article 107",
+242,
+74,
+"probable"
+]
+],
+"Knowingly and willfully falsifying, concealing, or covering up": [
+[
+"OCGA 16-10-20",
+186,
+99,
+"strong"
+]
+],
+"false statement": [
+[
+"OCGA 16-10-20",
+369,
+99,
+"strong"
+],
+[
+"Article 107",
+357,
+97,
+"strong"
+],
+[
+"Article 131",
+191,
+67,
+"probable"
+]
+],
+"lied to officer": [
+[
+"OCGA 16-10-20",
+149,
+99,
+"strong"
+]
+],
+"False Statements and Writings false statement": [
+[
+"OCGA 16-10-20",
+349,
+99,
+"strong"
+],
+[
+"Article 107",
+242,
+79,
+"probable"
+],
+[
+"Article 131",
+197,
+71,
+"probable"
+]
+],
+"OCGA 16-10-24": [
+[
+"OCGA 16-10-24",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-11-102",
+112,
+67,
+"probable"
+]
+],
+"Obstruction of Law Enforcement Officers": [
+[
+"OCGA 16-10-24",
+386,
+99,
+"strong"
+]
+],
+"Knowingly and willfully obstructing/hindering law enforcement in lawful": [
+[
+"OCGA 16-10-24",
+324,
+99,
+"strong"
+],
+[
+"Article 90",
+185,
+71,
+"probable"
+],
+[
+"OCGA 16-10-25",
+179,
+70,
+"probable"
+],
+[
+"OCGA 40-6-395",
+169,
+68,
+"probable"
+]
+],
+"obstruction": [
+[
+"OCGA 16-10-24",
+190,
+99,
+"strong"
+]
+],
+"resisting": [
+[
+"OCGA 16-10-24",
+134,
+99,
+"strong"
+]
+],
+"Obstruction of Law Enforcement Officers obstruction": [
+[
+"OCGA 16-10-24",
+370,
+99,
+"strong"
+]
+],
+"OCGA 16-10-25": [
+[
+"OCGA 16-10-25",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-11-102",
+112,
+67,
+"probable"
+]
+],
+"Giving False Name, Address, or Birthdate": [
+[
+"OCGA 16-10-25",
+386,
+99,
+"strong"
+]
+],
+"Giving false identifying information to law enforcement in": [
+[
+"OCGA 16-10-25",
+302,
+99,
+"strong"
+]
+],
+"false name": [
+[
+"OCGA 16-10-25",
+300,
+99,
+"strong"
+]
+],
+"false date of birth": [
+[
+"OCGA 16-10-25",
+265,
+99,
+"strong"
+]
+],
+"Giving False Name, Address, or Birthdate false name": [
+[
+"OCGA 16-10-25",
+370,
+99,
+"strong"
+]
+],
+"OCGA 16-10-70": [
+[
+"OCGA 16-10-70",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-11-102",
+112,
+67,
+"probable"
+]
+],
+"Hindering Apprehension or Punishment of Criminal": [
+[
+"OCGA 16-10-70",
+429,
+99,
+"strong"
+]
+],
+"Harboring/concealing/assisting known offender to hinder apprehension or punishment.": [
+[
+"OCGA 16-10-70",
+398,
+99,
+"strong"
+]
+],
+"hindering apprehension": [
+[
+"OCGA 16-10-70",
+398,
+99,
+"strong"
+]
+],
+"harboring fugitive": [
+[
+"OCGA 16-10-70",
+218,
+99,
+"strong"
+]
+],
+"Hindering Apprehension or Punishment of Criminal hindering apprehension": [
+[
+"OCGA 16-10-70",
+413,
+99,
+"strong"
+]
+],
+"OCGA 16-11-37": [
+[
+"OCGA 16-11-37",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Terroristic Acts": [
+[
+"OCGA 16-11-37",
+276,
+99,
+"strong"
+],
+[
+"OCGA 16-5-102",
+166,
+73,
+"probable"
+]
+],
+"Discharging firearm at or into occupied/unoccupied listed structures/vehicles": [
+[
+"OCGA 16-11-37",
+345,
+99,
+"strong"
+]
+],
+"terroristic act": [
+[
+"OCGA 16-11-37",
+279,
+99,
+"strong"
+],
+[
+"OCGA 16-5-102",
+160,
+71,
+"probable"
+]
+],
+"shot into vehicle": [
+[
+"OCGA 16-11-37",
+351,
+99,
+"strong"
+]
+],
+"Terroristic Acts terroristic act": [
+[
+"OCGA 16-11-37",
+270,
+99,
+"strong"
+],
+[
+"OCGA 16-5-102",
+171,
+75,
+"probable"
+]
+],
+"OCGA 16-11-39": [
+[
+"OCGA 16-11-39",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Disorderly Conduct": [
+[
+"OCGA 16-11-39",
+380,
+99,
+"strong"
+]
+],
+"Violent/tumultuous/obscene/disruptive conduct as listed by statute.": [
+[
+"OCGA 16-11-39",
+310,
+99,
+"strong"
+]
+],
+"disturbance": [
+[
+"OCGA 16-11-39",
+134,
+99,
+"strong"
+]
+],
+"Disorderly Conduct disorderly conduct": [
+[
+"OCGA 16-11-39",
+236,
+99,
+"strong"
+],
+[
+"Article 134",
+151,
+75,
+"probable"
+]
+],
+"OCGA 16-11-102": [
+[
+"OCGA 16-11-102",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Loitering or Prowling": [
+[
+"OCGA 16-11-102",
+323,
+99,
+"strong"
+]
+],
+"Loitering/prowling in place/time/manner not usual for law-abiding individuals": [
+[
+"OCGA 16-11-102",
+358,
+99,
+"strong"
+]
+],
+"loitering": [
+[
+"OCGA 16-11-102",
+284,
+99,
+"strong"
+]
+],
+"prowling": [
+[
+"OCGA 16-11-102",
+268,
+99,
+"strong"
+]
+],
+"Loitering or Prowling loitering": [
+[
+"OCGA 16-11-102",
+307,
+99,
+"strong"
+]
+],
+"OCGA 16-11-126": [
+[
+"OCGA 16-11-126",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Carrying Weapons": [
+[
+"OCGA 16-11-126",
+333,
+99,
+"strong"
+],
+[
+"OCGA 16-11-127",
+205,
+74,
+"probable"
+]
+],
+"Carrying weapons subject to current statutory permissions/restrictions and": [
+[
+"OCGA 16-11-126",
+481,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+384,
+86,
+"strong"
+]
+],
+"carrying weapon": [
+[
+"OCGA 16-11-126",
+369,
+99,
+"strong"
+],
+[
+"OCGA 16-11-127",
+205,
+70,
+"probable"
+]
+],
+"concealed weapon": [
+[
+"OCGA 16-11-126",
+261,
+99,
+"strong"
+],
+[
+"18 USC 930",
+153,
+72,
+"probable"
+]
+],
+"Carrying Weapons carrying weapon": [
+[
+"OCGA 16-11-126",
+310,
+99,
+"strong"
+],
+[
+"OCGA 16-11-127",
+176,
+71,
+"probable"
+]
+],
+"OCGA 16-11-127": [
+[
+"OCGA 16-11-127",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Carrying Weapons in Unauthorized Locations": [
+[
+"OCGA 16-11-127",
+373,
+99,
+"strong"
+],
+[
+"OCGA 16-11-126",
+310,
+88,
+"strong"
+]
+],
+"Prohibited weapon carry in listed restricted places under": [
+[
+"OCGA 16-11-127",
+346,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+261,
+83,
+"probable"
+],
+[
+"18 USC 922(g)",
+218,
+75,
+"probable"
+],
+[
+"18 USC 930",
+197,
+71,
+"probable"
+]
+],
+"weapon prohibited place": [
+[
+"OCGA 16-11-127",
+332,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+173,
+68,
+"probable"
+],
+[
+"18 USC 930",
+173,
+68,
+"probable"
+]
+],
+"gun in prohibited location": [
+[
+"OCGA 16-11-127",
+324,
+99,
+"strong"
+]
+],
+"Carrying Weapons in Unauthorized Locations weapon prohibited place": [
+[
+"OCGA 16-11-127",
+400,
+99,
+"strong"
+],
+[
+"OCGA 16-11-126",
+304,
+84,
+"probable"
+]
+],
+"OCGA 16-11-131": [
+[
+"OCGA 16-11-131",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Possession of Firearm by Convicted Felon": [
+[
+"OCGA 16-11-131",
+391,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+204,
+68,
+"probable"
+]
+],
+"Prohibits firearm possession by convicted felons under statute.": [
+[
+"OCGA 16-11-131",
+386,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+286,
+82,
+"probable"
+]
+],
+"felon in possession": [
+[
+"OCGA 16-11-131",
+301,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+176,
+72,
+"probable"
+]
+],
+"convicted felon firearm": [
+[
+"OCGA 16-11-131",
+397,
+99,
+"strong"
+]
+],
+"Possession of Firearm by Convicted Felon felon in possession": [
+[
+"OCGA 16-11-131",
+375,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+197,
+68,
+"probable"
+]
+],
+"OCGA 16-11-132": [
+[
+"OCGA 16-11-132",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Possession of Firearm During Commission of Certain Crimes": [
+[
+"OCGA 16-11-132",
+372,
+99,
+"strong"
+]
+],
+"Possessing firearm or knife while committing listed offenses.": [
+[
+"OCGA 16-11-132",
+306,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+251,
+87,
+"strong"
+],
+[
+"18 USC 930",
+201,
+76,
+"probable"
+],
+[
+"OCGA 16-11-131",
+179,
+72,
+"probable"
+]
+],
+"weapon during crime": [
+[
+"OCGA 16-11-132",
+264,
+99,
+"strong"
+],
+[
+"18 USC 930",
+153,
+71,
+"probable"
+]
+],
+"firearm during felony": [
+[
+"OCGA 16-11-132",
+263,
+99,
+"strong"
+],
+[
+"18 USC 922(g)",
+179,
+78,
+"probable"
+],
+[
+"OCGA 16-11-131",
+152,
+71,
+"probable"
+]
+],
+"Possession of Firearm During Commission of Certain Crimes weapon during crime": [
+[
+"OCGA 16-11-132",
+391,
+99,
+"strong"
+]
+],
+"Controlled Substances - Possession / Distribution / Manufacture": [
+[
+"OCGA 16-13-30",
+473,
+99,
+"strong"
+],
+[
+"Article 112a",
+385,
+87,
+"strong"
+]
+],
+"Core Georgia controlled-substance offense statute covering possession, sale,": [
+[
+"OCGA 16-13-30",
+434,
+99,
+"strong"
+],
+[
+"Article 112a",
+385,
+91,
+"strong"
+],
+[
+"OCGA 16-13-57",
+294,
+78,
+"probable"
+],
+[
+"OCGA 16-13-58",
+283,
+76,
+"probable"
+],
+[
+"OCGA 16-13-30.1",
+242,
+70,
+"probable"
+],
+[
+"OCGA 16-13-30.2",
+237,
+69,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+232,
+69,
+"probable"
+],
+[
+"OCGA 16-13-49",
+229,
+68,
+"probable"
+]
+],
+"drug possession": [
+[
+"OCGA 16-13-30",
+334,
+99,
+"strong"
+],
+[
+"Article 112a",
+241,
+81,
+"probable"
+]
+],
+"distribution": [
+[
+"OCGA 16-13-30",
+190,
+99,
+"strong"
+],
+[
+"Article 112a",
+146,
+84,
+"probable"
+],
+[
+"OCGA 16-13-39",
+128,
+78,
+"probable"
+]
+],
+"Controlled Substances - Possession / Distribution / Manufacture drug possession": [
+[
+"OCGA 16-13-30",
+478,
+99,
+"strong"
+],
+[
+"Article 112a",
+418,
+91,
+"strong"
+],
+[
+"OCGA 16-13-58",
+250,
+68,
+"probable"
+]
+],
+"OCGA 16-13-31": [
+[
+"OCGA 16-13-31",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Trafficking offenses based on threshold quantities/types of controlled": [
+[
+"OCGA 16-13-31",
+344,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.4",
+230,
+77,
+"probable"
+],
+[
+"OCGA 16-13-32",
+209,
+73,
+"probable"
+],
+[
+"OCGA 16-13-58",
+197,
+71,
+"probable"
+]
+],
+"trafficking": [
+[
+"OCGA 16-13-31",
+315,
+99,
+"strong"
+],
+[
+"OCGA 16-13-32",
+179,
+71,
+"probable"
+]
+],
+"drug weight threshold": [
+[
+"OCGA 16-13-31",
+356,
+99,
+"strong"
+]
+],
+"Drug Trafficking trafficking": [
+[
+"OCGA 16-13-31",
+376,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.4",
+199,
+68,
+"probable"
+],
+[
+"OCGA 16-13-58",
+195,
+67,
+"probable"
+]
+],
+"OCGA 16-13-32.2": [
+[
+"OCGA 16-13-32.2",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Drug Related Objects": [
+[
+"OCGA 16-13-32.2",
+458,
+99,
+"strong"
+]
+],
+"Possession/use/manufacture/distribution of drug-related objects under statute.": [
+[
+"OCGA 16-13-32.2",
+538,
+99,
+"strong"
+],
+[
+"Article 112a",
+399,
+82,
+"probable"
+],
+[
+"OCGA 16-13-30",
+309,
+71,
+"probable"
+]
+],
+"drug paraphernalia": [
+[
+"OCGA 16-13-32.2",
+304,
+99,
+"strong"
+]
+],
+"drug related object": [
+[
+"OCGA 16-13-32.2",
+494,
+99,
+"strong"
+]
+],
+"Drug Related Objects drug paraphernalia": [
+[
+"OCGA 16-13-32.2",
+406,
+99,
+"strong"
+]
+],
+"OCGA 16-13-75": [
+[
+"OCGA 16-13-75",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Marijuana Possession": [
+[
+"OCGA 16-13-75",
+534,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+531,
+99,
+"strong"
+]
+],
+"Marijuana possession offenses under statutory quantity and prior-history": [
+[
+"OCGA 16-13-75",
+500,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+497,
+99,
+"strong"
+],
+[
+"Article 112a",
+294,
+72,
+"probable"
+],
+[
+"OCGA 16-13-71",
+276,
+70,
+"probable"
+],
+[
+"OCGA 16-13-32",
+265,
+69,
+"probable"
+]
+],
+"weed": [
+[
+"OCGA 16-13-75",
+168,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+165,
+98,
+"strong"
+],
+[
+"Article 112a",
+112,
+76,
+"probable"
+],
+[
+"OCGA 16-13-58",
+100,
+68,
+"probable"
+],
+[
+"OCGA 16-13-30.1",
+93,
+63,
+"probable"
+],
+[
+"OCGA 16-13-30.3",
+93,
+63,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+93,
+63,
+"probable"
+],
+[
+"OCGA 16-13-39",
+93,
+63,
+"probable"
+]
+],
+"Marijuana Possession marijuana possession": [
+[
+"OCGA 16-13-75",
+389,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+386,
+99,
+"strong"
+],
+[
+"OCGA 16-13-71",
+229,
+72,
+"probable"
+]
+],
+"OCGA 16-13-30.1": [
+[
+"OCGA 16-13-30.1",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Drug-Free Zones Near Schools and Certain Facilities": [
+[
+"OCGA 16-13-30.1",
+540,
+99,
+"strong"
+]
+],
+"Enhanced penalties for certain controlled-substance acts committed in,": [
+[
+"OCGA 16-13-30.1",
+339,
+99,
+"strong"
+],
+[
+"Article 112a",
+278,
+87,
+"strong"
+],
+[
+"OCGA 16-13-30",
+265,
+85,
+"strong"
+],
+[
+"OCGA 16-13-30.2",
+248,
+82,
+"probable"
+]
+],
+"drug free zone": [
+[
+"OCGA 16-13-30.1",
+434,
+99,
+"strong"
+]
+],
+"drugs near school": [
+[
+"OCGA 16-13-30.1",
+414,
+99,
+"strong"
+]
+],
+"Drug-Free Zones Near Schools and Certain Facilities drug free zone": [
+[
+"OCGA 16-13-30.1",
+541,
+99,
+"strong"
+]
+],
+"OCGA 16-13-30.2": [
+[
+"OCGA 16-13-30.2",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Drug-Free Commercial Zones and Public Transit Areas": [
+[
+"18 USC 1382",
+549,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.2",
+516,
+95,
+"strong"
+]
+],
+"Enhanced penalties for certain controlled-substance offenses in designated": [
+[
+"OCGA 16-13-30.2",
+285,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.1",
+260,
+93,
+"strong"
+],
+[
+"Article 112a",
+221,
+84,
+"probable"
+],
+[
+"OCGA 16-13-30",
+190,
+77,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+177,
+74,
+"probable"
+],
+[
+"OCGA 16-13-49",
+175,
+74,
+"probable"
+],
+[
+"OCGA 16-13-32.5",
+170,
+73,
+"probable"
+],
+[
+"OCGA 16-13-58",
+152,
+69,
+"probable"
+]
+],
+"drug sale near transit": [
+[
+"OCGA 16-13-30.2",
+236,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.1",
+198,
+88,
+"strong"
+],
+[
+"OCGA 16-13-30.3",
+151,
+75,
+"probable"
+],
+[
+"OCGA 16-13-49",
+131,
+70,
+"probable"
+],
+[
+"Article 112a",
+129,
+69,
+"probable"
+],
+[
+"OCGA 16-13-30",
+127,
+69,
+"probable"
+]
+],
+"commercial district drug offense": [
+[
+"OCGA 16-13-30.2",
+263,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.3",
+176,
+77,
+"probable"
+],
+[
+"OCGA 16-13-30.1",
+172,
+76,
+"probable"
+],
+[
+"OCGA 16-13-49",
+158,
+73,
+"probable"
+]
+],
+"Drug-Free Commercial Zones and Public Transit Areas drug sale near transit": [
+[
+"OCGA 16-13-30.2",
+509,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+479,
+95,
+"strong"
+],
+[
+"Article 112a",
+290,
+71,
+"probable"
+],
+[
+"OCGA 16-13-30.1",
+273,
+69,
+"probable"
+]
+],
+"OCGA 16-13-30.3": [
+[
+"OCGA 16-13-30.3",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Employing or Using a Minor in Drug Activity": [
+[
+"OCGA 16-13-30.3",
+471,
+99,
+"strong"
+]
+],
+"Using, employing, or coercing a minor to commit": [
+[
+"OCGA 16-13-30.3",
+300,
+99,
+"strong"
+]
+],
+"use of minor for drugs": [
+[
+"OCGA 16-13-30.3",
+369,
+99,
+"strong"
+],
+[
+"Article 112a",
+217,
+72,
+"probable"
+]
+],
+"juvenile drug runner": [
+[
+"OCGA 16-13-30.3",
+345,
+99,
+"strong"
+]
+],
+"Employing or Using a Minor in Drug Activity use of minor for drugs": [
+[
+"OCGA 16-13-30.3",
+458,
+99,
+"strong"
+]
+],
+"OCGA 16-13-30.4": [
+[
+"OCGA 16-13-30.4",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Distributing Controlled Substances Through the Internet": [
+[
+"OCGA 16-13-30.4",
+416,
+99,
+"strong"
+]
+],
+"Use of electronic or internet-based systems to facilitate": [
+[
+"OCGA 16-13-30.4",
+252,
+99,
+"strong"
+]
+],
+"online drug sales": [
+[
+"OCGA 16-13-30.4",
+308,
+99,
+"strong"
+]
+],
+"internet drug trafficking": [
+[
+"OCGA 16-13-30.4",
+401,
+99,
+"strong"
+],
+[
+"OCGA 16-13-31",
+369,
+94,
+"strong"
+]
+],
+"Distributing Controlled Substances Through the Internet online drug sales": [
+[
+"OCGA 16-13-30.4",
+455,
+99,
+"strong"
+]
+],
+"OCGA 16-13-32": [
+[
+"OCGA 16-13-32",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Marijuana Trafficking and Related Offenses": [
+[
+"OCGA 16-13-32",
+440,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+440,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+437,
+99,
+"strong"
+],
+[
+"OCGA 16-13-31",
+255,
+71,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+228,
+67,
+"probable"
+]
+],
+"Trafficking framework for marijuana and related cannabis products": [
+[
+"OCGA 16-13-32",
+344,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+344,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+341,
+99,
+"strong"
+],
+[
+"Article 112a",
+241,
+80,
+"probable"
+],
+[
+"OCGA 16-13-31",
+236,
+78,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+223,
+76,
+"probable"
+],
+[
+"OCGA 16-13-71",
+198,
+71,
+"probable"
+],
+[
+"OCGA 16-13-49",
+179,
+68,
+"probable"
+]
+],
+"marijuana trafficking": [
+[
+"OCGA 16-13-32",
+427,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+427,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+424,
+99,
+"strong"
+]
+],
+"large quantity weed": [
+[
+"OCGA 16-13-32",
+313,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+313,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+310,
+99,
+"strong"
+],
+[
+"OCGA 16-13-31",
+167,
+69,
+"probable"
+]
+],
+"Marijuana Trafficking and Related Offenses marijuana trafficking": [
+[
+"OCGA 16-13-32",
+440,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+440,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+437,
+99,
+"strong"
+],
+[
+"Article 112a",
+272,
+74,
+"probable"
+],
+[
+"OCGA 16-13-31",
+255,
+71,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+228,
+67,
+"probable"
+]
+],
+"OCGA 16-13-32.4": [
+[
+"OCGA 16-13-32.4",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Counterfeit Substances": [
+[
+"OCGA 16-13-32.4",
+321,
+99,
+"strong"
+]
+],
+"Manufacturing, delivering, distributing, or possessing counterfeit controlled substances": [
+[
+"OCGA 16-13-32.4",
+357,
+99,
+"strong"
+],
+[
+"Article 112a",
+269,
+83,
+"probable"
+],
+[
+"OCGA 16-13-30",
+246,
+78,
+"probable"
+],
+[
+"OCGA 16-13-32.5",
+238,
+77,
+"probable"
+]
+],
+"counterfeit drugs": [
+[
+"OCGA 16-13-32.4",
+332,
+99,
+"strong"
+]
+],
+"fake pills": [
+[
+"OCGA 16-13-32.4",
+253,
+99,
+"strong"
+]
+],
+"Counterfeit Substances counterfeit drugs": [
+[
+"OCGA 16-13-32.4",
+358,
+99,
+"strong"
+]
+],
+"OCGA 16-13-32.5": [
+[
+"OCGA 16-13-32.5",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Imitation Controlled Substances": [
+[
+"OCGA 16-13-32.5",
+421,
+99,
+"strong"
+]
+],
+"Offenses involving imitation controlled substances represented as real": [
+[
+"OCGA 16-13-32.5",
+494,
+99,
+"strong"
+]
+],
+"imitation drug": [
+[
+"OCGA 16-13-32.5",
+325,
+99,
+"strong"
+]
+],
+"look alike drugs": [
+[
+"OCGA 16-13-32.5",
+301,
+99,
+"strong"
+]
+],
+"Imitation Controlled Substances imitation drug": [
+[
+"OCGA 16-13-32.5",
+402,
+99,
+"strong"
+],
+[
+"Article 112a",
+218,
+69,
+"probable"
+]
+],
+"OCGA 16-13-33": [
+[
+"OCGA 16-13-33",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Forgery or Alteration of Drug Prescriptions": [
+[
+"OCGA 16-13-33",
+444,
+99,
+"strong"
+]
+],
+"Forgery, alteration, or unlawful use of prescription documents": [
+[
+"OCGA 16-13-33",
+406,
+99,
+"strong"
+],
+[
+"OCGA 16-9-1",
+374,
+94,
+"strong"
+],
+[
+"OCGA 16-13-37",
+281,
+79,
+"probable"
+],
+[
+"Article 112a",
+270,
+77,
+"probable"
+],
+[
+"OCGA 16-13-30",
+236,
+72,
+"probable"
+]
+],
+"forged prescription": [
+[
+"OCGA 16-13-33",
+350,
+99,
+"strong"
+]
+],
+"fake rx": [
+[
+"OCGA 16-13-33",
+269,
+99,
+"strong"
+]
+],
+"Forgery or Alteration of Drug Prescriptions forged prescription": [
+[
+"OCGA 16-13-33",
+448,
+99,
+"strong"
+]
+],
+"OCGA 16-13-33.1": [
+[
+"OCGA 16-13-33.1",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Obtaining Controlled Substances by Fraud or Deception": [
+[
+"OCGA 16-13-33.1",
+478,
+99,
+"strong"
+]
+],
+"Obtaining or attempting to obtain controlled substances by": [
+[
+"OCGA 16-13-33.1",
+278,
+99,
+"strong"
+],
+[
+"OCGA 16-13-32.5",
+180,
+76,
+"probable"
+],
+[
+"Article 112a",
+178,
+76,
+"probable"
+],
+[
+"OCGA 16-13-33",
+167,
+73,
+"probable"
+],
+[
+"OCGA 16-13-30",
+166,
+73,
+"probable"
+],
+[
+"OCGA 16-13-57",
+162,
+72,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+156,
+71,
+"probable"
+],
+[
+"OCGA 16-13-34",
+156,
+71,
+"probable"
+]
+],
+"obtain drugs by fraud": [
+[
+"OCGA 16-13-33.1",
+395,
+99,
+"strong"
+]
+],
+"doctor shopping": [
+[
+"OCGA 16-13-33.1",
+180,
+99,
+"strong"
+]
+],
+"Obtaining Controlled Substances by Fraud or Deception obtain drugs by fraud": [
+[
+"OCGA 16-13-33.1",
+483,
+99,
+"strong"
+]
+],
+"OCGA 16-13-34": [
+[
+"OCGA 16-13-34",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Records and Labeling Violations for Controlled Substances": [
+[
+"OCGA 16-13-34",
+429,
+99,
+"strong"
+],
+[
+"Article 112a",
+271,
+75,
+"probable"
+],
+[
+"OCGA 16-13-30",
+236,
+70,
+"probable"
+]
+],
+"Offenses involving unlawful recordkeeping, labeling, or documentation related": [
+[
+"OCGA 16-13-34",
+320,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+208,
+76,
+"probable"
+]
+],
+"drug record violation": [
+[
+"OCGA 16-13-34",
+310,
+99,
+"strong"
+]
+],
+"controlled substance records": [
+[
+"OCGA 16-13-34",
+300,
+99,
+"strong"
+],
+[
+"Article 112a",
+218,
+81,
+"probable"
+],
+[
+"OCGA 16-13-30",
+204,
+78,
+"probable"
+],
+[
+"OCGA 16-13-32.5",
+186,
+74,
+"probable"
+],
+[
+"OCGA 16-13-30.4",
+165,
+70,
+"probable"
+],
+[
+"OCGA 16-13-57",
+164,
+69,
+"probable"
+],
+[
+"OCGA 16-13-59",
+164,
+69,
+"probable"
+],
+[
+"OCGA 16-13-60",
+164,
+69,
+"probable"
+]
+],
+"Records and Labeling Violations for Controlled Substances drug record violation": [
+[
+"OCGA 16-13-34",
+434,
+99,
+"strong"
+],
+[
+"Article 112a",
+289,
+77,
+"probable"
+],
+[
+"OCGA 16-13-30",
+249,
+71,
+"probable"
+],
+[
+"OCGA 16-13-32.5",
+225,
+67,
+"probable"
+]
+],
+"OCGA 16-13-37": [
+[
+"OCGA 16-13-37",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Unlawful Possession or Transfer of Prescription Blanks": [
+[
+"OCGA 16-13-37",
+555,
+99,
+"strong"
+]
+],
+"Unlawful possession, transfer, or misuse of prescription forms,": [
+[
+"OCGA 16-13-37",
+431,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+264,
+74,
+"probable"
+]
+],
+"stolen prescription pad": [
+[
+"OCGA 16-13-37",
+364,
+99,
+"strong"
+]
+],
+"rx blank theft": [
+[
+"OCGA 16-13-37",
+370,
+99,
+"strong"
+]
+],
+"Unlawful Possession or Transfer of Prescription Blanks stolen prescription pad": [
+[
+"OCGA 16-13-37",
+587,
+99,
+"strong"
+]
+],
+"OCGA 16-13-39": [
+[
+"OCGA 16-13-39",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Unlawful Distribution by Practitioners": [
+[
+"OCGA 16-13-39",
+384,
+99,
+"strong"
+]
+],
+"Practitioner-related controlled-substance violations for distribution/prescribing outside lawful professional": [
+[
+"OCGA 16-13-39",
+460,
+99,
+"strong"
+],
+[
+"Article 112a",
+267,
+72,
+"probable"
+]
+],
+"pill mill": [
+[
+"OCGA 16-13-39",
+275,
+99,
+"strong"
+]
+],
+"unlawful prescribing": [
+[
+"OCGA 16-13-39",
+296,
+99,
+"strong"
+]
+],
+"Unlawful Distribution by Practitioners pill mill": [
+[
+"OCGA 16-13-39",
+423,
+99,
+"strong"
+]
+],
+"OCGA 16-13-45": [
+[
+"OCGA 16-13-45",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Methamphetamine-Related Precursors and Manufacturing": [
+[
+"OCGA 16-13-45",
+409,
+99,
+"strong"
+],
+[
+"Article 112a",
+251,
+74,
+"probable"
+],
+[
+"OCGA 16-13-30",
+231,
+71,
+"probable"
+]
+],
+"Offenses involving precursor chemicals, equipment, and conduct used": [
+[
+"OCGA 16-13-45",
+312,
+99,
+"strong"
+]
+],
+"meth lab": [
+[
+"OCGA 16-13-45",
+287,
+99,
+"strong"
+]
+],
+"meth manufacturing": [
+[
+"OCGA 16-13-45",
+312,
+99,
+"strong"
+]
+],
+"Methamphetamine-Related Precursors and Manufacturing meth lab": [
+[
+"OCGA 16-13-45",
+404,
+99,
+"strong"
+],
+[
+"Article 112a",
+251,
+74,
+"probable"
+],
+[
+"OCGA 16-13-30",
+231,
+71,
+"probable"
+]
+],
+"OCGA 16-13-49": [
+[
+"OCGA 16-13-49",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Drug-Related Civil/Criminal Forfeiture (Operational Reference)": [
+[
+"OCGA 16-13-49",
+543,
+99,
+"strong"
+]
+],
+"Forfeiture framework applicable to property connected to qualifying": [
+[
+"OCGA 16-13-49",
+295,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+183,
+74,
+"probable"
+],
+[
+"18 USC 641",
+179,
+73,
+"probable"
+]
+],
+"drug forfeiture": [
+[
+"OCGA 16-13-49",
+364,
+99,
+"strong"
+]
+],
+"seize drug money": [
+[
+"OCGA 16-13-49",
+345,
+99,
+"strong"
+]
+],
+"Drug-Related Civil/Criminal Forfeiture (Operational Reference) drug forfeiture": [
+[
+"OCGA 16-13-49",
+527,
+99,
+"strong"
+]
+],
+"OCGA 16-13-57": [
+[
+"OCGA 16-13-57",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Schedule I Controlled Substances (Classification Reference)": [
+[
+"OCGA 16-13-57",
+495,
+99,
+"strong"
+],
+[
+"OCGA 16-13-61",
+350,
+80,
+"probable"
+],
+[
+"OCGA 16-13-58",
+347,
+80,
+"probable"
+],
+[
+"OCGA 16-13-59",
+345,
+79,
+"probable"
+],
+[
+"OCGA 16-13-60",
+340,
+78,
+"probable"
+]
+],
+"Schedule I controlled-substance classification reference used to identify": [
+[
+"OCGA 16-13-57",
+398,
+99,
+"strong"
+],
+[
+"OCGA 16-13-58",
+354,
+91,
+"strong"
+],
+[
+"OCGA 16-13-61",
+346,
+90,
+"strong"
+],
+[
+"OCGA 16-13-59",
+341,
+89,
+"strong"
+],
+[
+"OCGA 16-13-60",
+336,
+89,
+"strong"
+],
+[
+"OCGA 16-13-71",
+209,
+68,
+"probable"
+]
+],
+"schedule i drug": [
+[
+"OCGA 16-13-57",
+315,
+99,
+"strong"
+],
+[
+"OCGA 16-13-58",
+207,
+76,
+"probable"
+],
+[
+"OCGA 16-13-59",
+193,
+74,
+"probable"
+],
+[
+"OCGA 16-13-60",
+193,
+74,
+"probable"
+],
+[
+"OCGA 16-13-61",
+193,
+74,
+"probable"
+]
+],
+"heroin schedule": [
+[
+"OCGA 16-13-57",
+274,
+99,
+"strong"
+]
+],
+"Schedule I Controlled Substances (Classification Reference) schedule i drug": [
+[
+"OCGA 16-13-57",
+500,
+99,
+"strong"
+],
+[
+"OCGA 16-13-61",
+371,
+82,
+"probable"
+],
+[
+"OCGA 16-13-58",
+368,
+82,
+"probable"
+],
+[
+"OCGA 16-13-59",
+366,
+82,
+"probable"
+],
+[
+"OCGA 16-13-60",
+361,
+81,
+"probable"
+]
+],
+"OCGA 16-13-58": [
+[
+"OCGA 16-13-58",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Schedule II Controlled Substances (Classification Reference)": [
+[
+"OCGA 16-13-58",
+528,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+360,
+78,
+"probable"
+],
+[
+"OCGA 16-13-59",
+353,
+77,
+"probable"
+],
+[
+"OCGA 16-13-60",
+337,
+75,
+"probable"
+],
+[
+"OCGA 16-13-61",
+337,
+75,
+"probable"
+]
+],
+"Schedule II controlled-substance classification reference for charging support": [
+[
+"OCGA 16-13-58",
+458,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+411,
+92,
+"strong"
+],
+[
+"OCGA 16-13-59",
+411,
+92,
+"strong"
+],
+[
+"OCGA 16-13-60",
+395,
+90,
+"strong"
+],
+[
+"OCGA 16-13-61",
+395,
+90,
+"strong"
+]
+],
+"schedule ii drug": [
+[
+"OCGA 16-13-58",
+418,
+99,
+"strong"
+]
+],
+"cocaine schedule": [
+[
+"OCGA 16-13-58",
+342,
+99,
+"strong"
+]
+],
+"Schedule II Controlled Substances (Classification Reference) schedule ii drug": [
+[
+"OCGA 16-13-58",
+533,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+381,
+80,
+"probable"
+],
+[
+"OCGA 16-13-59",
+374,
+80,
+"probable"
+],
+[
+"OCGA 16-13-60",
+358,
+78,
+"probable"
+],
+[
+"OCGA 16-13-61",
+358,
+78,
+"probable"
+]
+],
+"OCGA 16-13-59": [
+[
+"OCGA 16-13-59",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Schedule III Controlled Substances (Classification Reference)": [
+[
+"OCGA 16-13-59",
+530,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+358,
+78,
+"probable"
+],
+[
+"OCGA 16-13-58",
+342,
+76,
+"probable"
+],
+[
+"OCGA 16-13-60",
+335,
+75,
+"probable"
+],
+[
+"OCGA 16-13-61",
+335,
+75,
+"probable"
+]
+],
+"Schedule III classification reference to support controlled-substance charging": [
+[
+"OCGA 16-13-59",
+456,
+99,
+"strong"
+],
+[
+"OCGA 16-13-60",
+398,
+91,
+"strong"
+],
+[
+"OCGA 16-13-61",
+398,
+91,
+"strong"
+],
+[
+"OCGA 16-13-57",
+385,
+89,
+"strong"
+],
+[
+"OCGA 16-13-58",
+381,
+88,
+"strong"
+]
+],
+"schedule iii drug": [
+[
+"OCGA 16-13-59",
+409,
+99,
+"strong"
+]
+],
+"anabolic steroid controlled": [
+[
+"OCGA 16-13-59",
+327,
+99,
+"strong"
+]
+],
+"Schedule III Controlled Substances (Classification Reference) schedule iii drug": [
+[
+"OCGA 16-13-59",
+535,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+379,
+80,
+"probable"
+],
+[
+"OCGA 16-13-58",
+363,
+78,
+"probable"
+],
+[
+"OCGA 16-13-60",
+357,
+77,
+"probable"
+],
+[
+"OCGA 16-13-61",
+357,
+77,
+"probable"
+]
+],
+"OCGA 16-13-60": [
+[
+"OCGA 16-13-60",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Schedule IV Controlled Substances (Classification Reference)": [
+[
+"OCGA 16-13-60",
+521,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+360,
+79,
+"probable"
+],
+[
+"OCGA 16-13-58",
+344,
+77,
+"probable"
+],
+[
+"OCGA 16-13-59",
+342,
+76,
+"probable"
+],
+[
+"OCGA 16-13-61",
+337,
+76,
+"probable"
+]
+],
+"Schedule IV classification reference to support controlled-substance charging": [
+[
+"OCGA 16-13-60",
+450,
+99,
+"strong"
+],
+[
+"OCGA 16-13-59",
+404,
+92,
+"strong"
+],
+[
+"OCGA 16-13-61",
+399,
+91,
+"strong"
+],
+[
+"OCGA 16-13-57",
+386,
+89,
+"strong"
+],
+[
+"OCGA 16-13-58",
+383,
+89,
+"strong"
+]
+],
+"schedule iv drug": [
+[
+"OCGA 16-13-60",
+404,
+99,
+"strong"
+]
+],
+"alprazolam schedule": [
+[
+"OCGA 16-13-60",
+274,
+99,
+"strong"
+]
+],
+"Schedule IV Controlled Substances (Classification Reference) schedule iv drug": [
+[
+"OCGA 16-13-60",
+526,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+381,
+81,
+"probable"
+],
+[
+"OCGA 16-13-58",
+365,
+79,
+"probable"
+],
+[
+"OCGA 16-13-59",
+363,
+79,
+"probable"
+],
+[
+"OCGA 16-13-61",
+358,
+78,
+"probable"
+]
+],
+"OCGA 16-13-61": [
+[
+"OCGA 16-13-61",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Schedule V Controlled Substances (Classification Reference)": [
+[
+"OCGA 16-13-61",
+521,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+360,
+79,
+"probable"
+],
+[
+"OCGA 16-13-60",
+347,
+77,
+"probable"
+],
+[
+"OCGA 16-13-58",
+344,
+77,
+"probable"
+],
+[
+"OCGA 16-13-59",
+342,
+76,
+"probable"
+]
+],
+"Schedule V classification reference to support controlled-substance charging": [
+[
+"OCGA 16-13-61",
+450,
+99,
+"strong"
+],
+[
+"OCGA 16-13-59",
+404,
+92,
+"strong"
+],
+[
+"OCGA 16-13-60",
+399,
+91,
+"strong"
+],
+[
+"OCGA 16-13-57",
+386,
+89,
+"strong"
+],
+[
+"OCGA 16-13-58",
+383,
+89,
+"strong"
+]
+],
+"schedule v drug": [
+[
+"OCGA 16-13-61",
+404,
+99,
+"strong"
+]
+],
+"codeine mixture schedule": [
+[
+"OCGA 16-13-61",
+306,
+99,
+"strong"
+]
+],
+"Schedule V Controlled Substances (Classification Reference) schedule v drug": [
+[
+"OCGA 16-13-61",
+526,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+381,
+81,
+"probable"
+],
+[
+"OCGA 16-13-60",
+368,
+79,
+"probable"
+],
+[
+"OCGA 16-13-58",
+365,
+79,
+"probable"
+],
+[
+"OCGA 16-13-59",
+363,
+79,
+"probable"
+]
+],
+"OCGA 16-13-71": [
+[
+"OCGA 16-13-71",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Marijuana and Hashish Offenses (Classification/Handling Reference)": [
+[
+"OCGA 16-13-71",
+515,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+515,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+512,
+99,
+"strong"
+]
+],
+"Marijuana/hashish statutory treatment reference used with offense sections": [
+[
+"OCGA 16-13-71",
+417,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+417,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+414,
+99,
+"strong"
+],
+[
+"OCGA 16-13-57",
+236,
+71,
+"probable"
+]
+],
+"hashish": [
+[
+"OCGA 16-13-71",
+268,
+99,
+"strong"
+]
+],
+"thc concentrate": [
+[
+"OCGA 16-13-71",
+175,
+99,
+"strong"
+]
+],
+"Marijuana and Hashish Offenses (Classification/Handling Reference) hashish": [
+[
+"OCGA 16-13-71",
+499,
+99,
+"strong"
+],
+[
+"OCGA 16-13-75",
+499,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30",
+496,
+99,
+"strong"
+]
+],
+"OCGA 40-2-8": [
+[
+"OCGA 40-2-8",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Display of License Plate": [
+[
+"OCGA 40-2-8",
+394,
+99,
+"strong"
+]
+],
+"Requires proper display of valid plate/registration.": [
+[
+"OCGA 40-2-8",
+347,
+99,
+"strong"
+]
+],
+"no plate": [
+[
+"OCGA 40-2-8",
+307,
+99,
+"strong"
+]
+],
+"plate display": [
+[
+"OCGA 40-2-8",
+381,
+99,
+"strong"
+]
+],
+"Display of License Plate no plate": [
+[
+"OCGA 40-2-8",
+359,
+99,
+"strong"
+]
+],
+"OCGA 40-2-41": [
+[
+"OCGA 40-2-41",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Registration Required": [
+[
+"OCGA 40-2-41",
+313,
+99,
+"strong"
+],
+[
+"OCGA 40-2-8",
+180,
+71,
+"probable"
+]
+],
+"Motor vehicles must be properly registered as required": [
+[
+"OCGA 40-2-41",
+317,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+206,
+76,
+"probable"
+],
+[
+"OCGA 40-6-123",
+190,
+73,
+"probable"
+]
+],
+"expired registration": [
+[
+"OCGA 40-2-41",
+287,
+99,
+"strong"
+]
+],
+"unregistered vehicle": [
+[
+"OCGA 40-2-41",
+266,
+99,
+"strong"
+]
+],
+"Registration Required expired registration": [
+[
+"OCGA 40-2-41",
+335,
+99,
+"strong"
+]
+],
+"OCGA 40-5-20": [
+[
+"OCGA 40-5-20",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Driving Without a Valid License": [
+[
+"OCGA 40-5-20",
+441,
+99,
+"strong"
+]
+],
+"Operating a vehicle without required valid license authority.": [
+[
+"OCGA 40-5-20",
+441,
+99,
+"strong"
+],
+[
+"OCGA 16-8-60",
+237,
+69,
+"probable"
+]
+],
+"no license": [
+[
+"OCGA 40-5-20",
+296,
+99,
+"strong"
+]
+],
+"unlicensed driver": [
+[
+"OCGA 40-5-20",
+154,
+99,
+"strong"
+]
+],
+"Driving Without a Valid License no license": [
+[
+"OCGA 40-5-20",
+441,
+99,
+"strong"
+]
+],
+"OCGA 40-5-67.1": [
+[
+"OCGA 40-5-67.1",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Implied Consent Notice": [
+[
+"OCGA 40-5-67.1",
+382,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+382,
+99,
+"strong"
+],
+[
+"OCGA 40-6-392",
+374,
+97,
+"strong"
+]
+],
+"Implied consent advisement framework used in DUI investigations.": [
+[
+"OCGA 40-5-67.1",
+389,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+389,
+99,
+"strong"
+],
+[
+"OCGA 40-6-392",
+383,
+98,
+"strong"
+]
+],
+"implied consent": [
+[
+"OCGA 40-5-67.1",
+359,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+359,
+99,
+"strong"
+],
+[
+"OCGA 40-6-392",
+351,
+97,
+"strong"
+]
+],
+"dui refusal notice": [
+[
+"OCGA 40-5-67.1",
+362,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+362,
+99,
+"strong"
+]
+],
+"Implied Consent Notice implied consent": [
+[
+"OCGA 40-5-67.1",
+366,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+366,
+99,
+"strong"
+],
+[
+"OCGA 40-6-392",
+358,
+97,
+"strong"
+]
+],
+"OCGA 40-5-121": [
+[
+"OCGA 40-5-121",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Driving While License Suspended or Revoked": [
+[
+"OCGA 40-5-121",
+419,
+99,
+"strong"
+],
+[
+"OCGA 40-6-397",
+227,
+69,
+"probable"
+]
+],
+"Operating motor vehicle while license privilege is suspended/revoked/canceled.": [
+[
+"OCGA 40-5-121",
+465,
+99,
+"strong"
+],
+[
+"OCGA 40-5-20",
+248,
+69,
+"probable"
+]
+],
+"suspended license": [
+[
+"OCGA 40-5-121",
+298,
+99,
+"strong"
+]
+],
+"revoked license": [
+[
+"OCGA 40-5-121",
+298,
+99,
+"strong"
+]
+],
+"Driving While License Suspended or Revoked suspended license": [
+[
+"OCGA 40-5-121",
+403,
+99,
+"strong"
+],
+[
+"OCGA 40-6-397",
+227,
+71,
+"probable"
+]
+],
+"OCGA 40-6-20": [
+[
+"OCGA 40-6-20",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Obedience to Traffic-Control Devices": [
+[
+"OCGA 40-6-20",
+457,
+99,
+"strong"
+],
+[
+"OCGA 40-6-72",
+453,
+99,
+"strong"
+]
+],
+"Drivers must obey official traffic control devices unless": [
+[
+"OCGA 40-6-20",
+454,
+99,
+"strong"
+],
+[
+"OCGA 40-6-72",
+451,
+99,
+"strong"
+]
+],
+"red light": [
+[
+"OCGA 40-6-20",
+207,
+99,
+"strong"
+],
+[
+"OCGA 40-6-72",
+203,
+98,
+"strong"
+]
+],
+"traffic signal": [
+[
+"OCGA 40-6-20",
+313,
+99,
+"strong"
+]
+],
+"Obedience to Traffic-Control Devices red light": [
+[
+"OCGA 40-6-20",
+452,
+99,
+"strong"
+],
+[
+"OCGA 40-6-72",
+448,
+99,
+"strong"
+]
+],
+"OCGA 40-6-221": [
+[
+"OCGA 40-6-221",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Unauthorized Use of Disabled Parking": [
+[
+"OCGA 40-6-221",
+331,
+99,
+"strong"
+]
+],
+"Prohibits parking in designated disabled parking spaces without": [
+[
+"OCGA 40-6-221",
+277,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+201,
+81,
+"probable"
+]
+],
+"handicap parking": [
+[
+"OCGA 40-6-221",
+291,
+99,
+"strong"
+]
+],
+"Unauthorized Use of Disabled Parking handicap parking": [
+[
+"OCGA 40-6-221",
+341,
+99,
+"strong"
+]
+],
+"OCGA 40-6-48": [
+[
+"OCGA 40-6-48",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Failure to Maintain Lane": [
+[
+"OCGA 40-6-48",
+569,
+99,
+"strong"
+]
+],
+"Driver must maintain lane as nearly as practical.": [
+[
+"OCGA 40-6-48",
+356,
+99,
+"strong"
+]
+],
+"weaving": [
+[
+"OCGA 40-6-48",
+207,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+207,
+99,
+"strong"
+]
+],
+"Failure to Maintain Lane failure to maintain lane": [
+[
+"OCGA 40-6-48",
+388,
+99,
+"strong"
+]
+],
+"OCGA 40-6-49": [
+[
+"OCGA 40-6-49",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Following Too Closely": [
+[
+"OCGA 40-6-49",
+474,
+99,
+"strong"
+]
+],
+"Following distance must be reasonable and prudent.": [
+[
+"OCGA 40-6-49",
+280,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+155,
+70,
+"probable"
+]
+],
+"tailgating": [
+[
+"OCGA 40-6-49",
+134,
+99,
+"strong"
+]
+],
+"Following Too Closely tailgating": [
+[
+"OCGA 40-6-49",
+310,
+99,
+"strong"
+]
+],
+"OCGA 40-6-72": [
+[
+"OCGA 40-6-72",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Stop Signs and Yield Signs": [
+[
+"OCGA 40-6-72",
+404,
+99,
+"strong"
+],
+[
+"OCGA 40-6-20",
+404,
+99,
+"strong"
+]
+],
+"Requires proper stop/yield behavior at stop/yield intersections.": [
+[
+"OCGA 40-6-72",
+320,
+99,
+"strong"
+]
+],
+"failed to stop": [
+[
+"OCGA 40-6-72",
+267,
+99,
+"strong"
+]
+],
+"Stop Signs and Yield Signs ran stop sign": [
+[
+"OCGA 40-6-72",
+351,
+99,
+"strong"
+],
+[
+"OCGA 40-6-20",
+351,
+99,
+"strong"
+]
+],
+"OCGA 40-6-123": [
+[
+"OCGA 40-6-123",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Turning Movements and Required Signals": [
+[
+"OCGA 40-6-123",
+384,
+99,
+"strong"
+]
+],
+"Requires proper signaling before turns/lane changes.": [
+[
+"OCGA 40-6-123",
+422,
+99,
+"strong"
+]
+],
+"no turn signal": [
+[
+"OCGA 40-6-123",
+382,
+99,
+"strong"
+]
+],
+"failed to signal": [
+[
+"OCGA 40-6-123",
+285,
+99,
+"strong"
+]
+],
+"Turning Movements and Required Signals no turn signal": [
+[
+"OCGA 40-6-123",
+404,
+99,
+"strong"
+]
+],
+"OCGA 40-6-181": [
+[
+"OCGA 40-6-181",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Speed Restrictions": [
+[
+"OCGA 40-6-181",
+281,
+99,
+"strong"
+]
+],
+"Driving above applicable lawful speed limit.": [
+[
+"OCGA 40-6-181",
+351,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+196,
+70,
+"probable"
+]
+],
+"speeding": [
+[
+"OCGA 40-6-181",
+189,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+103,
+65,
+"probable"
+],
+[
+"OCGA 40-6-397",
+100,
+63,
+"probable"
+]
+],
+"Speed Restrictions speeding": [
+[
+"OCGA 40-6-181",
+290,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+162,
+70,
+"probable"
+]
+],
+"MCLBAO 5560.9G CH3-11": [
+[
+"MCLBAO 5560.9G CH3-11",
+348,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-16/17",
+264,
+83,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+246,
+80,
+"probable"
+]
+],
+"MCLB Albany Base Speed Limits": [
+[
+"MCLBAO 5560.9G CH3-11",
+585,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH6",
+351,
+73,
+"probable"
+]
+],
+"On MCLB Albany, speed must be reasonable/prudent and": [
+[
+"MCLBAO 5560.9G CH3-11",
+444,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH6",
+287,
+76,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+253,
+71,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-16/17",
+244,
+69,
+"probable"
+]
+],
+"mclb speed limit": [
+[
+"MCLBAO 5560.9G CH3-11",
+488,
+99,
+"strong"
+]
+],
+"base speed limit": [
+[
+"MCLBAO 5560.9G CH3-11",
+526,
+99,
+"strong"
+]
+],
+"MCLB Albany Base Speed Limits mclb speed limit": [
+[
+"MCLBAO 5560.9G CH3-11",
+569,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH6",
+344,
+73,
+"probable"
+]
+],
+"MCLBAO 5560.9G CH3-16/17": [
+[
+"MCLBAO 5560.9G CH3-16/17",
+366,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+246,
+78,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+246,
+78,
+"probable"
+]
+],
+"MCLB Albany Cell Phone and Texting Restrictions": [
+[
+"MCLBAO 5560.9G CH3-16/17",
+573,
+99,
+"strong"
+]
+],
+"Cell phone use by drivers aboard MCLB Albany": [
+[
+"MCLBAO 5560.9G CH3-16/17",
+414,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+312,
+83,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+289,
+79,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH6",
+267,
+76,
+"probable"
+]
+],
+"mclb cell phone": [
+[
+"MCLBAO 5560.9G CH3-16/17",
+431,
+99,
+"strong"
+]
+],
+"base texting while driving": [
+[
+"18 USC 1382",
+560,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-16/17",
+347,
+74,
+"probable"
+],
+[
+"OCGA 40-6-241",
+308,
+70,
+"probable"
+]
+],
+"MCLB Albany Cell Phone and Texting Restrictions mclb cell phone": [
+[
+"MCLBAO 5560.9G CH3-16/17",
+557,
+99,
+"strong"
+]
+],
+"MCLBAO 5560.9G CH3-18": [
+[
+"MCLBAO 5560.9G CH3-18",
+348,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-16/17",
+264,
+83,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+246,
+80,
+"probable"
+]
+],
+"MCLB Albany Seat Belt Requirements": [
+[
+"MCLBAO 5560.9G CH3-18",
+516,
+99,
+"strong"
+]
+],
+"Seat belt use is mandatory for all occupants": [
+[
+"MCLBAO 5560.9G CH3-18",
+287,
+99,
+"strong"
+]
+],
+"mclb seat belt": [
+[
+"MCLBAO 5560.9G CH3-18",
+464,
+99,
+"strong"
+]
+],
+"base seat belt violation": [
+[
+"MCLBAO 5560.9G CH3-18",
+325,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+222,
+78,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH6",
+173,
+69,
+"probable"
+]
+],
+"MCLB Albany Seat Belt Requirements mclb seat belt": [
+[
+"MCLBAO 5560.9G CH3-18",
+500,
+99,
+"strong"
+]
+],
+"MCLBAO 5560.9G CH6": [
+[
+"MCLBAO 5560.9G CH6",
+348,
+99,
+"strong"
+]
+],
+"MCLB Albany Base Traffic Court": [
+[
+"MCLBAO 5560.9G CH6",
+598,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+353,
+73,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+322,
+69,
+"probable"
+]
+],
+"MCLB Albany Base Traffic Court adjudicates installation traffic": [
+[
+"MCLBAO 5560.9G CH6",
+624,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+372,
+73,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+330,
+68,
+"probable"
+]
+],
+"base traffic court": [
+[
+"MCLBAO 5560.9G CH6",
+580,
+99,
+"strong"
+]
+],
+"MCLB Albany Base Traffic Court mclb traffic court": [
+[
+"MCLBAO 5560.9G CH6",
+582,
+99,
+"strong"
+],
+[
+"MCLBAO 5560.9G CH3-11",
+346,
+73,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-18",
+314,
+69,
+"probable"
+]
+],
+"OCGA 40-6-241": [
+[
+"OCGA 40-6-241",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Restrictions on writing/sending/reading text-based communication while driving.": [
+[
+"OCGA 40-6-241",
+358,
+99,
+"strong"
+],
+[
+"OCGA 40-6-397",
+227,
+75,
+"probable"
+]
+],
+"phone while driving": [
+[
+"OCGA 40-6-241",
+280,
+99,
+"strong"
+],
+[
+"OCGA 40-6-397",
+227,
+87,
+"strong"
+],
+[
+"OCGA 40-6-390",
+165,
+72,
+"probable"
+],
+[
+"OCGA 40-6-391",
+150,
+69,
+"probable"
+]
+],
+"Texting While Driving texting while driving": [
+[
+"OCGA 40-6-241",
+286,
+99,
+"strong"
+],
+[
+"OCGA 40-6-397",
+227,
+86,
+"strong"
+],
+[
+"OCGA 40-6-390",
+165,
+71,
+"probable"
+],
+[
+"MCLBAO 5560.9G CH3-16/17",
+156,
+69,
+"probable"
+],
+[
+"OCGA 40-6-391",
+150,
+68,
+"probable"
+]
+],
+"OCGA 40-6-270": [
+[
+"OCGA 40-6-270",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Duty Upon Striking a Vehicle (Hit and Run)": [
+[
+"OCGA 40-6-270",
+434,
+99,
+"strong"
+],
+[
+"OCGA 16-5-23",
+434,
+99,
+"strong"
+],
+[
+"OCGA 16-5-20",
+431,
+99,
+"strong"
+],
+[
+"OCGA 40-6-271",
+305,
+80,
+"probable"
+]
+],
+"Stopping, exchanging information, and rendering aid duties after": [
+[
+"OCGA 40-6-270",
+262,
+99,
+"strong"
+]
+],
+"hit and run": [
+[
+"OCGA 40-6-270",
+228,
+99,
+"strong"
+],
+[
+"OCGA 16-5-23",
+228,
+99,
+"strong"
+],
+[
+"OCGA 16-5-20",
+225,
+98,
+"strong"
+]
+],
+"left scene": [
+[
+"OCGA 40-6-270",
+175,
+99,
+"strong"
+]
+],
+"Duty Upon Striking a Vehicle (Hit and Run) hit and run": [
+[
+"OCGA 40-6-270",
+418,
+99,
+"strong"
+],
+[
+"OCGA 16-5-23",
+418,
+99,
+"strong"
+],
+[
+"OCGA 16-5-20",
+415,
+99,
+"strong"
+],
+[
+"OCGA 40-6-271",
+305,
+81,
+"probable"
+]
+],
+"OCGA 40-6-271": [
+[
+"OCGA 40-6-271",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Duty Upon Striking Unattended Vehicle or Property": [
+[
+"OCGA 40-6-271",
+560,
+99,
+"strong"
+]
+],
+"Requires stop/notice duties after striking unattended vehicle/property.": [
+[
+"OCGA 40-6-271",
+508,
+99,
+"strong"
+]
+],
+"struck parked car": [
+[
+"OCGA 40-6-271",
+267,
+99,
+"strong"
+]
+],
+"left scene property damage": [
+[
+"18 USC 1382",
+194,
+99,
+"strong"
+],
+[
+"18 USC 641",
+190,
+97,
+"strong"
+],
+[
+"18 USC 1361",
+187,
+97,
+"strong"
+],
+[
+"Article 108",
+158,
+87,
+"strong"
+],
+[
+"OCGA 40-6-271",
+156,
+86,
+"strong"
+],
+[
+"OCGA 16-7-1",
+154,
+86,
+"strong"
+],
+[
+"OCGA 16-8-7",
+125,
+76,
+"probable"
+]
+],
+"Duty Upon Striking Unattended Vehicle or Property struck parked car": [
+[
+"OCGA 40-6-271",
+607,
+99,
+"strong"
+]
+],
+"OCGA 40-6-390": [
+[
+"OCGA 40-6-390",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Reckless Driving": [
+[
+"OCGA 40-6-390",
+440,
+99,
+"strong"
+]
+],
+"Driving with reckless disregard for safety of persons/property.": [
+[
+"OCGA 40-6-390",
+395,
+99,
+"strong"
+],
+[
+"18 USC 1382",
+267,
+78,
+"probable"
+]
+],
+"unsafe driving": [
+[
+"OCGA 40-6-390",
+257,
+99,
+"strong"
+],
+[
+"OCGA 40-6-397",
+162,
+75,
+"probable"
+]
+],
+"Reckless Driving reckless driving": [
+[
+"OCGA 40-6-390",
+295,
+99,
+"strong"
+]
+],
+"OCGA 40-6-391": [
+[
+"OCGA 40-6-391",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Driving Under the Influence": [
+[
+"OCGA 40-6-391",
+367,
+99,
+"strong"
+]
+],
+"DUI offense for less-safe/per se alcohol, drugs, or": [
+[
+"OCGA 40-6-391",
+337,
+99,
+"strong"
+]
+],
+"dui": [
+[
+"OCGA 40-6-391",
+250,
+99,
+"strong"
+],
+[
+"OCGA 40-6-392",
+140,
+71,
+"probable"
+],
+[
+"OCGA 40-5-67.1",
+138,
+70,
+"probable"
+]
+],
+"impaired driving": [
+[
+"OCGA 40-6-391",
+228,
+99,
+"strong"
+],
+[
+"OCGA 40-6-397",
+178,
+85,
+"strong"
+],
+[
+"OCGA 40-6-241",
+135,
+73,
+"probable"
+],
+[
+"OCGA 40-6-390",
+124,
+69,
+"probable"
+]
+],
+"Driving Under the Influence dui": [
+[
+"OCGA 40-6-391",
+398,
+99,
+"strong"
+]
+],
+"OCGA 40-6-392": [
+[
+"OCGA 40-6-392",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Chemical Tests / Evidence in DUI Cases": [
+[
+"OCGA 40-6-392",
+507,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+507,
+99,
+"strong"
+]
+],
+"Chemical test evidence and admissibility framework for DUI": [
+[
+"OCGA 40-6-391",
+423,
+99,
+"strong"
+],
+[
+"OCGA 40-6-392",
+423,
+99,
+"strong"
+]
+],
+"chemical test": [
+[
+"OCGA 40-6-392",
+386,
+99,
+"strong"
+]
+],
+"breath test": [
+[
+"OCGA 40-6-392",
+270,
+99,
+"strong"
+]
+],
+"Chemical Tests / Evidence in DUI Cases chemical test": [
+[
+"OCGA 40-6-392",
+491,
+99,
+"strong"
+],
+[
+"OCGA 40-6-391",
+491,
+99,
+"strong"
+]
+],
+"OCGA 40-6-395": [
+[
+"OCGA 40-6-395",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Fleeing or Attempting to Elude a Police Officer": [
+[
+"OCGA 40-6-395",
+333,
+99,
+"strong"
+]
+],
+"Willful failure/refusal to stop after visual/audible signal from": [
+[
+"OCGA 40-6-395",
+376,
+99,
+"strong"
+]
+],
+"fleeing and eluding": [
+[
+"OCGA 40-6-395",
+226,
+99,
+"strong"
+]
+],
+"failed to stop for police": [
+[
+"OCGA 40-6-395",
+280,
+99,
+"strong"
+]
+],
+"Fleeing or Attempting to Elude a Police Officer fleeing and eluding": [
+[
+"OCGA 40-6-395",
+343,
+99,
+"strong"
+]
+],
+"OCGA 40-6-397": [
+[
+"OCGA 40-6-397",
+214,
+99,
+"strong"
+],
+[
+"OCGA 16-6-1",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-22",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-6-8",
+124,
+71,
+"probable"
+],
+[
+"OCGA 16-10-20",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-24",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-25",
+112,
+67,
+"probable"
+],
+[
+"OCGA 16-10-70",
+112,
+67,
+"probable"
+]
+],
+"Aggressive Driving": [
+[
+"OCGA 40-6-397",
+501,
+99,
+"strong"
+]
+],
+"Committing listed traffic offenses with intent to annoy,": [
+[
+"OCGA 40-6-397",
+321,
+99,
+"strong"
+]
+],
+"road rage driving": [
+[
+"OCGA 40-6-397",
+345,
+99,
+"strong"
+]
+],
+"Aggressive Driving aggressive driving": [
+[
+"OCGA 40-6-397",
+356,
+99,
+"strong"
+]
+],
+"Article 86": [
+[
+"Article 86",
+261,
+99,
+"strong"
+]
+],
+"Absence Without Leave": [
+[
+"Article 86",
+340,
+99,
+"strong"
+]
+],
+"Covers failure to go, going from, or absenting": [
+[
+"Article 86",
+237,
+99,
+"strong"
+],
+[
+"Article 92",
+179,
+83,
+"probable"
+]
+],
+"absence": [
+[
+"Article 86",
+190,
+99,
+"strong"
+]
+],
+"Absence Without Leave awol": [
+[
+"Article 86",
+370,
+99,
+"strong"
+]
+],
+"Article 89": [
+[
+"Article 89",
+261,
+99,
+"strong"
+]
+],
+"Disrespect Toward a Superior Commissioned Officer": [
+[
+"Article 89",
+513,
+99,
+"strong"
+]
+],
+"Punishes disrespectful language or behavior toward a superior": [
+[
+"Article 89",
+352,
+99,
+"strong"
+]
+],
+"disrespect": [
+[
+"Article 89",
+243,
+99,
+"strong"
+]
+],
+"superior officer": [
+[
+"Article 89",
+348,
+99,
+"strong"
+],
+[
+"Article 90",
+200,
+71,
+"probable"
+]
+],
+"Disrespect Toward a Superior Commissioned Officer disrespect": [
+[
+"Article 89",
+497,
+99,
+"strong"
+]
+],
+"Article 91": [
+[
+"Article 91",
+261,
+99,
+"strong"
+]
+],
+"Insubordinate Conduct Toward Warrant Officer, NCO, or Petty Officer": [
+[
+"Article 91",
+553,
+99,
+"strong"
+]
+],
+"Addresses assault, disobedience, or disrespect toward specified military": [
+[
+"18 USC 1382",
+557,
+99,
+"strong"
+],
+[
+"Article 91",
+399,
+80,
+"probable"
+]
+],
+"nco disrespect": [
+[
+"Article 91",
+322,
+99,
+"strong"
+]
+],
+"insubordinate": [
+[
+"Article 91",
+256,
+99,
+"strong"
+]
+],
+"Insubordinate Conduct Toward Warrant Officer, NCO, or Petty Officer nco disrespect": [
+[
+"Article 91",
+561,
+99,
+"strong"
+]
+],
+"Article 92": [
+[
+"Article 92",
+310,
+99,
+"strong"
+]
+],
+"Failure to Obey Order or Regulation": [
+[
+"Article 92",
+458,
+99,
+"strong"
+]
+],
+"Punishes violation of lawful general orders, other lawful": [
+[
+"Article 92",
+350,
+99,
+"strong"
+]
+],
+"failure to obey": [
+[
+"Article 92",
+375,
+99,
+"strong"
+]
+],
+"general order": [
+[
+"Article 92",
+382,
+99,
+"strong"
+]
+],
+"Failure to Obey Order or Regulation failure to obey": [
+[
+"Article 92",
+442,
+99,
+"strong"
+]
+],
+"Article 128": [
+[
+"Article 128",
+261,
+99,
+"strong"
+],
+[
+"Article 128b",
+224,
+89,
+"strong"
+]
+],
+"Assault": [
+[
+"Article 128",
+385,
+99,
+"strong"
+]
+],
+"Covers attempts or offers to do bodily harm,": [
+[
+"Article 128",
+264,
+99,
+"strong"
+]
+],
+"Assault assault": [
+[
+"Article 128",
+240,
+99,
+"strong"
+],
+[
+"OCGA 16-5-21",
+131,
+69,
+"probable"
+]
+],
+"Article 128b": [
+[
+"Article 128b",
+504,
+99,
+"strong"
+]
+],
+"Domestic Violence": [
+[
+"Article 128b",
+429,
+99,
+"strong"
+],
+[
+"18 USC 2261",
+305,
+80,
+"probable"
+]
+],
+"Punishes domestic violence offenses under the UCMJ, including": [
+[
+"Article 128b",
+575,
+99,
+"strong"
+]
+],
+"suspended registration": [
+[
+"OCGA 40-5-121",
+76,
+87,
+"strong"
+],
+[
+"OCGA 40-2-8",
+75,
+85,
+"strong"
+],
+[
+"OCGA 40-2-41",
+72,
+82,
+"probable"
+]
+],
+"pooping in the road": [
+[
+"OCGA 16-11-39",
+62,
+83,
+"probable"
+],
+[
+"OCGA 16-6-8",
+62,
+83,
+"probable"
+]
+],
+"pooping in public": [
+[
+"OCGA 16-11-39",
+126,
+99,
+"strong"
+],
+[
+"OCGA 16-6-8",
+126,
+99,
+"strong"
+]
+],
+"narcotic possesion": [
+[
+"OCGA 16-13-30.1",
+124,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.3",
+124,
+99,
+"strong"
+],
+[
+"OCGA 16-13-30.4",
+124,
+99,
+"strong"
+],
+[
+"OCGA 16-13-39",
+124,
+99,
+"strong"
+],
+[
+"OCGA 16-13-49",
+124,
+99,
+"strong"
+],
+[
+"Article 112a",
+117,
+95,
+"strong"
+],
+[
+"OCGA 16-13-31",
+116,
+94,
+"strong"
+],
+[
+"OCGA 16-13-32.4",
+116,
+94,
+"strong"
+]
+],
+"firearm on military instalation": [
+[
+"18 USC 1382",
+365,
+99,
+"strong"
+]
+],
+"unpaid child support": [
+[
+"OCGA 16-5-70",
+44,
+77,
+"probable"
+]
+],
+"restraining order violation": [
+[
+"18 USC 2262",
+229,
+99,
+"strong"
+],
+[
+"Article 92",
+205,
+92,
+"strong"
+],
+[
+"OCGA 16-5-91",
+138,
+73,
+"probable"
+]
+],
+"failure to stop at a stop sign": [
+[
+"OCGA 40-6-20",
+150,
+99,
+"strong"
+],
+[
+"OCGA 40-6-72",
+150,
+99,
+"strong"
+],
+[
+"Article 92",
+112,
+81,
+"probable"
+],
+[
+"OCGA 40-6-395",
+110,
+80,
+"probable"
+],
+[
+"OCGA 40-6-48",
+93,
+67,
+"probable"
+]
+],
+"what is a domestic dispute": [
+[
+"Article 128b",
+207,
+99,
+"strong"
+],
+[
+"18 USC 2261",
+170,
+87,
+"strong"
+]
+],
+"poop in public": [
+[
+"OCGA 16-6-8",
+121,
+99,
+"strong"
+]
+],
+"stat sheet": [
+[
+"18 USC 471",
+64,
+83,
+"probable"
+],
+[
+"Article 108",
+52,
+68,
+"probable"
+]
+],
+"pooping in the street": [
+[
+"OCGA 16-11-39",
+56,
+81,
+"probable"
+],
+[
+"OCGA 16-6-8",
+56,
+81,
+"probable"
+]
+],
+"Victim said husband pushed her and took her phone": [
+[
+"OCGA 16-5-23",
+276,
+99,
+"strong"
+],
+[
+"Article 128b",
+276,
+99,
+"strong"
+],
+[
+"OCGA 16-5-20",
+273,
+98,
+"strong"
+],
+[
+"OCGA 16-5-23.1",
+270,
+97,
+"strong"
+],
+[
+"18 USC 2261",
+208,
+83,
+"probable"
+]
+],
+"A man came back onto base after being told by police not to return": [
+[
+"18 USC 1382",
+544,
+99,
+"strong"
+]
+],
+"subject was pooping in public near the roadway outside the PX no property was damaged and nobody was barred from base": [
+[
+"OCGA 16-11-39",
+151,
+99,
+"strong"
+],
+[
+"OCGA 16-6-8",
+151,
+99,
+"strong"
+]
+]
+}

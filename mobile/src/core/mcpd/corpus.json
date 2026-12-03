@@ -1,0 +1,3841 @@
+[
+ {
+  "record_id": "OCGA 16-5-1",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-1",
+  "title": "Murder",
+  "summary": "Unlawful killing of another human being under malice or felony-murder theories.",
+  "elements": [
+   "A human being was killed.",
+   "The accused caused the death.",
+   "The killing met a statutory murder theory."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Murder",
+  "plain_language_summary": "Unlawful killing of another human being under malice or felony-murder theories.",
+  "required_elements": [
+   "A human being was killed.",
+   "The accused caused the death.",
+   "The killing met a statutory murder theory."
+  ],
+  "keywords": [
+   "murder",
+   "homicide",
+   "killed victim",
+   "malice murder",
+   "felony murder"
+  ],
+  "minimum_punishment": "As provided by statute and sentencing court.",
+  "maximum_punishment": "As provided by statute and sentencing court.",
+  "offense_id": "OCGA 16-5-1",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-1",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-1"
+ },
+ {
+  "record_id": "OCGA 16-5-2",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-2",
+  "title": "Voluntary Manslaughter",
+  "summary": "Killing another under sudden, violent, irresistible passion from serious provocation.",
+  "elements": [
+   "A human being was killed.",
+   "The accused caused the death.",
+   "The killing occurred under statutory provocation/passion circumstances."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Voluntary Manslaughter",
+  "plain_language_summary": "Killing another under sudden, violent, irresistible passion from serious provocation.",
+  "required_elements": [
+   "A human being was killed.",
+   "The accused caused the death.",
+   "The killing occurred under statutory provocation/passion circumstances."
+  ],
+  "keywords": [
+   "voluntary manslaughter",
+   "heat of passion",
+   "provocation"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-2",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-2",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-2"
+ },
+ {
+  "record_id": "OCGA 16-5-20",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-20",
+  "title": "Simple Assault",
+  "summary": "Attempted violent injury or placing another in reasonable apprehension of immediate violent injury.",
+  "elements": [
+   "The accused attempted a violent injury or committed an act causing apprehension of immediate violent injury.",
+   "The act was unlawful.",
+   "The act was directed at another person."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Simple Assault",
+  "plain_language_summary": "Attempted violent injury or placing another in reasonable apprehension of immediate violent injury.",
+  "required_elements": [
+   "The accused attempted a violent injury or committed an act causing apprehension of immediate violent injury.",
+   "The act was unlawful.",
+   "The act was directed at another person."
+  ],
+  "keywords": [
+   "simple assault",
+   "threatened to hit",
+   "swung at"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-20",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-20",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-20"
+ },
+ {
+  "record_id": "OCGA 16-5-21",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-21",
+  "title": "Aggravated Assault",
+  "summary": "Assault with aggravating factors such as deadly weapon, intent to murder/rape/rob, or discharging firearm from vehicle.",
+  "elements": [
+   "A simple assault occurred.",
+   "An aggravating statutory factor was present.",
+   "The conduct was unlawful."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Aggravated Assault",
+  "plain_language_summary": "Assault with aggravating factors such as deadly weapon, intent to murder/rape/rob, or discharging firearm from vehicle.",
+  "required_elements": [
+   "A simple assault occurred.",
+   "An aggravating statutory factor was present.",
+   "The conduct was unlawful."
+  ],
+  "keywords": [
+   "aggravated assault",
+   "deadly weapon assault",
+   "gun assault"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-21",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-21",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-21"
+ },
+ {
+  "record_id": "OCGA 16-5-23",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-23",
+  "title": "Simple Battery",
+  "summary": "Intentional insulting/provoking contact or intentional physical harm.",
+  "elements": [
+   "The accused intentionally made insulting/provoking contact or caused physical harm.",
+   "The contact/harm was unlawful.",
+   "The act was against another person."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Simple Battery",
+  "plain_language_summary": "Intentional insulting/provoking contact or intentional physical harm.",
+  "required_elements": [
+   "The accused intentionally made insulting/provoking contact or caused physical harm.",
+   "The contact/harm was unlawful.",
+   "The act was against another person."
+  ],
+  "keywords": [
+   "simple battery",
+   "pushed",
+   "grabbed",
+   "slapped"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-23",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-23",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-23"
+ },
+ {
+  "record_id": "OCGA 16-5-23.1",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-23.1",
+  "title": "Battery",
+  "summary": "Intentionally causing substantial physical harm or visible bodily harm.",
+  "elements": [
+   "The accused intentionally caused physical harm.",
+   "The harm met statutory threshold (substantial/visible bodily harm).",
+   "The act was unlawful."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Battery",
+  "plain_language_summary": "Intentionally causing substantial physical harm or visible bodily harm.",
+  "required_elements": [
+   "The accused intentionally caused physical harm.",
+   "The harm met statutory threshold (substantial/visible bodily harm).",
+   "The act was unlawful."
+  ],
+  "keywords": [
+   "battery",
+   "visible injury",
+   "bruising",
+   "substantial harm"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-23.1",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-23.1",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-23.1"
+ },
+ {
+  "record_id": "OCGA 16-5-24",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-24",
+  "title": "Aggravated Battery",
+  "summary": "Maliciously causing bodily harm by depriving body member, rendering useless, or serious disfigurement.",
+  "elements": [
+   "The accused maliciously caused bodily harm.",
+   "The harm met aggravated battery statutory form.",
+   "The victim was another person."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Aggravated Battery",
+  "plain_language_summary": "Maliciously causing bodily harm by depriving body member, rendering useless, or serious disfigurement.",
+  "required_elements": [
+   "The accused maliciously caused bodily harm.",
+   "The harm met aggravated battery statutory form.",
+   "The victim was another person."
+  ],
+  "keywords": [
+   "aggravated battery",
+   "disfigurement",
+   "deprived member"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-24",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-24",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-24"
+ },
+ {
+  "record_id": "OCGA 16-6-1",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-6-1",
+  "title": "Rape",
+  "summary": "Carnal knowledge of a female forcibly and against her will, or where the female is under the statutory age.",
+  "elements": [
+   "The accused had carnal knowledge as defined by statute.",
+   "The act was forcibly and against the victim's will, or the statutory-age provision applied.",
+   "The conduct was unlawful under OCGA 16-6-1."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Rape",
+  "plain_language_summary": "Carnal knowledge of a female forcibly and against her will, or where the female is under the statutory age.",
+  "required_elements": [
+   "The accused had carnal knowledge as defined by statute.",
+   "The act was forcibly and against the victim's will, or the statutory-age provision applied.",
+   "The conduct was unlawful under OCGA 16-6-1."
+  ],
+  "keywords": [
+   "rape",
+   "forcible rape",
+   "sexual assault",
+   "nonconsensual sex"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-6-1",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-6-1",
+  "active_flag": true,
+  "official_citation": "OCGA 16-6-1"
+ },
+ {
+  "record_id": "OCGA 16-6-22",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-6-22",
+  "title": "Aggravated Sexual Battery",
+  "summary": "Intentional penetration with a foreign object of another person's sexual organ or anus without consent.",
+  "elements": [
+   "The accused intentionally penetrated with a foreign object the sexual organ or anus of another person.",
+   "The penetration was without consent.",
+   "The conduct was unlawful under OCGA 16-6-22."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Aggravated Sexual Battery",
+  "plain_language_summary": "Intentional penetration with a foreign object of another person's sexual organ or anus without consent.",
+  "required_elements": [
+   "The accused intentionally penetrated with a foreign object the sexual organ or anus of another person.",
+   "The penetration was without consent.",
+   "The conduct was unlawful under OCGA 16-6-22."
+  ],
+  "keywords": [
+   "aggravated sexual battery",
+   "sexual battery",
+   "nonconsensual penetration"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-6-22",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-6-22",
+  "active_flag": true,
+  "official_citation": "OCGA 16-6-22"
+ },
+ {
+  "record_id": "OCGA 16-6-8",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-6-8",
+  "title": "Public Indecency",
+  "summary": "Performing lewd exposure or sexual acts in public places or places where conduct may reasonably be expected to be viewed by others.",
+  "elements": [
+   "The accused committed a lewd exposure/act listed by statute.",
+   "The conduct occurred in a public place or a place where others could reasonably view it.",
+   "The act was unlawful under OCGA 16-6-8."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Public Indecency",
+  "plain_language_summary": "Performing lewd exposure or sexual acts in public places or places where conduct may reasonably be expected to be viewed by others.",
+  "required_elements": [
+   "The accused committed a lewd exposure/act listed by statute.",
+   "The conduct occurred in a public place or a place where others could reasonably view it.",
+   "The act was unlawful under OCGA 16-6-8."
+  ],
+  "keywords": [
+   "sex in public",
+   "public sex",
+   "public indecency",
+   "indecent exposure",
+   "lewd conduct"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-6-8",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-6-8",
+  "active_flag": true,
+  "official_citation": "OCGA 16-6-8"
+ },
+ {
+  "record_id": "OCGA 16-5-40",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-40",
+  "title": "Kidnapping",
+  "summary": "Abducting or stealing away another person without lawful authority.",
+  "elements": [
+   "The accused abducted, stole away, or detained another person.",
+   "The act was without lawful authority.",
+   "The movement/holding met statutory requirements."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Kidnapping",
+  "plain_language_summary": "Abducting or stealing away another person without lawful authority.",
+  "required_elements": [
+   "The accused abducted, stole away, or detained another person.",
+   "The act was without lawful authority.",
+   "The movement/holding met statutory requirements."
+  ],
+  "keywords": [
+   "kidnapping",
+   "abduction",
+   "held against will"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-40",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-40",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-40"
+ },
+ {
+  "record_id": "OCGA 16-5-41",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-41",
+  "title": "False Imprisonment",
+  "summary": "Unlawful detention of another that violates personal liberty.",
+  "elements": [
+   "The accused detained another person.",
+   "The detention was unlawful.",
+   "The detention deprived liberty."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "False Imprisonment",
+  "plain_language_summary": "Unlawful detention of another that violates personal liberty.",
+  "required_elements": [
+   "The accused detained another person.",
+   "The detention was unlawful.",
+   "The detention deprived liberty."
+  ],
+  "keywords": [
+   "false imprisonment",
+   "unlawful detention",
+   "held in room"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-41",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-41",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-41"
+ },
+ {
+  "record_id": "OCGA 16-5-60",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-60",
+  "title": "Reckless Conduct",
+  "summary": "Causing bodily harm or endangering safety by conscious disregard of substantial and unjustifiable risk.",
+  "elements": [
+   "The accused acted with conscious disregard of substantial/unjustifiable risk.",
+   "The conduct endangered safety or caused harm.",
+   "The conduct was unlawful."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Reckless Conduct",
+  "plain_language_summary": "Causing bodily harm or endangering safety by conscious disregard of substantial and unjustifiable risk.",
+  "required_elements": [
+   "The accused acted with conscious disregard of substantial/unjustifiable risk.",
+   "The conduct endangered safety or caused harm.",
+   "The conduct was unlawful."
+  ],
+  "keywords": [
+   "reckless conduct",
+   "unsafe handling",
+   "conscious disregard"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-60",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-60",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-60"
+ },
+ {
+  "record_id": "OCGA 16-5-70",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-70",
+  "title": "Cruelty to Children",
+  "summary": "Criminal conduct involving harm, pain, deprivation, or violence involving children under statutory forms.",
+  "elements": [
+   "The victim was a child under statute.",
+   "The accused committed a prohibited act/omission under charged degree.",
+   "The required mental state was present."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Cruelty to Children",
+  "plain_language_summary": "Criminal conduct involving harm, pain, deprivation, or violence involving children under statutory forms.",
+  "required_elements": [
+   "The victim was a child under statute.",
+   "The accused committed a prohibited act/omission under charged degree.",
+   "The required mental state was present."
+  ],
+  "keywords": [
+   "cruelty to children",
+   "child abuse",
+   "child harm"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-70",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-70",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-70"
+ },
+ {
+  "record_id": "OCGA 16-5-90",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-90",
+  "title": "Stalking",
+  "summary": "Following, placing under surveillance, or contacting another person without consent for harassment/intimidation.",
+  "elements": [
+   "The accused followed/surveilled/contacted the victim.",
+   "The conduct lacked consent and lawful purpose.",
+   "The conduct was for harassment/intimidation."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Stalking",
+  "plain_language_summary": "Following, placing under surveillance, or contacting another person without consent for harassment/intimidation.",
+  "required_elements": [
+   "The accused followed/surveilled/contacted the victim.",
+   "The conduct lacked consent and lawful purpose.",
+   "The conduct was for harassment/intimidation."
+  ],
+  "keywords": [
+   "stalking",
+   "followed victim",
+   "harassing contact"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-90",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-90",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-90"
+ },
+ {
+  "record_id": "OCGA 16-5-91",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-91",
+  "title": "Aggravated Stalking",
+  "summary": "Stalking conduct in violation of protective condition, order, injunction, or bond condition.",
+  "elements": [
+   "Stalking conduct occurred.",
+   "A qualifying court/order condition existed.",
+   "The accused acted in violation of that condition."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Aggravated Stalking",
+  "plain_language_summary": "Stalking conduct in violation of protective condition, order, injunction, or bond condition.",
+  "required_elements": [
+   "Stalking conduct occurred.",
+   "A qualifying court/order condition existed.",
+   "The accused acted in violation of that condition."
+  ],
+  "keywords": [
+   "aggravated stalking",
+   "protective order violation stalking"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-91",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-91",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-91"
+ },
+ {
+  "record_id": "OCGA 16-5-102",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-5-102",
+  "title": "Terroristic Threats and Acts",
+  "summary": "Threatening to commit violence or offense listed by statute under required intent/context.",
+  "elements": [
+   "The accused made a threat or committed statutory act.",
+   "The threat/act met statutory content requirements.",
+   "Required intent/circumstances were present."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Terroristic Threats and Acts",
+  "plain_language_summary": "Threatening to commit violence or offense listed by statute under required intent/context.",
+  "required_elements": [
+   "The accused made a threat or committed statutory act.",
+   "The threat/act met statutory content requirements.",
+   "Required intent/circumstances were present."
+  ],
+  "keywords": [
+   "terroristic threats",
+   "threatened to kill",
+   "bomb threat"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-5-102",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-5-102",
+  "active_flag": true,
+  "official_citation": "OCGA 16-5-102"
+ },
+ {
+  "record_id": "OCGA 16-7-1",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-7-1",
+  "title": "Criminal Damage to Property",
+  "summary": "Intentional damage/destruction of another's property under statutory forms and degrees.",
+  "elements": [
+   "The property belonged to another.",
+   "The accused intentionally damaged/destroyed property.",
+   "The charged degree conditions were met."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Criminal Damage to Property",
+  "plain_language_summary": "Intentional damage/destruction of another's property under statutory forms and degrees.",
+  "required_elements": [
+   "The property belonged to another.",
+   "The accused intentionally damaged/destroyed property.",
+   "The charged degree conditions were met."
+  ],
+  "keywords": [
+   "criminal damage",
+   "vandalism",
+   "property damage"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-7-1",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-7-1",
+  "active_flag": true,
+  "official_citation": "OCGA 16-7-1"
+ },
+ {
+  "record_id": "OCGA 16-7-21",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-7-21",
+  "title": "Criminal Trespass",
+  "summary": "Knowingly and without authority entering or remaining on property of another under statutory forms.",
+  "elements": [
+   "The accused entered/remained/interfered with property of another.",
+   "The act was without authority.",
+   "The charged statutory form was met."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Criminal Trespass",
+  "plain_language_summary": "Knowingly and without authority entering or remaining on property of another under statutory forms.",
+  "required_elements": [
+   "The accused entered/remained/interfered with property of another.",
+   "The act was without authority.",
+   "The charged statutory form was met."
+  ],
+  "keywords": [
+   "criminal trespass",
+   "no trespass",
+   "refused to leave property"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-7-21",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-7-21",
+  "active_flag": true,
+  "official_citation": "OCGA 16-7-21"
+ },
+ {
+  "record_id": "OCGA 16-7-22",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-7-22",
+  "title": "Burglary",
+  "summary": "Entering or remaining within listed structure without authority with intent to commit felony/theft.",
+  "elements": [
+   "The accused entered or remained in listed structure/vehicle/room.",
+   "The act was without authority.",
+   "Intent to commit theft or felony existed."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Burglary",
+  "plain_language_summary": "Entering or remaining within listed structure without authority with intent to commit felony/theft.",
+  "required_elements": [
+   "The accused entered or remained in listed structure/vehicle/room.",
+   "The act was without authority.",
+   "Intent to commit theft or felony existed."
+  ],
+  "keywords": [
+   "burglary",
+   "broke into house",
+   "entered with intent to steal"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-7-22",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-7-22",
+  "active_flag": true,
+  "official_citation": "OCGA 16-7-22"
+ },
+ {
+  "record_id": "OCGA 16-8-2",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-8-2",
+  "title": "Theft by Taking",
+  "summary": "Unlawfully taking or appropriating property of another with intent to deprive.",
+  "elements": [
+   "The property belonged to another.",
+   "The accused unlawfully took/appropriated property.",
+   "Intent to deprive owner existed."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Theft by Taking",
+  "plain_language_summary": "Unlawfully taking or appropriating property of another with intent to deprive.",
+  "required_elements": [
+   "The property belonged to another.",
+   "The accused unlawfully took/appropriated property.",
+   "Intent to deprive owner existed."
+  ],
+  "keywords": [
+   "theft by taking",
+   "stole property",
+   "larceny"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-8-2",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-8-2",
+  "active_flag": true,
+  "official_citation": "OCGA 16-8-2"
+ },
+ {
+  "record_id": "OCGA 16-8-7",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-8-7",
+  "title": "Theft by Receiving Stolen Property",
+  "summary": "Receiving, disposing of, or retaining stolen property which the accused knows or should know was stolen.",
+  "elements": [
+   "Property was stolen.",
+   "Accused received, disposed of, or retained that property.",
+   "Accused knew or should have known the property was stolen."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Theft by Receiving Stolen Property",
+  "plain_language_summary": "Receiving, disposing of, or retaining stolen property which the accused knows or should know was stolen.",
+  "required_elements": [
+   "Property was stolen.",
+   "Accused received, disposed of, or retained that property.",
+   "Accused knew or should have known the property was stolen."
+  ],
+  "keywords": [
+   "receiving stolen property",
+   "stolen vehicle recovered",
+   "possessing stolen car"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-8-7",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-8-7",
+  "active_flag": true,
+  "official_citation": "OCGA 16-8-7"
+ },
+ {
+  "record_id": "OCGA 16-8-14",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-8-14",
+  "title": "Theft by Shoplifting",
+  "summary": "Concealing/taking merchandise with intent to deprive owner or avoid payment.",
+  "elements": [
+   "The property was offered for sale by merchant.",
+   "The accused committed listed shoplifting act.",
+   "Intent to appropriate/deprive was present."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Theft by Shoplifting",
+  "plain_language_summary": "Concealing/taking merchandise with intent to deprive owner or avoid payment.",
+  "required_elements": [
+   "The property was offered for sale by merchant.",
+   "The accused committed listed shoplifting act.",
+   "Intent to appropriate/deprive was present."
+  ],
+  "keywords": [
+   "shoplifting",
+   "concealed merchandise",
+   "retail theft"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-8-14",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-8-14",
+  "active_flag": true,
+  "official_citation": "OCGA 16-8-14"
+ },
+ {
+  "record_id": "OCGA 16-8-40",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-8-40",
+  "title": "Robbery",
+  "summary": "Taking property from another by force, intimidation, sudden snatching, or coercion.",
+  "elements": [
+   "Property was taken from person/immediate presence of another.",
+   "Taking was by listed robbery means.",
+   "Intent to commit theft existed."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Robbery",
+  "plain_language_summary": "Taking property from another by force, intimidation, sudden snatching, or coercion.",
+  "required_elements": [
+   "Property was taken from person/immediate presence of another.",
+   "Taking was by listed robbery means.",
+   "Intent to commit theft existed."
+  ],
+  "keywords": [
+   "robbery",
+   "forceful theft",
+   "snatched property"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-8-40",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-8-40",
+  "active_flag": true,
+  "official_citation": "OCGA 16-8-40"
+ },
+ {
+  "record_id": "OCGA 16-8-41",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-8-41",
+  "title": "Armed Robbery",
+  "summary": "Robbery using an offensive weapon or replica/article appearing as such.",
+  "elements": [
+   "A robbery occurred.",
+   "The accused used offensive weapon/appearance thereof.",
+   "The conduct met armed robbery statute."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Armed Robbery",
+  "plain_language_summary": "Robbery using an offensive weapon or replica/article appearing as such.",
+  "required_elements": [
+   "A robbery occurred.",
+   "The accused used offensive weapon/appearance thereof.",
+   "The conduct met armed robbery statute."
+  ],
+  "keywords": [
+   "armed robbery",
+   "gunpoint robbery",
+   "weapon during robbery"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-8-41",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-8-41",
+  "active_flag": true,
+  "official_citation": "OCGA 16-8-41"
+ },
+ {
+  "record_id": "OCGA 16-8-60",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-8-60",
+  "title": "Entering Automobile",
+  "summary": "Entering another's vehicle without authority with intent to commit theft/felony.",
+  "elements": [
+   "The vehicle belonged to another.",
+   "The accused entered without authority.",
+   "Intent to commit theft/felony existed."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Entering Automobile",
+  "plain_language_summary": "Entering another's vehicle without authority with intent to commit theft/felony.",
+  "required_elements": [
+   "The vehicle belonged to another.",
+   "The accused entered without authority.",
+   "Intent to commit theft/felony existed."
+  ],
+  "keywords": [
+   "entering auto",
+   "car break in",
+   "entered vehicle to steal"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-8-60",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-8-60",
+  "active_flag": true,
+  "official_citation": "OCGA 16-8-60"
+ },
+ {
+  "record_id": "OCGA 16-9-1",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-9-1",
+  "title": "Forgery",
+  "summary": "Knowingly making/altering/possessing/writing listed instruments with intent to defraud.",
+  "elements": [
+   "The accused made/altered/possessed/wrote listed writing.",
+   "The writing/instrument met forgery statute.",
+   "Intent to defraud existed."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Forgery",
+  "plain_language_summary": "Knowingly making/altering/possessing/writing listed instruments with intent to defraud.",
+  "required_elements": [
+   "The accused made/altered/possessed/wrote listed writing.",
+   "The writing/instrument met forgery statute.",
+   "Intent to defraud existed."
+  ],
+  "keywords": [
+   "forgery",
+   "fake check",
+   "forged document"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-9-1",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-9-1",
+  "active_flag": true,
+  "official_citation": "OCGA 16-9-1"
+ },
+ {
+  "record_id": "OCGA 16-10-20",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-10-20",
+  "title": "False Statements and Writings",
+  "summary": "Knowingly and willfully falsifying, concealing, or covering up material fact in matter within state jurisdiction.",
+  "elements": [
+   "The accused made false statement/writing or concealed material fact.",
+   "The act was knowing and willful.",
+   "The matter was within state/government jurisdiction."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "False Statements and Writings",
+  "plain_language_summary": "Knowingly and willfully falsifying, concealing, or covering up material fact in matter within state jurisdiction.",
+  "required_elements": [
+   "The accused made false statement/writing or concealed material fact.",
+   "The act was knowing and willful.",
+   "The matter was within state/government jurisdiction."
+  ],
+  "keywords": [
+   "false statement",
+   "lied to officer",
+   "falsified record"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-10-20",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-10-20",
+  "active_flag": true,
+  "official_citation": "OCGA 16-10-20"
+ },
+ {
+  "record_id": "OCGA 16-10-24",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-10-24",
+  "title": "Obstruction of Law Enforcement Officers",
+  "summary": "Knowingly and willfully obstructing/hindering law enforcement in lawful duties.",
+  "elements": [
+   "Officer was in lawful discharge of official duties.",
+   "Accused knew/should have known officer status.",
+   "Accused knowingly and willfully obstructed/hindered."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Obstruction of Law Enforcement Officers",
+  "plain_language_summary": "Knowingly and willfully obstructing/hindering law enforcement in lawful duties.",
+  "required_elements": [
+   "Officer was in lawful discharge of official duties.",
+   "Accused knew/should have known officer status.",
+   "Accused knowingly and willfully obstructed/hindered."
+  ],
+  "keywords": [
+   "obstruction",
+   "resisting",
+   "interfered with officer"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-10-24",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-10-24",
+  "active_flag": true,
+  "official_citation": "OCGA 16-10-24"
+ },
+ {
+  "record_id": "OCGA 16-10-25",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-10-25",
+  "title": "Giving False Name, Address, or Birthdate",
+  "summary": "Giving false identifying information to law enforcement in lawful discharge of official duties.",
+  "elements": [
+   "Officer was in lawful discharge of duties.",
+   "Accused gave false identifying information.",
+   "Act was knowing and willful."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Giving False Name, Address, or Birthdate",
+  "plain_language_summary": "Giving false identifying information to law enforcement in lawful discharge of official duties.",
+  "required_elements": [
+   "Officer was in lawful discharge of duties.",
+   "Accused gave false identifying information.",
+   "Act was knowing and willful."
+  ],
+  "keywords": [
+   "false name",
+   "false date of birth",
+   "lied about identity"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-10-25",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-10-25",
+  "active_flag": true,
+  "official_citation": "OCGA 16-10-25"
+ },
+ {
+  "record_id": "OCGA 16-10-70",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-10-70",
+  "title": "Hindering Apprehension or Punishment of Criminal",
+  "summary": "Harboring/concealing/assisting known offender to hinder apprehension or punishment.",
+  "elements": [
+   "A person had committed an offense.",
+   "Accused knowingly assisted that person in listed way.",
+   "Intent/effect was hindering apprehension/punishment."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Hindering Apprehension or Punishment of Criminal",
+  "plain_language_summary": "Harboring/concealing/assisting known offender to hinder apprehension or punishment.",
+  "required_elements": [
+   "A person had committed an offense.",
+   "Accused knowingly assisted that person in listed way.",
+   "Intent/effect was hindering apprehension/punishment."
+  ],
+  "keywords": [
+   "hindering apprehension",
+   "harboring fugitive",
+   "helped suspect escape"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-10-70",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-10-70",
+  "active_flag": true,
+  "official_citation": "OCGA 16-10-70"
+ },
+ {
+  "record_id": "OCGA 16-11-37",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-11-37",
+  "title": "Terroristic Acts",
+  "summary": "Discharging firearm at or into occupied/unoccupied listed structures/vehicles under statutory terms.",
+  "elements": [
+   "The accused discharged firearm.",
+   "The shot was at/into listed structure/vehicle/place.",
+   "Conduct met statute and was unlawful."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Terroristic Acts",
+  "plain_language_summary": "Discharging firearm at or into occupied/unoccupied listed structures/vehicles under statutory terms.",
+  "required_elements": [
+   "The accused discharged firearm.",
+   "The shot was at/into listed structure/vehicle/place.",
+   "Conduct met statute and was unlawful."
+  ],
+  "keywords": [
+   "terroristic act",
+   "shot into vehicle",
+   "shot into building"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-11-37",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-11-37",
+  "active_flag": true,
+  "official_citation": "OCGA 16-11-37"
+ },
+ {
+  "record_id": "OCGA 16-11-39",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-11-39",
+  "title": "Disorderly Conduct",
+  "summary": "Violent/tumultuous/obscene/disruptive conduct as listed by statute.",
+  "elements": [
+   "Accused engaged in conduct covered by charged subsection.",
+   "Conduct occurred under statutory circumstances.",
+   "Required intent/circumstances were present."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Disorderly Conduct",
+  "plain_language_summary": "Violent/tumultuous/obscene/disruptive conduct as listed by statute.",
+  "required_elements": [
+   "Accused engaged in conduct covered by charged subsection.",
+   "Conduct occurred under statutory circumstances.",
+   "Required intent/circumstances were present."
+  ],
+  "keywords": [
+   "disorderly conduct",
+   "disturbance",
+   "tumultuous behavior"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-11-39",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-11-39",
+  "active_flag": true,
+  "official_citation": "OCGA 16-11-39"
+ },
+ {
+  "record_id": "OCGA 16-11-102",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-11-102",
+  "title": "Loitering or Prowling",
+  "summary": "Loitering/prowling in place/time/manner not usual for law-abiding individuals under circumstances warranting alarm.",
+  "elements": [
+   "Accused loitered/prowled.",
+   "Circumstances warranted safety/property alarm.",
+   "No satisfactory explanation/dispel provided under statute."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Loitering or Prowling",
+  "plain_language_summary": "Loitering/prowling in place/time/manner not usual for law-abiding individuals under circumstances warranting alarm.",
+  "required_elements": [
+   "Accused loitered/prowled.",
+   "Circumstances warranted safety/property alarm.",
+   "No satisfactory explanation/dispel provided under statute."
+  ],
+  "keywords": [
+   "loitering",
+   "prowling",
+   "suspicious lingering"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-11-102",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-11-102",
+  "active_flag": true,
+  "official_citation": "OCGA 16-11-102"
+ },
+ {
+  "record_id": "OCGA 16-11-126",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-11-126",
+  "title": "Carrying Weapons",
+  "summary": "Carrying weapons subject to current statutory permissions/restrictions and offense conditions.",
+  "elements": [
+   "Accused carried a weapon covered by statute.",
+   "Circumstances/location/status made carrying unlawful.",
+   "Required mental state was present."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Carrying Weapons",
+  "plain_language_summary": "Carrying weapons subject to current statutory permissions/restrictions and offense conditions.",
+  "required_elements": [
+   "Accused carried a weapon covered by statute.",
+   "Circumstances/location/status made carrying unlawful.",
+   "Required mental state was present."
+  ],
+  "keywords": [
+   "carrying weapon",
+   "concealed weapon",
+   "unlawful carry"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-11-126",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-11-126",
+  "active_flag": true,
+  "official_citation": "OCGA 16-11-126"
+ },
+ {
+  "record_id": "OCGA 16-11-127",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-11-127",
+  "title": "Carrying Weapons in Unauthorized Locations",
+  "summary": "Prohibited weapon carry in listed restricted places under statute.",
+  "elements": [
+   "Accused carried weapon listed by statute.",
+   "Location was restricted/prohibited by statute.",
+   "No statutory exception applied."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Carrying Weapons in Unauthorized Locations",
+  "plain_language_summary": "Prohibited weapon carry in listed restricted places under statute.",
+  "required_elements": [
+   "Accused carried weapon listed by statute.",
+   "Location was restricted/prohibited by statute.",
+   "No statutory exception applied."
+  ],
+  "keywords": [
+   "weapon prohibited place",
+   "gun in prohibited location"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-11-127",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-11-127",
+  "active_flag": true,
+  "official_citation": "OCGA 16-11-127"
+ },
+ {
+  "record_id": "OCGA 16-11-131",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-11-131",
+  "title": "Possession of Firearm by Convicted Felon",
+  "summary": "Prohibits firearm possession by convicted felons under statute.",
+  "elements": [
+   "Accused had qualifying felony status.",
+   "Accused possessed a firearm.",
+   "No statutory restoration/exception applied."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Possession of Firearm by Convicted Felon",
+  "plain_language_summary": "Prohibits firearm possession by convicted felons under statute.",
+  "required_elements": [
+   "Accused had qualifying felony status.",
+   "Accused possessed a firearm.",
+   "No statutory restoration/exception applied."
+  ],
+  "keywords": [
+   "felon in possession",
+   "convicted felon firearm"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-11-131",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-11-131",
+  "active_flag": true,
+  "official_citation": "OCGA 16-11-131"
+ },
+ {
+  "record_id": "OCGA 16-11-132",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-11-132",
+  "title": "Possession of Firearm During Commission of Certain Crimes",
+  "summary": "Possessing firearm or knife while committing listed offenses.",
+  "elements": [
+   "Accused possessed firearm/knife as defined.",
+   "A listed predicate crime was being committed or attempted.",
+   "Temporal nexus between possession and predicate crime existed."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Possession of Firearm During Commission of Certain Crimes",
+  "plain_language_summary": "Possessing firearm or knife while committing listed offenses.",
+  "required_elements": [
+   "Accused possessed firearm/knife as defined.",
+   "A listed predicate crime was being committed or attempted.",
+   "Temporal nexus between possession and predicate crime existed."
+  ],
+  "keywords": [
+   "weapon during crime",
+   "firearm during felony"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-11-132",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-11-132",
+  "active_flag": true,
+  "official_citation": "OCGA 16-11-132"
+ },
+ {
+  "record_id": "OCGA 16-13-30",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-30",
+  "title": "Controlled Substances - Possession / Distribution / Manufacture",
+  "summary": "Core Georgia controlled-substance offense statute covering possession, sale, manufacture, delivery, and related acts.",
+  "elements": [
+   "Substance involved was controlled by statute schedule.",
+   "Accused committed charged act (possess/sell/manufacture/etc.).",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Controlled Substances - Possession / Distribution / Manufacture",
+  "plain_language_summary": "Core Georgia controlled-substance offense statute covering possession, sale, manufacture, delivery, and related acts.",
+  "required_elements": [
+   "Substance involved was controlled by statute schedule.",
+   "Accused committed charged act (possess/sell/manufacture/etc.).",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "drug possession",
+   "distribution",
+   "controlled substance",
+   "cocaine",
+   "meth"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-30",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-30",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-30"
+ },
+ {
+  "record_id": "OCGA 16-13-31",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-31",
+  "title": "Drug Trafficking",
+  "summary": "Trafficking offenses based on threshold quantities/types of controlled substances.",
+  "elements": [
+   "Substance type/quantity met trafficking threshold.",
+   "Accused possessed/sold/manufactured/transported as charged.",
+   "Act was knowing and unlawful."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Drug Trafficking",
+  "plain_language_summary": "Trafficking offenses based on threshold quantities/types of controlled substances.",
+  "required_elements": [
+   "Substance type/quantity met trafficking threshold.",
+   "Accused possessed/sold/manufactured/transported as charged.",
+   "Act was knowing and unlawful."
+  ],
+  "keywords": [
+   "trafficking",
+   "drug weight threshold",
+   "large quantity narcotics"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-31",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-31",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-31"
+ },
+ {
+  "record_id": "OCGA 16-13-32.2",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-32.2",
+  "title": "Drug Related Objects",
+  "summary": "Possession/use/manufacture/distribution of drug-related objects under statute.",
+  "elements": [
+   "Object met statutory drug-related object criteria.",
+   "Accused possessed/used/manufactured/distributed object as charged.",
+   "Required unlawful intent/knowledge was present."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Drug Related Objects",
+  "plain_language_summary": "Possession/use/manufacture/distribution of drug-related objects under statute.",
+  "required_elements": [
+   "Object met statutory drug-related object criteria.",
+   "Accused possessed/used/manufactured/distributed object as charged.",
+   "Required unlawful intent/knowledge was present."
+  ],
+  "keywords": [
+   "drug paraphernalia",
+   "drug related object",
+   "pipe"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-32.2",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-32.2",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-32.2"
+ },
+ {
+  "record_id": "OCGA 16-13-75",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-75",
+  "title": "Marijuana Possession",
+  "summary": "Marijuana possession offenses under statutory quantity and prior-history framework.",
+  "elements": [
+   "Accused possessed marijuana.",
+   "Possession was knowing and unlawful.",
+   "Amount/history supported charged grade."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Marijuana Possession",
+  "plain_language_summary": "Marijuana possession offenses under statutory quantity and prior-history framework.",
+  "required_elements": [
+   "Accused possessed marijuana.",
+   "Possession was knowing and unlawful.",
+   "Amount/history supported charged grade."
+  ],
+  "keywords": [
+   "marijuana possession",
+   "weed",
+   "cannabis possession"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-75",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-75",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-75"
+ },
+ {
+  "record_id": "OCGA 16-13-30.1",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-30.1",
+  "title": "Drug-Free Zones Near Schools and Certain Facilities",
+  "summary": "Enhanced penalties for certain controlled-substance acts committed in, on, or near schools, parks, housing projects, and other protected zones under statute.",
+  "elements": [
+   "A qualifying underlying controlled-substance offense occurred.",
+   "The offense location met statutory drug-free-zone criteria.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Drug-Free Zones Near Schools and Certain Facilities",
+  "plain_language_summary": "Enhanced penalties for certain controlled-substance acts committed in, on, or near schools, parks, housing projects, and other protected zones under statute.",
+  "required_elements": [
+   "A qualifying underlying controlled-substance offense occurred.",
+   "The offense location met statutory drug-free-zone criteria.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "drug free zone",
+   "drugs near school",
+   "park drug sale",
+   "housing project drug offense",
+   "school zone narcotics"
+  ],
+  "minimum_punishment": "As provided by statute for the charged drug-free-zone offense.",
+  "maximum_punishment": "As provided by statute for the charged drug-free-zone offense.",
+  "offense_id": "OCGA 16-13-30.1",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-30.1",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-30.1"
+ },
+ {
+  "record_id": "OCGA 16-13-30.2",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-30.2",
+  "title": "Drug-Free Commercial Zones and Public Transit Areas",
+  "summary": "Enhanced penalties for certain controlled-substance offenses in designated commercial, recreation, and transit-related protected areas when applicable by statute.",
+  "elements": [
+   "A qualifying underlying controlled-substance offense occurred.",
+   "The offense location met statutory protected-zone requirements.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Drug-Free Commercial Zones and Public Transit Areas",
+  "plain_language_summary": "Enhanced penalties for certain controlled-substance offenses in designated commercial, recreation, and transit-related protected areas when applicable by statute.",
+  "required_elements": [
+   "A qualifying underlying controlled-substance offense occurred.",
+   "The offense location met statutory protected-zone requirements.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "drug sale near transit",
+   "commercial district drug offense",
+   "drug protected area",
+   "enhanced drug penalty zone"
+  ],
+  "minimum_punishment": "As provided by statute for the charged zone-enhanced offense.",
+  "maximum_punishment": "As provided by statute for the charged zone-enhanced offense.",
+  "offense_id": "OCGA 16-13-30.2",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-30.2",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-30.2"
+ },
+ {
+  "record_id": "OCGA 16-13-30.3",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-30.3",
+  "title": "Employing or Using a Minor in Drug Activity",
+  "summary": "Using, employing, or coercing a minor to commit or assist with specified drug offenses.",
+  "elements": [
+   "A minor was used, employed, solicited, or coerced.",
+   "The conduct related to a qualifying controlled-substance offense.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Employing or Using a Minor in Drug Activity",
+  "plain_language_summary": "Using, employing, or coercing a minor to commit or assist with specified drug offenses.",
+  "required_elements": [
+   "A minor was used, employed, solicited, or coerced.",
+   "The conduct related to a qualifying controlled-substance offense.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "use of minor for drugs",
+   "juvenile drug runner",
+   "child used in drug sale",
+   "minor involved narcotics"
+  ],
+  "minimum_punishment": "As provided by statute for using a minor in drug activity.",
+  "maximum_punishment": "As provided by statute for using a minor in drug activity.",
+  "offense_id": "OCGA 16-13-30.3",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-30.3",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-30.3"
+ },
+ {
+  "record_id": "OCGA 16-13-30.4",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-30.4",
+  "title": "Distributing Controlled Substances Through the Internet",
+  "summary": "Use of electronic or internet-based systems to facilitate qualifying controlled-substance distribution offenses under statute.",
+  "elements": [
+   "Accused used electronic or internet communications.",
+   "Conduct facilitated a qualifying controlled-substance distribution offense.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Distributing Controlled Substances Through the Internet",
+  "plain_language_summary": "Use of electronic or internet-based systems to facilitate qualifying controlled-substance distribution offenses under statute.",
+  "required_elements": [
+   "Accused used electronic or internet communications.",
+   "Conduct facilitated a qualifying controlled-substance distribution offense.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "online drug sales",
+   "internet drug trafficking",
+   "social media drug deal",
+   "dark web narcotics"
+  ],
+  "minimum_punishment": "As provided by statute for the charged offense.",
+  "maximum_punishment": "As provided by statute for the charged offense.",
+  "offense_id": "OCGA 16-13-30.4",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-30.4",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-30.4"
+ },
+ {
+  "record_id": "OCGA 16-13-32",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-32",
+  "title": "Marijuana Trafficking and Related Offenses",
+  "summary": "Trafficking framework for marijuana and related cannabis products based on threshold quantity and act.",
+  "elements": [
+   "Substance involved marijuana or qualifying cannabis product.",
+   "Quantity and act met statutory trafficking criteria.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Marijuana Trafficking and Related Offenses",
+  "plain_language_summary": "Trafficking framework for marijuana and related cannabis products based on threshold quantity and act.",
+  "required_elements": [
+   "Substance involved marijuana or qualifying cannabis product.",
+   "Quantity and act met statutory trafficking criteria.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "marijuana trafficking",
+   "large quantity weed",
+   "cannabis trafficking",
+   "bulk marijuana"
+  ],
+  "minimum_punishment": "As provided by statute for trafficking thresholds.",
+  "maximum_punishment": "As provided by statute for trafficking thresholds.",
+  "offense_id": "OCGA 16-13-32",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-32",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-32"
+ },
+ {
+  "record_id": "OCGA 16-13-32.4",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-32.4",
+  "title": "Counterfeit Substances",
+  "summary": "Manufacturing, delivering, distributing, or possessing counterfeit controlled substances as prohibited by statute.",
+  "elements": [
+   "Substance was counterfeit as defined by statute.",
+   "Accused manufactured/delivered/distributed/possessed as charged.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Counterfeit Substances",
+  "plain_language_summary": "Manufacturing, delivering, distributing, or possessing counterfeit controlled substances as prohibited by statute.",
+  "required_elements": [
+   "Substance was counterfeit as defined by statute.",
+   "Accused manufactured/delivered/distributed/possessed as charged.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "counterfeit drugs",
+   "fake pills",
+   "pressed pills",
+   "fake narcotics",
+   "fentanyl pressed pill"
+  ],
+  "minimum_punishment": "As provided by statute for counterfeit-substance offenses.",
+  "maximum_punishment": "As provided by statute for counterfeit-substance offenses.",
+  "offense_id": "OCGA 16-13-32.4",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-32.4",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-32.4"
+ },
+ {
+  "record_id": "OCGA 16-13-32.5",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-32.5",
+  "title": "Imitation Controlled Substances",
+  "summary": "Offenses involving imitation controlled substances represented as real controlled substances.",
+  "elements": [
+   "Substance met statutory definition of an imitation controlled substance.",
+   "Accused distributed, possessed with intent, or represented substance as controlled.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Imitation Controlled Substances",
+  "plain_language_summary": "Offenses involving imitation controlled substances represented as real controlled substances.",
+  "required_elements": [
+   "Substance met statutory definition of an imitation controlled substance.",
+   "Accused distributed, possessed with intent, or represented substance as controlled.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "imitation drug",
+   "look alike drugs",
+   "fake controlled substance",
+   "sold fake narcotics"
+  ],
+  "minimum_punishment": "As provided by statute for imitation controlled-substance offenses.",
+  "maximum_punishment": "As provided by statute for imitation controlled-substance offenses.",
+  "offense_id": "OCGA 16-13-32.5",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-32.5",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-32.5"
+ },
+ {
+  "record_id": "OCGA 16-13-33",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-33",
+  "title": "Forgery or Alteration of Drug Prescriptions",
+  "summary": "Forgery, alteration, or unlawful use of prescription documents for obtaining controlled substances.",
+  "elements": [
+   "Prescription or order document was forged, altered, or unlawfully used.",
+   "Conduct sought to obtain a controlled substance unlawfully.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Forgery or Alteration of Drug Prescriptions",
+  "plain_language_summary": "Forgery, alteration, or unlawful use of prescription documents for obtaining controlled substances.",
+  "required_elements": [
+   "Prescription or order document was forged, altered, or unlawfully used.",
+   "Conduct sought to obtain a controlled substance unlawfully.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "forged prescription",
+   "fake rx",
+   "doctor shopping documents",
+   "altered prescription",
+   "prescription fraud"
+  ],
+  "minimum_punishment": "As provided by statute for the charged prescription offense.",
+  "maximum_punishment": "As provided by statute for the charged prescription offense.",
+  "offense_id": "OCGA 16-13-33",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-33",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-33"
+ },
+ {
+  "record_id": "OCGA 16-13-33.1",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-33.1",
+  "title": "Obtaining Controlled Substances by Fraud or Deception",
+  "summary": "Obtaining or attempting to obtain controlled substances by fraud, deceit, forgery, misrepresentation, or subterfuge.",
+  "elements": [
+   "Accused obtained or attempted to obtain a controlled substance.",
+   "Method involved fraud, deceit, misrepresentation, forgery, or similar unlawful means.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Obtaining Controlled Substances by Fraud or Deception",
+  "plain_language_summary": "Obtaining or attempting to obtain controlled substances by fraud, deceit, forgery, misrepresentation, or subterfuge.",
+  "required_elements": [
+   "Accused obtained or attempted to obtain a controlled substance.",
+   "Method involved fraud, deceit, misrepresentation, forgery, or similar unlawful means.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "obtain drugs by fraud",
+   "doctor shopping",
+   "deception for narcotics",
+   "pharmacy fraud",
+   "rx fraud"
+  ],
+  "minimum_punishment": "As provided by statute for obtaining controlled substances by fraud.",
+  "maximum_punishment": "As provided by statute for obtaining controlled substances by fraud.",
+  "offense_id": "OCGA 16-13-33.1",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-33.1",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-33.1"
+ },
+ {
+  "record_id": "OCGA 16-13-34",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-34",
+  "title": "Records and Labeling Violations for Controlled Substances",
+  "summary": "Offenses involving unlawful recordkeeping, labeling, or documentation related to controlled substances.",
+  "elements": [
+   "A recordkeeping, labeling, or documentation duty existed under law.",
+   "Accused failed to comply or falsified required information as charged.",
+   "The conduct was unlawful."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Records and Labeling Violations for Controlled Substances",
+  "plain_language_summary": "Offenses involving unlawful recordkeeping, labeling, or documentation related to controlled substances.",
+  "required_elements": [
+   "A recordkeeping, labeling, or documentation duty existed under law.",
+   "Accused failed to comply or falsified required information as charged.",
+   "The conduct was unlawful."
+  ],
+  "keywords": [
+   "drug record violation",
+   "controlled substance records",
+   "pharmacy labeling violation",
+   "narcotics inventory violation"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-34",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-34",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-34"
+ },
+ {
+  "record_id": "OCGA 16-13-37",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-37",
+  "title": "Unlawful Possession or Transfer of Prescription Blanks",
+  "summary": "Unlawful possession, transfer, or misuse of prescription forms, blanks, or related instruments used to obtain controlled substances.",
+  "elements": [
+   "Accused possessed, transferred, or used prescription forms/blanks as charged.",
+   "Conduct was unauthorized and unlawful.",
+   "Required intent/knowledge was present."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Unlawful Possession or Transfer of Prescription Blanks",
+  "plain_language_summary": "Unlawful possession, transfer, or misuse of prescription forms, blanks, or related instruments used to obtain controlled substances.",
+  "required_elements": [
+   "Accused possessed, transferred, or used prescription forms/blanks as charged.",
+   "Conduct was unauthorized and unlawful.",
+   "Required intent/knowledge was present."
+  ],
+  "keywords": [
+   "stolen prescription pad",
+   "rx blank theft",
+   "prescription form misuse",
+   "controlled substance script forms"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-37",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-37",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-37"
+ },
+ {
+  "record_id": "OCGA 16-13-39",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-39",
+  "title": "Unlawful Distribution by Practitioners",
+  "summary": "Practitioner-related controlled-substance violations for distribution/prescribing outside lawful professional practice.",
+  "elements": [
+   "Accused acted as or through a practitioner context covered by statute.",
+   "Controlled-substance distribution/prescribing occurred outside lawful professional practice.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Unlawful Distribution by Practitioners",
+  "plain_language_summary": "Practitioner-related controlled-substance violations for distribution/prescribing outside lawful professional practice.",
+  "required_elements": [
+   "Accused acted as or through a practitioner context covered by statute.",
+   "Controlled-substance distribution/prescribing occurred outside lawful professional practice.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "pill mill",
+   "unlawful prescribing",
+   "doctor unlawful narcotics",
+   "practitioner drug diversion",
+   "overprescribing"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-39",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-39",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-39"
+ },
+ {
+  "record_id": "OCGA 16-13-45",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-45",
+  "title": "Methamphetamine-Related Precursors and Manufacturing",
+  "summary": "Offenses involving precursor chemicals, equipment, and conduct used to manufacture methamphetamine and similar controlled substances.",
+  "elements": [
+   "Accused possessed, transferred, or used listed precursor materials/equipment as charged.",
+   "Conduct was tied to unlawful manufacture/attempted manufacture of a controlled substance.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Methamphetamine-Related Precursors and Manufacturing",
+  "plain_language_summary": "Offenses involving precursor chemicals, equipment, and conduct used to manufacture methamphetamine and similar controlled substances.",
+  "required_elements": [
+   "Accused possessed, transferred, or used listed precursor materials/equipment as charged.",
+   "Conduct was tied to unlawful manufacture/attempted manufacture of a controlled substance.",
+   "Accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "meth lab",
+   "meth manufacturing",
+   "pseudoephedrine precursor",
+   "one pot meth",
+   "drug lab materials"
+  ],
+  "minimum_punishment": "As provided by statute for precursor/manufacturing offenses.",
+  "maximum_punishment": "As provided by statute for precursor/manufacturing offenses.",
+  "offense_id": "OCGA 16-13-45",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-45",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-45"
+ },
+ {
+  "record_id": "OCGA 16-13-49",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-49",
+  "title": "Drug-Related Civil/Criminal Forfeiture (Operational Reference)",
+  "summary": "Forfeiture framework applicable to property connected to qualifying controlled-substance offenses; operational reference for seizure-related drug cases.",
+  "elements": [
+   "Property had a qualifying nexus to a covered controlled-substance offense.",
+   "Seizure/forfeiture process complied with statutory procedures.",
+   "Required notice and filing provisions were followed."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Drug-Related Civil/Criminal Forfeiture (Operational Reference)",
+  "plain_language_summary": "Forfeiture framework applicable to property connected to qualifying controlled-substance offenses; operational reference for seizure-related drug cases.",
+  "required_elements": [
+   "Property had a qualifying nexus to a covered controlled-substance offense.",
+   "Seizure/forfeiture process complied with statutory procedures.",
+   "Required notice and filing provisions were followed."
+  ],
+  "keywords": [
+   "drug forfeiture",
+   "seize drug money",
+   "narcotics asset seizure",
+   "forfeiture drug case"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-49",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-49",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-49"
+ },
+ {
+  "record_id": "OCGA 16-13-57",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-57",
+  "title": "Schedule I Controlled Substances (Classification Reference)",
+  "summary": "Schedule I controlled-substance classification reference used to identify prohibited substances and support charging decisions under offense statutes.",
+  "elements": [
+   "Substance is listed or treated as Schedule I under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Schedule I Controlled Substances (Classification Reference)",
+  "plain_language_summary": "Schedule I controlled-substance classification reference used to identify prohibited substances and support charging decisions under offense statutes.",
+  "required_elements": [
+   "Substance is listed or treated as Schedule I under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "keywords": [
+   "schedule i drug",
+   "heroin schedule",
+   "mdma schedule",
+   "lsd schedule",
+   "controlled schedule reference"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-57",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-57",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-57"
+ },
+ {
+  "record_id": "OCGA 16-13-58",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-58",
+  "title": "Schedule II Controlled Substances (Classification Reference)",
+  "summary": "Schedule II controlled-substance classification reference for charging support under relevant possession/distribution/trafficking statutes.",
+  "elements": [
+   "Substance is listed or treated as Schedule II under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Schedule II Controlled Substances (Classification Reference)",
+  "plain_language_summary": "Schedule II controlled-substance classification reference for charging support under relevant possession/distribution/trafficking statutes.",
+  "required_elements": [
+   "Substance is listed or treated as Schedule II under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "keywords": [
+   "schedule ii drug",
+   "cocaine schedule",
+   "methamphetamine schedule",
+   "fentanyl schedule",
+   "oxycodone schedule"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-58",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-58",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-58"
+ },
+ {
+  "record_id": "OCGA 16-13-59",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-59",
+  "title": "Schedule III Controlled Substances (Classification Reference)",
+  "summary": "Schedule III classification reference to support controlled-substance charging decisions.",
+  "elements": [
+   "Substance is listed or treated as Schedule III under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Schedule III Controlled Substances (Classification Reference)",
+  "plain_language_summary": "Schedule III classification reference to support controlled-substance charging decisions.",
+  "required_elements": [
+   "Substance is listed or treated as Schedule III under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "keywords": [
+   "schedule iii drug",
+   "anabolic steroid controlled",
+   "ketamine schedule",
+   "schedule classification"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-59",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-59",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-59"
+ },
+ {
+  "record_id": "OCGA 16-13-60",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-60",
+  "title": "Schedule IV Controlled Substances (Classification Reference)",
+  "summary": "Schedule IV classification reference to support controlled-substance charging decisions.",
+  "elements": [
+   "Substance is listed or treated as Schedule IV under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Schedule IV Controlled Substances (Classification Reference)",
+  "plain_language_summary": "Schedule IV classification reference to support controlled-substance charging decisions.",
+  "required_elements": [
+   "Substance is listed or treated as Schedule IV under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "keywords": [
+   "schedule iv drug",
+   "alprazolam schedule",
+   "benzodiazepine schedule",
+   "xanax controlled"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-60",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-60",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-60"
+ },
+ {
+  "record_id": "OCGA 16-13-61",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-61",
+  "title": "Schedule V Controlled Substances (Classification Reference)",
+  "summary": "Schedule V classification reference to support controlled-substance charging decisions.",
+  "elements": [
+   "Substance is listed or treated as Schedule V under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Schedule V Controlled Substances (Classification Reference)",
+  "plain_language_summary": "Schedule V classification reference to support controlled-substance charging decisions.",
+  "required_elements": [
+   "Substance is listed or treated as Schedule V under statute.",
+   "Classification supports applicable offense section analysis."
+  ],
+  "keywords": [
+   "schedule v drug",
+   "codeine mixture schedule",
+   "controlled schedule v"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-61",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-61",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-61"
+ },
+ {
+  "record_id": "OCGA 16-13-71",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 16-13-71",
+  "title": "Marijuana and Hashish Offenses (Classification/Handling Reference)",
+  "summary": "Marijuana/hashish statutory treatment reference used with offense sections for possession, transfer, and trafficking analysis.",
+  "elements": [
+   "Substance involved marijuana, hashish, or derivative covered by statute.",
+   "Classification/treatment supports applicable offense section analysis."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Marijuana and Hashish Offenses (Classification/Handling Reference)",
+  "plain_language_summary": "Marijuana/hashish statutory treatment reference used with offense sections for possession, transfer, and trafficking analysis.",
+  "required_elements": [
+   "Substance involved marijuana, hashish, or derivative covered by statute.",
+   "Classification/treatment supports applicable offense section analysis."
+  ],
+  "keywords": [
+   "hashish",
+   "thc concentrate",
+   "cannabis derivative",
+   "marijuana classification",
+   "delta products"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 16-13-71",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 16-13-71",
+  "active_flag": true,
+  "official_citation": "OCGA 16-13-71"
+ },
+ {
+  "record_id": "OCGA 40-2-8",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-2-8",
+  "title": "Display of License Plate",
+  "summary": "Requires proper display of valid plate/registration.",
+  "elements": [
+   "Vehicle was required to display plate.",
+   "Plate display was missing/improper/noncompliant."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Display of License Plate",
+  "plain_language_summary": "Requires proper display of valid plate/registration.",
+  "required_elements": [
+   "Vehicle was required to display plate.",
+   "Plate display was missing/improper/noncompliant."
+  ],
+  "keywords": [
+   "no plate",
+   "plate display",
+   "tag violation"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-2-8",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-2-8",
+  "active_flag": true,
+  "official_citation": "OCGA 40-2-8"
+ },
+ {
+  "record_id": "OCGA 40-2-41",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-2-41",
+  "title": "Registration Required",
+  "summary": "Motor vehicles must be properly registered as required by Georgia law.",
+  "elements": [
+   "Vehicle required registration under statute.",
+   "Vehicle was unregistered/expired as charged."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Registration Required",
+  "plain_language_summary": "Motor vehicles must be properly registered as required by Georgia law.",
+  "required_elements": [
+   "Vehicle required registration under statute.",
+   "Vehicle was unregistered/expired as charged."
+  ],
+  "keywords": [
+   "expired registration",
+   "unregistered vehicle",
+   "tag expired"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-2-41",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-2-41",
+  "active_flag": true,
+  "official_citation": "OCGA 40-2-41"
+ },
+ {
+  "record_id": "OCGA 40-5-20",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-5-20",
+  "title": "Driving Without a Valid License",
+  "summary": "Operating a vehicle without required valid license authority.",
+  "elements": [
+   "Accused operated a motor vehicle.",
+   "Accused lacked valid license authority.",
+   "No lawful exception applied."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Driving Without a Valid License",
+  "plain_language_summary": "Operating a vehicle without required valid license authority.",
+  "required_elements": [
+   "Accused operated a motor vehicle.",
+   "Accused lacked valid license authority.",
+   "No lawful exception applied."
+  ],
+  "keywords": [
+   "no license",
+   "unlicensed driver",
+   "never licensed"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-5-20",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-5-20",
+  "active_flag": true,
+  "official_citation": "OCGA 40-5-20"
+ },
+ {
+  "record_id": "OCGA 40-5-67.1",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-5-67.1",
+  "title": "Implied Consent Notice",
+  "summary": "Implied consent advisement framework used in DUI investigations.",
+  "elements": [
+   "Driver was arrested for DUI-related offense.",
+   "Required implied consent warning process applied.",
+   "Refusal/submission facts were documented."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Implied Consent Notice",
+  "plain_language_summary": "Implied consent advisement framework used in DUI investigations.",
+  "required_elements": [
+   "Driver was arrested for DUI-related offense.",
+   "Required implied consent warning process applied.",
+   "Refusal/submission facts were documented."
+  ],
+  "keywords": [
+   "implied consent",
+   "dui refusal notice"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-5-67.1",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-5-67.1",
+  "active_flag": true,
+  "official_citation": "OCGA 40-5-67.1"
+ },
+ {
+  "record_id": "OCGA 40-5-121",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-5-121",
+  "title": "Driving While License Suspended or Revoked",
+  "summary": "Operating motor vehicle while license privilege is suspended/revoked/canceled.",
+  "elements": [
+   "Accused operated motor vehicle.",
+   "Privilege was suspended/revoked/canceled.",
+   "Notice/knowledge element was met."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Driving While License Suspended or Revoked",
+  "plain_language_summary": "Operating motor vehicle while license privilege is suspended/revoked/canceled.",
+  "required_elements": [
+   "Accused operated motor vehicle.",
+   "Privilege was suspended/revoked/canceled.",
+   "Notice/knowledge element was met."
+  ],
+  "keywords": [
+   "suspended license",
+   "revoked license",
+   "driving while suspended"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-5-121",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-5-121",
+  "active_flag": true,
+  "official_citation": "OCGA 40-5-121"
+ },
+ {
+  "record_id": "OCGA 40-6-20",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-20",
+  "title": "Obedience to Traffic-Control Devices",
+  "summary": "Drivers must obey official traffic control devices unless lawfully directed otherwise.",
+  "elements": [
+   "Official traffic control device applied.",
+   "Driver failed to obey device."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Obedience to Traffic-Control Devices",
+  "plain_language_summary": "Drivers must obey official traffic control devices unless lawfully directed otherwise.",
+  "required_elements": [
+   "Official traffic control device applied.",
+   "Driver failed to obey device."
+  ],
+  "keywords": [
+   "red light",
+   "traffic signal",
+   "ignored sign"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-20",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-20",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-20"
+ },
+ {
+  "record_id": "OCGA 40-6-221",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-221",
+  "title": "Unauthorized Use of Disabled Parking",
+  "summary": "Prohibits parking in designated disabled parking spaces without required placard, plate, or authorization.",
+  "elements": [
+   "Vehicle was parked in a designated disabled parking space.",
+   "Vehicle did not display required disabled parking authorization.",
+   "No lawful exception applied."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Unauthorized Use of Disabled Parking",
+  "plain_language_summary": "Prohibits parking in designated disabled parking spaces without required placard, plate, or authorization.",
+  "required_elements": [
+   "Vehicle was parked in a designated disabled parking space.",
+   "Vehicle did not display required disabled parking authorization.",
+   "No lawful exception applied."
+  ],
+  "keywords": [
+   "handicap parking",
+   "parking in handicap without sticker",
+   "disabled parking",
+   "no handicap placard"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-221",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-221",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-221"
+ },
+ {
+  "record_id": "OCGA 40-6-48",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-48",
+  "title": "Failure to Maintain Lane",
+  "summary": "Driver must maintain lane as nearly as practical.",
+  "elements": [
+   "Roadway had marked lanes.",
+   "Driver failed to remain within lane.",
+   "No lawful/safe exception justified movement."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Failure to Maintain Lane",
+  "plain_language_summary": "Driver must maintain lane as nearly as practical.",
+  "required_elements": [
+   "Roadway had marked lanes.",
+   "Driver failed to remain within lane.",
+   "No lawful/safe exception justified movement."
+  ],
+  "keywords": [
+   "failure to maintain lane",
+   "weaving",
+   "drifting",
+   "swerving"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-48",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-48",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-48"
+ },
+ {
+  "record_id": "OCGA 40-6-49",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-49",
+  "title": "Following Too Closely",
+  "summary": "Following distance must be reasonable and prudent.",
+  "elements": [
+   "Driver followed another vehicle.",
+   "Distance was not reasonable/prudent for conditions."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Following Too Closely",
+  "plain_language_summary": "Following distance must be reasonable and prudent.",
+  "required_elements": [
+   "Driver followed another vehicle.",
+   "Distance was not reasonable/prudent for conditions."
+  ],
+  "keywords": [
+   "tailgating",
+   "following too close",
+   "following too closely"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-49",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-49",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-49"
+ },
+ {
+  "record_id": "OCGA 40-6-72",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-72",
+  "title": "Stop Signs and Yield Signs",
+  "summary": "Requires proper stop/yield behavior at stop/yield intersections.",
+  "elements": [
+   "Stop/yield control applied.",
+   "Driver failed required stop/yield conduct."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Stop Signs and Yield Signs",
+  "plain_language_summary": "Requires proper stop/yield behavior at stop/yield intersections.",
+  "required_elements": [
+   "Stop/yield control applied.",
+   "Driver failed required stop/yield conduct."
+  ],
+  "keywords": [
+   "ran stop sign",
+   "failed to stop",
+   "failed to yield"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-72",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-72",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-72"
+ },
+ {
+  "record_id": "OCGA 40-6-123",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-123",
+  "title": "Turning Movements and Required Signals",
+  "summary": "Requires proper signaling before turns/lane changes.",
+  "elements": [
+   "Driver turned/changed lanes/moved laterally.",
+   "Signal was required.",
+   "Driver failed proper signal timing/use."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Turning Movements and Required Signals",
+  "plain_language_summary": "Requires proper signaling before turns/lane changes.",
+  "required_elements": [
+   "Driver turned/changed lanes/moved laterally.",
+   "Signal was required.",
+   "Driver failed proper signal timing/use."
+  ],
+  "keywords": [
+   "no turn signal",
+   "failed to signal",
+   "lane change no signal"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-123",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-123",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-123"
+ },
+ {
+  "record_id": "OCGA 40-6-181",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-181",
+  "title": "Speed Restrictions",
+  "summary": "Driving above applicable lawful speed limit.",
+  "elements": [
+   "Driver operated motor vehicle.",
+   "Applicable speed limit existed.",
+   "Driver exceeded lawful speed."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Speed Restrictions",
+  "plain_language_summary": "Driving above applicable lawful speed limit.",
+  "required_elements": [
+   "Driver operated motor vehicle.",
+   "Applicable speed limit existed.",
+   "Driver exceeded lawful speed."
+  ],
+  "keywords": [
+   "speeding",
+   "65 in a 25",
+   "over limit"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-181",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-181",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-181"
+ },
+ {
+  "record_id": "MCLBAO 5560.9G CH3-11",
+  "jurisdiction_type": "BASE_ORDER",
+  "source": "BASE_ORDER",
+  "code": "MCLBAO 5560.9G CH3-11",
+  "title": "MCLB Albany Base Speed Limits",
+  "summary": "On MCLB Albany, speed must be reasonable/prudent and not exceed posted limits. Default speed is 35 MPH where not posted; 10 MPH in parking lots; 5 MPH while backing; 10 MPH where troops are in formation; 25 MPH on unimproved/perimeter roads.",
+  "elements": [
+   "Vehicle operated aboard MCLB Albany installation roadways.",
+   "Driver exceeded posted/base-prescribed speed limit or failed to drive at a reasonable/prudent speed for conditions.",
+   "No authorized exception applied."
+  ],
+  "source_group": "MCLB Albany Base Orders",
+  "short_title": "MCLB Albany Base Speed Limits",
+  "plain_language_summary": "On MCLB Albany, speed must be reasonable/prudent and not exceed posted limits. Default speed is 35 MPH where not posted; 10 MPH in parking lots; 5 MPH while backing; 10 MPH where troops are in formation; 25 MPH on unimproved/perimeter roads.",
+  "required_elements": [
+   "Vehicle operated aboard MCLB Albany installation roadways.",
+   "Driver exceeded posted/base-prescribed speed limit or failed to drive at a reasonable/prudent speed for conditions.",
+   "No authorized exception applied."
+  ],
+  "keywords": [
+   "mclb speed limit",
+   "base speed limit",
+   "on base speeding",
+   "parking lot 10 mph",
+   "35 mph on base",
+   "mclb albany traffic"
+  ],
+  "minimum_punishment": "Administrative points/court handling per MCLBAO 5560.9G and applicable Georgia/Federal assimilation framework.",
+  "maximum_punishment": "Base driving privilege suspension/revocation and mandatory court appearance for higher-speed categories per MCLBAO 5560.9G.",
+  "offense_id": "MCLBAO 5560.9G CH3-11",
+  "source_type": "base_order",
+  "source_label": "MCLB Albany Base Orders",
+  "citation": "MCLBAO 5560.9G CH3-11",
+  "active_flag": true,
+  "official_citation": "MCLBAO 5560.9G CH3-11"
+ },
+ {
+  "record_id": "MCLBAO 5560.9G CH3-16/17",
+  "jurisdiction_type": "BASE_ORDER",
+  "source": "BASE_ORDER",
+  "code": "MCLBAO 5560.9G CH3-16/17",
+  "title": "MCLB Albany Cell Phone and Texting Restrictions",
+  "summary": "Cell phone use by drivers aboard MCLB Albany requires hands-free operation; use is not authorized for GOV drivers regardless of hands-free. Text messaging restrictions apply under referenced policy.",
+  "elements": [
+   "Driver operated a vehicle aboard MCLB Albany.",
+   "Driver used a cellular/texting function contrary to MCLBAO 5560.9G requirements.",
+   "No authorized exception applied."
+  ],
+  "source_group": "MCLB Albany Base Orders",
+  "short_title": "MCLB Albany Cell Phone and Texting Restrictions",
+  "plain_language_summary": "Cell phone use by drivers aboard MCLB Albany requires hands-free operation; use is not authorized for GOV drivers regardless of hands-free. Text messaging restrictions apply under referenced policy.",
+  "required_elements": [
+   "Driver operated a vehicle aboard MCLB Albany.",
+   "Driver used a cellular/texting function contrary to MCLBAO 5560.9G requirements.",
+   "No authorized exception applied."
+  ],
+  "keywords": [
+   "mclb cell phone",
+   "base texting while driving",
+   "gov no cell phone",
+   "hands free base"
+  ],
+  "minimum_punishment": "Administrative points/court handling per MCLBAO 5560.9G.",
+  "maximum_punishment": "Enhanced base administrative actions including suspension based on violation history and court disposition.",
+  "offense_id": "MCLBAO 5560.9G CH3-16/17",
+  "source_type": "base_order",
+  "source_label": "MCLB Albany Base Orders",
+  "citation": "MCLBAO 5560.9G CH3-16/17",
+  "active_flag": true,
+  "official_citation": "MCLBAO 5560.9G CH3-16/17"
+ },
+ {
+  "record_id": "MCLBAO 5560.9G CH3-18",
+  "jurisdiction_type": "BASE_ORDER",
+  "source": "BASE_ORDER",
+  "code": "MCLBAO 5560.9G CH3-18",
+  "title": "MCLB Albany Seat Belt Requirements",
+  "summary": "Seat belt use is mandatory for all occupants in motor vehicles aboard MCLB Albany; operators are responsible for ensuring compliance.",
+  "elements": [
+   "Vehicle operated aboard MCLB Albany.",
+   "Operator and/or passenger failed to wear seat belt as required.",
+   "Violation occurred without a lawful exemption."
+  ],
+  "source_group": "MCLB Albany Base Orders",
+  "short_title": "MCLB Albany Seat Belt Requirements",
+  "plain_language_summary": "Seat belt use is mandatory for all occupants in motor vehicles aboard MCLB Albany; operators are responsible for ensuring compliance.",
+  "required_elements": [
+   "Vehicle operated aboard MCLB Albany.",
+   "Operator and/or passenger failed to wear seat belt as required.",
+   "Violation occurred without a lawful exemption."
+  ],
+  "keywords": [
+   "mclb seat belt",
+   "base seat belt violation",
+   "operator passenger seat belt",
+   "mclb traffic court seat belt"
+  ],
+  "minimum_punishment": "Point assessment and remedial measures per MCLBAO 5560.9G traffic code table.",
+  "maximum_punishment": "Higher-point penalties and suspension of base driving privileges for repeat offenses under MCLBAO 5560.9G.",
+  "offense_id": "MCLBAO 5560.9G CH3-18",
+  "source_type": "base_order",
+  "source_label": "MCLB Albany Base Orders",
+  "citation": "MCLBAO 5560.9G CH3-18",
+  "active_flag": true,
+  "official_citation": "MCLBAO 5560.9G CH3-18"
+ },
+ {
+  "record_id": "MCLBAO 5560.9G CH6",
+  "jurisdiction_type": "BASE_ORDER",
+  "source": "BASE_ORDER",
+  "code": "MCLBAO 5560.9G CH6",
+  "title": "MCLB Albany Base Traffic Court",
+  "summary": "MCLB Albany Base Traffic Court adjudicates installation traffic violations, imposes points and administrative actions, and handles mandatory appearance categories and appeals.",
+  "elements": [
+   "Traffic citation/violation occurred on MCLB Albany.",
+   "Violation falls within Base Traffic Court authority or mandatory appearance categories.",
+   "Driver is subject to adjudication, points, and administrative action under Chapter 6."
+  ],
+  "source_group": "MCLB Albany Base Orders",
+  "short_title": "MCLB Albany Base Traffic Court",
+  "plain_language_summary": "MCLB Albany Base Traffic Court adjudicates installation traffic violations, imposes points and administrative actions, and handles mandatory appearance categories and appeals.",
+  "required_elements": [
+   "Traffic citation/violation occurred on MCLB Albany.",
+   "Violation falls within Base Traffic Court authority or mandatory appearance categories.",
+   "Driver is subject to adjudication, points, and administrative action under Chapter 6."
+  ],
+  "keywords": [
+   "mclb traffic court",
+   "base traffic court",
+   "mandatory appearance mclb",
+   "traffic court appeal mclb"
+  ],
+  "minimum_punishment": "Warning or lower administrative action based on violation type and adjudication outcome.",
+  "maximum_punishment": "Suspension/revocation of installation driving privileges and referral to magistrate for specified offenses.",
+  "offense_id": "MCLBAO 5560.9G CH6",
+  "source_type": "base_order",
+  "source_label": "MCLB Albany Base Orders",
+  "citation": "MCLBAO 5560.9G CH6",
+  "active_flag": true,
+  "official_citation": "MCLBAO 5560.9G CH6"
+ },
+ {
+  "record_id": "OCGA 40-6-241",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-241",
+  "title": "Texting While Driving",
+  "summary": "Restrictions on writing/sending/reading text-based communication while driving.",
+  "elements": [
+   "Accused operated motor vehicle.",
+   "Accused used text-based communication device/function unlawfully while driving."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Texting While Driving",
+  "plain_language_summary": "Restrictions on writing/sending/reading text-based communication while driving.",
+  "required_elements": [
+   "Accused operated motor vehicle.",
+   "Accused used text-based communication device/function unlawfully while driving."
+  ],
+  "keywords": [
+   "texting while driving",
+   "phone while driving"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-241",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-241",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-241"
+ },
+ {
+  "record_id": "OCGA 40-6-270",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-270",
+  "title": "Duty Upon Striking a Vehicle (Hit and Run)",
+  "summary": "Stopping, exchanging information, and rendering aid duties after collision with attended vehicle/person.",
+  "elements": [
+   "Driver was involved in qualifying collision.",
+   "Driver knew/should have known collision occurred.",
+   "Driver failed required stop/information/aid duties."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Duty Upon Striking a Vehicle (Hit and Run)",
+  "plain_language_summary": "Stopping, exchanging information, and rendering aid duties after collision with attended vehicle/person.",
+  "required_elements": [
+   "Driver was involved in qualifying collision.",
+   "Driver knew/should have known collision occurred.",
+   "Driver failed required stop/information/aid duties."
+  ],
+  "keywords": [
+   "hit and run",
+   "left scene",
+   "failed to stop after crash"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-270",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-270",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-270"
+ },
+ {
+  "record_id": "OCGA 40-6-271",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-271",
+  "title": "Duty Upon Striking Unattended Vehicle or Property",
+  "summary": "Requires stop/notice duties after striking unattended vehicle/property.",
+  "elements": [
+   "Driver struck unattended vehicle/property.",
+   "Driver knew/should have known collision occurred.",
+   "Driver failed required notice/information duties."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Duty Upon Striking Unattended Vehicle or Property",
+  "plain_language_summary": "Requires stop/notice duties after striking unattended vehicle/property.",
+  "required_elements": [
+   "Driver struck unattended vehicle/property.",
+   "Driver knew/should have known collision occurred.",
+   "Driver failed required notice/information duties."
+  ],
+  "keywords": [
+   "struck parked car",
+   "left scene property damage",
+   "unattended hit and run"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-271",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-271",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-271"
+ },
+ {
+  "record_id": "OCGA 40-6-390",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-390",
+  "title": "Reckless Driving",
+  "summary": "Driving with reckless disregard for safety of persons/property.",
+  "elements": [
+   "Driver operated motor vehicle.",
+   "Conduct showed reckless disregard.",
+   "Safety of persons/property was affected."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Reckless Driving",
+  "plain_language_summary": "Driving with reckless disregard for safety of persons/property.",
+  "required_elements": [
+   "Driver operated motor vehicle.",
+   "Conduct showed reckless disregard.",
+   "Safety of persons/property was affected."
+  ],
+  "keywords": [
+   "reckless driving",
+   "unsafe driving",
+   "reckless"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-390",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-390",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-390"
+ },
+ {
+  "record_id": "OCGA 40-6-391",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-391",
+  "title": "Driving Under the Influence",
+  "summary": "DUI offense for less-safe/per se alcohol, drugs, or toxic substances.",
+  "elements": [
+   "Driver drove/was in actual physical control of moving vehicle.",
+   "Driver was under influence or per se prohibited concentration.",
+   "Required DUI theory elements were met."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Driving Under the Influence",
+  "plain_language_summary": "DUI offense for less-safe/per se alcohol, drugs, or toxic substances.",
+  "required_elements": [
+   "Driver drove/was in actual physical control of moving vehicle.",
+   "Driver was under influence or per se prohibited concentration.",
+   "Required DUI theory elements were met."
+  ],
+  "keywords": [
+   "dui",
+   "impaired driving",
+   "drunk driving",
+   "dui refusal"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-391",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-391",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-391"
+ },
+ {
+  "record_id": "OCGA 40-6-392",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-392",
+  "title": "Chemical Tests / Evidence in DUI Cases",
+  "summary": "Chemical test evidence and admissibility framework for DUI investigations.",
+  "elements": [
+   "DUI chemical test process occurred or was requested.",
+   "Evidence collection/admissibility framework under statute applied."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Chemical Tests / Evidence in DUI Cases",
+  "plain_language_summary": "Chemical test evidence and admissibility framework for DUI investigations.",
+  "required_elements": [
+   "DUI chemical test process occurred or was requested.",
+   "Evidence collection/admissibility framework under statute applied."
+  ],
+  "keywords": [
+   "chemical test",
+   "breath test",
+   "blood test dui"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-392",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-392",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-392"
+ },
+ {
+  "record_id": "OCGA 40-6-395",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-395",
+  "title": "Fleeing or Attempting to Elude a Police Officer",
+  "summary": "Willful failure/refusal to stop after visual/audible signal from officer.",
+  "elements": [
+   "Officer gave visual/audible signal to stop.",
+   "Accused knew/should have known signal was from law enforcement.",
+   "Accused willfully failed/refused to stop or fled/eluded."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Fleeing or Attempting to Elude a Police Officer",
+  "plain_language_summary": "Willful failure/refusal to stop after visual/audible signal from officer.",
+  "required_elements": [
+   "Officer gave visual/audible signal to stop.",
+   "Accused knew/should have known signal was from law enforcement.",
+   "Accused willfully failed/refused to stop or fled/eluded."
+  ],
+  "keywords": [
+   "fleeing and eluding",
+   "failed to stop for police",
+   "pursuit"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-395",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-395",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-395"
+ },
+ {
+  "record_id": "OCGA 40-6-397",
+  "jurisdiction_type": "GEORGIA",
+  "source": "GEORGIA",
+  "code": "OCGA 40-6-397",
+  "title": "Aggressive Driving",
+  "summary": "Committing listed traffic offenses with intent to annoy, harass, molest, intimidate, injure, or obstruct.",
+  "elements": [
+   "Accused committed listed predicate traffic offense.",
+   "Act was done with required aggressive-driving intent."
+  ],
+  "source_group": "Georgia Code",
+  "short_title": "Aggressive Driving",
+  "plain_language_summary": "Committing listed traffic offenses with intent to annoy, harass, molest, intimidate, injure, or obstruct.",
+  "required_elements": [
+   "Accused committed listed predicate traffic offense.",
+   "Act was done with required aggressive-driving intent."
+  ],
+  "keywords": [
+   "aggressive driving",
+   "road rage driving",
+   "intentional hostile driving"
+  ],
+  "minimum_punishment": "Minimum punishment is controlled by the charged OCGA subsection and court disposition.",
+  "maximum_punishment": "Maximum punishment is governed by the charged OCGA subsection and sentencing disposition.",
+  "offense_id": "OCGA 40-6-397",
+  "source_type": "georgia",
+  "source_label": "Georgia Code",
+  "citation": "OCGA 40-6-397",
+  "active_flag": true,
+  "official_citation": "OCGA 40-6-397"
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 86",
+  "title": "Absence Without Leave",
+  "summary": "Covers failure to go, going from, or absenting oneself from the appointed place of duty.",
+  "elements": [
+   "A certain authority appointed a certain time and place of duty.",
+   "The accused knew of that time and place.",
+   "The accused failed to go, went from, or remained absent without authority."
+  ],
+  "notes": "Different specifications apply depending on the exact AWOL conduct.",
+  "keywords": [
+   "awol",
+   "absence",
+   "failure to go"
+  ],
+  "related_codes": [
+   "Article 87"
+  ],
+  "minimum_punishment": "Punishment varies by specification, duration, and whether the accused surrendered or was apprehended.",
+  "maximum_punishment": "Maximum punishment increases significantly for longer unauthorized absence or terminated by apprehension.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 89",
+  "title": "Disrespect Toward a Superior Commissioned Officer",
+  "summary": "Punishes disrespectful language or behavior toward a superior commissioned officer.",
+  "elements": [
+   "The accused did or omitted certain acts or used certain language.",
+   "The conduct or language was directed toward a superior commissioned officer.",
+   "The officer was then the superior commissioned officer of the accused.",
+   "The accused knew the person was that superior commissioned officer.",
+   "Under the circumstances, the behavior or language was disrespectful."
+  ],
+  "notes": "Requires personal knowledge and actual disrespect.",
+  "keywords": [
+   "disrespect",
+   "superior officer",
+   "insubordination"
+  ],
+  "related_codes": [
+   "Article 90",
+   "Article 91"
+  ],
+  "minimum_punishment": "Minor misconduct may result in lower-level punishment depending on forum and facts.",
+  "maximum_punishment": "Maximum punishment depends on the forum and charged specification under the Manual for Courts-Martial.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 91",
+  "title": "Insubordinate Conduct Toward Warrant Officer, NCO, or Petty Officer",
+  "summary": "Addresses assault, disobedience, or disrespect toward specified military leaders.",
+  "elements": [
+   "The victim had qualifying military status (warrant officer, NCO, or petty officer).",
+   "The accused knew that status.",
+   "The accused committed the charged form of insubordinate conduct.",
+   "The conduct occurred while the victim was in execution of office, when required by the specification."
+  ],
+  "notes": "Specification varies by assault, willful disobedience, or disrespect.",
+  "keywords": [
+   "nco disrespect",
+   "insubordinate",
+   "petty officer"
+  ],
+  "related_codes": [
+   "Article 89",
+   "Article 92"
+  ],
+  "minimum_punishment": "Minimum exposure depends on whether the conduct was disrespect, disobedience, or assault.",
+  "maximum_punishment": "Maximum punishment varies by specification and severity under the Manual for Courts-Martial.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 92",
+  "title": "Failure to Obey Order or Regulation",
+  "summary": "Punishes violation of lawful general orders, other lawful orders, or dereliction of duty.",
+  "elements": [
+   "There was a lawful general order, regulation, or other lawful order, or a duty existed.",
+   "The accused had a duty to obey or perform the duty.",
+   "The accused knew or reasonably should have known of the order or duty when required by the specification.",
+   "The accused violated or failed to obey the order, or was derelict in the duty."
+  ],
+  "notes": "Most common charging article for order and duty violations.",
+  "keywords": [
+   "failure to obey",
+   "general order",
+   "dereliction"
+  ],
+  "related_codes": [
+   "Article 90",
+   "Article 91"
+  ],
+  "minimum_punishment": "Punishment depends on whether the charge is order violation or dereliction.",
+  "maximum_punishment": "Maximum punishment varies significantly based on the exact specification and whether the order was general.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 128",
+  "title": "Assault",
+  "summary": "Covers attempts or offers to do bodily harm, and consummated batteries.",
+  "elements": [
+   "The accused attempted, offered, or did bodily harm to a certain person.",
+   "The attempt, offer, or bodily harm was done unlawfully.",
+   "For battery, the bodily harm was done with unlawful force or violence."
+  ],
+  "notes": "Aggravated variants require additional serious bodily injury or dangerous weapon facts.",
+  "keywords": [
+   "assault",
+   "battery",
+   "fight"
+  ],
+  "related_codes": [
+   "Article 128b"
+  ],
+  "minimum_punishment": "Simple assault and battery specifications carry lower punishment ranges than aggravated variants.",
+  "maximum_punishment": "Maximum punishment increases with dangerous weapons, serious bodily injury, or aggravated facts.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 128b",
+  "title": "Domestic Violence",
+  "summary": "Punishes domestic violence offenses under the UCMJ, including violent conduct against a spouse, intimate partner, dating partner, or immediate family member under charged specifications.",
+  "elements": [
+   "The accused committed one of the charged domestic-violence acts under the article.",
+   "The victim had qualifying domestic relationship status (for example spouse/intimate partner/dating partner/family member) for the charged specification.",
+   "The conduct was unlawful and met the elements of the charged domestic-violence subsection."
+  ],
+  "notes": "Use current MCM specification language for exact domestic-violence theory and relationship definitions.",
+  "keywords": [
+   "domestic violence military",
+   "article 128b",
+   "service member assaulted spouse",
+   "military domestic assault",
+   "intimate partner violence"
+  ],
+  "related_codes": [
+   "Article 128",
+   "Article 130",
+   "Article 120"
+  ],
+  "minimum_punishment": "Punishment depends on the charged domestic-violence specification and forum.",
+  "maximum_punishment": "Maximum punishment varies by specification and aggravating factors under the MCM.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 130",
+  "title": "Stalking",
+  "summary": "Punishes stalking conduct under UCMJ specifications, including repeated threatening, harassing, or fear-inducing conduct toward a victim.",
+  "elements": [
+   "The accused engaged in a course of conduct directed at a specific person.",
+   "The conduct caused or would reasonably cause fear, emotional distress, or other charged stalking harm under the specification.",
+   "The accused acted wrongfully and the conduct met the charged UCMJ stalking requirements."
+  ],
+  "notes": "Use with repeated domestic/intimate harassment patterns and threat-based follow-up behavior.",
+  "keywords": [
+   "article 130 stalking",
+   "military stalking",
+   "repeated threatening contact",
+   "domestic stalking military"
+  ],
+  "related_codes": [
+   "Article 128b",
+   "Article 117",
+   "Article 134"
+  ],
+  "minimum_punishment": "Punishment depends on charged stalking specification and forum.",
+  "maximum_punishment": "Maximum punishment is governed by the charged article specification under the MCM.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 87",
+  "title": "Missing Movement",
+  "summary": "Punishes missing the movement of a ship, aircraft, or unit through neglect or design.",
+  "elements": [
+   "The accused was required in the course of duty to move with a ship, aircraft, or unit.",
+   "The accused knew of the prospective movement.",
+   "The accused missed the movement through neglect or design."
+  ],
+  "notes": "Design-based specifications carry more severe exposure.",
+  "keywords": [
+   "missed movement",
+   "missed deployment",
+   "missed transport"
+  ],
+  "related_codes": [
+   "Article 86"
+  ],
+  "minimum_punishment": "Neglect-based missing movement carries lower punishment exposure than design-based conduct.",
+  "maximum_punishment": "Designed or intentional missing movement carries substantially greater punishment under the MCM.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 90",
+  "title": "Willfully Disobeying a Superior Commissioned Officer",
+  "summary": "Punishes willful disobedience of a lawful command from a superior commissioned officer.",
+  "elements": [
+   "The victim was the superior commissioned officer of the accused.",
+   "The accused knew that status.",
+   "The superior commissioned officer gave a lawful command.",
+   "The accused willfully disobeyed the command."
+  ],
+  "notes": "Requires an actual lawful command and willful disobedience.",
+  "keywords": [
+   "willfully disobeyed officer",
+   "refused command",
+   "disobeyed superior"
+  ],
+  "related_codes": [
+   "Article 89",
+   "Article 92"
+  ],
+  "minimum_punishment": "Punishment depends on forum and specific facts, but the article is treated seriously.",
+  "maximum_punishment": "Maximum punishment is significant and depends on the forum and charged specification under the MCM.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 93",
+  "title": "Cruelty and Maltreatment",
+  "summary": "Punishes cruelty, oppression, or maltreatment of a person subject to the accused\u2019s orders.",
+  "elements": [
+   "A certain person was subject to the orders of the accused.",
+   "The accused was cruel toward, oppressed, or maltreated that person.",
+   "The conduct was wrongful."
+  ],
+  "notes": "Often used in abuse-of-authority or mistreatment cases.",
+  "keywords": [
+   "maltreatment",
+   "cruelty",
+   "abused subordinate",
+   "oppression"
+  ],
+  "related_codes": [
+   "Article 92"
+  ],
+  "minimum_punishment": "Punishment depends on forum and severity of mistreatment.",
+  "maximum_punishment": "Maximum punishment is substantial and increases with aggravating facts under the MCM.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 107",
+  "title": "False Official Statements or Records",
+  "summary": "Punishes knowingly false official statements or falsified official records.",
+  "elements": [
+   "The accused signed, made, altered, or used an official statement or record.",
+   "The statement or record was false in a certain particular.",
+   "The accused knew it was false.",
+   "The false statement or record was made with the required wrongful intent."
+  ],
+  "notes": "Useful for false reports and official paperwork misconduct.",
+  "keywords": [
+   "false statement",
+   "lied on report",
+   "false official statement",
+   "falsified record"
+  ],
+  "related_codes": [
+   "Article 131"
+  ],
+  "minimum_punishment": "Punishment varies by forum and the nature of the false official act.",
+  "maximum_punishment": "Maximum punishment can be severe due to the official integrity component of the offense.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 108",
+  "title": "Military Property of the United States",
+  "summary": "Punishes damage, sale, loss, destruction, or wrongful disposition of military property.",
+  "elements": [
+   "The property was military property of the United States.",
+   "The accused sold, disposed of, destroyed, damaged, lost, or wrongfully suffered the property to be lost, sold, or damaged.",
+   "The conduct was wrongful."
+  ],
+  "notes": "Value and manner of loss or damage affect punishment.",
+  "keywords": [
+   "damaged military property",
+   "lost gear",
+   "sold equipment",
+   "destroyed government property"
+  ],
+  "related_codes": [
+   "Article 121"
+  ],
+  "minimum_punishment": "Punishment depends heavily on value and the exact wrongful act.",
+  "maximum_punishment": "Higher property value and intentional misconduct substantially increase punishment exposure.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 112",
+  "title": "Drunk on Duty and Incapacitation for Duty",
+  "summary": "Punishes wrongful intoxication or incapacitation for duty through alcohol or drugs under charged specifications.",
+  "elements": [
+   "The accused had certain military duty status as charged.",
+   "The accused was drunk or incapacitated for the proper performance of duty.",
+   "The condition was wrongful and met the charged specification requirements."
+  ],
+  "notes": "Often charged with duty-related intoxication facts; specification details matter.",
+  "keywords": [
+   "drunk on duty",
+   "incapacitated for duty",
+   "high on duty",
+   "drug impaired duty"
+  ],
+  "related_codes": [
+   "Article 112a",
+   "Article 92"
+  ],
+  "minimum_punishment": "Punishment depends on the exact specification, duty status, and forum.",
+  "maximum_punishment": "Maximum punishment depends on specification and circumstances under the Manual for Courts-Martial.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 112a",
+  "title": "Wrongful Use, Possession, Distribution, Importation, Manufacture, or Introduction of Controlled Substances",
+  "summary": "Primary military drug article covering wrongful use, possession, introduction onto installations/vessels/aircraft, distribution, manufacture, and related controlled-substance offenses.",
+  "elements": [
+   "The accused committed the charged act involving a controlled substance (use, possession, distribution, manufacture, importation, exportation, or introduction).",
+   "The act was wrongful.",
+   "The substance was a controlled substance as defined by law and the Manual for Courts-Martial.",
+   "Where required by specification, the accused knew the contraband nature of the substance."
+  ],
+  "notes": "Core UCMJ drug statute; exact elements vary by the charged act and specification.",
+  "keywords": [
+   "article 112a",
+   "wrongful use",
+   "wrongful possession",
+   "distribution of controlled substance",
+   "drug use military",
+   "drug possession military",
+   "introduced drugs on base"
+  ],
+  "related_codes": [
+   "Article 80",
+   "Article 81",
+   "Article 92",
+   "Article 112"
+  ],
+  "minimum_punishment": "Punishment varies by act and substance; minor use cases can be lower than distribution/trafficking-type conduct.",
+  "maximum_punishment": "Maximum punishment can be severe, especially for distribution, manufacture, importation, or introduction offenses.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 117",
+  "title": "Provoking Speeches or Gestures",
+  "summary": "Punishes provoking or reproachful words or gestures likely to provoke a breach of the peace.",
+  "elements": [
+   "The accused wrongfully used words or gestures toward a certain person.",
+   "The words or gestures were provoking or reproachful.",
+   "Under the circumstances, the conduct was of a nature to provoke a breach of the peace."
+  ],
+  "notes": "Useful for verbal confrontations likely to escalate.",
+  "keywords": [
+   "provoking words",
+   "reproachful",
+   "taunting",
+   "verbal provocation"
+  ],
+  "related_codes": [
+   "Article 89",
+   "Article 91"
+  ],
+  "minimum_punishment": "Punishment depends on the circumstances and forum.",
+  "maximum_punishment": "Maximum punishment is lower than many violent offenses but still depends on forum and facts.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 120",
+  "title": "Sexual Assault and Sexual Misconduct",
+  "summary": "Covers a range of nonconsensual sexual acts and sexual misconduct offenses.",
+  "elements": [
+   "The accused committed the charged sexual act or sexual contact.",
+   "The act or contact met the statutory definitions and circumstances of the charged offense.",
+   "The required lack of consent, incapacity, force, or other prohibited circumstance existed."
+  ],
+  "notes": "Exact elements depend on the charged specification and subsection.",
+  "keywords": [
+   "rape",
+   "sexual assault",
+   "sexual misconduct",
+   "nonconsensual sexual contact",
+   "forcible sex"
+  ],
+  "related_codes": [
+   "Article 120b",
+   "Article 128b"
+  ],
+  "minimum_punishment": "Punishment depends on the exact specification and forum.",
+  "maximum_punishment": "Maximum punishment can be extremely severe, up to the highest punishments authorized for the charged specification.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 121",
+  "title": "Larceny and Wrongful Appropriation",
+  "summary": "Punishes wrongful taking, obtaining, withholding, or appropriation of property.",
+  "elements": [
+   "The accused wrongfully took, obtained, or withheld certain property from the possession of the owner or another person.",
+   "The property belonged to a certain person or entity.",
+   "The taking was with the intent required for larceny or wrongful appropriation."
+  ],
+  "notes": "Value and type of property affect punishment.",
+  "keywords": [
+   "larceny",
+   "stole",
+   "theft",
+   "wrongful appropriation"
+  ],
+  "related_codes": [
+   "Article 108"
+  ],
+  "minimum_punishment": "Wrongful appropriation and lower-value cases carry lower punishment exposure.",
+  "maximum_punishment": "Higher-value larceny or certain property types significantly increase punishment.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 131",
+  "title": "Perjury and False Swearing",
+  "summary": "Punishes knowingly false testimony or false sworn statements under the applicable specifications.",
+  "elements": [
+   "The accused took an oath or made a statement under circumstances covered by the article.",
+   "The statement was false in a material or required particular.",
+   "The accused knew the statement was false.",
+   "The false statement was made willfully under the charged specification."
+  ],
+  "notes": "Materiality and oath requirements vary by specification.",
+  "keywords": [
+   "perjury",
+   "false swearing",
+   "lied under oath"
+  ],
+  "related_codes": [
+   "Article 107"
+  ],
+  "minimum_punishment": "Punishment depends on the exact false-oath specification and forum.",
+  "maximum_punishment": "Maximum punishment is significant because of the integrity of sworn proceedings.",
+  "active_flag": true
+ },
+ {
+  "source": "UCMJ",
+  "code": "Article 134",
+  "title": "General Article",
+  "summary": "Covers disorders, neglects, and conduct of a nature to bring discredit upon the armed forces or prejudice good order and discipline.",
+  "elements": [
+   "The accused committed or failed to commit certain acts.",
+   "Under the circumstances, the conduct was prejudicial to good order and discipline or service-discrediting, or violated a listed offense under the article.",
+   "The conduct was wrongful."
+  ],
+  "notes": "The exact elements depend on the listed offense or theory charged under Article 134.",
+  "keywords": [
+   "general article",
+   "service discrediting",
+   "good order and discipline",
+   "conduct unbecoming but not officer"
+  ],
+  "related_codes": [
+   "Article 92",
+   "Article 117"
+  ],
+  "minimum_punishment": "Punishment depends entirely on the charged theory and specification.",
+  "maximum_punishment": "Maximum punishment varies widely because Article 134 covers many different offenses and theories.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 1382",
+  "title": "Entering Military, Naval, or Coast Guard Property",
+  "summary": "Federal offense for going upon, reentering, or remaining on military installations for prohibited purposes or after being removed, ordered not to reenter, or barred by competent authority.",
+  "elements": [
+   "The installation or property was military, naval, Space Force, or Coast Guard property of the United States covered by 18 USC 1382.",
+   "The accused entered, reentered, remained on, or went upon the installation without authority, for a prohibited purpose, or after being ordered not to reenter or removed by competent authority.",
+   "The conduct satisfied the charged installation-access prohibition under federal law."
+  ],
+  "source_group": "Federal USC",
+  "short_title": "Military Installation Trespass",
+  "plain_language_summary": "Use for barred-from-base returns, unlawful reentry onto military installations, or unauthorized presence on restricted military property when the federal installation-entry statute applies.",
+  "required_elements": [
+   "Federal military installation/property status.",
+   "Unauthorized entry, reentry, or remaining after warning, removal, or barment.",
+   "Competent authority and notice facts supporting exclusion/reentry theory."
+  ],
+  "scenario_triggers": [
+   "barred from base",
+   "reentered base",
+   "federal installation",
+   "military installation",
+   "restricted area entry"
+  ],
+  "penalties": "Federal penalties and prosecutive authority depend on the charged theory and applicable federal disposition.",
+  "related_statutes": [
+   "18 USC 930",
+   "18 USC 1361"
+  ],
+  "related_orders": [
+   "MCLBAO 5500.7"
+  ],
+  "enforcement_notes": "Preserve barment notice, debarment letter, prior warning/removal documentation, gate logs, and restricted-area signage or access-control evidence.",
+  "notes": "Primary federal installation-trespass/barment reentry statute. Evaluate command barment paperwork, prior warning/removal, and exact installation authority facts.",
+  "keywords": [
+   "federal installation trespass",
+   "18 usc 1382",
+   "barred from base returned",
+   "military installation trespass",
+   "reentered base after warning"
+  ],
+  "related_codes": [
+   "18 USC 930",
+   "18 USC 1361"
+  ],
+  "minimum_punishment": "Punishment depends on federal charging disposition and installation-enforcement posture.",
+  "maximum_punishment": "Maximum punishment is governed by 18 USC 1382 and applicable federal sentencing/disposition authority.",
+  "category": "Installation Access Offense",
+  "subcategory": "Federal Military Installation Trespass",
+  "severity": "Federal misdemeanor/federal offense review required",
+  "aliases": [
+   "barred from base",
+   "barred from installation",
+   "debarred subject returned",
+   "military base trespass"
+  ],
+  "synonyms": [
+   "unauthorized reentry",
+   "barment violation",
+   "installation exclusion violation",
+   "federal military property trespass"
+  ],
+  "narrative_triggers": [
+   "trespassing on a federal installation",
+   "barred from military base and returned",
+   "unlawful entry onto military installation",
+   "entered federal military property after warning"
+  ],
+  "conduct_verbs": [
+   "entered",
+   "reentered",
+   "returned",
+   "remained",
+   "went upon"
+  ],
+  "location_context": [
+   "military installation",
+   "federal installation",
+   "base",
+   "restricted area",
+   "installation gate",
+   "federal military property"
+  ],
+  "federal_context": [
+   "federal installation",
+   "federal property",
+   "military property",
+   "barment",
+   "debarment"
+  ],
+  "military_context": [
+   "base",
+   "installation commander",
+   "barment letter",
+   "restricted military area"
+  ],
+  "active_flag": true,
+  "source_reference_url": "https://www.law.cornell.edu/uscode/text/18/1382",
+  "source_reference": "United States Code"
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 922(g)",
+  "title": "Firearm Possession by Prohibited Person",
+  "summary": "Federal prohibition on possession of firearms/ammunition by specified prohibited categories (including felony convictions).",
+  "elements": [
+   "The accused knowingly possessed a firearm or ammunition.",
+   "At the time of possession, the accused fit a prohibited category under 18 USC 922(g).",
+   "Interstate commerce nexus requirement is met under federal law."
+  ],
+  "notes": "Federal charging decision and nexus analysis required.",
+  "keywords": [
+   "federal felon in possession",
+   "922g",
+   "prohibited person firearm",
+   "federal firearm offense"
+  ],
+  "related_codes": [
+   "18 USC 924"
+  ],
+  "minimum_punishment": "Punishment depends on federal charging path and criminal history.",
+  "maximum_punishment": "Maximum punishment is governed by 18 USC 924 and related federal sentencing rules.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 641",
+  "title": "Theft of Government Property",
+  "summary": "Federal offense covering theft, conversion, or unauthorized disposition of U.S. government property, money, or records.",
+  "elements": [
+   "Property or value belonged to the United States or an agency thereof.",
+   "The accused stole, converted, or knowingly retained/disposed of the property without authority.",
+   "The conduct was knowing and intentional under the statute."
+  ],
+  "notes": "Useful for federal property-loss and conversion investigations.",
+  "keywords": [
+   "stole government property",
+   "federal property theft",
+   "18 usc 641",
+   "u.s. property conversion"
+  ],
+  "related_codes": [
+   "18 USC 1361"
+  ],
+  "minimum_punishment": "Penalty depends on value thresholds and charging specification.",
+  "maximum_punishment": "Maximum punishment varies by value and offense theory under 18 USC 641.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 1361",
+  "title": "Willful Injury of Government Property",
+  "summary": "Federal offense for willful injury, depredation, or attempted damage to U.S. property.",
+  "elements": [
+   "The property belonged to the United States.",
+   "The accused willfully injured, depredated, or attempted to damage that property.",
+   "The conduct satisfied statutory damage/value requirements."
+  ],
+  "notes": "Common federal reference for damage to government facilities/property.",
+  "keywords": [
+   "damaged government property",
+   "federal vandalism government property",
+   "18 usc 1361"
+  ],
+  "related_codes": [
+   "18 USC 641"
+  ],
+  "minimum_punishment": "Penalty depends on damage amount and charged specification.",
+  "maximum_punishment": "Maximum punishment scales with value and offense circumstances.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 1343",
+  "title": "Wire Fraud",
+  "summary": "Federal fraud offense involving schemes to defraud using interstate wire, radio, or television communications.",
+  "elements": [
+   "The accused knowingly participated in a scheme to defraud or obtain money/property by false pretenses.",
+   "The accused acted with intent to defraud.",
+   "Interstate wire communications were used in furtherance of the scheme."
+  ],
+  "keywords": [
+   "wire fraud",
+   "internet fraud",
+   "electronic fraud",
+   "interstate communications fraud"
+  ],
+  "minimum_punishment": "Punishment depends on charge specifics and federal sentencing factors.",
+  "maximum_punishment": "Maximum punishment is governed by 18 USC 1343 and federal sentencing law.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 1028",
+  "title": "Fraud and Related Activity in Connection with Identification Documents",
+  "summary": "Federal offense covering fraudulent production, transfer, or use of identification documents and authentication features.",
+  "elements": [
+   "The accused knowingly produced, transferred, possessed, or used identification documents/features as prohibited by statute.",
+   "The conduct matched a prohibited act under 18 USC 1028.",
+   "Jurisdictional federal nexus requirements were met."
+  ],
+  "keywords": [
+   "identity document fraud",
+   "fake id",
+   "identity fraud",
+   "18 usc 1028"
+  ],
+  "minimum_punishment": "Punishment depends on subsection and offense circumstances.",
+  "maximum_punishment": "Maximum punishment varies by subsection and aggravating factors.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 1028A",
+  "title": "Aggravated Identity Theft",
+  "summary": "Federal offense for knowingly transferring, possessing, or using another person\u2019s means of identification during specified felony offenses.",
+  "elements": [
+   "The accused knowingly transferred, possessed, or used another person\u2019s means of identification.",
+   "The conduct occurred during and in relation to a predicate felony offense listed by statute.",
+   "The conduct was without lawful authority."
+  ],
+  "keywords": [
+   "aggravated identity theft",
+   "stolen identity during felony",
+   "18 usc 1028a"
+  ],
+  "minimum_punishment": "Punishment includes mandatory federal sentencing components where applicable.",
+  "maximum_punishment": "Maximum punishment follows statutory terms and federal sentencing rules.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 2113",
+  "title": "Bank Robbery and Incidental Crimes",
+  "summary": "Federal offense for taking or attempting to take property or money from banks/credit institutions by force, violence, intimidation, or specified means.",
+  "elements": [
+   "The target institution qualified under federal statute.",
+   "The accused took or attempted to take money/property by force, violence, intimidation, or other prohibited conduct.",
+   "The conduct met the charged subsection under 18 USC 2113."
+  ],
+  "keywords": [
+   "bank robbery",
+   "federal bank robbery",
+   "rob bank",
+   "18 usc 2113"
+  ],
+  "minimum_punishment": "Punishment depends on charged subsection and facts.",
+  "maximum_punishment": "Maximum punishment varies based on use of force, weapons, injury, and subsection charged.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 1708",
+  "title": "Theft or Receipt of Stolen Mail Matter",
+  "summary": "Federal offense for theft, receipt, or unlawful possession of stolen mail or mail matter.",
+  "elements": [
+   "Mail matter was stolen, taken, or obtained from authorized mail channels.",
+   "The accused stole, possessed, received, or concealed such mail matter as prohibited.",
+   "The accused acted knowingly and unlawfully."
+  ],
+  "keywords": [
+   "mail theft",
+   "stolen mail",
+   "mail matter offense",
+   "18 usc 1708"
+  ],
+  "minimum_punishment": "Punishment depends on case facts and federal sentencing considerations.",
+  "maximum_punishment": "Maximum punishment is controlled by 18 USC 1708 and federal sentencing law.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 875(c)",
+  "title": "Interstate Communications Threats",
+  "summary": "Federal offense for transmitting threats in interstate or foreign communications.",
+  "elements": [
+   "The accused transmitted a communication in interstate or foreign commerce.",
+   "The communication contained a true threat as charged under statute.",
+   "The accused acted knowingly and unlawfully under the charged theory."
+  ],
+  "keywords": [
+   "threat across state lines",
+   "interstate threat",
+   "18 usc 875",
+   "threat by electronic communication"
+  ],
+  "minimum_punishment": "Punishment depends on charged subsection and federal sentencing factors.",
+  "maximum_punishment": "Maximum punishment is governed by 18 USC 875 and federal sentencing law.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 2261",
+  "title": "Interstate Domestic Violence",
+  "summary": "Federal offense covering interstate travel or conduct involving domestic violence under charged statutory paths.",
+  "elements": [
+   "The accused traveled in interstate or foreign commerce, or caused/used interstate facilities as charged.",
+   "The conduct involved domestic violence against a spouse, intimate partner, or dating partner as defined by statute.",
+   "The charged injury/violent act elements under 18 USC 2261 were met."
+  ],
+  "notes": "Jurisdiction requires interstate/federal nexus and relationship elements.",
+  "keywords": [
+   "interstate domestic violence",
+   "federal domestic violence",
+   "18 usc 2261",
+   "crossed state lines to assault partner"
+  ],
+  "related_codes": [
+   "18 USC 2261A",
+   "18 USC 2262"
+  ],
+  "minimum_punishment": "Punishment depends on charged subsection and injury severity.",
+  "maximum_punishment": "Maximum punishment is governed by 18 USC 2261 and applicable federal sentencing law.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 2261A",
+  "title": "Interstate Stalking and Related Conduct",
+  "summary": "Federal offense covering interstate stalking, harassment, surveillance, or threatening conduct using interstate commerce channels under charged paths.",
+  "elements": [
+   "The accused used interstate commerce travel, mail, or electronic communication facilities as charged.",
+   "The accused engaged in conduct intended to kill, injure, harass, intimidate, or place under surveillance with prohibited purpose under statute.",
+   "The charged fear, emotional distress, injury, or attempted injury result element was satisfied."
+  ],
+  "notes": "Use for cross-state stalking/text harassment patterns with federal nexus.",
+  "keywords": [
+   "interstate stalking",
+   "federal stalking",
+   "18 usc 2261a",
+   "threatening messages across state lines",
+   "harassing messages interstate"
+  ],
+  "related_codes": [
+   "18 USC 875(c)",
+   "18 USC 2261",
+   "18 USC 2262"
+  ],
+  "minimum_punishment": "Punishment depends on charged subsection and harm facts.",
+  "maximum_punishment": "Maximum punishment is governed by 18 USC 2261A and federal sentencing law.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 2262",
+  "title": "Interstate Violation of Protection Order",
+  "summary": "Federal offense covering interstate travel or conduct that violates qualifying protection orders.",
+  "elements": [
+   "A valid protection order existed and was enforceable under federal law.",
+   "The accused traveled in interstate commerce or engaged in the charged interstate conduct.",
+   "The accused knowingly violated the qualifying protection order as charged."
+  ],
+  "notes": "Applies where interstate nexus exists for protection-order violations.",
+  "keywords": [
+   "interstate protection order violation",
+   "federal protective order violation",
+   "18 usc 2262",
+   "crossed state lines violating restraining order"
+  ],
+  "related_codes": [
+   "18 USC 2261",
+   "18 USC 2261A"
+  ],
+  "minimum_punishment": "Punishment depends on charged subsection and case facts.",
+  "maximum_punishment": "Maximum punishment is governed by 18 USC 2262 and federal sentencing law.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 1030",
+  "title": "Fraud and Related Activity in Connection with Computers",
+  "summary": "Federal computer offense statute addressing unauthorized access and related fraud/damage conduct.",
+  "elements": [
+   "The accused intentionally accessed a protected computer without authorization or exceeded authorized access, as charged.",
+   "The conduct matched a prohibited subsection under 18 USC 1030.",
+   "Required intent, damage, value, or obtaining-information elements were met under the charged subsection."
+  ],
+  "keywords": [
+   "unauthorized computer access",
+   "government computer hack",
+   "computer fraud",
+   "18 usc 1030"
+  ],
+  "minimum_punishment": "Punishment depends on subsection and harm/loss factors.",
+  "maximum_punishment": "Maximum punishment varies substantially by subsection and aggravating factors.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 930",
+  "title": "Possession of Firearms and Dangerous Weapons in Federal Facilities",
+  "summary": "Federal offense covering knowing possession or use of weapons in federal facilities under prohibited conditions.",
+  "elements": [
+   "The accused knowingly possessed or used a firearm/dangerous weapon in a federal facility or federal court facility as charged.",
+   "The location and circumstances met statutory requirements.",
+   "No statutory defense or exception applied for the charged theory."
+  ],
+  "keywords": [
+   "firearm in federal facility",
+   "weapon in federal building",
+   "18 usc 930"
+  ],
+  "minimum_punishment": "Punishment depends on possession/use theory and circumstances.",
+  "maximum_punishment": "Maximum punishment is governed by subsection and federal sentencing law.",
+  "active_flag": true
+ },
+ {
+  "source": "FEDERAL_USC",
+  "code": "18 USC 471",
+  "title": "Obligations or Securities of United States (Counterfeiting)",
+  "summary": "Federal offense for falsely making, forging, counterfeiting, or altering obligations or securities of the United States.",
+  "elements": [
+   "The accused falsely made, forged, counterfeited, or altered obligations/securities of the United States.",
+   "The conduct was done with requisite unlawful intent under statute.",
+   "The act met statutory requirements of 18 USC 471."
+  ],
+  "keywords": [
+   "counterfeit money",
+   "fake currency",
+   "counterfeiting",
+   "18 usc 471"
+  ],
+  "minimum_punishment": "Punishment depends on charged conduct and federal sentencing factors.",
+  "maximum_punishment": "Maximum punishment is governed by 18 USC 471 and federal sentencing law.",
+  "active_flag": true
+ }
+]
