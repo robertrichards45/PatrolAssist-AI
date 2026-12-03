@@ -1,4 +1,5 @@
 import * as Clipboard from "expo-clipboard";
+import { ToolHero } from "../src/premium";
 import { Stack } from "expo-router";
 import { useState } from "react";
 import { Alert, Pressable, View } from "react-native";
@@ -58,7 +59,8 @@ export default function Activity() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "My activity" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="activity" />
       {months.length > 1 && <Chips scroll options={months} labels={Object.fromEntries(months.map((m) => [m, monthName(m)]))} value={month} onChange={setMonth} />}
       {log[month] && Object.keys(log[month]).length ? (
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>

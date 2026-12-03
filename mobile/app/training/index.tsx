@@ -1,4 +1,5 @@
 import { router, Stack } from "expo-router";
+import { ToolHero } from "../../src/premium";
 import { useSettings } from "../../src/context";
 import { CardState, isDue, Mastery } from "../../src/core/learning";
 import { CARDS } from "../../src/core/lessons";
@@ -17,7 +18,8 @@ export default function Training() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Training" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="training" />
       <Card icon="flash" title={next.title} body={`${next.summary}\n\nBuilds ${next.competencies.slice(0, 2).join(" and ").toLowerCase()}.`} badge="Next up" tone="accent">
         <Button label="Start scenario" onPress={() => router.push({ pathname: "/training/[id]", params: { id: next.id } })} />
       </Card>

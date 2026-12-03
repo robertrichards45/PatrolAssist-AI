@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { ToolHero } from "../src/premium";
 import { useMemo, useRef, useState } from "react";
 import { Alert, GestureResponderEvent, PanResponder, Pressable, ScrollView, View } from "react-native";
 import Svg, { G, Line, Path, Polygon, Rect, Text as SvgText } from "react-native-svg";
@@ -150,7 +151,8 @@ export default function DiagramScreen() {
   if (!d) {
     return (
       <Screen>
-        <Stack.Screen options={{ title: "Diagrams" }} />
+        <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="diagram" />
         <Button label="New diagram" onPress={() => { const n: Diagram = { id: uid(), title: `Diagram ${diagrams.length + 1}`, shapes: [{ id: uid(), kind: "north", x: 310, y: 40, rot: 0, text: "", measured: true }], scale: "Not to scale", updatedAt: new Date().toISOString() }; setDiagrams([n, ...diagrams]); setOpenId(n.id); }} />
         {diagrams.length === 0 ? <Empty icon="car-sport-outline" title="No diagrams yet" text="Tap New diagram to sketch a crash or scene. Press and hold a saved diagram to delete it." /> : <Group title="Saved">{diagrams.map((x) => <GroupRow key={x.id} icon="map-outline" title={x.title} sub={`${x.shapes.length} item${x.shapes.length === 1 ? "" : "s"} · ${new Date(x.updatedAt).toLocaleString()}`} onPress={() => setOpenId(x.id)} onLongPress={() => setDiagrams(diagrams.filter((y) => y.id !== x.id))} />)}</Group>}
         <P muted small>Scene sketches for reports, not engineering reconstructions. Label estimates as estimates.</P>

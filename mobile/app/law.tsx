@@ -11,7 +11,7 @@ import { PACK_KEY, PackInfo, seedLawPack } from "../src/lawPack";
 import { lastOnlineCheck, updateLawOnline } from "../src/lawOnlineUpdate";
 import { Button, Card, Chips, Empty, Field, Group, GroupRow, H, Icon, IconName, Item, P, Row, Screen, Segmented, Status, tap, Text, TwoPane, useLayout } from "../src/ui";
 import { elevation, FONTS, RADIUS, usePalette } from "../src/theme";
-import { LawHero, MiniAction } from "../src/premium";
+import { LawHero, MiniAction, ToolHero } from "../src/premium";
 import { keySentence, lawParagraphs, offenseLevels, snippet } from "../src/core/lawText";
 import { matchConcepts } from "../src/core/offenses";
 import { Found, searchLaw } from "../src/core/lawSearch";
@@ -56,7 +56,7 @@ export default function Law() {
   // Opened from a link or notification before the tabs loaded? Load the built-in laws here too (no-op if already loaded).
   useEffect(() => { void seedLawPack(); }, []);
   // Deep link from the Assistant or a notification: /law?cite=<jurisdiction>|<citation>
-  const { cite } = useLocalSearchParams<{ cite?: string }>();
+  const { cite, q: qParam } = useLocalSearchParams<{ cite?: string; q?: string }>();
   // Federal law applies everywhere in the U.S., so it's always searchable.
   // Military police and DoD police also need the UCMJ (and, at MCLB Albany, the base orders).
   const military = (agencyPack?.suggestedJurisdictions ?? []).includes("US-MIL");
@@ -65,7 +65,8 @@ export default function Law() {
   const [refs, setRefs] = useStored<UserReference[]>(K.userRefs, []);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Search");
   const { wide } = useLayout();
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(typeof qParam === "string" ? qParam : "");
+  useEffect(() => { if (typeof qParam === "string" && qParam) setQ(qParam); }, [qParam]);
   const [open, setOpenRaw] = useState<LawEntry | null>(null);
   // Opening a section counts as a lookup on the duty card; closing it doesn't.
   const setOpen = (e: LawEntry | null) => { if (e && e !== open) void countLookup(); setOpenRaw(e); };
@@ -209,7 +210,8 @@ export default function Law() {
 
   const list = (
     <>
-      <Stack.Screen options={{ title: "Law Lookup" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="law" sub={`Describe what happened in plain words${count ? ` · ${count.toLocaleString()} sections` : ""}`} />
       <Field label="Search the law" value={q} onChangeText={(t) => { setQ(t); if (tab !== "Search") setTab("Search"); }} onSubmitEditing={() => void recordActivity("law:search")} placeholder="e.g. guy ran from me after a crash" returnKeyType="search" autoCorrect={false} />
       <Pressable onPress={() => { tap(); setAbout(!about); }} accessibilityRole="button" accessibilityState={{ expanded: about }} style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 2 }}>
         <Status text={count ? `${count.toLocaleString()} sections on this phone` : "Loading the law library"} tone={count ? "success" : "warn"} />

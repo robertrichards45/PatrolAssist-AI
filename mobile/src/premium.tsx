@@ -4,6 +4,7 @@ import { Animated, Dimensions, Easing, Pressable, StyleSheet, useWindowDimension
 import Svg, { Circle, Defs, G, Path, RadialGradient, Rect, Stop, LinearGradient as SvgLinear } from "react-native-svg";
 import { elapsed, onDuty, Shift } from "./core/shift";
 import { HueKey, usePalette } from "./theme";
+import { toolById } from "./tools";
 import { Icon, tap, Text, useReducedMotion } from "./ui";
 
 const W = 390; // the scene is drawn on a 390-wide canvas and scaled to the screen
@@ -285,5 +286,44 @@ export function MiniAction({ label, icon, hue, onPress }: { label: string; icon:
         <Text style={{ color: h.fg, fontSize: 13.5, fontWeight: "700" }} numberOfLines={2}>{label}</Text>
       </LinearGradient>
     </Pressable>
+  );
+}
+
+/**
+ * The colored header at the top of every tool screen: the tool's own icon and color (the same as on the
+ * Tools grid), a large title, one line saying what the screen is for, and an optional figure on the right
+ * ("3 drafts"). Replaces the plain navigation title so each tool feels like its own place.
+ */
+export function ToolHero({ id, title, sub, stat, statLabel }: { id: string; title?: string; sub?: string; stat?: string | number; statLabel?: string }) {
+  const c = usePalette();
+  const t = toolById(id);
+  const base = c.hues[t?.hue ?? "slate"];
+  // Slate tools (Forms, Calculators, Settings) get a steel-blue header instead of flat grey.
+  const hue = t?.hue === "slate" || !t ? { ...base, solid: ["#4A5B78", "#25324A"] as [string, string], fg: "#FFFFFF" } : base;
+  const icon = (t?.icon ?? "apps") as React.ComponentProps<typeof Icon>["name"];
+  return (
+    <View style={{ borderRadius: 26, shadowColor: hue.solid[1], shadowOpacity: c.scheme === "dark" ? 0.45 : 0.3, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 7 }}>
+      <LinearGradient colors={hue.solid} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 26, padding: 18, overflow: "hidden", minHeight: 112, justifyContent: "center" }}>
+        <LinearGradient colors={["rgba(255,255,255,0.22)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 0.9 }} style={StyleSheet.absoluteFill} />
+        <View style={{ position: "absolute", right: -22, bottom: -30, opacity: 0.16 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Icon name={icon} size={150} color={hue.fg} />
+        </View>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+          <View style={{ width: 54, height: 54, borderRadius: 17, backgroundColor: "rgba(255,255,255,0.2)", borderWidth: 1, borderColor: "rgba(255,255,255,0.28)", alignItems: "center", justifyContent: "center" }}>
+            <Icon name={icon} size={27} color={hue.fg} />
+          </View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text condensed style={{ color: hue.fg, fontSize: 30, lineHeight: 33, fontWeight: "700" }} accessibilityRole="header" numberOfLines={2}>{title ?? t?.title ?? id}</Text>
+            <Text style={{ color: hue.fg, opacity: 0.86, fontSize: 14, lineHeight: 19 }} numberOfLines={2}>{sub ?? t?.sub ?? ""}</Text>
+          </View>
+          {stat !== undefined ? (
+            <View style={{ alignItems: "center", minWidth: 56, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 16, backgroundColor: "rgba(0,0,0,0.16)" }}>
+              <Text condensed style={{ color: hue.fg, fontSize: 26, lineHeight: 28, fontWeight: "700" }}>{stat}</Text>
+              {statLabel ? <Text style={{ color: hue.fg, opacity: 0.85, fontSize: 11.5, fontWeight: "600" }}>{statLabel}</Text> : null}
+            </View>
+          ) : null}
+        </View>
+      </LinearGradient>
+    </View>
   );
 }

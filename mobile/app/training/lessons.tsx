@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { ToolHero } from "../../src/premium";
 import { useMemo, useState } from "react";
 import { recordActivity } from "../../src/activity";
 import { CardState, isDue, newCard, review } from "../../src/core/learning";
@@ -25,7 +26,8 @@ export default function Lessons() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Lessons" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="training" title="Lessons" sub="Short lessons, each with a quick check" />
       <Chips scroll options={["All", ...DECKS] as const} value={deck} onChange={(d) => { setDeck(d); setShown(false); }} />
 
       {!card ? <Empty text="All caught up. New reviews appear as cards come due." /> : (

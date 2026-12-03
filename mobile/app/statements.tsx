@@ -2,7 +2,7 @@ import { Stack } from "expo-router";
 import { useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import { Alert, View } from "react-native";
-import { BadgeEmblem } from "../src/premium";
+import { BadgeEmblem, ToolHero } from "../src/premium";
 import { elevation, usePalette } from "../src/theme";
 import { esc, sharePdf } from "../src/pdf";
 import { SignaturePad, signatureSvg } from "../src/SignaturePad";
@@ -96,7 +96,8 @@ export default function Statements() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Statements" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="statements" />
       <Group footer={authorized ? "Signed statements are locked; corrections are added as dated amendments. Statements stay on this phone and are never sent to an AI service." : "Practice with fictional information. PDFs are marked as practice. Statements stay on this phone and are never sent to an AI service."}>
         <GroupRow icon={authorized ? "shield-checkmark-outline" : "school-outline"} title="Agency-approved statements" sub={authorized ? "Real statements are on" : "Off: practice mode"} toggle={authorized} onToggle={(v) => (v ? confirmAuthorized() : setAuthorized(false))} />
       </Group>

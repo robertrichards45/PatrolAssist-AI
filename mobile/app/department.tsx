@@ -2,7 +2,7 @@ import { router, Stack } from "expo-router";
 import { useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import { Alert, TextInput, View } from "react-native";
-import { BadgeEmblem, MiniAction } from "../src/premium";
+import { BadgeEmblem, MiniAction, ToolHero } from "../src/premium";
 import { elevation, FONTS, usePalette } from "../src/theme";
 import * as Clipboard from "expo-clipboard";
 import { api } from "../src/api";
@@ -24,7 +24,8 @@ export default function DepartmentScreen() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Department" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="department" />
       {!ready && <Card tone="warn" title="Sign in first" body="Department features need a server account (Settings, then Server)."><Button small label="Open Settings" onPress={() => router.push("/settings")} /></Card>}
       {dept ? (
         <>

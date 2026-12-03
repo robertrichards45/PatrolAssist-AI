@@ -1,7 +1,7 @@
 import { Stack } from "expo-router";
 import { useState } from "react";
 import { Alert, View } from "react-native";
-import { Ring } from "../src/premium";
+import { Ring, ToolHero } from "../src/premium";
 import { elevation, usePalette } from "../src/theme";
 import { addDays, daysBetween } from "../src/core/calculators";
 import { cancel, remindOn } from "../src/notify";
@@ -39,7 +39,8 @@ export default function Quals() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Qualifications" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="quals" />
       {sorted.length === 0 ? <Empty icon="ribbon-outline" title="No qualifications yet" text="Add a certification below and you’ll get reminders 90, 60, 30, 14 and 7 days before it expires." /> : sorted.map((q) => {
         const left = q.expires ? daysBetween(today, q.expires) : null;
         return (

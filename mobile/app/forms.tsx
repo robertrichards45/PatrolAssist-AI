@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { ToolHero } from "../src/premium";
 import { useState } from "react";
 import { Alert, Pressable } from "react-native";
 import { esc, sharePdf } from "../src/pdf";
@@ -60,7 +61,8 @@ export default function Forms() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Forms" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="forms" />
       <Group title="Templates">
         {all.map((t) => <GroupRow key={t.id} icon={FORM_LOOK[t.category]?.[0] ?? (t.source === "built-in" ? "document-outline" : "create-outline")} hue={FORM_LOOK[t.category]?.[1]} title={t.name} sub={`${t.category} · ${t.fields.length} fields${t.source === "built-in" ? "" : t.source === "imported" ? " · imported" : " · yours"}`} onPress={() => newDraft(t)}
           onLongPress={t.source === "built-in" ? undefined : () => Alert.alert("Delete template?", t.name, [{ text: "Cancel" }, { text: "Delete", style: "destructive", onPress: () => setCustom(custom.filter((x) => x.id !== t.id)) }])} />)}

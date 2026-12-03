@@ -295,13 +295,16 @@ export function Row({ children, wrap }: { children: ReactNode; wrap?: boolean })
 
 export function Field(props: TextInputProps & { label: string; hint?: string }) {
   const c = usePalette();
-  const { label, hint, style, ...rest } = props;
+  const { label, hint, style, onFocus, onBlur, ...rest } = props;
+  const [focused, setFocused] = useState(false);
   return (
-    <View style={{ gap: 6 }}>
-      <Text style={{ color: c.muted, fontSize: TYPE.small, fontWeight: "500" }}>{label}</Text>
+    <View style={{ gap: 7 }}>
+      <Text style={{ color: focused ? c.accentText : c.muted, fontSize: TYPE.small, fontWeight: "600" }}>{label}</Text>
       <TextInput placeholderTextColor={c.faint} accessibilityLabel={label} selectionColor={c.accent}
-        style={[{ backgroundColor: c.card, color: c.text, borderColor: c.border, borderWidth: 1, borderRadius: RADIUS.control, paddingHorizontal: 14, paddingVertical: 13, fontSize: TYPE.body, fontFamily: FONTS.regular, minHeight: rest.multiline ? 104 : 50, textAlignVertical: rest.multiline ? "top" : "center" }, style]} {...rest} />
-      {hint ? <Text style={{ color: c.muted, fontSize: TYPE.caption }}>{hint}</Text> : null}
+        onFocus={(e) => { setFocused(true); onFocus?.(e); }} onBlur={(e) => { setFocused(false); onBlur?.(e); }}
+        style={[{ backgroundColor: c.cardAlt, color: c.text, borderColor: focused ? c.accent : "transparent", borderWidth: 1.5, borderRadius: RADIUS.control + 2,
+          paddingHorizontal: 16, paddingVertical: 14, fontSize: TYPE.body, fontFamily: FONTS.regular, minHeight: rest.multiline ? 110 : 52, textAlignVertical: rest.multiline ? "top" : "center" }, style]} {...rest} />
+      {hint ? <Text style={{ color: c.muted, fontSize: TYPE.caption, lineHeight: 17 }}>{hint}</Text> : null}
     </View>
   );
 }
@@ -433,12 +436,19 @@ export function Item({ title, sub, right, onPress, onLongPress, icon }: { title:
  * Empty state: what this place is for and what to do next. `text` is the next step
  * ("Tap New diagram to sketch a scene"); `title` names what's missing.
  */
-export function Empty({ text, title, icon }: { text: string; title?: string; icon?: IconName }) {
+export function Empty({ text, title, icon, hue = "slate" }: { text: string; title?: string; icon?: IconName; hue?: HueKey }) {
   const c = usePalette();
+  const h = c.hues[hue];
   return (
-    <View style={{ alignItems: "center", paddingVertical: 28, paddingHorizontal: 24, gap: 8 }}>
-      {icon ? <View style={{ marginBottom: 6 }}><Glyph icon={icon} hue="slate" size={56} /></View> : null}
-      {title ? <Text style={{ color: c.text, fontSize: 16, fontWeight: "600", textAlign: "center" }}>{title}</Text> : null}
+    <View style={[{ alignItems: "center", paddingVertical: 30, paddingHorizontal: 24, gap: 8, backgroundColor: c.card, borderRadius: RADIUS.panel }, elevation(c)]}>
+      {icon ? (
+        <View style={{ width: 76, height: 76, borderRadius: 38, backgroundColor: h.soft, alignItems: "center", justifyContent: "center", marginBottom: 6 }}>
+          <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: h.solid[1], alignItems: "center", justifyContent: "center" }}>
+            <Icon name={icon} size={26} color={h.fg} />
+          </View>
+        </View>
+      ) : null}
+      {title ? <Text style={{ color: c.text, fontSize: 17, fontWeight: "700", textAlign: "center" }}>{title}</Text> : null}
       <Text style={{ color: c.muted, textAlign: "center", fontSize: TYPE.small, lineHeight: 20, maxWidth: 320 }}>{text}</Text>
     </View>
   );

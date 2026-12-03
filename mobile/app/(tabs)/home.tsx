@@ -1,5 +1,6 @@
 import { router } from "expo-router";
-import { Alert, Pressable, ScrollView, useWindowDimensions, View } from "react-native";
+import { Alert, Pressable, ScrollView, TextInput, useWindowDimensions, View } from "react-native";
+import { useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAgency, useSettings } from "../../src/context";
 import { daysBetween } from "../../src/core/calculators";
@@ -16,7 +17,8 @@ import { Report } from "../../src/reports";
 import { K, useStored } from "../../src/store";
 import { elevation, usePalette } from "../../src/theme";
 import { ActionCard, Card, Glyph, Grid, Icon, IconName, READ_MAX, Section, tap, Text, Tile, useLayout } from "../../src/ui";
-import { TOOLS, useOpenTool } from "./tools";
+import { TOOLS } from "../../src/tools";
+import { useOpenTool } from "./tools";
 
 type Qual = { id: string; name: string; expires: string };
 
@@ -57,6 +59,9 @@ export default function Home() {
   const today = new Date().toISOString().slice(0, 10);
   const expiring = quals.filter((q) => q.expires && daysBetween(today, q.expires) <= 30).sort((a, b) => a.expires.localeCompare(b.expires));
   const drafts = reports.filter((r) => r.status === "draft").slice(0, 3);
+  const [notes] = useStored<{ id: string; category: string; text: string; dueDate?: string }[]>(K.notes, []);
+  const upcoming = notes.filter((n) => n.dueDate && n.dueDate >= today).sort((a, b) => a.dueDate!.localeCompare(b.dueDate!)).slice(0, 2);
+  const [lawQ, setLawQ] = useState("");
   const due = CARDS.filter((x) => !cards[x.id] || isDue(cards[x.id])).length;
   const weak = weakest(mastery, [...COMPETENCIES], 1)[0];
   const lawCount = Object.keys(lib.entries).length;
@@ -97,6 +102,18 @@ export default function Home() {
         <DutyCard shift={shift} callSign={settings.callSign} reports={reportsThisShift(shift, reports)} mastery={avgMastery}
           onStart={() => setShift(startShift())} onEnd={askEnd} />
 
+        {/* Ask the law straight from Home, in the officer's own words. */}
+        <View style={[{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.card, borderRadius: 26, paddingLeft: 16, paddingRight: 6, minHeight: 56, borderWidth: 1, borderColor: c.hues.amber.soft }, elevation(c)]}>
+          <Icon name="search" size={20} color={c.accentText} />
+          <TextInput value={lawQ} onChangeText={setLawQ} placeholder="Describe what happened" placeholderTextColor={c.faint} returnKeyType="search"
+            accessibilityLabel="Search the law in your own words" onSubmitEditing={() => { if (lawQ.trim()) { router.push({ pathname: "/law", params: { q: lawQ.trim() } }); setLawQ(""); } }}
+            style={{ flex: 1, color: c.text, fontSize: 16, paddingVertical: 12, outlineStyle: "none" } as never} />
+          <Pressable onPress={() => { tap(); router.push(lawQ.trim() ? { pathname: "/law", params: { q: lawQ.trim() } } : "/law"); setLawQ(""); }} accessibilityRole="button" accessibilityLabel="Search the law"
+            style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, backgroundColor: c.accent, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.85 : 1 })}>
+            <Icon name="arrow-forward" size={20} color="#1B1405" />
+          </Pressable>
+        </View>
+
         {/* Two across normally; one per row with very large text so titles never get cut off. */}
         <View style={{ flexDirection: big ? "column" : "row", flexWrap: "wrap", gap: 12 }}>
           {([
@@ -110,6 +127,27 @@ export default function Home() {
             </View>
           ))}
         </View>
+
+        {upcoming.length > 0 && <Section>Coming up</Section>}
+        {upcoming.map((n) => {
+          const d = daysBetween(today, n.dueDate!);
+          return (
+            <Pressable key={n.id} onPress={() => { tap(); router.push("/notebook"); }} accessibilityRole="button" accessibilityLabel={`${n.category}, ${d === 0 ? "today" : `in ${d} days`}: ${n.text}`}
+              style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: 14, backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: 22, padding: 14 }, elevation(c)]}>
+              <View style={{ width: 54, alignItems: "center", borderRadius: 14, overflow: "hidden", backgroundColor: c.cardAlt }}>
+                <View style={{ alignSelf: "stretch", backgroundColor: c.hues.rose.solid[1], paddingVertical: 2, alignItems: "center" }}>
+                  <Text style={{ color: "#FFFFFF", fontSize: 11, fontWeight: "800", letterSpacing: 0.6 }}>{new Date(n.dueDate + "T12:00:00").toLocaleDateString(undefined, { month: "short" }).toUpperCase()}</Text>
+                </View>
+                <Text condensed style={{ color: c.text, fontSize: 24, fontWeight: "700", paddingVertical: 2 }}>{Number(n.dueDate!.slice(8, 10))}</Text>
+              </View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={{ color: c.text, fontSize: 16, fontWeight: "600" }} numberOfLines={1}>{n.text || n.category}</Text>
+                <Text style={{ color: c.muted, fontSize: 13 }}>{n.category} · {d === 0 ? "today" : d === 1 ? "tomorrow" : `in ${d} days`}</Text>
+              </View>
+              <Icon name="chevron-forward" size={18} color={c.faint} />
+            </Pressable>
+          );
+        })}
 
         {(lawChanged > 0 || expiring.length > 0) && <Section>Needs your attention</Section>}
         {lawChanged > 0 && <Card icon="alert-circle" tone="warn" title={`${lawChanged} law change${lawChanged > 1 ? "s" : ""} to review`} body="Laws in your jurisdictions were updated. Read what changed before your next shift." onPress={() => router.push("/law")} />}

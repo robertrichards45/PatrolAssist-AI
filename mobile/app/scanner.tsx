@@ -1,4 +1,5 @@
 import { File, Paths } from "expo-file-system";
+import { ToolHero } from "../src/premium";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
 import { Stack } from "expo-router";
@@ -94,7 +95,8 @@ export default function Scanner() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Scanner" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="scanner" />
       <Button label="New scan" onPress={() => { const s: Scan = { id: uid(), title: `Scan ${new Date().toLocaleDateString()}`, createdAt: new Date().toISOString(), pages: [] }; setScans([s, ...scans]); setOpenId(s.id); }} />
       {scans.length === 0 ? <Empty icon="scan-outline" title="No scans yet" text="Tap New scan to photograph a document. Pages are combined into one PDF you can share." /> : scans.map((s) => (
         <Item key={s.id} title={s.title} sub={`${s.pages.length} page(s) · ${new Date(s.createdAt).toLocaleDateString()}`} onPress={() => setOpenId(s.id)}

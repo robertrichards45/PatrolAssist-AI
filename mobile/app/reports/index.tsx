@@ -1,4 +1,5 @@
 import { router, Stack } from "expo-router";
+import { ToolHero } from "../../src/premium";
 import { useState } from "react";
 import { Alert } from "react-native";
 import { INCIDENT_ICONS, incidentLabel } from "../../src/core/incidents";
@@ -6,7 +7,11 @@ import { rank, recordUse, Usage } from "../../src/core/learning";
 import { useAgency } from "../../src/context";
 import { newReport, Report } from "../../src/reports";
 import { K, uid, useStored } from "../../src/store";
-import { Empty, Group, GroupRow, IconName, Screen } from "../../src/ui";
+import { Empty, Grid, Group, GroupRow, IconName, Screen, Section, Tile } from "../../src/ui";
+import type { HueKey } from "../../src/theme";
+
+// One color per kind of call, so the type reads at a glance.
+const HUE_FOR: Record<string, HueKey> = { traffic_crash: "cyan", theft: "amber", property_damage: "rose", domestic: "violet", assault: "rose", burglary: "amber", dui: "blue", trespass: "green", welfare_check: "green", suspicious: "slate", found_property: "green", lost_property: "slate", public_assist: "blue", supplemental: "slate" };
 
 const SHOWN = 5;
 
@@ -38,11 +43,13 @@ export default function Reports() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: `${pack.terms.report}s` }} />
-      <Group title={`New ${pack.terms.report.toLowerCase()}`}>
-        {shown.map((t) => <GroupRow key={t} icon={(INCIDENT_ICONS[t] ?? "document-text-outline") as IconName} title={incidentLabel(t)} onPress={() => start(t)} />)}
-        {types.length > SHOWN ? <GroupRow icon={all ? "chevron-up" : "ellipsis-horizontal"} title={all ? "Fewer types" : `More types (${types.length - SHOWN})`} onPress={() => setAll(!all)} /> : null}
-      </Group>
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="reports" title={`${pack.terms.report}s`} stat={drafts.length || undefined} statLabel={drafts.length === 1 ? "draft" : "drafts"} />
+      <Section>{`Start a new ${pack.terms.report.toLowerCase()}`}</Section>
+        <Grid>
+          {shown.map((t) => <Tile key={t} icon={(INCIDENT_ICONS[t] ?? "document-text-outline") as IconName} hue={HUE_FOR[t] ?? "blue"} title={incidentLabel(t)} sub="Start report" onPress={() => start(t)} />)}
+          {types.length > SHOWN ? <Tile icon={all ? "chevron-up" : "apps"} hue="slate" title={all ? "Fewer types" : "More types"} sub={all ? "" : `${types.length - SHOWN} more`} onPress={() => setAll(!all)} /> : null}
+        </Grid>
       {drafts.length ? <Group title="Drafts">{drafts.map(row)}</Group> : null}
       {finals.length ? <Group title="Final">{finals.map(row)}</Group> : null}
       {reports.length === 0 ? <Empty icon="document-text-outline" title="No reports yet" text="Choose an incident type to start. Your facts become a narrative you review and sign." /> : null}

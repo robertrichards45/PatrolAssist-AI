@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { ToolHero } from "../src/premium";
 import { ReactElement, useState } from "react";
 import { View } from "react-native";
 import { addDays, daysBetween, feetPerSecond, feetToMeters, kphToMph, metersToFeet, minutesBetween, mphToKph, overtime, to24h } from "../src/core/calculators";
@@ -112,7 +113,8 @@ export default function Calc() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Calculators" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="calc" />
       <Chips scroll options={[...TOOLS]} value={tool} onChange={(t) => setTool(t as Tool)} />
       {out}
     </Screen>

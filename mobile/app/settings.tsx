@@ -1,4 +1,5 @@
 import * as LocalAuthentication from "expo-local-authentication";
+import { ToolHero } from "../src/premium";
 import * as Sharing from "expo-sharing";
 import * as Print from "expo-print";
 import { router, Stack } from "expo-router";
@@ -30,7 +31,8 @@ export default function Settings() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Settings" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="settings" />
 
       <Group title="Agency">
         <GroupRow icon="business-outline" title="Agency" value={pack.label} />

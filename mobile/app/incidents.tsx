@@ -8,7 +8,7 @@ import { newReport, Report } from "../src/reports";
 import { K, uid, useStored } from "../src/store";
 import { elevation, RADIUS, usePalette } from "../src/theme";
 import { Button, Card, Chips, Field, Glyph, H, IconName, P, Screen, Text, Icon } from "../src/ui";
-import { Ring } from "../src/premium";
+import { Ring, ToolHero } from "../src/premium";
 
 type ChecklistState = Record<string, { checked: string[]; custom: string[] }>;
 
@@ -35,7 +35,8 @@ export default function Incidents() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: "Incident guide" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="incidents" />
       <Chips scroll options={pack.incidentTypes} value={sel} onChange={setSel} labels={Object.fromEntries(pack.incidentTypes.map((t) => [t, incidentLabel(t)]))} />
       {guide && (
         <>

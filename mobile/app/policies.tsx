@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { ToolHero } from "../src/premium";
 import { useState } from "react";
 import { Alert } from "react-native";
 import { api } from "../src/api";
@@ -31,7 +32,8 @@ export default function Policies() {
 
   const listPane = (
     <>
-      <Stack.Screen options={{ title: dept ? `${dept.name} policies` : "Policies" }} />
+      <Stack.Screen options={{ title: "" }} />
+      <ToolHero id="policies" title={dept ? `${dept.name} policies` : "Policy Library"} />
       {!dept ? <Empty icon="shield-checkmark-outline" title="No department yet" text="Join your department with the code your supervisor gives you, under Tools, then Department." /> : (
         <>
           <P muted small>{lib.lastSync ? `Updated ${new Date(lib.lastSync).toLocaleString()}.` : "Not synced yet."} Your department's approved policies always take priority over general guidance in this app.</P>
