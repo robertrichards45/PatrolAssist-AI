@@ -1,0 +1,3 @@
+# Mobile leave category read client
+
+Read-only pilot integration candidate. Pure response validation and transport interface; no default route or screen activated, no new token storage or production calls. Existing app session must supply a secure, current-user transport before activation. Explicit agency and calendar date are required; rejected responses are not presented as an empty catalog. Exact increments remain decimal strings. No caching across sessions, no balances or personnel records. Device and native integration checks remain required.
