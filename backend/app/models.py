@@ -294,3 +294,23 @@ class PushOutbox(Base):
     text: Mapped[str] = mapped_column(String(300))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     sent: Mapped[bool] = mapped_column(default=False)
+
+
+# Agency leave policy configuration only; no employee balances or requests.
+class LeaveCategoryVersion(Base):
+    __tablename__ = "leave_category_versions"
+    __table_args__ = (UniqueConstraint("org_id", "code", "version"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), index=True)
+    code: Mapped[str] = mapped_column(String(60))
+    version: Mapped[int] = mapped_column(Integer)
+    label: Mapped[str] = mapped_column(String(160))
+    unit: Mapped[str] = mapped_column(String(10))
+    # Store exact ten-thousandths as integer text, avoiding SQLite float conversion
+    # and platform-dependent decimal rounding. Service validates all writes.
+    increment_scaled: Mapped[str] = mapped_column(String(14))
+    balance_bucket: Mapped[str] = mapped_column(String(60))
+    effective: Mapped[date] = mapped_column(Date)
+    policy_reference: Mapped[str] = mapped_column(String(300))
+    enabled: Mapped[bool] = mapped_column(default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
