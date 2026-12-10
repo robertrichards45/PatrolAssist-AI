@@ -1,6 +1,6 @@
 """Organization-scoped leave category configuration.
 
-No public route, no employee records, no payroll, no default legal entitlement.
+No employee records, no payroll, no default legal entitlement.
 Use trusted authenticated user IDs; caller owns the session transaction.
 """
 from datetime import date
@@ -14,23 +14,31 @@ from .leave_domain import Category, LeaveError, Unit
 from .models import LeaveCategoryVersion, Membership, Organization
 
 
+class CatalogAccessDenied(LeaveError):
+    pass
+
+
+class CatalogVersionConflict(LeaveError):
+    pass
+
+
 def _scope(s: Session, org_id: int, actor_id: int, write=False):
     if type(org_id) is not int or type(actor_id) is not int:
-        raise LeaveError("Access denied")
+        raise CatalogAccessDenied("Access denied")
     # Lock organization before a write to serialize version creation on PostgreSQL.
     q = select(Organization).where(Organization.id == org_id)
     if write:
         q = q.with_for_update()
     if s.scalar(q) is None:
-        raise LeaveError("Access denied")
+        raise CatalogAccessDenied("Access denied")
     q = select(Membership).where(Membership.org_id == org_id, Membership.user_id == actor_id)
     if write:
         q = q.with_for_update()
     membership = s.scalar(q)
     if membership is None or membership.role not in ("member", "supervisor", "org_admin"):
-        raise LeaveError("Access denied")
+        raise CatalogAccessDenied("Access denied")
     if write and membership.role != "org_admin":
-        raise LeaveError("Access denied")
+        raise CatalogAccessDenied("Access denied")
 
 
 def _code(value):
@@ -79,7 +87,7 @@ def publish_category(s: Session, org_id: int, actor_id: int, *, code: str,
         LeaveCategoryVersion.org_id == org_id, LeaveCategoryVersion.code == code
     ).order_by(LeaveCategoryVersion.version.desc()).limit(1))
     if (prior.version if prior else 0) != expected_version:
-        raise LeaveError("Stale category version; refresh")
+        raise CatalogVersionConflict("Stale category version; refresh")
     if prior and effective < prior.effective:
         raise LeaveError("Effective date cannot precede latest version")
     # A new unit/bucket must use a new category identity, not silently change ledger semantics.
@@ -111,3 +119,19 @@ def category_catalog(s: Session, org_id: int, actor_id: int, as_of: date) -> lis
         if row.enabled:
             out.append(_domain(row))
     return out
+
+
+def category_history(s: Session, org_id: int, actor_id: int, code: str,
+                     after_version: int = 0, limit: int = 50) -> tuple[list[Category], int | None]:
+    # Admin-only: includes unpublished future and disabled configuration.
+    _scope(s, org_id, actor_id, write=True)
+    code = _code(code)
+    if type(after_version) is not int or after_version < 0 or type(limit) is not int or not 1 <= limit <= 100:
+        raise LeaveError("Invalid history page")
+    rows = list(s.scalars(select(LeaveCategoryVersion).where(
+        LeaveCategoryVersion.org_id == org_id,
+        LeaveCategoryVersion.code == code,
+        LeaveCategoryVersion.version > after_version,
+    ).order_by(LeaveCategoryVersion.version).limit(limit + 1)))
+    page = rows[:limit]
+    return [_domain(row) for row in page], page[-1].version if len(rows) > limit else None
