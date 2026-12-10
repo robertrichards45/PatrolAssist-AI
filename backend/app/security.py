@@ -8,6 +8,8 @@ import secrets
 import time
 from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
+from threading import Lock
+import re
 
 TOKEN_TTL = timedelta(days=30)
 
@@ -20,10 +22,12 @@ def hash_password(pw: str) -> str:
 
 def verify_password(pw: str, stored: str) -> bool:
     try:
-        _, salt, dk = stored.split("$")
+        scheme, salt, dk = stored.split("$")
+        if scheme != "scrypt" or not re.fullmatch(r"[0-9a-f]{32}", salt) or not re.fullmatch(r"[0-9a-f]{64}", dk):
+            return False
         test = hashlib.scrypt(pw.encode(), salt=bytes.fromhex(salt), n=2**14, r=8, p=1, dklen=32)
         return hmac.compare_digest(test.hex(), dk)
-    except ValueError:
+    except (ValueError, TypeError, AttributeError):
         return False
 
 
@@ -38,15 +42,20 @@ def token_hash(t: str) -> str:
 
 class RateLimiter:
     def __init__(self, limit: int, window_s: int):
+        if type(limit) is not int or type(window_s) is not int or limit <= 0 or window_s <= 0:
+            raise ValueError("Positive integer limit and window required")
         self.limit, self.window = limit, window_s
         self.hits: dict[str, deque] = defaultdict(deque)
+        self._lock = Lock()
 
     def allow(self, key: str) -> bool:
-        now = time.monotonic()
-        q = self.hits[key]
-        while q and now - q[0] > self.window:
-            q.popleft()
-        if len(q) >= self.limit:
-            return False
-        q.append(now)
-        return True
+        # Atomic per-process check and append, including the timestamp.
+        with self._lock:
+            now = time.monotonic()
+            q = self.hits[key]
+            while q and now - q[0] >= self.window:
+                q.popleft()
+            if len(q) >= self.limit:
+                return False
+            q.append(now)
+            return True

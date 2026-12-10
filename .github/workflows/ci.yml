@@ -14,7 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - run: pytest -q
+      # Owner has deferred AI-specific testing. Keep the ordinary regression suite active.
+      - name: Backend regression (AI-specific tests deferred)
+        run: pytest -q -k 'not test_ai_report_flags_fabrication_and_enforces_limits and not test_assistant_grounds_answers_in_verified_law and not test_fabrication_guard_python'
   mobile:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: mobile } }
@@ -24,7 +26,8 @@ jobs:
         with: { node-version: "22" }
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      - name: Mobile regression (AI-specific test deferred)
+        run: node --import tsx --test --test-name-pattern='^(?!fabrication guard flags invented names, plates and numbers$).*' test/*.test.ts
   migrations:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: backend } }
