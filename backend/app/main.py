@@ -67,7 +67,7 @@ class FeedbackReq(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
 
 
-def create_app(database_url: str | None = None) -> FastAPI:
+def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = False) -> FastAPI:
     guard.assert_not_original_mcpd()
     if database_url:
         marker = guard.find_forbidden_marker(database_url)
@@ -125,6 +125,10 @@ def create_app(database_url: str | None = None) -> FastAPI:
         return app.state.ai_provider or ai.get_provider()
 
     app.include_router(build_org_router(get_session, current_user))
+    # Explicit pilot opt-in only; never automatically activate enterprise personnel workflows.
+    if enable_leave_catalog is True:
+        from .leave_catalog_api import build_leave_router
+        app.include_router(build_leave_router(get_session, current_user))
 
     # ---------------- health / auth ----------------
     @app.get("/v1/health")
