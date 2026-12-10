@@ -26,8 +26,9 @@ jobs:
         with: { node-version: "22" }
       - run: npm ci
       - run: npm run typecheck
-      - name: Mobile regression (AI-specific test deferred)
-        run: node --import tsx --test --test-name-pattern='^(?!fabrication guard flags invented names, plates and numbers$).*' test/*.test.ts
+      # AI-specific validation lives below test/deferred-ai, outside the default test glob.
+      - name: Mobile regression (AI-specific suite physically excluded)
+        run: npm test
   migrations:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: backend } }

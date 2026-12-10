@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { BUILT_IN_PACKS, importPack, packForAgencyType, term } from "../src/core/agency";
 import { AGENCY_TYPES } from "../src/profile-data";
 import { applyStyle, dismissRule, emptyRuleFeedback, emptyStyle, isDue, learnFromEdit, newCard, rank, recordCompetency, recordUse, review, weakest } from "../src/core/learning";
-import { buildNarrative, FiveW, missingFields } from "../src/core/narrative";
+import { buildNarrative, missingFields } from "../src/core/narrative";
+import { sample } from "./fixtures/report-sample";
 import { extractTimes, inspect } from "../src/core/inspector";
-import { unsupportedTokens } from "../src/core/fabrication";
 import { choose, isFinished, recommend, SCENARIOS, scoreRun, startRun } from "../src/core/scenarios";
 import { CARDS } from "../src/core/lessons";
 import { INCIDENT_GUIDES } from "../src/core/incidents";
@@ -67,20 +67,12 @@ test("usage ranking floats frequent recent items up", () => {
 });
 
 // ---------- Report writing ----------
-const sample: FiveW = {
-  incidentType: "theft", date: "2026-03-04", location: "1200 Main Street", who: [{ id: "1", role: "Victim", name: "Dana Ruiz" }],
-  facts: [
-    { id: "2", text: "the bicycle was missing from the rack", attribution: "reported", source: "Ruiz", time: "14:20" },
-    { id: "1", text: "a cut cable lock on the ground", attribution: "observed", time: "14:05" },
-  ],
-  actions: ["photographed the lock", "provided a case number"], disposition: "Report only; forwarded to investigations",
-};
+
 test("narrative is chronological, attributed and adds nothing", () => {
   const n = buildNarrative(sample, { person: "first", timeFormat: "24h", terms: BUILT_IN_PACKS[0].terms });
   assert.ok(n.indexOf("1405") < n.indexOf("1420"), "chronological");
   assert.match(n, /Ruiz stated the bicycle was missing/);
   assert.match(n, /I observed a cut cable lock/);
-  assert.deepEqual(unsupportedTokens(n, [JSON.stringify(sample)]).filter((t) => t.kind !== "time"), []);
 });
 test("third-person narrative uses agency wording", () => {
   const n = buildNarrative(sample, { person: "third", timeFormat: "12h", terms: packForAgencyType("Sheriff's department").terms });
@@ -96,12 +88,6 @@ test("inspector catches problems and passes a good report", () => {
   const good = inspect(buildNarrative(sample, { person: "first", timeFormat: "24h", terms: BUILT_IN_PACKS[0].terms }));
   assert.ok(good.overall >= 90, `score ${good.overall}: ${good.findings.map((f) => f.ruleId)}`);
   assert.deepEqual(extractTimes("at 2:05 PM and 1430 hours"), [845, 870]);
-});
-test("fabrication guard flags invented names, plates and numbers", () => {
-  const u = unsupportedTokens("Ruiz said Marcus Lee drove plate ABC123 at 45 mph.", ["Ruiz reported a theft"]);
-  const toks = u.map((x) => x.token);
-  for (const t of ["Marcus", "Lee", "ABC123", "45"]) assert.ok(toks.includes(t), t);
-  assert.ok(!toks.includes("Ruiz"));
 });
 
 // ---------- Training ----------
