@@ -1,0 +1,182 @@
+{
+ "format": 1,
+ "updated": "2026-12-11T03:42:01+00:00",
+ "packs": {
+  "az": {
+   "built_at": "2026-12-11T01:43:15+00:00",
+   "versions": 1336,
+   "bytes": 2837801,
+   "publisher": "Arizona State Legislature (Legislative Council)",
+   "path": "packs/az.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "co": {
+   "built_at": "2026-12-11T01:56:40+00:00",
+   "versions": 1419,
+   "bytes": 4116425,
+   "publisher": "Colorado Office of Legislative Legal Services",
+   "path": "packs/co.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "fl": {
+   "built_at": "2026-12-11T01:42:44+00:00",
+   "versions": 1943,
+   "bytes": 5750464,
+   "publisher": "The Florida Legislature (Florida Senate)",
+   "path": "packs/fl.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "ga": {
+   "built_at": "2026-12-11T01:58:44+00:00",
+   "versions": 1555,
+   "bytes": 3659162,
+   "publisher": "Georgia Code Revision Commission (via Public.Resource.Org)",
+   "path": "packs/ga.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "mi": {
+   "built_at": "2026-12-04T06:54:36+00:00",
+   "versions": 1609,
+   "bytes": 3190595,
+   "publisher": "Michigan Legislature",
+   "path": "packs/mi.lawpack",
+   "last_run": null
+  },
+  "mn": {
+   "built_at": "2026-12-11T01:43:15+00:00",
+   "versions": 1026,
+   "bytes": 3297297,
+   "publisher": "Minnesota Office of the Revisor of Statutes",
+   "path": "packs/mn.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "mo": {
+   "built_at": "2026-12-11T01:46:05+00:00",
+   "versions": 911,
+   "bytes": 2054369,
+   "publisher": "Missouri Revisor of Statutes",
+   "path": "packs/mo.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "nc": {
+   "built_at": "2026-12-11T01:42:44+00:00",
+   "versions": 3170,
+   "bytes": 6695427,
+   "publisher": "North Carolina General Assembly",
+   "path": "packs/nc.lawpack",
+   "last_run": {
+    "changed": 30,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "oh": {
+   "built_at": "2026-12-11T01:56:57+00:00",
+   "versions": 1965,
+   "bytes": 7327922,
+   "publisher": "Ohio Legislative Service Commission",
+   "path": "packs/oh.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "pa": {
+   "built_at": "2026-12-11T01:56:20+00:00",
+   "versions": 1036,
+   "bytes": 2612876,
+   "publisher": "Pennsylvania Legislative Reference Bureau",
+   "path": "packs/pa.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "tx": {
+   "built_at": "2026-12-11T01:42:43+00:00",
+   "versions": 6148,
+   "bytes": 8886826,
+   "publisher": "Texas Legislative Council",
+   "path": "packs/tx.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "us-code": {
+   "built_at": "2026-12-11T01:42:54+00:00",
+   "versions": 1698,
+   "bytes": 4150930,
+   "publisher": "Office of the Law Revision Counsel, U.S. House of Representatives",
+   "path": "packs/us-code.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "va": {
+   "built_at": "2026-12-11T01:42:45+00:00",
+   "versions": 3061,
+   "bytes": 5292231,
+   "publisher": "Virginia General Assembly (Division of Legislative Automated Systems)",
+   "path": "packs/va.lawpack",
+   "last_run": {
+    "changed": 1,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "wa": {
+   "built_at": "2026-12-11T01:43:04+00:00",
+   "versions": 1137,
+   "bytes": 2496725,
+   "publisher": "Washington State Legislature (Office of the Code Reviser)",
+   "path": "packs/wa.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  },
+  "wi": {
+   "built_at": "2026-12-11T01:43:39+00:00",
+   "versions": 813,
+   "bytes": 2641740,
+   "publisher": "Wisconsin Legislative Reference Bureau",
+   "path": "packs/wi.lawpack",
+   "last_run": {
+    "changed": 0,
+    "added": 0,
+    "missing": 0
+   }
+  }
+ }
+}
