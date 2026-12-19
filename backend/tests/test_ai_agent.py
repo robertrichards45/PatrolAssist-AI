@@ -76,7 +76,8 @@ def test_responses_api_conversion_round_trip():
     assert req["tools"][0]["type"] == "function" and "parameters" in req["tools"][0] and "function" not in req["tools"][0]
     out = ai.from_responses_output({"output": [{"type": "reasoning"}, {"type": "function_call", "call_id": "c2", "name": "read_law", "arguments": "{}"},
                                                {"type": "message", "content": [{"type": "output_text", "text": "ok"}]}]})
-    assert out == {"content": "ok", "tool_calls": [{"id": "c2", "type": "function", "function": {"name": "read_law", "arguments": "{}"}}]}
+    assert out["content"] == "ok" and out["tool_calls"] == [{"id": "c2", "type": "function", "function": {"name": "read_law", "arguments": "{}"}}]
+    assert out["_usage"] == {"model": "", "input_tokens": 0, "output_tokens": 0}
     assert ai.to_responses_request({"messages": [{"role": "system", "content": "x"}], "response_format": {"type": "json_object"}})["text"] == {"format": {"type": "json_object"}}
 
 
@@ -84,3 +85,25 @@ def test_system_only_request_still_has_input():
     from app import ai
     req = ai.to_responses_request({"messages": [{"role": "system", "content": "Reply with JSON"}]})
     assert req["input"] == [{"role": "user", "content": "Reply with JSON"}] and "instructions" not in req
+
+
+def test_ai_spend_is_recorded_and_the_daily_budget_pauses_ai(app, monkeypatch):  # noqa: F811
+    h = {"Authorization": f"Bearer {token(app)}"}
+    c = client(app)
+    usage = {"model": "gpt-6.2-sol", "input_tokens": 300000, "output_tokens": 50000}  # ~$1.10 at $2/$10
+    app.state.ai_raw_provider = lambda payload: {"content": "ok", "tool_calls": None, "_usage": usage}
+    monkeypatch.setenv("PATROLASSIST_AI_DAILY_BUDGET_USD", "2")
+    assert c.post("/v1/ai/agent", json={"messages": [{"role": "user", "content": "a"}]}, headers=h).status_code == 200
+    assert c.post("/v1/ai/agent", json={"messages": [{"role": "user", "content": "b"}]}, headers=h).status_code == 200
+    r = c.post("/v1/ai/agent", json={"messages": [{"role": "user", "content": "c"}]}, headers=h)
+    assert r.status_code == 503 and "budget" in r.json()["detail"]
+    monkeypatch.setenv("PATROLASSIST_ADMIN_TOKEN", "owner-secret")
+    page = c.get("/admin?token=owner-secret").text
+    assert "AI spend today" in page and "$2.20" in page and "gpt-6.2-sol" in page
+
+
+def test_agent_response_never_leaks_usage(app):  # noqa: F811
+    h = {"Authorization": f"Bearer {token(app)}"}
+    app.state.ai_raw_provider = lambda payload: {"content": "hi", "tool_calls": None, "_usage": {"model": "m", "input_tokens": 1, "output_tokens": 1}}
+    r = client(app).post("/v1/ai/agent", json={"messages": [{"role": "user", "content": "a"}]}, headers=h).json()
+    assert "_usage" not in r and r["content"] == "hi"

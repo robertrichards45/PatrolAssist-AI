@@ -223,7 +223,24 @@ def from_responses_output(body: dict) -> dict:
             text += [c.get("text", "") for c in it.get("content") or [] if c.get("type") in ("output_text", "text")]
         elif it.get("type") == "function_call":
             calls.append({"id": it.get("call_id") or it.get("id"), "type": "function", "function": {"name": it["name"], "arguments": it.get("arguments") or "{}"}})
-    return {"content": "".join(text), "tool_calls": calls or None}
+    u = body.get("usage") or {}
+    return {"content": "".join(text), "tool_calls": calls or None,
+            "_usage": {"model": body.get("model") or "", "input_tokens": int(u.get("input_tokens") or 0), "output_tokens": int(u.get("output_tokens") or 0)}}
+
+
+# ---------- Spending ----------
+def price_per_million() -> tuple[float, float]:
+    """Estimated $ per 1M input / output tokens for the configured model (owner-adjustable on the server)."""
+    return float(os.environ.get("PATROLASSIST_AI_PRICE_IN_PER_M", "2")), float(os.environ.get("PATROLASSIST_AI_PRICE_OUT_PER_M", "10"))
+
+
+def daily_budget_usd() -> float:
+    return float(os.environ.get("PATROLASSIST_AI_DAILY_BUDGET_USD", "10"))
+
+
+def estimate_usd(input_tokens: int, output_tokens: int) -> float:
+    pin, pout = price_per_million()
+    return input_tokens / 1e6 * pin + output_tokens / 1e6 * pout
 
 
 def _openai_raw(payload: dict) -> dict:  # pragma: no cover - network
@@ -273,7 +290,7 @@ def agent_turn(messages: list[dict], jurisdictions: list[str], agency: str, toda
     system = AGENT_SYSTEM.format(agency=agency or "law enforcement", jurisdictions=", ".join(jurisdictions) or "not set", today=today)
     msg = provider({"messages": [{"role": "system", "content": system}, *_clean_messages(messages)], "tools": AGENT_TOOLS, "temperature": 0.2})
     calls = [{"id": c["id"], "type": "function", "function": {"name": c["function"]["name"], "arguments": c["function"].get("arguments") or "{}"}} for c in (msg.get("tool_calls") or [])]
-    return {"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls}
+    return {"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls, "_usage": msg.get("_usage")}
 
 
 INTERPRET_SYSTEM = """An officer typed this into a law search: "{query}". Jurisdictions: {jurisdictions}.
@@ -296,4 +313,4 @@ def interpret(query: str, jurisdictions: list[str], provider: RawProvider | None
     searches = [str(s)[:80] for s in (data.get("searches") or []) if isinstance(s, str) and s.strip()][:4]
     # The model must not hand back citations; drop anything that looks like one.
     searches = [s for s in searches if not re.search(r"§|\d+[.\-:]\d+|u\.?s\.?c", s, re.I)]
-    return {"understood": str(data.get("understood") or "")[:200], "searches": searches}
+    return {"understood": str(data.get("understood") or "")[:200], "searches": searches, "_usage": msg.get("_usage")}

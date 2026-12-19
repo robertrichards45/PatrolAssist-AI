@@ -18,7 +18,7 @@ from .admin import router as admin_router
 from .orgs import build_router as build_org_router
 from .db import Base, make_engine, make_session_factory
 from .legal import pending_future_version, search, version_as_of
-from .models import TIERS, AIUsage, Feedback, Membership, PushToken, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
+from .models import TIERS, AISpend, AIUsage, Feedback, Membership, PushToken, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
 from .registry import seed_registries
 from .security import RateLimiter, hash_password, new_token, token_hash, verify_password
 
@@ -140,7 +140,30 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.commit()
 
     def provider():
+        check_budget()
         return app.state.ai_provider or ai.get_provider()
+
+    def spent_today(s: Session) -> float:
+        rows = s.scalars(select(AISpend).where(AISpend.day == date.today())).all()
+        return sum(ai.estimate_usd(r.input_tokens, r.output_tokens) for r in rows)
+
+    def check_budget():
+        with app.state.session_factory() as s:
+            if spent_today(s) >= ai.daily_budget_usd():
+                raise HTTPException(503, "AI is paused for today: the owner's daily AI budget has been reached. Everything else in the app still works.")
+
+    def record_spend(s: Session, usage: dict | None) -> None:
+        if not usage:
+            return
+        model = (usage.get("model") or os.environ.get("PATROLASSIST_OPENAI_MODEL", "unknown"))[:80]
+        row = s.scalar(select(AISpend).where(AISpend.day == date.today(), AISpend.model == model))
+        if row is None:
+            row = AISpend(day=date.today(), model=model, requests=0, input_tokens=0, output_tokens=0)
+            s.add(row)
+        row.requests += 1
+        row.input_tokens += int(usage.get("input_tokens") or 0)
+        row.output_tokens += int(usage.get("output_tokens") or 0)
+        s.commit()
 
     app.include_router(build_org_router(get_session, current_user))
     # Explicit pilot opt-in only; never automatically activate enterprise personnel workflows.
@@ -389,6 +412,7 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             raise HTTPException(503, str(e))
 
     def raw_provider():
+        check_budget()
         return app.state.ai_raw_provider or ai.get_raw_provider()
 
     @app.post("/v1/ai/agent")
@@ -404,21 +428,25 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         if req.messages[-1].get("role") == "user":
             charge_ai(s, user)
         try:
-            return ai.agent_turn(req.messages, req.jurisdictions, req.agency, req.today or date.today().isoformat(), prov)
+            out = ai.agent_turn(req.messages, req.jurisdictions, req.agency, req.today or date.today().isoformat(), prov)
         except Exception as e:  # pragma: no cover - network
             raise HTTPException(502, f"The AI service didn't answer: {type(e).__name__}")
+        record_spend(s, out.pop("_usage", None))
+        return out
 
     @app.post("/v1/ai/interpret")
-    def ai_interpret(req: InterpretReq, user: User = Depends(current_user)):
+    def ai_interpret(req: InterpretReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
         """Turn an officer's description into search phrases. Never returns citations; the phone searches its own law text."""
         try:
             prov = raw_provider()
         except ai.AIUnavailable as e:
             raise HTTPException(503, str(e))
         try:
-            return ai.interpret(req.query, req.jurisdictions, prov)
+            out = ai.interpret(req.query, req.jurisdictions, prov)
         except Exception as e:  # pragma: no cover - network
             raise HTTPException(502, f"The AI service didn't answer: {type(e).__name__}")
+        record_spend(s, out.pop("_usage", None))
+        return out
 
     # ---------------- feedback / content ----------------
     @app.post("/v1/feedback")

@@ -137,6 +137,18 @@ class SessionToken(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class AISpend(Base):
+    """Daily AI token use per model, for the owner's spending view and the daily budget cutoff."""
+    __tablename__ = "ai_spend"
+    __table_args__ = (UniqueConstraint("day", "model"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    day: Mapped[date] = mapped_column(Date, index=True)
+    model: Mapped[str] = mapped_column(String(80))
+    requests: Mapped[int] = mapped_column(Integer, default=0)
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+
+
 class AIUsage(Base):
     __tablename__ = "ai_usage"
     __table_args__ = (UniqueConstraint("user_id", "day"),)

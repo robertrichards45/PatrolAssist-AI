@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import html
 import os
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -17,7 +17,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from . import monitor
-from .models import TIERS, AIUsage, AuditLog, DetectedChange, Feedback, Jurisdiction, LegalRecord, MonitorJob, SourceAuthority, User
+from .models import TIERS, AISpend, AIUsage, AuditLog, DetectedChange, Feedback, Jurisdiction, LegalRecord, MonitorJob, SourceAuthority, User
 
 router = APIRouter()
 e = lambda v: html.escape(str(v if v is not None else ""))
@@ -72,10 +72,20 @@ def dashboard(request: Request, s: Session = Depends(_session)):
     failing = [f for f in fresh if f["state"] in ("failing", "overdue")]
     fb = s.scalar(select(func.count(Feedback.id)).where(Feedback.status == "new")) or 0
     covered = s.scalar(select(func.count(Jurisdiction.code)).where(Jurisdiction.coverage_status != "not_yet_integrated")) or 0
-    tiles = [("Users", users), ("Paid", sum(v for k, v in by_tier.items() if k != "free")), ("AI requests today", ai_today), ("Pending law changes", pending),
+    from . import ai as _ai
+    spend_rows = s.scalars(select(AISpend).where(AISpend.day >= date.today() - timedelta(days=29)).order_by(AISpend.day.desc())).all()
+    spend_today = sum(_ai.estimate_usd(r.input_tokens, r.output_tokens) for r in spend_rows if r.day == date.today())
+    spend_30 = sum(_ai.estimate_usd(r.input_tokens, r.output_tokens) for r in spend_rows)
+    tiles = [("Users", users), ("AI spend today (est.)", f"${spend_today:.2f} of ${_ai.daily_budget_usd():.2f}"), ("AI spend, 30 days (est.)", f"${spend_30:.2f}"), ("Paid", sum(v for k, v in by_tier.items() if k != "free")), ("AI requests today", ai_today), ("Pending law changes", pending),
              ("Legal records", records), ("Jurisdictions with content", f"{covered}/58"), ("Monitors", len(fresh)), ("Failing / overdue", len(failing)), ("New feedback", fb)]
     body = '<div class=grid>' + "".join(f'<div class=card><div class=n>{e(v)}</div><div class=m>{e(k)}</div></div>' for k, v in tiles) + "</div>"
     body += "<div class=card><b>Subscribers by tier</b><table>" + "".join(f"<tr><td>{e(t)}</td><td>{by_tier.get(t, 0)}</td><td class=m>{lim} AI requests/day</td></tr>" for t, lim in TIERS.items()) + "</table><p class=m>Revenue comes from App Store / Google Play reports; connect RevenueCat to show it here.</p></div>"
+    pin, pout = _ai.price_per_million()
+    body += ("<div class=card><b>AI spending by day</b> <span class=m>Estimated from token counts at "
+             f"${pin:g} / ${pout:g} per 1M input/output tokens. Daily cutoff ${_ai.daily_budget_usd():g}: AI pauses for the rest of the day when reached. "
+             "Change PATROLASSIST_AI_DAILY_BUDGET_USD, PATROLASSIST_AI_PRICE_IN_PER_M and PATROLASSIST_AI_PRICE_OUT_PER_M on the server; no app release needed.</span><table>"
+             "<tr><th>Day</th><th>Model</th><th>Requests</th><th>Input tokens</th><th>Output tokens</th><th>Est. $</th></tr>" + "".join(
+                 f"<tr><td>{r.day}</td><td>{e(r.model)}</td><td>{r.requests}</td><td>{r.input_tokens:,}</td><td>{r.output_tokens:,}</td><td>${_ai.estimate_usd(r.input_tokens, r.output_tokens):.2f}</td></tr>" for r in spend_rows) + "</table></div>")
     if failing:
         body += "<div class=card><b class=bad>Monitors needing attention</b><table>" + "".join(f"<tr><td>{e(f['jurisdiction'])}</td><td>{e(f['url'])}</td><td>{e(f['state'])}</td><td class=m>{e(f['last_error'])[:200]}</td></tr>" for f in failing) + "</table></div>"
     rows = s.scalars(select(Jurisdiction).order_by(Jurisdiction.code)).all()
