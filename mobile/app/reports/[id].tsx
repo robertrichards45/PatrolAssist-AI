@@ -123,6 +123,11 @@ export default function ReportEditor() {
         );
       })()}
       <Segmented options={wide ? (["Narrative", "Review", "Export"] as const) : TABS} value={rightTab} onChange={setTab} />
+      {!locked && r.revisions?.length ? (
+        <Card icon="sparkles" title="Changed by the assistant" body={`${r.revisions.at(-1)!.summary}\n${new Date(r.revisions.at(-1)!.at).toLocaleString()}${r.revisions.length > 1 ? ` · ${r.revisions.length} changes in all` : ""}`}>
+          <Button small kind="ghost" icon="arrow-undo" label="Undo last change" onPress={() => save((x) => { const last = x.revisions?.at(-1); return last ? { w: last.before, revisions: x.revisions!.slice(0, -1), reviewedByOfficer: false } : {}; })} />
+        </Card>
+      ) : null}
       {locked ? (
         <Arrive>
           <View style={{ borderRadius: 22, shadowColor: "#0A8F6A", shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 6 }}>

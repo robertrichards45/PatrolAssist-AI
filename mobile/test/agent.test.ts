@@ -117,3 +117,49 @@ test("search_law drops unrelated sections that merely share a word, and start_re
   assert.equal(res.incident_type, "dui");
   assert.ok(res.still_needed.some((x) => /field sobriety/i.test(x)));
 });
+
+test("conversational report editing: correct, add, confirm before removing, undo, final reports locked", async () => {
+  const { io, db } = memIo();
+  const ga = ["US-GA", "US-FED"];
+  await runTool("start_report", { incident_type: "dui", facts: [{ text: "Open beer in the console", attribution: "unknown" }, { text: "Driver swerved", attribution: "observed" }] }, { lib, juris: ga, io });
+  const id = (db.get("reports") as { id: string }[])[0].id;
+  const read = (await runTool("read_report", { report_id: id }, { lib, juris: ga, io })).result as { facts: { fact_id: string; text: string }[] };
+  const beer = read.facts.find((f) => f.text.includes("beer"))!.fact_id;
+  const swerve = read.facts.find((f) => f.text.includes("swerved"))!.fact_id;
+  const up = (await runTool("update_report", { report_id: id, correct_facts: [{ fact_id: beer, text: "Passenger said the open beer was his", attribution: "reported", source: "passenger" }], add_facts: [{ text: "Stop at Main St and 5th Ave", attribution: "observed" }], location: "Main St and 5th Ave" }, { lib, juris: ga, io })).result as { updated: boolean; changes: string[] };
+  assert.equal(up.updated, true);
+  assert.equal(up.changes.length, 3);
+  let rep = (db.get("reports") as { w: { facts: { text: string; source?: string }[]; location: string }; revisions: unknown[]; reviewedByOfficer: boolean }[])[0];
+  assert.equal(rep.w.facts.length, 3);
+  assert.equal(rep.w.facts[0].source, "passenger");
+  assert.equal(rep.revisions.length, 1);
+  // Removing needs the officer's confirmation first; nothing changes until then.
+  const ask = (await runTool("update_report", { report_id: id, remove_fact_ids: [swerve] }, { lib, juris: ga, io })).result as { needs_confirmation: boolean; would_remove: string[] };
+  assert.equal(ask.needs_confirmation, true);
+  assert.deepEqual(ask.would_remove, ["Driver swerved"]);
+  assert.equal((db.get("reports") as { w: { facts: unknown[] } }[])[0].w.facts.length, 3);
+  await runTool("update_report", { report_id: id, remove_fact_ids: [swerve], confirmed: true }, { lib, juris: ga, io });
+  assert.equal((db.get("reports") as { w: { facts: unknown[] } }[])[0].w.facts.length, 2);
+  // Undo restores the facts exactly as they were.
+  const undo = (await runTool("undo_report_change", { report_id: id }, { lib, juris: ga, io })).result as { undone: string };
+  assert.match(undo.undone, /removed "Driver swerved"/);
+  rep = (db.get("reports") as typeof rep[])[0];
+  assert.equal(rep.w.facts.length, 3);
+  // Final reports can't be changed by the assistant.
+  const all = db.get("reports") as { status: string }[]; all[0].status = "final";
+  assert.match(JSON.stringify((await runTool("update_report", { report_id: id, add_facts: [{ text: "x", attribution: "observed" }] }, { lib, juris: ga, io })).result), /locked/);
+});
+
+test("policy search returns department policy labeled as policy, not law; nothing when none are published", async () => {
+  const { io, db } = memIo();
+  const none = (await runTool("search_policies", { query: "pursuit" }, { lib, juris, io })).result as { found: number };
+  assert.equal(none.found, 0);
+  db.set("policy_library", { policies: [
+    { number: "4.12", title: "Vehicle Pursuits", category: "Operations", version: 3, effective_date: "2026-06-01", status: "active", text: "4.12.1 Officers may initiate a pursuit only for a violent felony.\n\n4.12.2 A supervisor shall monitor every pursuit." },
+    { number: "2.1", title: "Uniforms", category: "Admin", version: 1, effective_date: null, status: "active", text: "Wear the uniform." },
+  ] });
+  const r = (await runTool("search_policies", { query: "when can I start a vehicle pursuit" }, { lib, juris, io })).result as { policy: string; kind: string; excerpt: string }[];
+  assert.equal(r[0].policy, "4.12 Vehicle Pursuits");
+  assert.match(r[0].kind, /not law/);
+  assert.equal(r.length, 1);
+});

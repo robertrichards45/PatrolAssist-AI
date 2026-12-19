@@ -11,13 +11,13 @@ import { LIVE_CALLS } from "./liveCalls";
 import { LawEntry, LawLibrary } from "./lawSync";
 import { searchLaw } from "./lawSearch";
 import { offenseLevels } from "./lawText";
-import { Attribution } from "./narrative";
+import { Attribution, Fact, FiveW } from "./narrative";
 import { newReport, Report } from "../reports";
 import { toolById } from "../tools";
 
 /** Storage and reminders, injected so this logic runs (and is tested) without the phone's native modules. */
 export type Io = { read: <T>(key: string, fallback: T) => Promise<T>; write: <T>(key: string, v: T) => Promise<void>; remind: (dateIso: string, title: string, body: string) => Promise<string | null>; uid: () => string };
-const KEYS = { reports: "reports", notes: "notebook", quals: "qualifications" } as const;
+const KEYS = { reports: "reports", notes: "notebook", quals: "qualifications", policies: "policy_library" } as const;
 
 export type LawCard = { key: string; citation: string; title: string; jurisdiction: string; excerpt: string };
 export type Effect = { label: string; href: string; params?: Record<string, string>; go?: boolean };
@@ -85,6 +85,85 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
       const guide = guideFor(type);
       return { result: { created: true, report_id: r.id, incident_type: type, facts_saved: r.w.facts.map((f) => `${f.text} [${f.attribution}${f.source ? `, ${f.source}` : ""}]`), still_needed: guide?.items.map((i) => i.text) ?? [], next: "Tell the officer the report is started, then ask about the most important still_needed items they haven't given. The officer reviews and edits every fact before the narrative is final." }, effect: { label: "Open the report", href: "/reports/[id]", params: { id: r.id }, go: true } };
     }
+    case "list_reports": {
+      const all = await ctx.io.read<Report[]>(KEYS.reports, []);
+      return { result: all.length ? all.slice(0, 10).map((r) => ({ report_id: r.id, incident_type: r.w.incidentType, date: r.w.date, location: r.w.location, facts: r.w.facts.length, status: r.status, updated: r.updatedAt })) : { none: "No reports on this phone yet." } };
+    }
+    case "read_report": {
+      const r = (await ctx.io.read<Report[]>(KEYS.reports, [])).find((x) => x.id === str(args.report_id));
+      if (!r) return { result: { error: "No report with that id. Use list_reports." } };
+      return { result: { report_id: r.id, status: r.status, incident_type: r.w.incidentType, date: r.w.date, location: r.w.location, case_number: r.w.caseNumber ?? "", people: r.w.who, facts: r.w.facts.map((f) => ({ fact_id: f.id, text: f.text, attribution: f.attribution, source: f.source ?? "", time: f.time ?? "" })), actions: r.w.actions, disposition: r.w.disposition, narrative_written: !!r.narrative.trim(), assistant_changes: r.revisions?.length ?? 0 } };
+    }
+    case "update_report": {
+      const all = await ctx.io.read<Report[]>(KEYS.reports, []);
+      const i = all.findIndex((x) => x.id === str(args.report_id));
+      if (i < 0) return { result: { error: "No report with that id. Use list_reports." } };
+      const r = all[i];
+      if (r.status === "final") return { result: { error: "This report is marked final and locked. The officer has to reopen it in Report Writer to change it." } };
+      const remove = Array.isArray(args.remove_fact_ids) ? (args.remove_fact_ids as unknown[]).map(str) : [];
+      if (remove.length && args.confirmed !== true) {
+        // Removing facts loses the officer's information: the officer confirms first.
+        return { result: { needs_confirmation: true, would_remove: r.w.facts.filter((f) => remove.includes(f.id)).map((f) => f.text), next: "Ask the officer to confirm removing these facts. Only after they say yes, call update_report again with confirmed: true." } };
+      }
+      const before: FiveW = JSON.parse(JSON.stringify(r.w));
+      const w = r.w; const changes: string[] = [];
+      const att = (v: unknown, d: Attribution): Attribution => (["observed", "reported", "document", "estimate", "unknown"].includes(str(v)) ? (v as Attribution) : d);
+      for (const f of Array.isArray(args.correct_facts) ? (args.correct_facts as Record<string, unknown>[]) : []) {
+        const cur = w.facts.find((x) => x.id === str(f.fact_id)); if (!cur) continue;
+        const old = cur.text;
+        if (str(f.text)) cur.text = str(f.text);
+        if (f.attribution !== undefined) cur.attribution = att(f.attribution, cur.attribution);
+        if (f.source !== undefined) cur.source = str(f.source) || undefined;
+        if (/^\d{2}:\d{2}$/.test(str(f.time))) cur.time = str(f.time);
+        changes.push(`corrected "${old}" to "${cur.text}"`);
+      }
+      if (remove.length) { const gone = w.facts.filter((f) => remove.includes(f.id)); w.facts = w.facts.filter((f) => !remove.includes(f.id)); gone.forEach((f) => changes.push(`removed "${f.text}"`)); }
+      for (const f of Array.isArray(args.add_facts) ? (args.add_facts as Record<string, unknown>[]) : []) {
+        if (!str(f.text)) continue;
+        const nf: Fact = { id: ctx.io.uid(), text: str(f.text), attribution: att(f.attribution, "unknown"), source: str(f.source) || undefined, time: /^\d{2}:\d{2}$/.test(str(f.time)) ? str(f.time) : undefined };
+        w.facts.push(nf); changes.push(`added "${nf.text}"`);
+      }
+      for (const a of Array.isArray(args.add_actions) ? (args.add_actions as unknown[]).map(str).filter(Boolean) : []) { w.actions.push(a); changes.push(`added action "${a}"`); }
+      if (str(args.location)) { w.location = str(args.location); changes.push(`location set to "${w.location}"`); }
+      if (str(args.case_number)) { w.caseNumber = str(args.case_number); changes.push(`case number set to "${w.caseNumber}"`); }
+      if (str(args.disposition)) { w.disposition = str(args.disposition); changes.push(`disposition set to "${w.disposition}"`); }
+      if (!changes.length) return { result: { updated: false, note: "Nothing to change." } };
+      const summary = changes.join("; ");
+      all[i] = { ...r, w, updatedAt: new Date().toISOString(), reviewedByOfficer: false, revisions: [...(r.revisions ?? []), { at: new Date().toISOString(), summary, before }].slice(-30) };
+      await ctx.io.write(KEYS.reports, all);
+      return { result: { updated: true, changes, facts_now: w.facts.map((f) => `${f.text} [${f.attribution}${f.source ? `, ${f.source}` : ""}]`), note: "Saved. The narrative needs rebuilding and the officer's review before it's final. The officer can undo this change." }, effect: { label: "Open the report", href: "/reports/[id]", params: { id: r.id } } };
+    }
+    case "undo_report_change": {
+      const all = await ctx.io.read<Report[]>(KEYS.reports, []);
+      const i = all.findIndex((x) => x.id === str(args.report_id));
+      const r = all[i];
+      if (!r) return { result: { error: "No report with that id." } };
+      const last = r.revisions?.at(-1);
+      if (!last) return { result: { error: "No assistant changes to undo on this report." } };
+      if (r.status === "final") return { result: { error: "This report is final and locked." } };
+      all[i] = { ...r, w: last.before, updatedAt: new Date().toISOString(), reviewedByOfficer: false, revisions: r.revisions!.slice(0, -1) };
+      await ctx.io.write(KEYS.reports, all);
+      return { result: { undone: last.summary } };
+    }
+    case "search_policies": {
+      const lib = await ctx.io.read<{ policies: { number: string; title: string; text: string; version: number; effective_date: string | null; status: string; category: string }[] }>(KEYS.policies, { policies: [] });
+      if (!lib.policies.length) return { result: { found: 0, note: "No department policies on this phone. The officer's department publishes them through the Department screen. Don't describe any policy." } };
+      const words = (str(args.query).toLowerCase().match(/[a-z0-9]{3,}/g) ?? []);
+      const scored = lib.policies.map((p) => {
+        const paras = p.text.split(/\n\s*\n|\n(?=\d+(?:\.\d+)*\s)/);
+        const best = paras.map((t) => ({ t, n: words.filter((w) => t.toLowerCase().includes(w)).length })).sort((a, b) => b.n - a.n)[0];
+        const n = words.filter((w) => `${p.number} ${p.title} ${p.category}`.toLowerCase().includes(w)).length * 2 + (best?.n ?? 0);
+        return { p, n, excerpt: (best?.t ?? p.text).slice(0, 900) };
+      }).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 3);
+      if (!scored.length) return { result: { found: 0, note: "No matching department policy. Don't describe one." } };
+      return { result: scored.map(({ p, excerpt }) => ({ policy: `${p.number} ${p.title}`, kind: "Department policy: an agency rule, not law", version: p.version, effective: p.effective_date, status: p.status, excerpt })) };
+    }
+    case "search_notes": {
+      const notes = await ctx.io.read<{ at: string; category: string; text: string; dueDate?: string }[]>(KEYS.notes, []);
+      const words = (str(args.query).toLowerCase().match(/[a-z0-9]{3,}/g) ?? []);
+      const hits = notes.filter((n) => n.text && words.some((w) => n.text.toLowerCase().includes(w) || n.category.toLowerCase().includes(w))).slice(0, 8);
+      return { result: hits.length ? hits.map((n) => ({ date: n.at.slice(0, 10), category: n.category, text: n.text.slice(0, 500), due: n.dueDate ?? "" })) : { found: 0 } };
+    }
     case "incident_checklist": {
       const g = guideFor(str(args.incident_type)) ?? INCIDENT_GUIDES.find((x) => x.label.toLowerCase().includes(str(args.incident_type).toLowerCase()));
       return g ? { result: { incident: g.label, document: g.items.map((i) => i.text), report_tips: g.reportTips }, effect: { label: "Open incident guide", href: "/incidents" } } : { result: { error: "No guide for that type.", types: INCIDENT_GUIDES.map((x) => x.id) } };
@@ -127,7 +206,7 @@ export function groundedSources(transcript: AgentMsg[]): string[] {
   const out: string[] = [];
   for (const m of transcript) {
     if (m.role !== "tool") continue;
-    for (const hit of m.content.matchAll(/"(?:citation|case|shown)":"([^"]+)"/g)) out.push(hit[1]);
+    for (const hit of m.content.matchAll(/"(?:citation|case|shown|policy)":"([^"]+)"/g)) out.push(hit[1]);
   }
   return out;
 }

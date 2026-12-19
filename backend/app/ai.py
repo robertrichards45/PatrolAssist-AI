@@ -139,7 +139,14 @@ Law (strict):
 - If nothing relevant is found, say the library on the phone doesn't cover it and suggest the official code or the agency's legal advisor. Never invent statutes, elements, penalties, cases, policy or authority.
 - You don't make the arrest or charging decision, judge a specific person's dangerousness, or replace a supervisor, legal advisor or agency policy. Mention when agency policy or local ordinance may also apply.
 
+Department policy:
+- Department policy questions ("what's our pursuit policy?") go to search_policies. Quote or closely paraphrase the excerpt and name the policy number, version and effective date. Always say it's department policy, separate from statute and constitutional law. If none is found, say so; never describe a policy you weren't given.
+
+Confirmation:
+- Removing facts from a report, or anything else that discards the officer's information, needs the officer's explicit yes in this conversation. Ask first; pass confirmed: true only after they agree. Mention that changes can be undone.
+
 Reports:
+- To change an existing report ("add that he refused the breath test", "fix the time to 0115", "that wasn't the driver, it was the passenger"), find it with list_reports/read_report (the most recent draft if it's clearly the one), then update_report using the fact ids. Say exactly what changed.
 - When asked to start a report ("start my report with everything I told you"), call start_report with every fact from the conversation, corrections applied, each with its correct attribution and source, and nothing the officer didn't say. Pick the closest incident type (traffic_stop or dui for a stop involving impairment). Include actions the officer said they took (e.g. "conducted a traffic stop"). After the tool confirms, always ask about the most important still_needed items the officer hasn't given yet, as 2–4 short questions."""
 
 AGENT_TOOLS = [
@@ -153,6 +160,19 @@ AGENT_TOOLS = [
         "facts": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "attribution": {"type": "string", "enum": ["observed", "reported", "document", "estimate", "unknown"], "description": "observed = the officer saw/heard/smelled it; reported = someone told the officer (witness, subject, complainant); document = from a record or ID; estimate = officer's estimate; unknown = not established."}, "source": {"type": "string", "description": "Who said it, for reported facts (e.g. 'driver', 'passenger', 'witness Jones')."}, "time": {"type": "string", "description": "HH:MM 24-hour, only if the officer gave it."}}, "required": ["text", "attribution"]}},
         "actions": {"type": "array", "items": {"type": "string"}, "description": "Actions the officer said they took."},
         "disposition": {"type": "string"}}, "required": ["incident_type"]}}},
+    {"type": "function", "function": {"name": "list_reports", "description": "List the officer's recent reports on the phone (id, type, date, location, status).", "parameters": {"type": "object", "properties": {}}}},
+    {"type": "function", "function": {"name": "read_report", "description": "Read one report's facts (with fact ids), people, actions and disposition.", "parameters": {"type": "object", "properties": {"report_id": {"type": "string"}}, "required": ["report_id"]}}},
+    {"type": "function", "function": {"name": "update_report", "description": "Change a draft report: correct facts by fact_id, add facts, remove facts (needs the officer's confirmation first), add actions, set location, case number or disposition. Every change is saved as a revision the officer can undo.", "parameters": {"type": "object", "properties": {
+        "report_id": {"type": "string"},
+        "correct_facts": {"type": "array", "items": {"type": "object", "properties": {"fact_id": {"type": "string"}, "text": {"type": "string"}, "attribution": {"type": "string", "enum": ["observed", "reported", "document", "estimate", "unknown"]}, "source": {"type": "string"}, "time": {"type": "string"}}, "required": ["fact_id"]}},
+        "add_facts": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "attribution": {"type": "string", "enum": ["observed", "reported", "document", "estimate", "unknown"]}, "source": {"type": "string"}, "time": {"type": "string"}}, "required": ["text", "attribution"]}},
+        "remove_fact_ids": {"type": "array", "items": {"type": "string"}},
+        "add_actions": {"type": "array", "items": {"type": "string"}},
+        "location": {"type": "string"}, "case_number": {"type": "string"}, "disposition": {"type": "string"},
+        "confirmed": {"type": "boolean", "description": "Only true after the officer explicitly said yes to the removal in this conversation."}}, "required": ["report_id"]}}},
+    {"type": "function", "function": {"name": "undo_report_change", "description": "Undo the assistant's last change to a report.", "parameters": {"type": "object", "properties": {"report_id": {"type": "string"}}, "required": ["report_id"]}}},
+    {"type": "function", "function": {"name": "search_policies", "description": "Search the officer's department policies (general orders, SOPs) published to the phone. Agency rules, not law.", "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}}},
+    {"type": "function", "function": {"name": "search_notes", "description": "Search the officer's shift notebook (notes, court dates, follow-ups).", "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}}},
     {"type": "function", "function": {"name": "incident_checklist", "description": "Get what to document for an incident type (the app's incident guide).", "parameters": {"type": "object", "properties": {"incident_type": {"type": "string"}}, "required": ["incident_type"]}}},
     {"type": "function", "function": {"name": "add_note", "description": "Add a note to the officer's shift notebook, optionally with a reminder on a date.", "parameters": {"type": "object", "properties": {"text": {"type": "string"}, "category": {"type": "string", "enum": ["General", "Court", "Follow-up", "Evidence", "Training"]}, "due_date": {"type": "string", "description": "YYYY-MM-DD, for a reminder."}}, "required": ["text"]}}},
     {"type": "function", "function": {"name": "list_qualifications", "description": "List the officer's qualifications and when each expires.", "parameters": {"type": "object", "properties": {}}}},

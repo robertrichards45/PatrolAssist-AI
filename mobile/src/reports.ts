@@ -9,6 +9,8 @@ export type Report = {
   appDraft: string;        // last text the app (or AI) produced — used to learn the officer's edits
   status: "draft" | "final";
   reviewedByOfficer: boolean;
+  /** Changes made by the assistant, newest last, each with the facts as they were before (for undo). */
+  revisions?: { at: string; summary: string; before: FiveW }[];
 };
 
 export const newReport = (id: string, incidentType: string): Report => ({
