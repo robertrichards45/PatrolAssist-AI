@@ -104,3 +104,16 @@ test("case law comes only from the app's case library", async () => {
   const t: AgentMsg[] = [{ role: "tool", tool_call_id: "x", content: JSON.stringify(out.result) }];
   assert.deepEqual(unverifiedCitations("Under Terry v. Ohio you may frisk.", groundedSources(t)), []);
 });
+
+test("search_law drops unrelated sections that merely share a word, and start_report says what's still needed", async () => {
+  const { io } = memIo();
+  const ga = ["US-GA", "US-FED"];
+  const r = await runTool("search_law", { query: "open container", jurisdiction: "US-GA" }, { lib, juris: ga, io });
+  const titles = (r.result as { title: string }[]).map((x) => x.title);
+  assert.ok(titles[0].includes("open container"));
+  assert.ok(!titles.some((t) => /household garbage|prescription containers/i.test(t)), titles.join(" | "));
+  const rep = await runTool("start_report", { incident_type: "dui", facts: [{ text: "Vehicle swerving", attribution: "observed" }] }, { lib, juris: ga, io });
+  const res = rep.result as { incident_type: string; still_needed: string[] };
+  assert.equal(res.incident_type, "dui");
+  assert.ok(res.still_needed.some((x) => /field sobriety/i.test(x)));
+});

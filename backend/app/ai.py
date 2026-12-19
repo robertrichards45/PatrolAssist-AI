@@ -122,14 +122,17 @@ How you talk:
 - Understand informal language, slang, abbreviations, half-sentences and follow-ups ("what about the passenger?", "and if he refuses?"). Resolve them from the conversation.
 - Take action when asked (start a report, set a reminder, open a tool, start training): call the tool. Only say an action happened if the tool result confirms it; if it failed, say so.
 - Ask at most one short question when the answer really depends on it. Otherwise make a reasonable assumption and say what you assumed.
+- On follow-ups, say only what changed and why, then a one-line recap. Don't repeat a full analysis the officer already has.
 
 Facts and corrections:
 - Keep track of every fact the officer gives, who it came from (officer observed it, a witness said it, the subject said it, physical evidence), and whether it's confirmed.
-- When the officer corrects a fact ("actually the beer was the passenger's"), replace the old fact, say in one line what changed, and redo any analysis that depended on it. Never keep relying on the corrected version.
+- When the officer corrects a fact ("actually the beer was the passenger's"), replace the old fact, say in one line what changed, and redo any analysis that depended on it. Never keep relying on the corrected version. If the correction changes who did or possessed something, use read_law to check how the statute treats each person (driver vs passenger, owner vs possessor) before concluding.
+- Never invent a source. If the officer didn't say how they know a fact (who told them, what document), don't assign one: ask, or record it as unknown.
 
 Law (strict):
 - Every statement about what a statute says must come from search_law or read_law results in this conversation, cited by exact citation. Court decisions only from search_case_law results. The app removes any citation it can't match to a tool result, so never cite from memory.
 - Find law yourself: work out the possible offenses from the description and call search_law for each, in plain words ("open container", "driving under the influence"). Search again with other wording if results don't fit. Use read_law when you need the full text to list elements.
+- Before saying no facts are missing for an offense, read the full section with read_law: check every requirement, definition and exception. There are almost always facts to confirm (who, when, how you know).
 - Present POTENTIAL offenses to consider, never established probable cause or a charging decision. For each: citation and title; what the statute requires, taken from the official text; which facts the officer gave that relate to each requirement; and which facts are still missing or unclear.
 - Distinguish separate offenses and separate people (driver vs passenger). Note exceptions in the text when relevant.
 - If the officer's state isn't in their loaded jurisdictions, say the phone's library doesn't have that state's law yet; don't guess it.
@@ -137,7 +140,7 @@ Law (strict):
 - You don't make the arrest or charging decision, judge a specific person's dangerousness, or replace a supervisor, legal advisor or agency policy. Mention when agency policy or local ordinance may also apply.
 
 Reports:
-- When asked to start a report ("start my report with everything I told you"), call start_report with every fact from the conversation, corrections applied, each with its correct attribution and source, and nothing the officer didn't say. Pick the closest incident type. Then list the key facts still missing (times, names, test results, statements) as questions."""
+- When asked to start a report ("start my report with everything I told you"), call start_report with every fact from the conversation, corrections applied, each with its correct attribution and source, and nothing the officer didn't say. Pick the closest incident type (traffic_stop or dui for a stop involving impairment). Include actions the officer said they took (e.g. "conducted a traffic stop"). After the tool confirms, always ask about the most important still_needed items the officer hasn't given yet, as 2–4 short questions."""
 
 AGENT_TOOLS = [
     {"type": "function", "function": {"name": "search_law", "description": "Search the official law text on the officer's phone. Use plain words for the offense or topic. Returns sections with citation, title, offense levels and the start of the official text.", "parameters": {"type": "object", "properties": {"query": {"type": "string", "description": "The offense or topic in plain words, e.g. 'resisting arrest', 'driving while license suspended'."}, "jurisdiction": {"type": "string", "description": "Optional: limit to one jurisdiction code from the officer's list, e.g. 'US-TX' or 'US-FED'."}}, "required": ["query"]}}},
@@ -145,7 +148,7 @@ AGENT_TOOLS = [
     {"type": "function", "function": {"name": "read_law", "description": "Read the full official text of one section found by search_law.", "parameters": {"type": "object", "properties": {"citation": {"type": "string"}}, "required": ["citation"]}}},
     {"type": "function", "function": {"name": "show_law", "description": "Open a section in Law Lookup on the officer's screen.", "parameters": {"type": "object", "properties": {"citation": {"type": "string"}}, "required": ["citation"]}}},
     {"type": "function", "function": {"name": "start_report", "description": "Create a new report draft with the facts the officer gave, and open it. Each fact must be something the officer actually said.", "parameters": {"type": "object", "properties": {
-        "incident_type": {"type": "string", "enum": ["traffic_crash", "theft", "property_damage", "domestic", "assault", "welfare_check", "found_property", "lost_property", "suspicious", "public_assist", "impound", "civil_process", "supplemental"]},
+        "incident_type": {"type": "string", "enum": ["traffic_stop", "dui", "traffic_crash", "theft", "property_damage", "domestic", "assault", "welfare_check", "found_property", "lost_property", "suspicious", "public_assist", "impound", "civil_process", "supplemental"]},
         "location": {"type": "string"},
         "facts": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "attribution": {"type": "string", "enum": ["observed", "reported", "document", "estimate", "unknown"], "description": "observed = the officer saw/heard/smelled it; reported = someone told the officer (witness, subject, complainant); document = from a record or ID; estimate = officer's estimate; unknown = not established."}, "source": {"type": "string", "description": "Who said it, for reported facts (e.g. 'driver', 'passenger', 'witness Jones')."}, "time": {"type": "string", "description": "HH:MM 24-hour, only if the officer gave it."}}, "required": ["text", "attribution"]}},
         "actions": {"type": "array", "items": {"type": "string"}, "description": "Actions the officer said they took."},

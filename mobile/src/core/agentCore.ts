@@ -40,7 +40,13 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
     case "search_law": {
       const j = str(args.jurisdiction);
       const juris = j && ctx.juris.includes(j) ? [j] : ctx.juris;
-      const hits = searchLaw(ctx.lib, str(args.query), juris).map((f) => f.entry).filter((e): e is LawEntry => !!e).slice(0, 5);
+      // Keep the top two matches, then only further sections whose titles contain the query's words, so the model
+      // isn't handed unrelated laws that merely contain a search word ("garbage containers" for "open container").
+      const STOP = new Set(["the", "and", "for", "with", "from", "under", "law", "laws", "statute", "offense", "crime"]);
+      const qw = (str(args.query).toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, ""));
+      const overlap = (title: string) => { const t = title.toLowerCase(); return qw.length ? qw.filter((w) => t.includes(w)).length / qw.length : 0; };
+      const hits = searchLaw(ctx.lib, str(args.query), juris).map((f) => f.entry).filter((e): e is LawEntry => !!e)
+        .filter((e, i) => i < 2 || overlap(e.current.title) >= (qw.length <= 2 ? 1 : 0.67)).slice(0, 5);
       if (!hits.length) return { result: { found: 0, note: "No matching sections in the law library on this phone. Try other words." } };
       return {
         result: hits.map((e) => ({ citation: e.current.citation, jurisdiction: e.current.jurisdiction, title: e.current.title, offense_levels: offenseLevels(e.current.official_text), effective: e.current.effective_date, official_text_start: e.current.official_text.slice(0, 1200) })),
@@ -76,7 +82,8 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
       r.w.actions = Array.isArray(args.actions) ? (args.actions as unknown[]).map(str).filter(Boolean) : [];
       const all = await ctx.io.read<Report[]>(KEYS.reports, []);
       await ctx.io.write(KEYS.reports, [r, ...all]);
-      return { result: { created: true, report_id: r.id, facts: r.w.facts.length, note: "The officer reviews and edits every fact before the narrative is final." }, effect: { label: "Open the report", href: "/reports/[id]", params: { id: r.id }, go: true } };
+      const guide = guideFor(type);
+      return { result: { created: true, report_id: r.id, incident_type: type, facts_saved: r.w.facts.map((f) => `${f.text} [${f.attribution}${f.source ? `, ${f.source}` : ""}]`), still_needed: guide?.items.map((i) => i.text) ?? [], next: "Tell the officer the report is started, then ask about the most important still_needed items they haven't given. The officer reviews and edits every fact before the narrative is final." }, effect: { label: "Open the report", href: "/reports/[id]", params: { id: r.id }, go: true } };
     }
     case "incident_checklist": {
       const g = guideFor(str(args.incident_type)) ?? INCIDENT_GUIDES.find((x) => x.label.toLowerCase().includes(str(args.incident_type).toLowerCase()));
