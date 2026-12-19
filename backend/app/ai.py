@@ -163,20 +163,59 @@ AGENT_TOOLS = [
 RawProvider = Callable[[dict], dict]
 
 
+def to_responses_request(payload: dict) -> dict:
+    """Convert a Chat-Completions-style payload (messages, tools, response_format) to the Responses API.
+    The phone and the rest of the server keep the chat format; only the wire call changes."""
+    msgs = payload["messages"]
+    instructions = "\n\n".join(m["content"] for m in msgs if m["role"] == "system")
+    items: list[dict] = []
+    for m in msgs:
+        role = m["role"]
+        if role == "user":
+            items.append({"role": "user", "content": m["content"]})
+        elif role == "assistant":
+            if m.get("content"):
+                items.append({"role": "assistant", "content": m["content"]})
+            for c in m.get("tool_calls") or []:
+                items.append({"type": "function_call", "call_id": c["id"], "name": c["function"]["name"], "arguments": c["function"].get("arguments") or "{}"})
+        elif role == "tool":
+            items.append({"type": "function_call_output", "call_id": m["tool_call_id"], "output": m["content"]})
+    req: dict = {"model": os.environ.get("PATROLASSIST_OPENAI_MODEL", "gpt-6.2-sol"), "input": items, "store": False,
+                 "reasoning": {"effort": os.environ.get("PATROLASSIST_OPENAI_REASONING", "low")}}
+    if instructions:
+        req["instructions"] = instructions
+    if payload.get("tools"):
+        req["tools"] = [{"type": "function", "name": t["function"]["name"], "description": t["function"].get("description", ""), "parameters": t["function"]["parameters"]} for t in payload["tools"]]
+    if payload.get("response_format", {}).get("type") == "json_object":
+        req["text"] = {"format": {"type": "json_object"}}
+    return req
+
+
+def from_responses_output(body: dict) -> dict:
+    """Responses API output -> the chat-style message the rest of the code expects."""
+    text, calls = [], []
+    for it in body.get("output") or []:
+        if it.get("type") == "message":
+            text += [c.get("text", "") for c in it.get("content") or [] if c.get("type") in ("output_text", "text")]
+        elif it.get("type") == "function_call":
+            calls.append({"id": it.get("call_id") or it.get("id"), "type": "function", "function": {"name": it["name"], "arguments": it.get("arguments") or "{}"}})
+    return {"content": "".join(text), "tool_calls": calls or None}
+
+
 def _openai_raw(payload: dict) -> dict:  # pragma: no cover - network
     import httpx
     key = os.environ["PATROLASSIST_OPENAI_API_KEY"]
-    payload = {"model": os.environ.get("PATROLASSIST_OPENAI_MODEL", "gpt-6.2-sol"), **payload}
-    r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=120, headers={"Authorization": f"Bearer {key}"}, json=payload)
-    # Newer reasoning models only accept their default temperature; retry once without it.
-    if r.status_code == 400 and "temperature" in r.text and "temperature" in payload:
-        payload = {k: v for k, v in payload.items() if k != "temperature"}
-        r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=120, headers={"Authorization": f"Bearer {key}"}, json=payload)
+    req = to_responses_request(payload)
+    r = httpx.post("https://api.openai.com/v1/responses", timeout=120, headers={"Authorization": f"Bearer {key}"}, json=req)
+    if r.status_code == 400 and "reasoning" in r.text:
+        # A model without reasoning support: retry once without the reasoning setting.
+        req.pop("reasoning", None)
+        r = httpx.post("https://api.openai.com/v1/responses", timeout=120, headers={"Authorization": f"Bearer {key}"}, json=req)
     if r.status_code >= 400:
         # Log the provider's reason (never the key) so model or parameter problems show in the server logs.
         print(f"OpenAI error {r.status_code}: {r.text[:500]}", flush=True)
     r.raise_for_status()
-    return r.json()["choices"][0]["message"]
+    return from_responses_output(r.json())
 
 
 def get_raw_provider() -> RawProvider:

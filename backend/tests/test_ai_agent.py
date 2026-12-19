@@ -61,3 +61,20 @@ def test_device_signin_is_quiet_and_tied_to_its_secret(app):  # noqa: F811
     for i in range(4):
         c.post("/v1/auth/device", json={"device_id": f"newdevice{i:08d}", "secret": "s" * 40})
     assert c.post("/v1/auth/device", json={"device_id": "onemoredevice000", "secret": "s" * 40}).status_code == 429
+
+
+def test_responses_api_conversion_round_trip():
+    from app import ai
+    payload = {"messages": [{"role": "system", "content": "SYS"}, {"role": "user", "content": "hi"},
+                            {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "search_law", "arguments": "{\"query\":\"dui\"}"}}]},
+                            {"role": "tool", "tool_call_id": "c1", "content": "[1]"}],
+               "tools": ai.AGENT_TOOLS, "temperature": 0.2}
+    req = ai.to_responses_request(payload)
+    assert req["instructions"] == "SYS" and req["store"] is False and "temperature" not in req
+    assert req["input"][1] == {"type": "function_call", "call_id": "c1", "name": "search_law", "arguments": "{\"query\":\"dui\"}"}
+    assert req["input"][2] == {"type": "function_call_output", "call_id": "c1", "output": "[1]"}
+    assert req["tools"][0]["type"] == "function" and "parameters" in req["tools"][0] and "function" not in req["tools"][0]
+    out = ai.from_responses_output({"output": [{"type": "reasoning"}, {"type": "function_call", "call_id": "c2", "name": "read_law", "arguments": "{}"},
+                                               {"type": "message", "content": [{"type": "output_text", "text": "ok"}]}]})
+    assert out == {"content": "ok", "tool_calls": [{"id": "c2", "type": "function", "function": {"name": "read_law", "arguments": "{}"}}]}
+    assert ai.to_responses_request({"messages": [{"role": "system", "content": "x"}], "response_format": {"type": "json_object"}})["text"] == {"format": {"type": "json_object"}}
