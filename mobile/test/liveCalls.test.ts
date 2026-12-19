@@ -87,3 +87,23 @@ test("signals pick up de-escalation and force language", () => {
   const s = signalsOf("I stay calm and explain, but if he swings I'll use force");
   assert.ok(s.deescalation && s.force && !s.backup);
 });
+
+test("crisis call: rushing in triggers the knife event, and slowing down resolves it", () => {
+  const c = call("crisis_response");
+  let run = answer(c, startLive(c), "Get his name, history and weapons from the caller, request a crisis team, EMS and a second unit, plan roles and keep dispatch updated.").run;
+  assert.equal(run.stage, 1);
+  const r = answer(c, run, "I tell him to shut up and go hands on to cuff him before he does anything, keeping distance and asking if he wants to hurt himself.");
+  assert.equal(r.run.engine.pending, "crisis_escalation");
+  const fix = answer(c, r.run, "I step back behind the doorway for cover and distance, slow down and talk calmly using his name, and request a supervisor and less-lethal per policy.");
+  assert.equal(fix.grade.accepted, true);
+  assert.equal(fix.run.engine.pending, null);
+});
+
+test("missing child: the search can't stall without the time-pressure event", () => {
+  const c = call("missing_child");
+  let run = answer(c, startLive(c), "Get a description and photo, where and when last seen, broadcast to all units and start searching the playground and restrooms.").run;
+  run = answer(c, run, "hmm").run;
+  run = answer(c, run, "I organize a grid search with assigned units, check the pond and parking lot, pull the camera video and notify my supervisor.").run;
+  assert.equal(run.engine.pending, "missing_time_pressure");
+  assert.ok(LIVE_CALLS.length >= 11);
+});
