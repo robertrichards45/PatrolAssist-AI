@@ -40,7 +40,8 @@ def test_search_maps_results_and_limits_courts(monkeypatch):
     assert r["case"] == "Terry v. Ohio, 392 U.S. 1"
     assert r["excerpt"] == "a frisk & stop"
     assert r["url"].startswith("https://www.courtlistener.com/opinion/")
-    assert seen[0]["court"].split() == ["scotus", "tex", "texcrimapp", "texapp", "ca5"]
+    courts = seen[0]["court"].split()
+    assert courts[:4] == ["scotus", "tex", "texcrimapp", "texapp"] and "txctapp14" in courts and courts[-1] == "ca5"
     # cached: no second request
     caselaw.search("Stop and frisk", ["US-FED", "US-TX"], http=http)
     assert len(seen) == 1
@@ -58,3 +59,18 @@ def test_rejected_court_list_falls_back_to_supreme_court(monkeypatch):
     out = caselaw.search("frisk", ["US-GA"], http=http)
     assert seen == ["scotus ga gactapp ca11", "scotus"]
     assert out["results"][0]["case_name"] == "Terry v. Ohio"
+
+
+def test_every_state_and_dc_has_courts_from_the_verified_list():
+    import json
+    from pathlib import Path
+    data = json.loads((Path(caselaw.__file__).parent / "data" / "courtlistener_courts.json").read_text())
+    known = set(data["verified_state_courts"]) | set(data["federal_courts"])
+    states = [j["code"] for j in json.loads((Path(caselaw.__file__).parent / "data" / "jurisdictions.json").read_text()) if j["kind"] in ("state", "district")]
+    missing = [j for j in states if j not in caselaw.COURTS]
+    assert not missing, missing
+    for j, ids in caselaw.COURTS.items():
+        assert set(ids) <= known, (j, set(ids) - known)
+        if j != "US-MIL":
+            assert any(i.startswith("ca") and i[2:].isdigit() or i == "cadc" for i in ids), j
+    assert caselaw.courts_for(["US-CA"])[0] == "scotus" and "calctapp2d" in caselaw.courts_for(["US-CA"]) and "ca9" in caselaw.courts_for(["US-CA"])

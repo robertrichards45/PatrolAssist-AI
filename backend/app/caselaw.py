@@ -19,24 +19,13 @@ from typing import Callable
 API = "https://www.courtlistener.com/api/rest/v4/search/"
 SITE = "https://www.courtlistener.com"
 
-# CourtListener court ids: state high and intermediate appellate courts, plus the federal circuit covering the state.
-COURTS: dict[str, list[str]] = {
-    "US-AZ": ["ariz", "arizctapp", "ca9"],
-    "US-CO": ["colo", "coloctapp", "ca10"],
-    "US-FL": ["fla", "fladistctapp", "ca11"],
-    "US-GA": ["ga", "gactapp", "ca11"],
-    "US-MI": ["mich", "michctapp", "ca6"],
-    "US-MN": ["minn", "minnctapp", "ca8"],
-    "US-MO": ["mo", "moctapp", "ca8"],
-    "US-NC": ["nc", "ncctapp", "ca4"],
-    "US-OH": ["ohio", "ohioctapp", "ca6"],
-    "US-PA": ["pa", "pasuperct", "pacommwct", "ca3"],
-    "US-TX": ["tex", "texcrimapp", "texapp", "ca5"],
-    "US-VA": ["va", "vactapp", "ca4"],
-    "US-WA": ["wash", "washctapp", "ca9"],
-    "US-WI": ["wis", "wisctapp", "ca7"],
-    "US-MIL": ["armfor"],
-}
+# CourtListener court ids for every state, DC and military: the state's high court(s), its intermediate appellate
+# courts (with their district divisions where CourtListener lists them separately) and the federal circuit covering it.
+# Generated from CourtListener's own court list; see data/courtlistener_courts.json.
+import json as _json
+from pathlib import Path as _Path
+
+COURTS: dict[str, list[str]] = _json.loads((_Path(__file__).parent / "data" / "courtlistener_courts.json").read_text())["courts"]
 
 _cache: dict[tuple, tuple[float, list[dict]]] = {}
 CACHE_S = 24 * 3600
