@@ -12,7 +12,7 @@ import CORPUS from "./mcpd/corpus.json";
 import OFF from "./offenses.json";
 import { Entry, Match, correctSpelling, searchEntries } from "./mcpd/engine";
 import { keySentence, offenseLevels } from "./lawText";
-import { LawEntry, LawLibrary, searchLocal } from "./lawSync";
+import { callTypeHits, LawEntry, LawLibrary, searchLocal } from "./lawSync";
 
 const WEB = CORPUS as unknown as Entry[];
 const OFFX = OFF as unknown as { concepts: Record<string, { aliases: string[] }>; states: Record<string, Record<string, string[]>> };
@@ -81,6 +81,13 @@ export function searchLaw(lib: LawLibrary, q: string, juris: string[]): Found[] 
   const corpus = curatedCorpus(lib, juris);
   const curated = corpus.length ? searchEntries(corpus, q) : [];
   const out: Found[] = []; const seen = new Set<string>();
+  // Everyday descriptions ("swerving and smelled like beer", "pulled his arm away") name a call type. When they do,
+  // the state's sections for it lead, as they do for every other state; the website engine's matches follow.
+  const byKey = new Map(curated.map((m) => [m.entry.cite ?? `${m.entry.source}|${m.entry.code}`, m]));
+  for (const p of callTypeHits(q, juris).pins.slice(0, 4)) {
+    const entry = lib.entries[p.key]; if (!entry || seen.has(p.key)) continue;
+    seen.add(p.key); out.push({ entry, curated: byKey.get(p.key), key: p.key });
+  }
   for (const m of curated) {
     const key = m.entry.cite ?? `${m.entry.source}|${m.entry.code}`;
     if (seen.has(key)) continue; seen.add(key);

@@ -22,7 +22,28 @@
     "operating while impaired",
     "impaired operation",
     "bac",
-    "blood alcohol"
+    "blood alcohol",
+    "swerving",
+    "weaving",
+    "smelled like alcohol driving",
+    "smelled like beer driving",
+    "odor of alcohol driving",
+    "smell of alcohol driving",
+    "slurred speech",
+    "field sobriety",
+    "failed field sobriety",
+    "breathalyzer",
+    "blew over",
+    "drunk behind the wheel",
+    "passed out at the wheel",
+    "passed out behind the wheel",
+    "asleep at the wheel",
+    "drinking and driving",
+    "driving high",
+    "high while driving",
+    "stoned driving",
+    "crossing the center line",
+    "all over the road"
    ],
    "title": "driv\\w* (while|under)|operat\\w* (while|under|a vehicle while)|intoxicat|impaired|influence"
   },
@@ -40,7 +61,28 @@
     "fight",
     "fistfight",
     "bodily injury",
-    "assault and battery"
+    "assault and battery",
+    "punched the",
+    "punched him",
+    "punched her",
+    "hit him",
+    "hit her",
+    "shoved",
+    "pushed him",
+    "pushed her",
+    "kicked him",
+    "kicked her",
+    "headbutt",
+    "spit on",
+    "threw a punch",
+    "sucker punched",
+    "bar fight",
+    "beat him up",
+    "beat up",
+    "jumped him",
+    "elbowed",
+    "bit him",
+    "bit her"
    ],
    "title": "^(simple )?assault|battery|assault (in the )?(fourth|third|second|first|4th|3rd)"
   },
@@ -63,7 +105,25 @@
     "assault with gun",
     "assault with firearm",
     "assault with deadly weapon",
-    "pointed a gun at"
+    "pointed a gun at",
+    "stabbed him",
+    "stabbed her",
+    "stabbed someone",
+    "cut him with a knife",
+    "pistol whipped",
+    "hit him with a bat",
+    "hit with a bat",
+    "beat with a pipe",
+    "shot him",
+    "shot her",
+    "shot at him",
+    "fired at",
+    "pointed a gun",
+    "waved a gun",
+    "brandished a gun",
+    "hit with a bottle",
+    "ran him over on purpose",
+    "tried to run him over"
    ],
    "title": "aggravated (assault|battery)|felonious assault|assault (in the )?(first|second)|deadly weapon"
   },
@@ -91,7 +151,252 @@
     "assaulted wife",
     "assaulted girlfriend",
     "spouse abuse",
-    "family member assault"
+    "family member assault",
+    "slapped wife",
+    "slapped husband",
+    "slapped girlfriend",
+    "slapped boyfriend",
+    "slapped spouse",
+    "slapped partner",
+    "slapped ex",
+    "slapped fiance",
+    "slapped fiancee",
+    "slapped baby mama",
+    "slapped baby daddy",
+    "slapped roommate",
+    "slapped mom",
+    "slapped dad",
+    "slapped brother",
+    "slapped sister",
+    "slapped son",
+    "slapped daughter",
+    "punched wife",
+    "punched husband",
+    "punched girlfriend",
+    "punched boyfriend",
+    "punched spouse",
+    "punched partner",
+    "punched ex",
+    "punched fiance",
+    "punched fiancee",
+    "punched baby mama",
+    "punched baby daddy",
+    "punched roommate",
+    "punched mom",
+    "punched dad",
+    "punched brother",
+    "punched sister",
+    "punched son",
+    "punched daughter",
+    "pushed wife",
+    "pushed husband",
+    "pushed girlfriend",
+    "pushed boyfriend",
+    "pushed spouse",
+    "pushed partner",
+    "pushed ex",
+    "pushed fiance",
+    "pushed fiancee",
+    "pushed baby mama",
+    "pushed baby daddy",
+    "pushed roommate",
+    "pushed mom",
+    "pushed dad",
+    "pushed brother",
+    "pushed sister",
+    "pushed son",
+    "pushed daughter",
+    "shoved wife",
+    "shoved husband",
+    "shoved girlfriend",
+    "shoved boyfriend",
+    "shoved spouse",
+    "shoved partner",
+    "shoved ex",
+    "shoved fiance",
+    "shoved fiancee",
+    "shoved baby mama",
+    "shoved baby daddy",
+    "shoved roommate",
+    "shoved mom",
+    "shoved dad",
+    "shoved brother",
+    "shoved sister",
+    "shoved son",
+    "shoved daughter",
+    "choked wife",
+    "choked husband",
+    "choked girlfriend",
+    "choked boyfriend",
+    "choked spouse",
+    "choked partner",
+    "choked ex",
+    "choked fiance",
+    "choked fiancee",
+    "choked baby mama",
+    "choked baby daddy",
+    "choked roommate",
+    "choked mom",
+    "choked dad",
+    "choked brother",
+    "choked sister",
+    "choked son",
+    "choked daughter",
+    "kicked wife",
+    "kicked husband",
+    "kicked girlfriend",
+    "kicked boyfriend",
+    "kicked spouse",
+    "kicked partner",
+    "kicked ex",
+    "kicked fiance",
+    "kicked fiancee",
+    "kicked baby mama",
+    "kicked baby daddy",
+    "kicked roommate",
+    "kicked mom",
+    "kicked dad",
+    "kicked brother",
+    "kicked sister",
+    "kicked son",
+    "kicked daughter",
+    "hit spouse",
+    "hit partner",
+    "hit ex",
+    "hit fiance",
+    "hit fiancee",
+    "hit baby mama",
+    "hit baby daddy",
+    "hit roommate",
+    "hit mom",
+    "hit dad",
+    "hit brother",
+    "hit sister",
+    "hit son",
+    "hit daughter",
+    "beat husband",
+    "beat girlfriend",
+    "beat boyfriend",
+    "beat spouse",
+    "beat partner",
+    "beat ex",
+    "beat fiance",
+    "beat fiancee",
+    "beat baby mama",
+    "beat baby daddy",
+    "beat roommate",
+    "beat mom",
+    "beat dad",
+    "beat brother",
+    "beat sister",
+    "beat son",
+    "beat daughter",
+    "grabbed wife",
+    "grabbed husband",
+    "grabbed girlfriend",
+    "grabbed boyfriend",
+    "grabbed spouse",
+    "grabbed partner",
+    "grabbed ex",
+    "grabbed fiance",
+    "grabbed fiancee",
+    "grabbed baby mama",
+    "grabbed baby daddy",
+    "grabbed roommate",
+    "grabbed mom",
+    "grabbed dad",
+    "grabbed brother",
+    "grabbed sister",
+    "grabbed son",
+    "grabbed daughter",
+    "strangled wife",
+    "strangled husband",
+    "strangled girlfriend",
+    "strangled boyfriend",
+    "strangled spouse",
+    "strangled partner",
+    "strangled ex",
+    "strangled fiance",
+    "strangled fiancee",
+    "strangled baby mama",
+    "strangled baby daddy",
+    "strangled roommate",
+    "strangled mom",
+    "strangled dad",
+    "strangled brother",
+    "strangled sister",
+    "strangled son",
+    "strangled daughter",
+    "threw wife",
+    "threw husband",
+    "threw girlfriend",
+    "threw boyfriend",
+    "threw spouse",
+    "threw partner",
+    "threw ex",
+    "threw fiance",
+    "threw fiancee",
+    "threw baby mama",
+    "threw baby daddy",
+    "threw roommate",
+    "threw mom",
+    "threw dad",
+    "threw brother",
+    "threw sister",
+    "threw son",
+    "threw daughter",
+    "bit wife",
+    "bit husband",
+    "bit girlfriend",
+    "bit boyfriend",
+    "bit spouse",
+    "bit partner",
+    "bit ex",
+    "bit fiance",
+    "bit fiancee",
+    "bit baby mama",
+    "bit baby daddy",
+    "bit roommate",
+    "bit mom",
+    "bit dad",
+    "bit brother",
+    "bit sister",
+    "bit son",
+    "bit daughter",
+    "attacked wife",
+    "attacked husband",
+    "attacked girlfriend",
+    "attacked boyfriend",
+    "attacked spouse",
+    "attacked partner",
+    "attacked ex",
+    "attacked fiance",
+    "attacked fiancee",
+    "attacked baby mama",
+    "attacked baby daddy",
+    "attacked roommate",
+    "attacked mom",
+    "attacked dad",
+    "attacked brother",
+    "attacked sister",
+    "attacked son",
+    "attacked daughter",
+    "assaulted husband",
+    "assaulted boyfriend",
+    "assaulted spouse",
+    "assaulted partner",
+    "assaulted ex",
+    "assaulted fiance",
+    "assaulted fiancee",
+    "assaulted baby mama",
+    "assaulted baby daddy",
+    "assaulted roommate",
+    "assaulted mom",
+    "assaulted dad",
+    "assaulted brother",
+    "assaulted sister",
+    "assaulted son",
+    "assaulted daughter"
    ],
    "title": "domestic|family (violence|or household)|household member|intimate partner|dating"
   },
@@ -110,7 +415,26 @@
     "grand theft",
     "grand larceny",
     "receiving stolen property",
-    "steal"
+    "steal",
+    "walked out without paying",
+    "walked out of the store without paying",
+    "left the store without paying",
+    "concealed merchandise",
+    "stole from store",
+    "took from store",
+    "stole a bike",
+    "stole bike",
+    "stole his phone",
+    "took his phone",
+    "took her phone",
+    "pocketed",
+    "swiped",
+    "took his wallet",
+    "stole her wallet",
+    "stole a package",
+    "catalytic converter",
+    "stole tools",
+    "pawned stolen"
    ],
    "title": "theft|larceny|shoplift|retail"
   },
@@ -125,7 +449,26 @@
     "break into house",
     "home invasion",
     "breaking into a house",
-    "burglar"
+    "burglar",
+    "kicked in the door",
+    "kicked the door in",
+    "kicked in door",
+    "broke in and took",
+    "came through the window",
+    "climbed through window",
+    "pried the door",
+    "pried open",
+    "forced entry",
+    "broke into apartment",
+    "broke into garage",
+    "broke into shed",
+    "broke into storage unit",
+    "broke into a storage unit",
+    "broke into business",
+    "broke into the store",
+    "broke into a building",
+    "broke into the school",
+    "broke into church"
    ],
    "title": "burglar|breaking and entering|unlawful entry|criminal entry"
   },
@@ -141,7 +484,24 @@
     "broke into car",
     "broke into vehicle",
     "car prowl",
-    "vehicle prowling"
+    "vehicle prowling",
+    "smashed car window and took",
+    "smashed a car window and took",
+    "broke car window and took",
+    "broke the car window",
+    "took purse from car",
+    "took a purse from a car",
+    "stole from car",
+    "stole from a car",
+    "stole from vehicle",
+    "broke into truck",
+    "broke into his truck",
+    "took from car",
+    "rummaged through car",
+    "car was broken into",
+    "went through cars",
+    "checking car doors",
+    "pulling on car door handles"
    ],
    "title": "burglar\\w* of (a )?(motor )?vehicle|vehicle burglar|tampering with (a )?(motor )?vehicle|breaking or entering (a )?motor vehicle"
   },
@@ -171,7 +531,29 @@
     "robbed",
     "hold up",
     "stickup",
-    "strong arm robbery"
+    "strong arm robbery",
+    "snatched purse",
+    "snatched her purse",
+    "purse snatching",
+    "snatched his phone",
+    "at gunpoint",
+    "robbed at gunpoint",
+    "held up",
+    "demanded money",
+    "pulled a gun and took",
+    "pulled a knife and took",
+    "took his wallet by force",
+    "shoved her and took",
+    "knocked him down and took",
+    "jumped him and took",
+    "strong armed",
+    "grabbed purse",
+    "grabbed her purse",
+    "grabbed a purse and ran",
+    "grabbed purse and ran",
+    "grabbed her phone and ran",
+    "yanked her purse",
+    "ripped the chain off her neck"
    ],
    "title": "robbery"
   },
@@ -183,7 +565,16 @@
     "trespasser",
     "refused to leave",
     "no trespass",
-    "trespass warning"
+    "trespass warning",
+    "refuses to leave",
+    "won't leave",
+    "wouldn't leave",
+    "told to leave",
+    "banned from the store",
+    "came back after trespass warning",
+    "on property after being told",
+    "squatting",
+    "squatters"
    ],
    "title": "trespass"
   },
@@ -202,7 +593,29 @@
     "smashed window",
     "damaged car",
     "spray paint",
-    "slashed tires"
+    "slashed tires",
+    "keyed",
+    "keyed his car",
+    "keyed her car",
+    "egged",
+    "broke the mirror",
+    "kicked dents",
+    "smashed mailbox",
+    "threw a rock through",
+    "busted window",
+    "shot out windows",
+    "tagged",
+    "tagging",
+    "spray painted",
+    "damaged a fence",
+    "busted windshield",
+    "busted the windshield",
+    "smashed windshield",
+    "smashed the windshield",
+    "broke windshield with",
+    "took a bat to",
+    "with a bat car",
+    "cracked windshield on purpose"
    ],
    "title": "criminal mischief|vandal|criminal damag|graffiti|malicious (injury|destruction|mischief)|damage to property|injury to (real|personal) property|property damage|destruction of property"
   },
@@ -216,7 +629,13 @@
     "fighting",
     "causing a disturbance",
     "public disturbance",
-    "affray"
+    "affray",
+    "fighting in the parking lot",
+    "fighting in the street",
+    "causing a scene",
+    "yelling and cursing",
+    "brawl",
+    "got in a fight"
    ],
    "title": "disorderly|disturb\\w* the peace|breach of (the )?peace|affray|riot"
   },
@@ -232,7 +651,27 @@
     "obstructing",
     "obstruct",
     "interfering with an officer",
-    "hindering"
+    "hindering",
+    "pulled away",
+    "pulled his arm away",
+    "pulled her arm away",
+    "pulled away from me",
+    "tensed up",
+    "wouldn't put his hands behind his back",
+    "refused to put hands behind back",
+    "refused to be cuffed",
+    "fought the cuffs",
+    "fought me",
+    "fought officers",
+    "resisted",
+    "wrestled with me",
+    "refused to get out of the car",
+    "wouldn't get out of the car",
+    "refused to exit the vehicle",
+    "stiffened his arms",
+    "wouldn't give me his hands",
+    "pushed me away",
+    "pulled away when i tried to cuff"
    ],
    "title": "resist\\w*|obstruct\\w*|interfer\\w* with (a |an )?(public )?(officer|duties|police)"
   },
@@ -250,7 +689,144 @@
     "police chase",
     "fleeing an officer",
     "evading",
-    "evade"
+    "evade",
+    "wouldn't pull over",
+    "would not pull over",
+    "refused to pull over",
+    "refused to stop for police",
+    "hit my lights",
+    "lit him up",
+    "kept driving when i hit my lights",
+    "took off on foot",
+    "ran away from me",
+    "ran from me",
+    "fled on foot",
+    "foot pursuit",
+    "high speed chase",
+    "sped away from police",
+    "sped off from police",
+    "took off from the traffic stop",
+    "took off when i walked up",
+    "took off from police",
+    "took off from officer",
+    "took off from officers",
+    "took off from deputy",
+    "took off from deputies",
+    "took off from cop",
+    "took off from cops",
+    "took off from trooper",
+    "took off from troopers",
+    "took off from squad car",
+    "took off from patrol car",
+    "took off from cruiser",
+    "took off when police",
+    "took off when officer",
+    "took off when officers",
+    "took off when deputy",
+    "took off when deputies",
+    "took off when cop",
+    "took off when cops",
+    "took off when trooper",
+    "took off when troopers",
+    "took off when squad car",
+    "took off when patrol car",
+    "took off when cruiser",
+    "ran from officer",
+    "ran from officers",
+    "ran from deputy",
+    "ran from deputies",
+    "ran from cop",
+    "ran from cops",
+    "ran from trooper",
+    "ran from troopers",
+    "ran from squad car",
+    "ran from patrol car",
+    "ran from cruiser",
+    "fled from officer",
+    "fled from officers",
+    "fled from deputy",
+    "fled from deputies",
+    "fled from cop",
+    "fled from cops",
+    "fled from trooper",
+    "fled from troopers",
+    "fled from squad car",
+    "fled from patrol car",
+    "fled from cruiser",
+    "sped away from officer",
+    "sped away from officers",
+    "sped away from deputy",
+    "sped away from deputies",
+    "sped away from cop",
+    "sped away from cops",
+    "sped away from trooper",
+    "sped away from troopers",
+    "sped away from squad car",
+    "sped away from patrol car",
+    "sped away from cruiser",
+    "wouldn't stop for police",
+    "wouldn't stop for officer",
+    "wouldn't stop for officers",
+    "wouldn't stop for deputy",
+    "wouldn't stop for deputies",
+    "wouldn't stop for cop",
+    "wouldn't stop for cops",
+    "wouldn't stop for trooper",
+    "wouldn't stop for troopers",
+    "wouldn't stop for squad car",
+    "wouldn't stop for patrol car",
+    "wouldn't stop for cruiser",
+    "wouldn't pull over for police",
+    "wouldn't pull over for officer",
+    "wouldn't pull over for officers",
+    "wouldn't pull over for deputy",
+    "wouldn't pull over for deputies",
+    "wouldn't pull over for cop",
+    "wouldn't pull over for cops",
+    "wouldn't pull over for trooper",
+    "wouldn't pull over for troopers",
+    "wouldn't pull over for squad car",
+    "wouldn't pull over for patrol car",
+    "wouldn't pull over for cruiser",
+    "ran away from police",
+    "ran away from officer",
+    "ran away from officers",
+    "ran away from deputy",
+    "ran away from deputies",
+    "ran away from cop",
+    "ran away from cops",
+    "ran away from trooper",
+    "ran away from troopers",
+    "ran away from squad car",
+    "ran away from patrol car",
+    "ran away from cruiser",
+    "drove away from police",
+    "drove away from officer",
+    "drove away from officers",
+    "drove away from deputy",
+    "drove away from deputies",
+    "drove away from cop",
+    "drove away from cops",
+    "drove away from trooper",
+    "drove away from troopers",
+    "drove away from squad car",
+    "drove away from patrol car",
+    "drove away from cruiser",
+    "outran police",
+    "outran officer",
+    "outran officers",
+    "outran deputy",
+    "outran deputies",
+    "outran cop",
+    "outran cops",
+    "outran trooper",
+    "outran troopers",
+    "outran squad car",
+    "outran patrol car",
+    "outran cruiser",
+    "ran when i tried to detain",
+    "ran when i tried to stop",
+    "ran from me when"
    ],
    "title": "flee|fleeing|elud|evad"
   },
@@ -261,7 +837,16 @@
     "public drunkenness",
     "drunk",
     "intoxicated in public",
-    "drunk and disorderly"
+    "drunk and disorderly",
+    "passed out drunk",
+    "drunk on the sidewalk",
+    "passed out on the sidewalk",
+    "passed out on a bench",
+    "stumbling drunk",
+    "too drunk to walk",
+    "falling down drunk",
+    "drunk in the street",
+    "wasted in public"
    ],
    "title": "public (intoxicat|drunk)|drunk in public|intoxicat\\w* in public|disorderly intoxication"
   },
@@ -275,7 +860,18 @@
     "possession of cannabis",
     "thc",
     "marihuana",
-    "cannabis"
+    "cannabis",
+    "bag of weed",
+    "small bag of weed",
+    "joint",
+    "blunt",
+    "smoking weed",
+    "smelled weed",
+    "smell of marijuana",
+    "weed in the car",
+    "dab pen",
+    "thc vape",
+    "edibles"
    ],
    "title": "marijuana|marihuana|cannabis"
   },
@@ -295,7 +891,22 @@
     "crack",
     "pills",
     "controlled substance",
-    "narcotics"
+    "narcotics",
+    "baggie",
+    "baggie of meth",
+    "bag of coke",
+    "found pills",
+    "found meth",
+    "found crack",
+    "found heroin",
+    "found fentanyl",
+    "white powder",
+    "crystal",
+    "rock of crack",
+    "pills without prescription",
+    "had drugs on him",
+    "drugs in his pocket",
+    "drugs in car"
    ],
    "title": "possess\\w* (of )?(a )?controlled substance|controlled substance|prohibited acts|drug"
   },
@@ -321,7 +932,14 @@
     "threatening texts",
     "harassing",
     "harassing messages",
-    "harass"
+    "harass",
+    "won't stop texting",
+    "keeps texting",
+    "keeps calling",
+    "keeps messaging",
+    "blowing up her phone",
+    "repeated calls",
+    "creepy messages"
    ],
    "title": "harass"
   },
@@ -330,7 +948,22 @@
     "stalking",
     "stalker",
     "following someone",
-    "cyberstalking"
+    "cyberstalking",
+    "following her",
+    "following him",
+    "keeps showing up",
+    "shows up at her work",
+    "tracking her",
+    "put a tracker",
+    "gps tracker",
+    "watching her house",
+    "keeps following",
+    "keep following",
+    "following her around",
+    "following him around",
+    "keeps following her",
+    "showing up everywhere",
+    "won't leave her alone"
    ],
    "title": "stalk"
   },
@@ -347,7 +980,22 @@
     "terroristic threats",
     "criminal threat",
     "communicating threats",
-    "intimidation"
+    "intimidation",
+    "going to kill",
+    "gonna kill",
+    "said he would kill",
+    "said he'd kill",
+    "said she would kill",
+    "told her he would kill",
+    "threatened to shoot",
+    "threatened to stab",
+    "threatened to hurt",
+    "threatened to beat",
+    "bomb threat",
+    "threatened to blow up",
+    "threatened to shoot up",
+    "said he will kill",
+    "i'll kill you"
    ],
    "title": "threat|menacing|intimidat"
   },
@@ -365,7 +1013,16 @@
     "firearm",
     "handgun",
     "pistol",
-    "knife"
+    "knife",
+    "carrying a gun",
+    "gun in waistband",
+    "gun under the seat",
+    "gun in the car",
+    "concealed pistol",
+    "carrying a knife",
+    "brass knuckles",
+    "switchblade",
+    "no permit"
    ],
    "title": "carry\\w*|concealed|weapon|firearm|pistol|handgun"
   },
@@ -394,7 +1051,11 @@
     "driving while revoked",
     "unlicensed driver",
     "no drivers license",
-    "suspended"
+    "suspended",
+    "license suspended",
+    "driving suspended",
+    "revoked",
+    "expired license"
    ],
    "title": "suspend|revok|license (invalid|required)|without (a )?(valid )?license|unlicensed|driving while license|cancel"
   },
@@ -418,9 +1079,19 @@
     "speed",
     "over the speed limit",
     "excessive speed",
-    "too fast"
+    "too fast",
+    "mph over",
+    "going too fast",
+    "doing 90",
+    "doing 100",
+    "clocked at"
    ],
-   "title": "speed"
+   "title": "speed",
+   "patterns": [
+    "\\b\\d{2,3}\\s*(mph\\s*)?(in|on)\\s*(a\\s*)?\\d{2}\\b",
+    "\\b\\d{2,3}\\s*mph\\b",
+    "\\b\\d{1,2}\\s*(mph\\s*)?over\\b"
+   ]
   },
   "hit and run": {
    "aliases": [
@@ -436,7 +1107,16 @@
     "duty to render aid",
     "accident leaving scene",
     "crash leaving scene",
-    "hit and run accident"
+    "hit and run accident",
+    "hit me and drove off",
+    "hit and left",
+    "crashed and ran",
+    "crashed and left",
+    "rear ended me and left",
+    "left the accident",
+    "fled the accident",
+    "drove away after crash",
+    "drove off after the crash"
    ],
    "title": "leav\\w* the scene|duty (to|upon)|accidents? involving|collision involving|stop (and|at the scene)|immediately stop|render aid|hit and run|failure to stop"
   },
@@ -448,7 +1128,12 @@
     "open beer",
     "open alcohol",
     "drinking in car",
-    "alcohol in vehicle"
+    "alcohol in vehicle",
+    "open can",
+    "beer in the cupholder",
+    "open bottle in car",
+    "drinking in the car",
+    "open liquor"
    ],
    "title": "open container|opened container|open (alcoholic )?beverage|possession of open|consum\\w* .*(vehicle|motor)"
   },
@@ -477,7 +1162,19 @@
     "lied about name",
     "false identity to police",
     "refused to identify",
-    "false report to police"
+    "false report to police",
+    "gave fake name",
+    "gave me a fake name",
+    "lied about his name",
+    "gave false name",
+    "gave his brother's name",
+    "fake date of birth",
+    "wrong date of birth",
+    "lied to police",
+    "lied to me",
+    "lying to police",
+    "false statement to police",
+    "made a false report"
    ],
    "title": "fail\\w* to identify|false (name|identification|information|report|statement)|fictitious"
   },
@@ -491,7 +1188,17 @@
     "kid left in car",
     "neglect",
     "endangering welfare of child",
-    "injury to a child"
+    "injury to a child",
+    "left the baby",
+    "left kids home alone",
+    "kids home alone",
+    "left child alone",
+    "unsupervised kids",
+    "drugs around kids",
+    "beat his kid",
+    "beat the child",
+    "whipped the kid",
+    "bruises on the child"
    ],
    "title": "child|minor|juvenile"
   },
@@ -517,7 +1224,13 @@
     "criminal sexual conduct",
     "sexual conduct",
     "groping",
-    "unwanted touching"
+    "unwanted touching",
+    "raped",
+    "groped",
+    "touched her without consent",
+    "grabbed her butt",
+    "forced himself on her",
+    "unwanted sex"
    ],
    "title": "sexual (assault|battery|abuse|conduct)|rape"
   },
@@ -530,7 +1243,14 @@
     "kidnap",
     "kidnapped",
     "abducted",
-    "held against will"
+    "held against will",
+    "took the kid",
+    "took the child",
+    "took her child",
+    "forced her into the car",
+    "forced him into a car",
+    "snatched a kid",
+    "grabbed the child and ran"
    ],
    "title": "kidnap|abduct|unlawful restraint|false imprisonment|restraint"
   },
@@ -552,7 +1272,17 @@
     "forged check",
     "counterfeit",
     "fake money",
-    "forged"
+    "forged",
+    "signed his name",
+    "signed her name",
+    "signed someone's name",
+    "signed name on check",
+    "signed his dad's name",
+    "forged signature",
+    "fake signature",
+    "stole checks",
+    "altered a check",
+    "passed a fake check"
    ],
    "title": "forg|counterfeit|uttering"
   },
@@ -587,7 +1317,12 @@
     "homicide",
     "manslaughter",
     "killed",
-    "killing"
+    "killing",
+    "killed him",
+    "killed her",
+    "shot and killed",
+    "beat to death",
+    "dead body"
    ],
    "title": "murder|homicide|manslaughter"
   },
@@ -598,7 +1333,17 @@
     "dog in hot car",
     "animal neglect",
     "neglected dog",
-    "cruelty to animals"
+    "cruelty to animals",
+    "starving his dog",
+    "starving the dog",
+    "starving a dog",
+    "beat the dog",
+    "kicked the dog",
+    "dog chained without water",
+    "no food or water",
+    "left the dog",
+    "dogfighting",
+    "dog fighting"
    ],
    "title": "cruelty|animal"
   },
@@ -865,6 +1610,210 @@
     "hit a light pole"
    ],
    "title": "unattended|fixture|landscaping|property adjacent|unattended vehicle|damage to (unattended|property)"
+  },
+  "arson": {
+   "title": "arson|burning|set fire|fire to",
+   "aliases": [
+    "arson",
+    "set fire",
+    "set on fire",
+    "set it on fire",
+    "burned down",
+    "burned his",
+    "burned her",
+    "torched",
+    "lit on fire",
+    "lit it on fire",
+    "firebomb",
+    "molotov",
+    "set a fire",
+    "started a fire",
+    "car on fire",
+    "house on fire"
+   ]
+  },
+  "unlawful restraint": {
+   "title": "unlawful (restraint|imprisonment)|false imprisonment|felonious restraint|abduction",
+   "aliases": [
+    "unlawful restraint",
+    "false imprisonment",
+    "unlawful imprisonment",
+    "held against her will",
+    "held against his will",
+    "wouldn't let her leave",
+    "wouldn't let him leave",
+    "would not let her leave",
+    "wouldn't let me leave",
+    "locked her in",
+    "locked him in",
+    "blocked the door",
+    "tied her up",
+    "tied him up",
+    "kept her from leaving",
+    "took her phone and wouldn't let her leave"
+   ]
+  },
+  "tampering evidence": {
+   "title": "tamper\\w* (with|or fabricat)\\w*|destroy\\w* evidence|altering, destroying|evidence",
+   "aliases": [
+    "tampering with evidence",
+    "tampered with evidence",
+    "destroyed evidence",
+    "threw drugs",
+    "threw the drugs",
+    "tossed drugs",
+    "tossed the drugs",
+    "flushed drugs",
+    "flushed the drugs",
+    "swallowed drugs",
+    "swallowed the drugs",
+    "ate the drugs",
+    "hid evidence",
+    "got rid of the gun",
+    "tossed the gun",
+    "threw the gun",
+    "ditched the gun",
+    "ditched the drugs",
+    "wiped down the gun",
+    "deleted the video",
+    "fabricated evidence",
+    "planted evidence"
+   ]
+  },
+  "hindering": {
+   "title": "hinder\\w*|harbor\\w*|accessory|aiding an offender|rendering criminal assistance|obstructing justice",
+   "aliases": [
+    "hindering apprehension",
+    "hindering prosecution",
+    "harboring a fugitive",
+    "harboring",
+    "hid from police",
+    "hid him from police",
+    "hid her from police",
+    "hiding him from police",
+    "hiding from police",
+    "helped him get away",
+    "helped him hide",
+    "lied about where he was",
+    "accessory after the fact",
+    "aiding an offender",
+    "rendering criminal assistance",
+    "hid the suspect"
+   ]
+  },
+  "escape": {
+   "title": "escape",
+   "aliases": [
+    "escape",
+    "escaped",
+    "escaped custody",
+    "escaped from jail",
+    "escaped from custody",
+    "slipped out of cuffs",
+    "slipped the cuffs",
+    "ran from jail",
+    "walked away from custody",
+    "broke out of jail",
+    "jail break",
+    "ran out of the jail"
+   ]
+  },
+  "bribery": {
+   "title": "brib",
+   "aliases": [
+    "bribery",
+    "bribe",
+    "bribed",
+    "offered money",
+    "offered me money",
+    "offered cash",
+    "tried to pay me off",
+    "paid off the officer",
+    "offered to pay me",
+    "offered officer",
+    "offered trooper",
+    "offered deputy",
+    "offered cop",
+    "offered me",
+    "tried to pay officer",
+    "tried to pay trooper",
+    "tried to pay deputy",
+    "tried to pay cop",
+    "tried to pay me",
+    "tried to give officer",
+    "tried to give trooper",
+    "tried to give deputy",
+    "tried to give cop",
+    "tried to give me",
+    "handed officer",
+    "handed trooper",
+    "handed deputy",
+    "handed cop",
+    "handed me",
+    "money to forget the ticket",
+    "forget the ticket",
+    "make this go away"
+   ],
+   "patterns": [
+    "\\boffer\\w*\\b.*\\$\\s?\\d+",
+    "\\$\\s?\\d+\\b.*\\b(forget|let (me|him|her) go|look the other way|make (it|this) go away)"
+   ]
+  },
+  "impersonation": {
+   "title": "impersonat|personation|false representation as (a )?peace officer",
+   "aliases": [
+    "impersonating an officer",
+    "impersonating a police officer",
+    "impersonating police",
+    "pretending to be a cop",
+    "pretending to be police",
+    "pretending to be an officer",
+    "fake cop",
+    "fake police",
+    "police impersonator",
+    "posing as police",
+    "posing as a cop",
+    "fake badge",
+    "said he was a cop",
+    "claimed to be police",
+    "said he was a police officer",
+    "said he was an officer",
+    "said he was a detective",
+    "claimed to be an officer",
+    "claimed to be a cop",
+    "said she was a cop",
+    "flashed a badge",
+    "police lights on his personal car",
+    "blue lights on his car"
+   ]
+  },
+  "theft of service": {
+   "title": "theft of (services|service)|defraud\\w*|rental|leased|hired property|motor fuel|without paying|absconding",
+   "aliases": [
+    "theft of service",
+    "dine and dash",
+    "dined and dashed",
+    "left without paying",
+    "didn't pay for meal",
+    "didn't pay the bill",
+    "skipped out on the bill",
+    "ate and left without paying",
+    "drove off without paying",
+    "drive off",
+    "gas drive off",
+    "pumped gas and left",
+    "didn't pay for gas",
+    "kept the rental",
+    "kept rental car",
+    "didn't return the rental",
+    "never returned the rental",
+    "rental car not returned",
+    "failed to return rental",
+    "stayed at hotel without paying",
+    "skipped out on hotel",
+    "didn't pay the cab",
+    "didn't pay the uber"
+   ]
   }
  },
  "states": {
@@ -1062,6 +2011,35 @@
    "hit parked car": [
     "Ariz. Rev. Stat. § 28-662",
     "Ariz. Rev. Stat. § 28-664"
+   ],
+   "arson": [
+    "Ariz. Rev. Stat. § 13-1703",
+    "Ariz. Rev. Stat. § 13-1704"
+   ],
+   "unlawful restraint": [
+    "Ariz. Rev. Stat. § 13-1303"
+   ],
+   "tampering evidence": [
+    "Ariz. Rev. Stat. § 13-2809"
+   ],
+   "hindering": [
+    "Ariz. Rev. Stat. § 13-2511",
+    "Ariz. Rev. Stat. § 13-2512"
+   ],
+   "escape": [
+    "Ariz. Rev. Stat. § 13-2502",
+    "Ariz. Rev. Stat. § 13-2503"
+   ],
+   "bribery": [
+    "Ariz. Rev. Stat. § 13-2602"
+   ],
+   "impersonation": [
+    "Ariz. Rev. Stat. § 13-2411",
+    "Ariz. Rev. Stat. § 13-2406"
+   ],
+   "theft of service": [
+    "Ariz. Rev. Stat. § 13-1802",
+    "Ariz. Rev. Stat. § 13-1806"
    ]
   },
   "US-CO": {
@@ -1257,6 +2235,31 @@
    "hit parked car": [
     "Colo. Rev. Stat. § 42-4-1604",
     "Colo. Rev. Stat. § 42-4-1605"
+   ],
+   "arson": [
+    "Colo. Rev. Stat. § 18-4-102",
+    "Colo. Rev. Stat. § 18-4-103"
+   ],
+   "unlawful restraint": [
+    "Colo. Rev. Stat. § 18-3-303"
+   ],
+   "tampering evidence": [
+    "Colo. Rev. Stat. § 18-8-610"
+   ],
+   "hindering": [
+    "Colo. Rev. Stat. § 18-8-105"
+   ],
+   "escape": [
+    "Colo. Rev. Stat. § 18-8-208"
+   ],
+   "bribery": [
+    "Colo. Rev. Stat. § 18-8-302"
+   ],
+   "impersonation": [
+    "Colo. Rev. Stat. § 18-8-112"
+   ],
+   "theft of service": [
+    "Colo. Rev. Stat. § 18-4-401"
    ]
   },
   "US-FL": {
@@ -1479,6 +2482,27 @@
    "hit parked car": [
     "Fla. Stat. § 316.063",
     "Fla. Stat. § 316.061"
+   ],
+   "arson": [
+    "Fla. Stat. § 806.01"
+   ],
+   "unlawful restraint": [
+    "Fla. Stat. § 787.02"
+   ],
+   "tampering evidence": [
+    "Fla. Stat. § 918.13"
+   ],
+   "hindering": [
+    "Fla. Stat. § 777.03"
+   ],
+   "bribery": [
+    "Fla. Stat. § 838.015"
+   ],
+   "impersonation": [
+    "Fla. Stat. § 843.08"
+   ],
+   "theft of service": [
+    "Fla. Stat. § 812.155"
    ]
   },
   "US-MI": {
@@ -1679,6 +2703,26 @@
    "hit parked car": [
     "Mich. Comp. Laws § 257.620",
     "Mich. Comp. Laws § 257.621"
+   ],
+   "arson": [
+    "Mich. Comp. Laws § 750.72",
+    "Mich. Comp. Laws § 750.73",
+    "Mich. Comp. Laws § 750.74"
+   ],
+   "unlawful restraint": [
+    "Mich. Comp. Laws § 750.349b"
+   ],
+   "tampering evidence": [
+    "Mich. Comp. Laws § 750.483a"
+   ],
+   "escape": [
+    "Mich. Comp. Laws § 750.197"
+   ],
+   "bribery": [
+    "Mich. Comp. Laws § 750.117"
+   ],
+   "impersonation": [
+    "Mich. Comp. Laws § 750.215"
    ]
   },
   "US-MN": {
@@ -1867,6 +2911,28 @@
    ],
    "hit parked car": [
     "Minn. Stat. § 169.09"
+   ],
+   "arson": [
+    "Minn. Stat. § 609.561",
+    "Minn. Stat. § 609.562"
+   ],
+   "unlawful restraint": [
+    "Minn. Stat. § 609.255"
+   ],
+   "hindering": [
+    "Minn. Stat. § 609.495"
+   ],
+   "escape": [
+    "Minn. Stat. § 609.485"
+   ],
+   "bribery": [
+    "Minn. Stat. § 609.42"
+   ],
+   "impersonation": [
+    "Minn. Stat. § 609.4751"
+   ],
+   "theft of service": [
+    "Minn. Stat. § 609.52"
    ]
   },
   "US-MO": {
@@ -2025,6 +3091,25 @@
    "drug sale": [
     "Mo. Rev. Stat. § 579.055",
     "Mo. Rev. Stat. § 579.020"
+   ],
+   "arson": [
+    "Mo. Rev. Stat. § 569.040",
+    "Mo. Rev. Stat. § 569.050"
+   ],
+   "tampering evidence": [
+    "Mo. Rev. Stat. § 575.100"
+   ],
+   "hindering": [
+    "Mo. Rev. Stat. § 575.030"
+   ],
+   "escape": [
+    "Mo. Rev. Stat. § 575.200"
+   ],
+   "impersonation": [
+    "Mo. Rev. Stat. § 575.120"
+   ],
+   "theft of service": [
+    "Mo. Rev. Stat. § 570.057"
    ]
   },
   "US-NC": {
@@ -2227,6 +3312,30 @@
    ],
    "hit parked car": [
     "N.C. Gen. Stat. § 20-166"
+   ],
+   "arson": [
+    "N.C. Gen. Stat. § 14-58"
+   ],
+   "unlawful restraint": [
+    "N.C. Gen. Stat. § 14-43.3"
+   ],
+   "tampering evidence": [
+    "N.C. Gen. Stat. § 14-221.1"
+   ],
+   "escape": [
+    "N.C. Gen. Stat. § 14-256"
+   ],
+   "bribery": [
+    "N.C. Gen. Stat. § 14-218",
+    "N.C. Gen. Stat. § 14-217"
+   ],
+   "impersonation": [
+    "N.C. Gen. Stat. § 14-277"
+   ],
+   "theft of service": [
+    "N.C. Gen. Stat. § 14-110",
+    "N.C. Gen. Stat. § 14-167",
+    "N.C. Gen. Stat. § 14-72.5"
    ]
   },
   "US-OH": {
@@ -2422,6 +3531,31 @@
    "hit parked car": [
     "Ohio Rev. Code § 4549.03",
     "Ohio Rev. Code § 4549.01"
+   ],
+   "arson": [
+    "Ohio Rev. Code § 2909.03",
+    "Ohio Rev. Code § 2909.02"
+   ],
+   "unlawful restraint": [
+    "Ohio Rev. Code § 2905.03"
+   ],
+   "tampering evidence": [
+    "Ohio Rev. Code § 2921.12"
+   ],
+   "hindering": [
+    "Ohio Rev. Code § 2921.32"
+   ],
+   "escape": [
+    "Ohio Rev. Code § 2921.34"
+   ],
+   "bribery": [
+    "Ohio Rev. Code § 2921.02"
+   ],
+   "impersonation": [
+    "Ohio Rev. Code § 2921.51"
+   ],
+   "theft of service": [
+    "Ohio Rev. Code § 2913.41"
    ]
   },
   "US-PA": {
@@ -2594,6 +3728,32 @@
    "hit parked car": [
     "75 Pa.C.S. § 3745",
     "75 Pa.C.S. § 3746"
+   ],
+   "arson": [
+    "18 Pa.C.S. § 3301"
+   ],
+   "unlawful restraint": [
+    "18 Pa.C.S. § 2902",
+    "18 Pa.C.S. § 2903"
+   ],
+   "tampering evidence": [
+    "18 Pa.C.S. § 4910"
+   ],
+   "hindering": [
+    "18 Pa.C.S. § 5105"
+   ],
+   "escape": [
+    "18 Pa.C.S. § 5121"
+   ],
+   "bribery": [
+    "18 Pa.C.S. § 4701"
+   ],
+   "impersonation": [
+    "18 Pa.C.S. § 4912"
+   ],
+   "theft of service": [
+    "18 Pa.C.S. § 3926",
+    "18 Pa.C.S. § 3932"
    ]
   },
   "US-TX": {
@@ -2804,6 +3964,30 @@
    "hit parked car": [
     "Tex. Transp. Code § 550.024",
     "Tex. Transp. Code § 550.025"
+   ],
+   "arson": [
+    "Tex. Penal Code § 28.02"
+   ],
+   "unlawful restraint": [
+    "Tex. Penal Code § 20.02"
+   ],
+   "tampering evidence": [
+    "Tex. Penal Code § 37.09"
+   ],
+   "hindering": [
+    "Tex. Penal Code § 38.05"
+   ],
+   "escape": [
+    "Tex. Penal Code § 38.06"
+   ],
+   "bribery": [
+    "Tex. Penal Code § 36.02"
+   ],
+   "impersonation": [
+    "Tex. Penal Code § 37.11"
+   ],
+   "theft of service": [
+    "Tex. Penal Code § 31.04"
    ]
   },
   "US-VA": {
@@ -3005,6 +4189,27 @@
    "hit parked car": [
     "Va. Code § 46.2-896",
     "Va. Code § 46.2-895"
+   ],
+   "arson": [
+    "Va. Code § 18.2-77",
+    "Va. Code § 18.2-80"
+   ],
+   "unlawful restraint": [
+    "Va. Code § 18.2-47"
+   ],
+   "escape": [
+    "Va. Code § 18.2-479",
+    "Va. Code § 18.2-478"
+   ],
+   "bribery": [
+    "Va. Code § 18.2-438"
+   ],
+   "impersonation": [
+    "Va. Code § 18.2-174"
+   ],
+   "theft of service": [
+    "Va. Code § 18.2-188",
+    "Va. Code § 18.2-118"
    ]
   },
   "US-WA": {
@@ -3190,6 +4395,33 @@
    ],
    "hit parked car": [
     "Wash. Rev. Code § 46.52.010"
+   ],
+   "arson": [
+    "Wash. Rev. Code § 9A.48.020",
+    "Wash. Rev. Code § 9A.48.030"
+   ],
+   "unlawful restraint": [
+    "Wash. Rev. Code § 9A.40.040"
+   ],
+   "tampering evidence": [
+    "Wash. Rev. Code § 9A.72.150"
+   ],
+   "hindering": [
+    "Wash. Rev. Code § 9A.76.050"
+   ],
+   "escape": [
+    "Wash. Rev. Code § 9A.76.110",
+    "Wash. Rev. Code § 9A.76.120"
+   ],
+   "bribery": [
+    "Wash. Rev. Code § 9A.68.010"
+   ],
+   "impersonation": [
+    "Wash. Rev. Code § 9A.60.045",
+    "Wash. Rev. Code § 9A.60.040"
+   ],
+   "theft of service": [
+    "Wash. Rev. Code § 9A.56.096"
    ]
   },
   "US-WI": {
@@ -3356,6 +4588,246 @@
    "hit parked car": [
     "Wis. Stat. § 346.68",
     "Wis. Stat. § 346.69"
+   ],
+   "arson": [
+    "Wis. Stat. § 943.02",
+    "Wis. Stat. § 943.03"
+   ],
+   "unlawful restraint": [
+    "Wis. Stat. § 940.30"
+   ],
+   "hindering": [
+    "Wis. Stat. § 946.47"
+   ],
+   "escape": [
+    "Wis. Stat. § 946.42"
+   ],
+   "bribery": [
+    "Wis. Stat. § 946.10"
+   ],
+   "impersonation": [
+    "Wis. Stat. § 946.70"
+   ],
+   "theft of service": [
+    "Wis. Stat. § 943.50",
+    "Wis. Stat. § 943.215"
+   ]
+  },
+  "US-GA": {
+   "aggravated assault": [
+    "O.C.G.A. § 16-5-21",
+    "O.C.G.A. § 16-5-24"
+   ],
+   "animal cruelty": [
+    "O.C.G.A. § 16-12-4"
+   ],
+   "arrest without warrant": [
+    "O.C.G.A. § 17-4-20"
+   ],
+   "assault": [
+    "O.C.G.A. § 16-5-23",
+    "O.C.G.A. § 16-5-20"
+   ],
+   "auto theft": [
+    "O.C.G.A. § 16-8-2",
+    "O.C.G.A. § 16-5-44.1"
+   ],
+   "burglary": [
+    "O.C.G.A. § 16-7-1"
+   ],
+   "child endangerment": [
+    "O.C.G.A. § 16-5-70"
+   ],
+   "disorderly": [
+    "O.C.G.A. § 16-11-39"
+   ],
+   "domestic": [
+    "O.C.G.A. § 16-5-23",
+    "O.C.G.A. § 16-5-20",
+    "O.C.G.A. § 16-5-95",
+    "O.C.G.A. § 19-13-1"
+   ],
+   "drug possession": [
+    "O.C.G.A. § 16-13-30"
+   ],
+   "drug sale": [
+    "O.C.G.A. § 16-13-30",
+    "O.C.G.A. § 16-13-31"
+   ],
+   "dui": [
+    "O.C.G.A. § 40-6-391"
+   ],
+   "dui death": [
+    "O.C.G.A. § 40-6-393"
+   ],
+   "fake id": [
+    "O.C.G.A. § 40-5-120",
+    "O.C.G.A. § 40-5-125",
+    "O.C.G.A. § 16-9-4"
+   ],
+   "false info": [
+    "O.C.G.A. § 16-10-25",
+    "O.C.G.A. § 16-10-20",
+    "O.C.G.A. § 16-10-26"
+   ],
+   "felon with gun": [
+    "O.C.G.A. § 16-11-131"
+   ],
+   "fleeing": [
+    "O.C.G.A. § 40-6-395",
+    "O.C.G.A. § 16-10-24"
+   ],
+   "forgery": [
+    "O.C.G.A. § 16-9-1"
+   ],
+   "gun at school": [
+    "O.C.G.A. § 16-11-127.1"
+   ],
+   "harassment": [
+    "O.C.G.A. § 16-11-39.1"
+   ],
+   "hit and run": [
+    "O.C.G.A. § 40-6-270"
+   ],
+   "hit parked car": [
+    "O.C.G.A. § 40-6-271",
+    "O.C.G.A. § 40-6-272"
+   ],
+   "identity theft": [
+    "O.C.G.A. § 16-9-121",
+    "O.C.G.A. § 16-9-121.1"
+   ],
+   "indecent exposure": [
+    "O.C.G.A. § 16-6-8"
+   ],
+   "kidnapping": [
+    "O.C.G.A. § 16-5-40",
+    "O.C.G.A. § 16-5-41"
+   ],
+   "littering": [
+    "O.C.G.A. § 16-7-43"
+   ],
+   "loitering": [
+    "O.C.G.A. § 16-11-36"
+   ],
+   "marijuana": [
+    "O.C.G.A. § 16-13-30"
+   ],
+   "murder": [
+    "O.C.G.A. § 16-5-1",
+    "O.C.G.A. § 16-5-3"
+   ],
+   "no insurance": [
+    "O.C.G.A. § 40-6-10"
+   ],
+   "open container": [
+    "O.C.G.A. § 40-6-253"
+   ],
+   "paraphernalia": [
+    "O.C.G.A. § 16-13-32.2"
+   ],
+   "prostitution": [
+    "O.C.G.A. § 16-6-9"
+   ],
+   "protective order": [
+    "O.C.G.A. § 16-5-95"
+   ],
+   "public intox": [
+    "O.C.G.A. § 16-11-41"
+   ],
+   "racing": [
+    "O.C.G.A. § 40-6-186"
+   ],
+   "reckless driving": [
+    "O.C.G.A. § 40-6-390"
+   ],
+   "red light": [
+    "O.C.G.A. § 40-6-20"
+   ],
+   "registration": [
+    "O.C.G.A. § 40-2-8"
+   ],
+   "resisting": [
+    "O.C.G.A. § 16-10-24"
+   ],
+   "robbery": [
+    "O.C.G.A. § 16-8-40",
+    "O.C.G.A. § 16-8-41"
+   ],
+   "seat belt": [
+    "O.C.G.A. § 40-8-76.1"
+   ],
+   "sexual assault": [
+    "O.C.G.A. § 16-6-1",
+    "O.C.G.A. § 16-6-22.1"
+   ],
+   "speeding": [
+    "O.C.G.A. § 40-6-181"
+   ],
+   "stalking": [
+    "O.C.G.A. § 16-5-90",
+    "O.C.G.A. § 16-5-91"
+   ],
+   "suspended license": [
+    "O.C.G.A. § 40-5-121",
+    "O.C.G.A. § 40-5-20"
+   ],
+   "texting": [
+    "O.C.G.A. § 40-6-241"
+   ],
+   "theft": [
+    "O.C.G.A. § 16-8-2",
+    "O.C.G.A. § 16-8-14",
+    "O.C.G.A. § 16-8-7"
+   ],
+   "threats": [
+    "O.C.G.A. § 16-11-37"
+   ],
+   "trespass": [
+    "O.C.G.A. § 16-7-21"
+   ],
+   "use of force": [
+    "O.C.G.A. § 16-3-21"
+   ],
+   "vandalism": [
+    "O.C.G.A. § 16-7-23",
+    "O.C.G.A. § 16-7-22"
+   ],
+   "vehicle burglary": [
+    "O.C.G.A. § 16-8-18"
+   ],
+   "weapons": [
+    "O.C.G.A. § 16-11-126",
+    "O.C.G.A. § 16-11-127"
+   ],
+   "window tint": [
+    "O.C.G.A. § 40-8-73.1"
+   ],
+   "arson": [
+    "O.C.G.A. § 16-7-60",
+    "O.C.G.A. § 16-7-61"
+   ],
+   "unlawful restraint": [
+    "O.C.G.A. § 16-5-41"
+   ],
+   "tampering evidence": [
+    "O.C.G.A. § 16-10-94"
+   ],
+   "hindering": [
+    "O.C.G.A. § 16-10-50"
+   ],
+   "escape": [
+    "O.C.G.A. § 16-10-52"
+   ],
+   "bribery": [
+    "O.C.G.A. § 16-10-2"
+   ],
+   "impersonation": [
+    "O.C.G.A. § 16-10-23"
+   ],
+   "theft of service": [
+    "O.C.G.A. § 16-8-5",
+    "O.C.G.A. § 40-6-255"
    ]
   }
  }
