@@ -66,3 +66,41 @@ test("a runaway tool loop stops", async () => {
   const r = await converse([{ role: "user", content: "x" }], { lib, juris, io }, async () => ({ role: "assistant", content: "", tool_calls: [call("z", "open_tool", { tool: "calc" })] }));
   assert.match(r.text, /too many steps/);
 });
+
+import { groundedSources, unverifiedCitations } from "../src/core/agentCore";
+
+test("citation check: only citations a tool returned pass", () => {
+  const src = ["Tex. Penal Code § 38.03", "O.C.G.A. § 40-6-391", "18 U.S.C. 1001", "10 U.S.C. 892", "Terry v. Ohio, 392 U.S. 1 (1968)", "Tex. Code Crim. Proc. art. 14.01"];
+  assert.deepEqual(unverifiedCitations("That's resisting under Tex. Penal Code § 38.03 and maybe § 38.04.", src), ["§ 38.04"]);
+  assert.deepEqual(unverifiedCitations("DUI is O.C.G.A. § 40-6-391; open container is O.C.G.A. § 40-6-253.", src), ["O.C.G.A. § 40-6-253"]);
+  assert.deepEqual(unverifiedCitations("False statements: 18 U.S.C. § 1001. Also 18 U.S.C. 1505.", src), ["18 U.S.C. 1505"]);
+  assert.deepEqual(unverifiedCitations("Under Article 92, failure to obey.", src), []);
+  assert.deepEqual(unverifiedCitations("Under Article 128, assault.", src), ["Article 128"]);
+  assert.deepEqual(unverifiedCitations("Terry v. Ohio allows a frisk; Arizona v. Johnson extends it to passengers.", src), ["Arizona v. Johnson"]);
+  assert.deepEqual(unverifiedCitations("No citations here, just advice to check your policy.", src), []);
+});
+
+test("an invented citation gets one automatic retry, then is removed if still unsupported", async () => {
+  const { io } = memIo();
+  const sent: AgentMsg[][] = [];
+  const replies: AgentMsg[] = [
+    { role: "assistant", content: "", tool_calls: [call("a", "search_law", { query: "resisting arrest" })] },
+    { role: "assistant", content: "Resisting is Tex. Penal Code § 38.03; evading is Tex. Penal Code § 99.99." },
+    { role: "assistant", content: "Resisting is Tex. Penal Code § 38.03. Evading might be Tex. Penal Code § 99.99." },
+  ];
+  const r = await converse([{ role: "user", content: "pulled away and ran" }], { lib, juris, io }, async (m) => { sent.push(m); return replies.shift()!; });
+  assert.match(sent[2].at(-1)!.content, /Automatic check/);
+  assert.ok(!r.text.includes("99.99"));
+  assert.match(r.text, /citation removed/);
+  assert.deepEqual(r.unverified, ["§ 99.99"]);
+  assert.match(r.text, /38\.03/);
+});
+
+test("case law comes only from the app's case library", async () => {
+  const { io } = memIo();
+  const out = await runTool("search_case_law", { topic: "frisk pat down reasonable suspicion" }, { lib, juris, io });
+  const res = out.result as { case: string }[];
+  assert.ok(res.some((x) => x.case.startsWith("Terry v. Ohio")));
+  const t: AgentMsg[] = [{ role: "tool", tool_call_id: "x", content: JSON.stringify(out.result) }];
+  assert.deepEqual(unverifiedCitations("Under Terry v. Ohio you may frisk.", groundedSources(t)), []);
+});

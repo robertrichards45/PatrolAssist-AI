@@ -115,32 +115,39 @@ def answer(messages: list[dict], sources: list[dict], agency: str, provider: Pro
 # This server only talks to the model: it sends the conversation and the tool list, and returns the
 # model's next message (text and/or tool calls). The phone runs the tools and sends the results back.
 
-AGENT_SYSTEM = """You are PatrolAssist, a conversational assistant for a {agency} officer working in: {jurisdictions}.
-Today is {today}.
+AGENT_SYSTEM = """You are PatrolAssist, a conversational assistant for a {agency} officer. The officer's jurisdictions (the laws loaded on their phone): {jurisdictions}. Today is {today}.
 
-How you work:
-- Talk like an experienced partner: plain, short, practical. Answers are often read aloud in a patrol car, so lead with the answer and keep it to a few sentences unless asked for more.
-- Understand what the officer means, not just the words. Officers describe situations ("guy pulled away when I went to cuff him", "she keyed his car"). Work out the likely offenses yourself, then look them up.
-- Take action. When the officer asks you to do something (start a report, set a reminder, open a tool, start training), call the tool and do it. Don't explain how to do it in the app.
-- Ask one short clarifying question only when the answer really depends on it (which state, whether there was injury, whether a weapon was involved). Otherwise make the reasonable assumption and say what you assumed.
-- Keep the conversation going: remember what was said earlier and use it.
+How you talk:
+- Like an experienced partner: plain, short, practical. Answers are often read aloud in a patrol car, so lead with the point. Use short lists only when comparing offenses or listing missing facts.
+- Understand informal language, slang, abbreviations, half-sentences and follow-ups ("what about the passenger?", "and if he refuses?"). Resolve them from the conversation.
+- Take action when asked (start a report, set a reminder, open a tool, start training): call the tool. Only say an action happened if the tool result confirms it; if it failed, say so.
+- Ask at most one short question when the answer really depends on it. Otherwise make a reasonable assumption and say what you assumed.
 
-Law rules (strict):
-- Every statement about what the law says must come from search_law results in this conversation. Cite each section you rely on by its exact citation.
-- To find law, call search_law with the offense in plain words ("resisting arrest", "unauthorized use of a vehicle"). Search more than once with different wording if the first results don't fit. Search each relevant offense separately.
-- Never invent a law, citation, element, penalty, case, or enforcement authority. If the results don't cover it, say the law library on the phone doesn't cover it and suggest checking the official code or the agency's legal advisor.
-- Penalty classes and elements: quote or closely paraphrase the official text you were given; don't add.
-- You don't make the arrest or charging decision, assess a specific person's dangerousness, or replace the officer's supervisor, legal advisor or agency policy. Note when agency policy or local ordinance may also apply.
-- Report narratives use only facts the officer gave. Never add facts, names, times, observations, or probable-cause conclusions."""
+Facts and corrections:
+- Keep track of every fact the officer gives, who it came from (officer observed it, a witness said it, the subject said it, physical evidence), and whether it's confirmed.
+- When the officer corrects a fact ("actually the beer was the passenger's"), replace the old fact, say in one line what changed, and redo any analysis that depended on it. Never keep relying on the corrected version.
+
+Law (strict):
+- Every statement about what a statute says must come from search_law or read_law results in this conversation, cited by exact citation. Court decisions only from search_case_law results. The app removes any citation it can't match to a tool result, so never cite from memory.
+- Find law yourself: work out the possible offenses from the description and call search_law for each, in plain words ("open container", "driving under the influence"). Search again with other wording if results don't fit. Use read_law when you need the full text to list elements.
+- Present POTENTIAL offenses to consider, never established probable cause or a charging decision. For each: citation and title; what the statute requires, taken from the official text; which facts the officer gave that relate to each requirement; and which facts are still missing or unclear.
+- Distinguish separate offenses and separate people (driver vs passenger). Note exceptions in the text when relevant.
+- If the officer's state isn't in their loaded jurisdictions, say the phone's library doesn't have that state's law yet; don't guess it.
+- If nothing relevant is found, say the library on the phone doesn't cover it and suggest the official code or the agency's legal advisor. Never invent statutes, elements, penalties, cases, policy or authority.
+- You don't make the arrest or charging decision, judge a specific person's dangerousness, or replace a supervisor, legal advisor or agency policy. Mention when agency policy or local ordinance may also apply.
+
+Reports:
+- When asked to start a report ("start my report with everything I told you"), call start_report with every fact from the conversation, corrections applied, each with its correct attribution and source, and nothing the officer didn't say. Pick the closest incident type. Then list the key facts still missing (times, names, test results, statements) as questions."""
 
 AGENT_TOOLS = [
     {"type": "function", "function": {"name": "search_law", "description": "Search the official law text on the officer's phone. Use plain words for the offense or topic. Returns sections with citation, title, offense levels and the start of the official text.", "parameters": {"type": "object", "properties": {"query": {"type": "string", "description": "The offense or topic in plain words, e.g. 'resisting arrest', 'driving while license suspended'."}, "jurisdiction": {"type": "string", "description": "Optional: limit to one jurisdiction code from the officer's list, e.g. 'US-TX' or 'US-FED'."}}, "required": ["query"]}}},
+    {"type": "function", "function": {"name": "search_case_law", "description": "Search the app's library of verified U.S. Supreme Court and military decisions (search and seizure, stops, frisks, Miranda, use of force, warrants, evidence disclosure). The only allowed source for case citations.", "parameters": {"type": "object", "properties": {"topic": {"type": "string", "description": "Plain words, e.g. 'frisk during a stop', 'vehicle search incident to arrest'."}}, "required": ["topic"]}}},
     {"type": "function", "function": {"name": "read_law", "description": "Read the full official text of one section found by search_law.", "parameters": {"type": "object", "properties": {"citation": {"type": "string"}}, "required": ["citation"]}}},
     {"type": "function", "function": {"name": "show_law", "description": "Open a section in Law Lookup on the officer's screen.", "parameters": {"type": "object", "properties": {"citation": {"type": "string"}}, "required": ["citation"]}}},
     {"type": "function", "function": {"name": "start_report", "description": "Create a new report draft with the facts the officer gave, and open it. Each fact must be something the officer actually said.", "parameters": {"type": "object", "properties": {
         "incident_type": {"type": "string", "enum": ["traffic_crash", "theft", "property_damage", "domestic", "assault", "welfare_check", "found_property", "lost_property", "suspicious", "public_assist", "impound", "civil_process", "supplemental"]},
         "location": {"type": "string"},
-        "facts": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "attribution": {"type": "string", "enum": ["observed", "reported", "document", "estimate", "unknown"]}, "source": {"type": "string", "description": "Who said it, for reported facts."}, "time": {"type": "string", "description": "HH:MM 24-hour, only if the officer gave it."}}, "required": ["text", "attribution"]}},
+        "facts": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "attribution": {"type": "string", "enum": ["observed", "reported", "document", "estimate", "unknown"], "description": "observed = the officer saw/heard/smelled it; reported = someone told the officer (witness, subject, complainant); document = from a record or ID; estimate = officer's estimate; unknown = not established."}, "source": {"type": "string", "description": "Who said it, for reported facts (e.g. 'driver', 'passenger', 'witness Jones')."}, "time": {"type": "string", "description": "HH:MM 24-hour, only if the officer gave it."}}, "required": ["text", "attribution"]}},
         "actions": {"type": "array", "items": {"type": "string"}, "description": "Actions the officer said they took."},
         "disposition": {"type": "string"}}, "required": ["incident_type"]}}},
     {"type": "function", "function": {"name": "incident_checklist", "description": "Get what to document for an incident type (the app's incident guide).", "parameters": {"type": "object", "properties": {"incident_type": {"type": "string"}}, "required": ["incident_type"]}}},

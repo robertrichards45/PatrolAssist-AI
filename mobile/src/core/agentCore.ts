@@ -6,6 +6,7 @@
  */
 import type { AgentMsg, ToolCall } from "../api";
 import { guideFor, INCIDENT_GUIDES } from "./incidents";
+import { CARDS } from "./lessons";
 import { LIVE_CALLS } from "./liveCalls";
 import { LawEntry, LawLibrary } from "./lawSync";
 import { searchLaw } from "./lawSearch";
@@ -45,6 +46,15 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
         result: hits.map((e) => ({ citation: e.current.citation, jurisdiction: e.current.jurisdiction, title: e.current.title, offense_levels: offenseLevels(e.current.official_text), effective: e.current.effective_date, official_text_start: e.current.official_text.slice(0, 1200) })),
         laws: hits.map(card),
       };
+    }
+    case "search_case_law": {
+      const words = str(args.topic).toLowerCase().match(/[a-z]{3,}/g) ?? [];
+      const scored = CARDS.filter((c) => c.cite).map((c) => {
+        const hay = `${c.front} ${c.back} ${c.cite} ${c.deck}`.toLowerCase();
+        return { c, n: words.filter((w) => hay.includes(w)).length };
+      }).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 4);
+      if (!scored.length) return { result: { found: 0, note: "No decision on this topic in the app's case library. Don't cite one." } };
+      return { result: scored.map(({ c }) => ({ case: c.cite, holding: c.back, question: c.front, authority: c.cite!.includes("U.S.") ? "U.S. Supreme Court: binding on every U.S. court on federal constitutional questions. A state can give more protection under its own constitution or statutes." : "Military authority (UCMJ).", review_status: "Educational summary pending qualified legal review." })) };
     }
     case "read_law": {
       const e = findByCitation(ctx.lib, ctx.juris, str(args.citation));
@@ -98,24 +108,73 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
   }
 }
 
-export type TurnResult = { text: string; transcript: AgentMsg[]; laws: LawCard[]; effects: Effect[] };
+export type TurnResult = { text: string; transcript: AgentMsg[]; laws: LawCard[]; effects: Effect[]; unverified: string[] };
+
+// ---------- Citation verification ----------
+// The model may only cite what a tool returned in this conversation. Anything else is caught here.
+const STATUTE = /(?:§+\s*|\bsection\s+)(\d[\w.:\-]*\w)|\b(\d+)\s*U\.?\s?S\.?\s?C\.?\s*(?:§+\s*)?(\d+[a-z]?)|\bArticle\s+(\d+[a-z]?)\b|\bO\.C\.G\.A\.?\s*(?:§+\s*)?(\d+-\d+-\d+(?:\.\d+)?)/gi;
+const CASE = /\b([A-Z][A-Za-z.'&]+(?:\s(?:of\s)?[A-Z][A-Za-z.'&]+){0,3})\s+v\.\s+([A-Z][A-Za-z.'&]+(?:\s[A-Z][A-Za-z.'&]+){0,3})/g;
+
+/** Every citation and case a tool returned anywhere in the conversation. */
+export function groundedSources(transcript: AgentMsg[]): string[] {
+  const out: string[] = [];
+  for (const m of transcript) {
+    if (m.role !== "tool") continue;
+    for (const hit of m.content.matchAll(/"(?:citation|case|shown)":"([^"]+)"/g)) out.push(hit[1]);
+  }
+  return out;
+}
+
+/** Citations or case names in `text` that no tool returned. */
+export function unverifiedCitations(text: string, sources: string[]): string[] {
+  const src = sources.map((x) => x.toLowerCase());
+  const bad = new Set<string>();
+  for (const m of text.matchAll(STATUTE)) {
+    const sec = (m[1] ?? m[3] ?? m[4] ?? m[5] ?? "").toLowerCase().replace(/[.,;:]+$/, "");
+    if (!sec) continue;
+    const title = m[2];
+    const ok = src.some((x) => {
+      if (title) return new RegExp(`\\b${title}\\s*u\\.?s\\.?c\\.?\\s*§?\\s*${sec}\\b`).test(x);
+      if (m[4]) return new RegExp(`10 u\\.s\\.c\\. ${800 + parseInt(sec, 10)}${sec.replace(/^\d+/, "")}\\b`).test(x) || x.includes(`article ${sec}`);
+      return x.endsWith(` ${sec}`) || x.endsWith(`§ ${sec}`) || x.includes(`§ ${sec} `) || x.endsWith(`art. ${sec}`);
+    });
+    if (!ok) bad.add(m[0].trim());
+  }
+  for (const m of text.matchAll(CASE)) {
+    const party = m[1].split(/\s+/).pop()!.toLowerCase();
+    const other = m[2].split(/\s+/)[0].toLowerCase();
+    if (!src.some((x) => x.includes(" v. ") && x.includes(party) && x.includes(other))) bad.add(m[0].trim());
+  }
+  return [...bad];
+}
 
 /**
  * One officer message, answered: the model may call tools several times before it replies.
+ * Before the answer is shown, every citation in it is checked against what the tools returned. One automatic
+ * retry asks the model to fix or drop an unsupported citation; anything still unsupported is removed and flagged.
  * `send` is the server call (injectable for tests).
  */
 export async function converse(transcript: AgentMsg[], ctx: Ctx, send: (m: AgentMsg[]) => Promise<AgentMsg>): Promise<TurnResult> {
   let t = [...transcript];
   const laws = new Map<string, LawCard>(); const effects: Effect[] = [];
-  for (let step = 0; step < 8; step++) {
+  let retried = false;
+  for (let step = 0; step < 9; step++) {
     const reply = await send(t.slice(-40));
     const calls: ToolCall[] = reply.tool_calls ?? [];
     t = [...t, { role: "assistant", content: reply.content ?? "", ...(calls.length ? { tool_calls: calls } : {}) }];
     if (!calls.length) {
-      // Show the sections the answer actually cites (or, if it cites none by name, the ones it read).
+      let text = reply.content ?? "";
+      let bad = unverifiedCitations(text, groundedSources(t));
+      if (bad.length && !retried) {
+        retried = true;
+        t = [...t, { role: "user", content: `[Automatic check by the PatrolAssist app, not the officer] Your last answer cites ${bad.join("; ")}, which no search_law, read_law or search_case_law result in this conversation contains. Look it up with the tools, or rewrite the answer without it. Don't mention this check.` }];
+        continue;
+      }
+      for (const b of bad) text = text.split(b).join("[citation removed: not found in the verified library]");
+      if (bad.length) text += "\n\nNote: I removed a citation I couldn't verify against the official text on this phone.";
       const all = [...laws.values()];
-      const cited = all.filter((l) => reply.content.includes(l.citation));
-      return { text: reply.content, transcript: t, laws: cited.length ? cited : [], effects };
+      const cited = all.filter((l) => text.includes(l.citation));
+      return { text, transcript: t, laws: cited, effects, unverified: bad };
     }
     for (const c of calls) {
       const out = await runTool(c.function.name, parse(c.function.arguments), ctx).catch((e: Error) => ({ result: { error: e.message } }) as ToolOutcome);
@@ -124,5 +183,5 @@ export async function converse(transcript: AgentMsg[], ctx: Ctx, send: (m: Agent
       t = [...t, { role: "tool", tool_call_id: c.id, content: JSON.stringify(out.result) }];
     }
   }
-  return { text: "I took too many steps on that one. Ask me again, a bit more specifically.", transcript: t, laws: [...laws.values()].slice(0, 3), effects };
+  return { text: "I took too many steps on that one. Ask me again, a bit more specifically.", transcript: t, laws: [...laws.values()].slice(0, 3), effects, unverified: [] };
 }
