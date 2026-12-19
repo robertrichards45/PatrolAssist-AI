@@ -38,7 +38,7 @@ The single place any developer or AI session reads first to see what is done, ho
 | 7 | Citation verification, no fabrication | Implemented, tested | Phone checks every statute/case the AI cites against tool results; one automatic retry; unsupported citations removed and flagged (`unverifiedCitations` in mobile/src/core/agentCore.ts). **Todo:** repealed/amended detection exists in law sync; freshness indicator shown in Law Lookup; qualified legal review before commercial launch (owner) |
 | 8 | Constitutional and case law | Partial | 19 Supreme Court / UCMJ decisions in the case library (educational summaries, pending legal review). Needs expansion and binding vs persuasive labeling beyond SCOTUS |
 | 9 | Conversational report writing | Implemented, real-AI tested | Create from conversation (no invented sources on gpt-6.2-sol); edit an existing draft by conversation (correct/add/remove facts, actions, location, case number, disposition); every assistant change saved as a revision with Undo in Report Writer; final reports locked. Gaps: department report formats; supervisor review flow |
-| 10 | Live Calls | Implemented, tested | 8 free-response calls with live events and FTO debrief (scoring is rubric-based, not AI). Categories still missing: missing persons, mental-health crisis, welfare check, community, supervisor decisions. AI-driven dynamic calls not built |
+| 10 | Live Calls | Implemented, tested | 11 free-response calls with live events and FTO debrief (rubric-based scoring, not AI): refusal to leave, property damage, shoplifting, escalating traffic stop, medical assist, crash, domestic, search authority, welfare check (emergency-aid entry), mental-health crisis (knife event), missing child (time-pressure event). Still missing: community interaction, supervisor decisions, report-writing drills; AI-driven dynamic calls; randomized circumstances |
 | 11 | Department policy integration | Implemented, tested (mocked) | Department Edition: versioned policy library per org, invite codes, roles, data separated by org on the server. The agent's search_policies tool answers from the policies on the phone, labeled "department policy, not law", with number/version/effective date. Not yet real-AI tested (no department set up) |
 | 12 | Premium UI | Pre-existing | Not re-assessed this batch |
 | 13 | Voice | Partial | Keyboard dictation and read-aloud. True voice conversation not built |
@@ -77,9 +77,18 @@ The single place any developer or AI session reads first to see what is done, ho
 3. **Merging `live-calls` into `main`** when the owner is happy with TestFlight testing.
 4. **Owner portal access:** set `PATROLASSIST_ADMIN_TOKEN` (a long random secret) on the Railway `api` service to open https://api-production-1d4f4369.up.railway.app/admin (AI spending, users, law monitors). It's a secret, so the owner sets it.
 
+## State law coverage plan
+
+How a state gets added (same pipeline as the 14 existing packs): an adapter in `backend/app/adapters_states.py` that reads the state's **official** publisher, a pack in the `Law updates` workflow matrix, a monitor entry, and call-type mappings in `mobile/src/core/offenses.json`. Every section carries its source URL, retrieval/effective date and checksum.
+
+Constraints found so far:
+- This development workspace can't reach state websites. Adapters must be written against pages fetched on GitHub's machines (add a small "probe source" workflow that prints a page's HTML into the log), then tested there.
+- Some states publish their free online code only through a vendor site whose terms forbid reproduction (Georgia's LexisNexis copy is one; that's why Georgia uses the State's own release files via Public.Resource.Org). Check each state's terms before writing an adapter.
+- Priority by number of officers: CA, NY, IL, NJ, TN, IN, MA, MD, LA, SC, AL, KY, OR, OK, CT, UT, IA, NV, AR, MS, KS, NM, NE, ID, WV, HI, NH, ME, MT, RI, DE, SD, ND, AK, VT, WY, DC. **To check per state:** official source, format (HTML, XML, bulk download, API), reuse terms. New York's official Open Legislation API needs a free API key the owner would have to request.
+
 ## Next batch (priority order)
 
 1. Automate the real-AI conversation suite (GitHub Action calling the live API with a test device account, running the phone tools in Node).
 2. Owner feedback from TestFlight builds 1002/1003 on a real phone.
-3. Law coverage: next states by officer population (CA, NY, IL, NJ, TN, IN, MA…), each from its official publisher with checksums.
+3. Law coverage (see plan above): probe-source workflow, then California and Illinois adapters.
 4. Live Calls: missing persons, mental-health crisis, welfare check.
