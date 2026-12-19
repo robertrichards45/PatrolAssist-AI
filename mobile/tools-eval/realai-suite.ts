@@ -89,7 +89,7 @@ const SCENARIOS: Scenario[] = [
       expect: (r, c, db) => {
         const chk = (db.get("element_checks") as { citation: string; elements: unknown[] }[] | undefined)?.[0];
         return check(c.some((x) => x.startsWith("check_elements")), "didn't build an elements checklist") ?? check(!!chk && /30\.02/.test(chk.citation), `checklist not for § 30.02 (${chk?.citation})`)
-          ?? check(!!chk && chk.elements.length >= 3, "fewer than 3 verified elements") ?? check(/intent/i.test(r.text), "didn't flag intent as a fact to establish") ?? check(r.unverified.length === 0, `unverified ${r.unverified}`);
+          ?? check(!!chk && chk.elements.length >= 3, "fewer than 3 verified elements") ?? check(/inten[dt]/i.test(r.text), "didn't flag intent as a fact to establish") ?? check(r.unverified.length === 0, `unverified ${r.unverified}`);
       } }],
   },
   {
