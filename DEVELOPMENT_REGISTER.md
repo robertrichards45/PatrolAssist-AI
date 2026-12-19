@@ -15,7 +15,7 @@ The single place any developer or AI session reads first to see what is done, ho
 |---|---|
 | Code | github.com/robertrichards45/PatrolAssist-AI, branch `live-calls` (not yet merged to `main`; `main` only carries the TestFlight workflow) |
 | Server | Railway project `patrolassist-ai`, service `api`, https://api-production-1d4f4369.up.railway.app (deploys automatically from `live-calls`), Postgres in the same project |
-| AI | OpenAI via `PATROLASSIST_OPENAI_API_KEY` on the Railway `api` service; model `PATROLASSIST_OPENAI_MODEL` (currently `gpt-4o`), changeable without an app release |
+| AI | OpenAI via `PATROLASSIST_OPENAI_API_KEY` on the Railway `api` service; model `PATROLASSIST_OPENAI_MODEL` (currently `gpt-6.2-sol`, upgraded 2026-12-19 at the owner's request; $2/$10 per 1M tokens, about gpt-4o's price), reasoning effort `PATROLASSIST_OPENAI_REASONING` (default `low`). Both changeable on Railway without an app release. The server calls OpenAI's Responses API (GPT-6 models only allow function tools with reasoning there) |
 | TestFlight | App Store Connect app 6848663819, group "PatrolAssist Internal". GitHub Actions > TestFlight > Run workflow (branch `live-calls`). Secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID |
 | Original MCPD | Read-only reference. Never modify (see CLAUDE.md) |
 
@@ -60,9 +60,14 @@ The single place any developer or AI session reads first to see what is done, ho
 
 **Live Law Lookup AI interpretation:** "took a car for a test drive and never came back" (FL) → AI named 4 offenses; phone search then found Fla. Stat. § 812.014 and § 812.155. (Missed without AI.)
 
+**2026-12-19 02:20, model upgrade to gpt-6.2-sol: same scenario re-run (correction and report steps):**
+- Correction: called read_law on § 40-6-253 itself, then answered with only what changed. The passenger is the *potential* violator; the driver is deemed to possess only when alone; document how you learned whose beer it was; it also noted the alcohol odor's source is unclear for DUI. ~2–4 s per step. All three gpt-4o faults gone.
+- "Start my report": start_report with incident type `dui`, the traffic stop as an action, the beer's ownership marked `unknown` (no invented source), then four follow-up questions (where/when, how you learned whose beer, odor source and driver observations, tests and outcome).
+- Law Lookup interpret: "he swallowed a baggie when I walked up" (TX) → tampering with physical evidence + possession; "test drive, never came back" (FL) → grand theft / unauthorized use / theft by fraud. Polish with AI: grammar fixed, no facts added, 0 unsupported tokens.
+
 ## Open decisions for the owner
 
-1. **AI model.** gpt-4o follows the detailed instructions only partly (see Test log). A stronger OpenAI model would likely fix the framing and verbosity issues at higher cost per question. Change `PATROLASSIST_OPENAI_MODEL` on Railway to try one; no app release needed.
+1. ~~AI model~~: done, upgraded to gpt-6.2-sol (see Test log). `gpt-6.3-astra` is available at 4× the price if needed.
 2. **MCPD site fix:** one line (`psycopg[binary]` in MCPD's requirements.txt). Auto mode blocked the change because the project rules protect MCPD. Needs the owner's explicit approval.
 3. **Merging `live-calls` into `main`** when the owner is happy with TestFlight testing.
 
