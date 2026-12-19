@@ -12,7 +12,8 @@ import CORPUS from "./mcpd/corpus.json";
 import OFF from "./offenses.json";
 import { Entry, Match, correctSpelling, searchEntries } from "./mcpd/engine";
 import { keySentence, offenseLevels } from "./lawText";
-import { callTypeHits, LawEntry, LawLibrary, searchLocal } from "./lawSync";
+import { callTypeHits, FEDERAL_CUE, LawEntry, LawLibrary, searchLocal } from "./lawSync";
+import { matchConcepts, stem, titlePattern, words } from "./offenses";
 
 const WEB = CORPUS as unknown as Entry[];
 const OFFX = OFF as unknown as { concepts: Record<string, { aliases: string[] }>; states: Record<string, Record<string, string[]>> };
@@ -81,21 +82,35 @@ export function searchLaw(lib: LawLibrary, q: string, juris: string[]): Found[] 
   const corpus = curatedCorpus(lib, juris);
   const curated = corpus.length ? searchEntries(corpus, q) : [];
   const out: Found[] = []; const seen = new Set<string>();
+  // When the query clearly names a call type, results after its sections must relate to it: a title that fits the
+  // call type, or shares a specific word with the query. Federal sections only when the query is federal.
+  const pinned = callTypeHits(q, juris).pins;
+  const strong = pinned.some((p) => p.strong);
+  const titles = matchConcepts(q).map((m) => titlePattern(m.concept)).filter((t): t is RegExp => !!t);
+  const GENERIC = new Set(["public", "person", "someon", "peopl", "place", "thing", "car", "vehicl", "hous", "home", "guy", "man", "woman", "kid", "said", "told", "got", "had", "took", "use", "used"]);
+  const specific = words(q).map(stem).filter((w) => w.length > 2 && !GENERIC.has(w));
+  const relevant = (key: string, title: string) => {
+    if (!strong) return true;
+    if (key.startsWith("US-FED|") && !FEDERAL_CUE.test(q)) return false;
+    if (titles.some((t) => t.test(title))) return true;
+    const tw = new Set(words(title).map(stem));
+    return specific.some((w) => tw.has(w));
+  };
   // Everyday descriptions ("swerving and smelled like beer", "pulled his arm away") name a call type. When they do,
   // the state's sections for it lead, as they do for every other state; the website engine's matches follow.
   const byKey = new Map(curated.map((m) => [m.entry.cite ?? `${m.entry.source}|${m.entry.code}`, m]));
-  for (const p of callTypeHits(q, juris).pins.slice(0, 4)) {
+  for (const p of pinned.slice(0, 4)) {
     const entry = lib.entries[p.key]; if (!entry || seen.has(p.key)) continue;
     seen.add(p.key); out.push({ entry, curated: byKey.get(p.key), key: p.key });
   }
   for (const m of curated) {
     const key = m.entry.cite ?? `${m.entry.source}|${m.entry.code}`;
-    if (seen.has(key)) continue; seen.add(key);
+    if (seen.has(key) || !relevant(key, m.entry.title ?? "")) continue; seen.add(key);
     out.push({ entry: m.entry.cite ? lib.entries[m.entry.cite] ?? null : null, curated: m, key });
   }
   for (const e of searchLocal(lib, fixSpelling(q), juris)) {
     const key = `${e.current.jurisdiction}|${e.current.citation}`;
-    if (seen.has(key)) continue; seen.add(key);
+    if (seen.has(key) || !relevant(key, e.current.title)) continue; seen.add(key);
     out.push({ entry: e, key });
   }
   return out;

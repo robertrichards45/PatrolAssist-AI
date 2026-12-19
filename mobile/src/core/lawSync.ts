@@ -50,7 +50,7 @@ export function staleDays(lib: LawLibrary, now = Date.now()): number | null {
 
 let cached: { lib: LawLibrary; juris: string; entries: LawEntry[]; index: SearchIndex; pos: Map<string, number> } | null = null;
 
-const FEDERAL_CUE = /\b(federal|feds?|u\.?\s?s\.?\s?c|usc|united states|interstate|across state lines|mail|postal|national park|indian country|tribal|military|base|installation|ucmj|bank robbery|immigration|customs|border|aircraft|airplane|flight|counterfeit (money|bills|currency)|title (18|21|10))\b/i;
+export const FEDERAL_CUE = /\b(federal|feds?|u\.?\s?s\.?\s?c|usc|united states|interstate|across state lines|mail|postal|national park|indian country|tribal|military|base|installation|ucmj|bank robbery|immigration|customs|border|aircraft|airplane|flight|counterfeit (money|bills|currency)|title (18|21|10))\b/i;
 
 export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[]): LawEntry[] {
   if (!q.trim()) return [];

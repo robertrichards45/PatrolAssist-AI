@@ -17,6 +17,7 @@ SAMPLE = {"results": [
     {"caseName": "Terry v. Ohio", "citation": ["392 U.S. 1"], "court": "Supreme Court of the United States", "court_id": "scotus",
      "dateFiled": "1968-06-10", "absolute_url": "/opinion/107729/terry-v-ohio/", "opinions": [{"snippet": "a <mark>frisk</mark> &amp; stop"}]},
     {"caseName": "", "citation": []},
+    {"caseName": "In the Interest <mark>of</mark> K.H.", "citation": [], "court_id": "gactapp"},
 ]}
 
 
@@ -35,7 +36,8 @@ def test_search_maps_results_and_limits_courts(monkeypatch):
         return Resp(200, SAMPLE)
 
     out = caselaw.search("stop and frisk", ["US-TX", "US-FED"], http=http)
-    assert out["configured"] and len(out["results"]) == 1
+    assert out["configured"] and len(out["results"]) == 2
+    assert out["results"][1]["case"] == "In the Interest of K.H."
     r = out["results"][0]
     assert r["case"] == "Terry v. Ohio, 392 U.S. 1"
     assert r["excerpt"] == "a frisk & stop"

@@ -51,7 +51,7 @@ def _clean(snippet: str) -> str:
 
 
 def _row(r: dict) -> dict | None:
-    name = (r.get("caseName") or "").strip()
+    name = _clean(r.get("caseName") or "")
     if not name:
         return None
     cites = [c for c in (r.get("citation") or []) if c]

@@ -491,17 +491,17 @@
     "broke the car window",
     "took purse from car",
     "took a purse from a car",
-    "stole from car",
-    "stole from a car",
-    "stole from vehicle",
     "broke into truck",
     "broke into his truck",
-    "took from car",
     "rummaged through car",
     "car was broken into",
     "went through cars",
     "checking car doors",
-    "pulling on car door handles"
+    "pulling on car door handles",
+    "stole items from car",
+    "stole things out of car",
+    "stole stuff from inside car",
+    "took items from car"
    ],
    "title": "burglar\\w* of (a )?(motor )?vehicle|vehicle burglar|tampering with (a )?(motor )?vehicle|breaking or entering (a )?motor vehicle"
   },
@@ -826,7 +826,16 @@
     "outran cruiser",
     "ran when i tried to detain",
     "ran when i tried to stop",
-    "ran from me when"
+    "ran from me when",
+    "fleeing",
+    "fled",
+    "flee",
+    "fleeing in a vehicle",
+    "fled in a car",
+    "fled in his car",
+    "fled in vehicle",
+    "took off in his car",
+    "took off in the car"
    ],
    "title": "flee|fleeing|elud|evad"
   },
@@ -1814,6 +1823,31 @@
     "didn't pay the cab",
     "didn't pay the uber"
    ]
+  },
+  "card fraud": {
+   "aliases": [
+    "credit card fraud",
+    "debit card fraud",
+    "card fraud",
+    "credit card",
+    "debit card",
+    "used someone's credit card",
+    "used someone else's credit card",
+    "used his credit card",
+    "used her credit card",
+    "used her debit card",
+    "used his debit card",
+    "stolen credit card",
+    "stolen debit card",
+    "used a stolen card",
+    "fraudulent charges",
+    "unauthorized charges",
+    "financial transaction card",
+    "bank card",
+    "card skimmer",
+    "skimmer"
+   ],
+   "title": "credit card|debit card|financial transaction (card|device)|access device|card abuse|card fraud"
   }
  },
  "states": {
@@ -2040,6 +2074,10 @@
    "theft of service": [
     "Ariz. Rev. Stat. § 13-1802",
     "Ariz. Rev. Stat. § 13-1806"
+   ],
+   "card fraud": [
+    "Ariz. Rev. Stat. § 13-2105",
+    "Ariz. Rev. Stat. § 13-2102"
    ]
   },
   "US-CO": {
@@ -2260,6 +2298,9 @@
    ],
    "theft of service": [
     "Colo. Rev. Stat. § 18-4-401"
+   ],
+   "card fraud": [
+    "Colo. Rev. Stat. § 18-5-702"
    ]
   },
   "US-FL": {
@@ -2503,6 +2544,10 @@
    ],
    "theft of service": [
     "Fla. Stat. § 812.155"
+   ],
+   "card fraud": [
+    "Fla. Stat. § 817.61",
+    "Fla. Stat. § 817.60"
    ]
   },
   "US-MI": {
@@ -2723,6 +2768,10 @@
    ],
    "impersonation": [
     "Mich. Comp. Laws § 750.215"
+   ],
+   "card fraud": [
+    "Mich. Comp. Laws § 750.157n",
+    "Mich. Comp. Laws § 750.157p"
    ]
   },
   "US-MN": {
@@ -2933,6 +2982,9 @@
    ],
    "theft of service": [
     "Minn. Stat. § 609.52"
+   ],
+   "card fraud": [
+    "Minn. Stat. § 609.821"
    ]
   },
   "US-MO": {
@@ -3110,6 +3162,9 @@
    ],
    "theft of service": [
     "Mo. Rev. Stat. § 570.057"
+   ],
+   "card fraud": [
+    "Mo. Rev. Stat. § 570.130"
    ]
   },
   "US-NC": {
@@ -3336,6 +3391,10 @@
     "N.C. Gen. Stat. § 14-110",
     "N.C. Gen. Stat. § 14-167",
     "N.C. Gen. Stat. § 14-72.5"
+   ],
+   "card fraud": [
+    "N.C. Gen. Stat. § 14-113.13",
+    "N.C. Gen. Stat. § 14-113.9"
    ]
   },
   "US-OH": {
@@ -3556,6 +3615,9 @@
    ],
    "theft of service": [
     "Ohio Rev. Code § 2913.41"
+   ],
+   "card fraud": [
+    "Ohio Rev. Code § 2913.21"
    ]
   },
   "US-PA": {
@@ -3754,6 +3816,9 @@
    "theft of service": [
     "18 Pa.C.S. § 3926",
     "18 Pa.C.S. § 3932"
+   ],
+   "card fraud": [
+    "18 Pa.C.S. § 4106"
    ]
   },
   "US-TX": {
@@ -3988,6 +4053,10 @@
    ],
    "theft of service": [
     "Tex. Penal Code § 31.04"
+   ],
+   "card fraud": [
+    "Tex. Penal Code § 32.31",
+    "Tex. Penal Code § 32.315"
    ]
   },
   "US-VA": {
@@ -4210,6 +4279,10 @@
    "theft of service": [
     "Va. Code § 18.2-188",
     "Va. Code § 18.2-118"
+   ],
+   "card fraud": [
+    "Va. Code § 18.2-195",
+    "Va. Code § 18.2-192"
    ]
   },
   "US-WA": {
@@ -4422,6 +4495,10 @@
    ],
    "theft of service": [
     "Wash. Rev. Code § 9A.56.096"
+   ],
+   "card fraud": [
+    "Wash. Rev. Code § 9A.56.040",
+    "Wash. Rev. Code § 9A.56.160"
    ]
   },
   "US-WI": {
@@ -4611,6 +4688,9 @@
    "theft of service": [
     "Wis. Stat. § 943.50",
     "Wis. Stat. § 943.215"
+   ],
+   "card fraud": [
+    "Wis. Stat. § 943.41"
    ]
   },
   "US-GA": {
@@ -4828,6 +4908,10 @@
    "theft of service": [
     "O.C.G.A. § 16-8-5",
     "O.C.G.A. § 40-6-255"
+   ],
+   "card fraud": [
+    "O.C.G.A. § 16-9-33",
+    "O.C.G.A. § 16-9-31"
    ]
   }
  }
