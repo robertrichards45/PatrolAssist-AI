@@ -267,7 +267,7 @@ def interpret(query: str, jurisdictions: list[str], provider: RawProvider | None
     import json
     provider = provider or get_raw_provider()
     msg = provider({"messages": [{"role": "system", "content": INTERPRET_SYSTEM.format(query=query[:500], jurisdictions=", ".join(jurisdictions))},
-                                 {"role": "user", "content": query[:500]}],
+                                 {"role": "user", "content": f"Officer's search: {query[:500]}\nReply with the JSON object only."}],
                     "response_format": {"type": "json_object"}, "temperature": 0})
     try:
         data = json.loads(msg.get("content") or "{}")
