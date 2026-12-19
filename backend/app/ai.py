@@ -47,7 +47,7 @@ def _openai(system: str, messages: list[dict]) -> str:  # pragma: no cover - net
     import httpx
     key = os.environ["PATROLASSIST_OPENAI_API_KEY"]
     r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=60, headers={"Authorization": f"Bearer {key}"},
-                   json={"model": os.environ.get("PATROLASSIST_OPENAI_MODEL", "gpt-4o-mini"), "messages": [{"role": "system", "content": system}, *messages]})
+                   json={"model": os.environ.get("PATROLASSIST_OPENAI_MODEL", "gpt-6.2-sol"), "messages": [{"role": "system", "content": system}, *messages]})
     r.raise_for_status()
     return r.json()["choices"][0]["message"]["content"]
 
@@ -166,8 +166,15 @@ RawProvider = Callable[[dict], dict]
 def _openai_raw(payload: dict) -> dict:  # pragma: no cover - network
     import httpx
     key = os.environ["PATROLASSIST_OPENAI_API_KEY"]
-    payload = {"model": os.environ.get("PATROLASSIST_OPENAI_MODEL", "gpt-4o"), **payload}
-    r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=90, headers={"Authorization": f"Bearer {key}"}, json=payload)
+    payload = {"model": os.environ.get("PATROLASSIST_OPENAI_MODEL", "gpt-6.2-sol"), **payload}
+    r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=120, headers={"Authorization": f"Bearer {key}"}, json=payload)
+    # Newer reasoning models only accept their default temperature; retry once without it.
+    if r.status_code == 400 and "temperature" in r.text and "temperature" in payload:
+        payload = {k: v for k, v in payload.items() if k != "temperature"}
+        r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=120, headers={"Authorization": f"Bearer {key}"}, json=payload)
+    if r.status_code >= 400:
+        # Log the provider's reason (never the key) so model or parameter problems show in the server logs.
+        print(f"OpenAI error {r.status_code}: {r.text[:500]}", flush=True)
     r.raise_for_status()
     return r.json()["choices"][0]["message"]
 
