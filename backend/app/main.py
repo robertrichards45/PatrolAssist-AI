@@ -29,6 +29,11 @@ DISCLAIMER = (
 PACKS_DIR = Path(__file__).parent / "data" / "packs"
 
 
+class DeviceCredentials(BaseModel):
+    device_id: str = Field(min_length=16, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+    secret: str = Field(min_length=32, max_length=128)
+
+
 class Credentials(BaseModel):
     email: str = Field(min_length=3, max_length=200)
     password: str = Field(min_length=10, max_length=200)
@@ -156,6 +161,28 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         u = User(email=email, password_hash=hash_password(c.password))
         s.add(u)
         s.flush()
+        t, h, exp = new_token()
+        s.add(SessionToken(token_hash=h, user_id=u.id, expires_at=exp))
+        s.commit()
+        return {"token": t}
+
+    device_limit = RateLimiter(5, 3600)
+
+    @app.post("/v1/auth/device")
+    def device_signin(c: DeviceCredentials, request: Request, s: Session = Depends(get_session)):
+        """Quiet sign-in for a phone that hasn't created an account: the app makes a random device id and secret,
+        keeps them in the phone's secure storage, and gets a free-tier session. An officer can create a real account later."""
+        email = f"device-{c.device_id.lower()}@devices.patrolassist.invalid"
+        u = s.scalar(select(User).where(User.email == email))
+        if u is None:
+            # New device accounts are rate limited per network address so the AI quota can't be farmed.
+            if not device_limit.allow(request.client.host if request.client else "?"):
+                raise HTTPException(429, "Too many new devices from this network — try again later")
+            u = User(email=email, password_hash=hash_password(c.secret))
+            s.add(u)
+            s.flush()
+        elif not verify_password(c.secret, u.password_hash):
+            raise HTTPException(401, "Device not recognized")
         t, h, exp = new_token()
         s.add(SessionToken(token_hash=h, user_id=u.id, expires_at=exp))
         s.commit()

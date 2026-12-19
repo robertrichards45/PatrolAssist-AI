@@ -67,19 +67,19 @@ export default function Settings() {
       </Group>
 
       <Group title="Agency server" footer="Only needed for live law updates, AI writing and your department. Everything else works on the phone.">
-        <GroupRow icon="cloud-outline" title={s.token ? "Signed in" : "Connect to a server"} value={s.token ? "Connected" : s.serverUrl ? "Not signed in" : "Off"} onPress={() => toggleOpen("server")} />
+        <GroupRow icon="cloud-outline" title={s.token ? "Signed in" : "Server and account"} value={s.token ? "Connected" : "PatrolAssist server"} onPress={() => toggleOpen("server")} />
         {open === "server" ? (
           <View style={pad}>
-            <Field label="Server address" value={s.serverUrl} onChangeText={(v) => set({ serverUrl: v.trim() })} placeholder="https://your-patrolassist-server" autoCapitalize="none" keyboardType="url" />
+            <Field label="Server address" value={s.serverUrl} onChangeText={(v) => set({ serverUrl: v.trim() })} placeholder="Leave blank for the PatrolAssist server" autoCapitalize="none" keyboardType="url" />
             {!s.token ? <>
               <Field label="Email" value={creds.email} onChangeText={(v) => setCreds({ ...creds, email: v })} autoCapitalize="none" keyboardType="email-address" />
               <Field label="Password" value={creds.password} onChangeText={(v) => setCreds({ ...creds, password: v })} secureTextEntry />
               {needCode && <Field label="Authenticator code" value={creds.code} onChangeText={(v) => setCreds({ ...creds, code: v })} keyboardType="number-pad" />}
             </> : null}
             <Row wrap>
-              {!s.token ? <Button small label="Sign in" disabled={!s.serverUrl || !creds.email || !creds.password} onPress={async () => { try { const r = await api.login(creds.email, creds.password, creds.code); set({ token: r.token }); setCreds({ email: "", password: "", code: "" }); setNeedCode(false); Alert.alert("Signed in"); } catch (e) { if ((e as Error).message === "mfa_required") { setNeedCode(true); Alert.alert("Enter your authenticator code"); } else Alert.alert("Sign-in failed", (e as Error).message); } }} /> : null}
-              {!s.token ? <Button small kind="ghost" label="Create account" disabled={!s.serverUrl || !creds.email || creds.password.length < 10} onPress={async () => { try { const r = await api.register(creds.email, creds.password); set({ token: r.token }); setCreds({ email: "", password: "", code: "" }); Alert.alert("Account created"); } catch (e) { Alert.alert("Couldn't create account", (e as Error).message); } }} /> : null}
-              <Button small kind="ghost" label="Test connection" disabled={!s.serverUrl} onPress={async () => { try { await api.health(); Alert.alert("Connected"); } catch (e) { Alert.alert("No connection", (e as Error).message); } }} />
+              {!s.token ? <Button small label="Sign in" disabled={!creds.email || !creds.password} onPress={async () => { try { const r = await api.login(creds.email, creds.password, creds.code); set({ token: r.token }); setCreds({ email: "", password: "", code: "" }); setNeedCode(false); Alert.alert("Signed in"); } catch (e) { if ((e as Error).message === "mfa_required") { setNeedCode(true); Alert.alert("Enter your authenticator code"); } else Alert.alert("Sign-in failed", (e as Error).message); } }} /> : null}
+              {!s.token ? <Button small kind="ghost" label="Create account" disabled={!creds.email || creds.password.length < 10} onPress={async () => { try { const r = await api.register(creds.email, creds.password); set({ token: r.token }); setCreds({ email: "", password: "", code: "" }); Alert.alert("Account created"); } catch (e) { Alert.alert("Couldn't create account", (e as Error).message); } }} /> : null}
+              <Button small kind="ghost" label="Test connection" onPress={async () => { try { await api.health(); Alert.alert("Connected"); } catch (e) { Alert.alert("No connection", (e as Error).message); } }} />
               {s.token ? <Button small kind="ghost" label="Sign out" onPress={() => set({ token: "" })} /> : null}
             </Row>
           </View>

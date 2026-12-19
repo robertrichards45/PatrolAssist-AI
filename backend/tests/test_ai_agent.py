@@ -49,3 +49,15 @@ def test_interpret_drops_citations(app):  # noqa: F811
     r = client(app).post("/v1/ai/interpret", json={"query": "took a car for a test drive and never came back", "jurisdictions": ["US-FL"]}, headers=h).json()
     assert r["searches"] == ["unauthorized use of a motor vehicle", "theft"]
     assert r["understood"].startswith("Took a car")
+
+
+def test_device_signin_is_quiet_and_tied_to_its_secret(app):  # noqa: F811
+    c = client(app)
+    body = {"device_id": "abcdefgh12345678", "secret": "s" * 40}
+    t1 = c.post("/v1/auth/device", json=body).json()["token"]
+    assert c.get("/v1/me", headers={"Authorization": f"Bearer {t1}"}).status_code == 200
+    assert c.post("/v1/auth/device", json=body).status_code == 200  # same phone signs in again
+    assert c.post("/v1/auth/device", json={**body, "secret": "x" * 40}).status_code == 401  # someone else's id
+    for i in range(4):
+        c.post("/v1/auth/device", json={"device_id": f"newdevice{i:08d}", "secret": "s" * 40})
+    assert c.post("/v1/auth/device", json={"device_id": "onemoredevice000", "secret": "s" * 40}).status_code == 429

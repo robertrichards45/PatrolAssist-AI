@@ -113,7 +113,8 @@ class AuditLog(Base):
 # ---------------------------------------------------------------------------
 # Accounts, subscriptions, AI usage
 # ---------------------------------------------------------------------------
-TIERS = {"free": 5, "officer_pro": 100, "professional": 300, "department": 1000}  # AI requests per day
+TIERS = {"free": 40,  # raised while the app is free during testing; lower before charging
+          "officer_pro": 100, "professional": 300, "department": 1000}  # AI requests per day
 
 
 class User(Base):

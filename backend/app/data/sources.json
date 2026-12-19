@@ -1,291 +1,304 @@
 [
- {
-  "id": "govinfo",
-  "name": "GovInfo",
-  "url": "https://www.govinfo.gov/",
-  "jurisdiction": "US-FED",
-  "source_type": "official_publication",
-  "access_methods": [
-   "api",
-   "bulk",
-   "rss"
-  ],
-  "status": "candidate",
-  "reliability_tier": 1,
-  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
- },
- {
-  "id": "govinfo-dev",
-  "name": "GovInfo Developer Hub",
-  "url": "https://www.govinfo.gov/developers",
-  "jurisdiction": "US-FED",
-  "source_type": "official_publication",
-  "access_methods": [
-   "api"
-  ],
-  "status": "candidate",
-  "reliability_tier": 1,
-  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
- },
- {
-  "id": "congress",
-  "name": "Congress.gov",
-  "url": "https://www.congress.gov/",
-  "jurisdiction": "US-FED",
-  "source_type": "legislative_tracking",
-  "access_methods": [
-   "api"
-  ],
-  "status": "candidate",
-  "reliability_tier": 1,
-  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
- },
- {
-  "id": "uscode",
-  "name": "United States Code (OLRC)",
-  "url": "https://uscode.house.gov/",
-  "jurisdiction": "US-FED",
-  "source_type": "statutory_code",
-  "access_methods": [
-   "bulk"
-  ],
-  "status": "candidate",
-  "reliability_tier": 1,
-  "notes": "Official U.S. Code (OLRC). Monitored via the download page's current release point. Verify terms, then mark verified in the owner portal to auto-publish."
- },
- {
-  "id": "fedreg",
-  "name": "Federal Register",
-  "url": "https://www.federalregister.gov/",
-  "jurisdiction": "US-FED",
-  "source_type": "regulatory_register",
-  "access_methods": [
-   "api",
-   "rss"
-  ],
-  "status": "candidate",
-  "reliability_tier": 1,
-  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
- },
- {
-  "id": "ecfr",
-  "name": "Electronic Code of Federal Regulations",
-  "url": "https://www.ecfr.gov/",
-  "jurisdiction": "US-FED",
-  "source_type": "regulatory_code",
-  "access_methods": [
-   "api"
-  ],
-  "status": "candidate",
-  "reliability_tier": 1,
-  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
- },
- {
-  "id": "scotus",
-  "name": "Supreme Court of the United States",
-  "url": "https://www.supremecourt.gov/",
-  "jurisdiction": "US-FED",
-  "source_type": "court",
-  "access_methods": [
-   "website"
-  ],
-  "status": "candidate",
-  "reliability_tier": 1,
-  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
- },
- {
-  "id": "uscourts",
-  "name": "United States Courts",
-  "url": "https://www.uscourts.gov/",
-  "jurisdiction": "US-FED",
-  "source_type": "court",
-  "access_methods": [
-   "website"
-  ],
-  "status": "candidate",
-  "reliability_tier": 1,
-  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
- },
- {
-  "id": "doj",
-  "name": "Department of Justice",
-  "url": "https://www.justice.gov/",
-  "jurisdiction": "US-FED",
-  "source_type": "agency_publication",
-  "access_methods": [
-   "website"
-  ],
-  "status": "candidate",
-  "reliability_tier": 2,
-  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
- },
- {
-  "id": "tx-tlc",
-  "name": "Texas Constitution and Statutes (Texas Legislative Council)",
-  "url": "https://statutes.capitol.texas.gov/",
-  "jurisdiction": "US-TX",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "bulk"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Official statutes published by the Texas Legislative Council. Whole-code HTML zips at https://tcss.legis.texas.gov/resources/zips/<CODE>.htm.zip, one file per chapter, updated as new laws take effect. Verified Nov 2026."
- },
- {
-  "id": "fl-senate",
-  "name": "Florida Statutes (The Florida Senate)",
-  "url": "https://www.flsenate.gov/Laws/Statutes",
-  "jurisdiction": "US-FL",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Florida Statutes published by the Florida Legislature, one page per chapter (/Laws/Statutes/<year>/Chapter<n>/All). The monitor reads the edition index and moves to each new annual edition. Florida public records can't be copyrighted (Art. I §24; s. 119.011). Verified Nov 2026."
- },
- {
-  "id": "nc-ga",
-  "name": "North Carolina General Statutes (NC General Assembly)",
-  "url": "https://www.ncleg.gov/Laws/GeneralStatutes",
-  "jurisdiction": "US-NC",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "General Statutes published by the NC General Assembly, one HTML file per chapter (/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_<n>.html), updated as session laws are codified. The GS index shows 'changes through S.L. ####-##'. The website copy is labeled 'not official'; the official copy is the printed set. Verified Nov 2026."
- },
- {
-  "id": "va-dlas",
-  "name": "Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems)",
-  "url": "https://law.lis.virginia.gov/vacode/",
-  "jurisdiction": "US-VA",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "api"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Virginia Law web services (law.lis.virginia.gov/api/CoV...Json), one section per request. The online Code excludes the publisher's copyrighted annotations; statute text only. Verified Nov 2026."
- },
- {
-  "id": "az-leg",
-  "name": "Arizona Revised Statutes (Arizona State Legislature)",
-  "url": "https://www.azleg.gov/arstitle/",
-  "jurisdiction": "US-AZ",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Title pages list each section; sections are HTML pages from the Arizona Legislative Council with a creation date. Verified Nov 2026."
- },
- {
-  "id": "wa-leg",
-  "name": "Revised Code of Washington (Washington State Legislature)",
-  "url": "https://app.leg.wa.gov/rcw/",
-  "jurisdiction": "US-WA",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Full-chapter pages (default.aspx?cite=<chapter>&full=true) from the Office of the Code Reviser. History and notes are dropped. Verified Nov 2026."
- },
- {
-  "id": "oh-lsc",
-  "name": "Ohio Revised Code (Ohio Legislative Service Commission)",
-  "url": "https://codes.ohio.gov/ohio-revised-code",
-  "jurisdiction": "US-OH",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Chapter pages with each section's text, effective date and latest legislation; authenticated PDFs are linked per section. Verified Nov 2026."
- },
- {
-  "id": "mi-leg",
-  "name": "Michigan Compiled Laws (Michigan Legislature)",
-  "url": "https://www.legislature.mi.gov/Laws/ChapterIndex",
-  "jurisdiction": "US-MI",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "One page per section with the full history line (effective dates per amendment); act and division pages list the sections. Verified Nov 2026."
- },
- {
-  "id": "co-olls",
-  "name": "Colorado Revised Statutes (Office of Legislative Legal Services)",
-  "url": "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
-  "jurisdiction": "US-CO",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Uncertified per-title HTML printouts published by OLLS each year (olls.info/crs/crs<year>-title-<n>.htm); section history ('Source:') gives effective dates. Annotations are skipped. The URL changes each year. Verified Nov 2026."
- },
- {
-  "id": "pa-lrb",
-  "name": "Pennsylvania Consolidated Statutes (Legislative Reference Bureau, palegis.us)",
-  "url": "https://www.palegis.us/statutes/consolidated",
-  "jurisdiction": "US-PA",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Title and chapter HTML served in the statute viewer's iframe (view-statute?iFrame=true&txtType=HTM&ttl=N[&chpt=NNN.]); history lines give enactment and effective dates. Unconsolidated acts (Controlled Substance Act, Liquor Code, Vehicle Code is consolidated) are not here. Verified Nov 2026."
- },
- {
-  "id": "mo-revisor",
-  "name": "Revised Statutes of Missouri (Joint Committee on Legislative Research, Revisor of Statutes)",
-  "url": "https://revisor.mo.gov/main/Home.aspx",
-  "jurisdiction": "US-MO",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Chapter pages list every enactment of each section with its effective date (including delayed-effective versions); section pages by bid. The version in effect on the build date is kept. Verified Nov 2026."
- },
- {
-  "id": "wi-lrb",
-  "name": "Wisconsin Statutes (Legislative Reference Bureau, docs.legis.wisconsin.gov)",
-  "url": "https://docs.legis.wisconsin.gov/statutes/prefaces/toc",
-  "jurisdiction": "US-WI",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Per-statute pages return a window of structured elements (section, subsections, history, annotations); chapter pages list the sections. Annotations are skipped. Verified Nov 2026."
- },
- {
-  "id": "mn-revisor",
-  "name": "Minnesota Statutes (Office of the Revisor of Statutes)",
-  "url": "https://www.revisor.mn.gov/statutes/",
-  "jurisdiction": "US-MN",
-  "source_type": "official_codified_law",
-  "access_methods": [
-   "html"
-  ],
-  "status": "active",
-  "reliability_tier": 1,
-  "notes": "Whole chapters at /statutes/cite/<chapter>/full with sections, subdivisions and history. Verified Nov 2026."
- }
+  {
+    "id": "govinfo",
+    "name": "GovInfo",
+    "url": "https://www.govinfo.gov/",
+    "jurisdiction": "US-FED",
+    "source_type": "official_publication",
+    "access_methods": [
+      "api",
+      "bulk",
+      "rss"
+    ],
+    "status": "candidate",
+    "reliability_tier": 1,
+    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+  },
+  {
+    "id": "govinfo-dev",
+    "name": "GovInfo Developer Hub",
+    "url": "https://www.govinfo.gov/developers",
+    "jurisdiction": "US-FED",
+    "source_type": "official_publication",
+    "access_methods": [
+      "api"
+    ],
+    "status": "candidate",
+    "reliability_tier": 1,
+    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+  },
+  {
+    "id": "congress",
+    "name": "Congress.gov",
+    "url": "https://www.congress.gov/",
+    "jurisdiction": "US-FED",
+    "source_type": "legislative_tracking",
+    "access_methods": [
+      "api"
+    ],
+    "status": "candidate",
+    "reliability_tier": 1,
+    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+  },
+  {
+    "id": "uscode",
+    "name": "United States Code (OLRC)",
+    "url": "https://uscode.house.gov/",
+    "jurisdiction": "US-FED",
+    "source_type": "statutory_code",
+    "access_methods": [
+      "bulk"
+    ],
+    "status": "candidate",
+    "reliability_tier": 1,
+    "notes": "Official U.S. Code (OLRC). Monitored via the download page's current release point. Verify terms, then mark verified in the owner portal to auto-publish."
+  },
+  {
+    "id": "fedreg",
+    "name": "Federal Register",
+    "url": "https://www.federalregister.gov/",
+    "jurisdiction": "US-FED",
+    "source_type": "regulatory_register",
+    "access_methods": [
+      "api",
+      "rss"
+    ],
+    "status": "candidate",
+    "reliability_tier": 1,
+    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+  },
+  {
+    "id": "ecfr",
+    "name": "Electronic Code of Federal Regulations",
+    "url": "https://www.ecfr.gov/",
+    "jurisdiction": "US-FED",
+    "source_type": "regulatory_code",
+    "access_methods": [
+      "api"
+    ],
+    "status": "candidate",
+    "reliability_tier": 1,
+    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+  },
+  {
+    "id": "scotus",
+    "name": "Supreme Court of the United States",
+    "url": "https://www.supremecourt.gov/",
+    "jurisdiction": "US-FED",
+    "source_type": "court",
+    "access_methods": [
+      "website"
+    ],
+    "status": "candidate",
+    "reliability_tier": 1,
+    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+  },
+  {
+    "id": "uscourts",
+    "name": "United States Courts",
+    "url": "https://www.uscourts.gov/",
+    "jurisdiction": "US-FED",
+    "source_type": "court",
+    "access_methods": [
+      "website"
+    ],
+    "status": "candidate",
+    "reliability_tier": 1,
+    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+  },
+  {
+    "id": "doj",
+    "name": "Department of Justice",
+    "url": "https://www.justice.gov/",
+    "jurisdiction": "US-FED",
+    "source_type": "agency_publication",
+    "access_methods": [
+      "website"
+    ],
+    "status": "candidate",
+    "reliability_tier": 2,
+    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+  },
+  {
+    "id": "tx-tlc",
+    "name": "Texas Constitution and Statutes (Texas Legislative Council)",
+    "url": "https://statutes.capitol.texas.gov/",
+    "jurisdiction": "US-TX",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "bulk"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Official statutes published by the Texas Legislative Council. Whole-code HTML zips at https://tcss.legis.texas.gov/resources/zips/<CODE>.htm.zip, one file per chapter, updated as new laws take effect. Verified Nov 2026."
+  },
+  {
+    "id": "fl-senate",
+    "name": "Florida Statutes (The Florida Senate)",
+    "url": "https://www.flsenate.gov/Laws/Statutes",
+    "jurisdiction": "US-FL",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Florida Statutes published by the Florida Legislature, one page per chapter (/Laws/Statutes/<year>/Chapter<n>/All). The monitor reads the edition index and moves to each new annual edition. Florida public records can't be copyrighted (Art. I §24; s. 119.011). Verified Nov 2026."
+  },
+  {
+    "id": "nc-ga",
+    "name": "North Carolina General Statutes (NC General Assembly)",
+    "url": "https://www.ncleg.gov/Laws/GeneralStatutes",
+    "jurisdiction": "US-NC",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "General Statutes published by the NC General Assembly, one HTML file per chapter (/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_<n>.html), updated as session laws are codified. The GS index shows 'changes through S.L. ####-##'. The website copy is labeled 'not official'; the official copy is the printed set. Verified Nov 2026."
+  },
+  {
+    "id": "va-dlas",
+    "name": "Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems)",
+    "url": "https://law.lis.virginia.gov/vacode/",
+    "jurisdiction": "US-VA",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "api"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Virginia Law web services (law.lis.virginia.gov/api/CoV...Json), one section per request. The online Code excludes the publisher's copyrighted annotations; statute text only. Verified Nov 2026."
+  },
+  {
+    "id": "az-leg",
+    "name": "Arizona Revised Statutes (Arizona State Legislature)",
+    "url": "https://www.azleg.gov/arstitle/",
+    "jurisdiction": "US-AZ",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Title pages list each section; sections are HTML pages from the Arizona Legislative Council with a creation date. Verified Nov 2026."
+  },
+  {
+    "id": "wa-leg",
+    "name": "Revised Code of Washington (Washington State Legislature)",
+    "url": "https://app.leg.wa.gov/rcw/",
+    "jurisdiction": "US-WA",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Full-chapter pages (default.aspx?cite=<chapter>&full=true) from the Office of the Code Reviser. History and notes are dropped. Verified Nov 2026."
+  },
+  {
+    "id": "oh-lsc",
+    "name": "Ohio Revised Code (Ohio Legislative Service Commission)",
+    "url": "https://codes.ohio.gov/ohio-revised-code",
+    "jurisdiction": "US-OH",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Chapter pages with each section's text, effective date and latest legislation; authenticated PDFs are linked per section. Verified Nov 2026."
+  },
+  {
+    "id": "mi-leg",
+    "name": "Michigan Compiled Laws (Michigan Legislature)",
+    "url": "https://www.legislature.mi.gov/Laws/ChapterIndex",
+    "jurisdiction": "US-MI",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "One page per section with the full history line (effective dates per amendment); act and division pages list the sections. Verified Nov 2026."
+  },
+  {
+    "id": "co-olls",
+    "name": "Colorado Revised Statutes (Office of Legislative Legal Services)",
+    "url": "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
+    "jurisdiction": "US-CO",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Uncertified per-title HTML printouts published by OLLS each year (olls.info/crs/crs<year>-title-<n>.htm); section history ('Source:') gives effective dates. Annotations are skipped. The URL changes each year. Verified Nov 2026."
+  },
+  {
+    "id": "pa-lrb",
+    "name": "Pennsylvania Consolidated Statutes (Legislative Reference Bureau, palegis.us)",
+    "url": "https://www.palegis.us/statutes/consolidated",
+    "jurisdiction": "US-PA",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Title and chapter HTML served in the statute viewer's iframe (view-statute?iFrame=true&txtType=HTM&ttl=N[&chpt=NNN.]); history lines give enactment and effective dates. Unconsolidated acts (Controlled Substance Act, Liquor Code, Vehicle Code is consolidated) are not here. Verified Nov 2026."
+  },
+  {
+    "id": "mo-revisor",
+    "name": "Revised Statutes of Missouri (Joint Committee on Legislative Research, Revisor of Statutes)",
+    "url": "https://revisor.mo.gov/main/Home.aspx",
+    "jurisdiction": "US-MO",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Chapter pages list every enactment of each section with its effective date (including delayed-effective versions); section pages by bid. The version in effect on the build date is kept. Verified Nov 2026."
+  },
+  {
+    "id": "wi-lrb",
+    "name": "Wisconsin Statutes (Legislative Reference Bureau, docs.legis.wisconsin.gov)",
+    "url": "https://docs.legis.wisconsin.gov/statutes/prefaces/toc",
+    "jurisdiction": "US-WI",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Per-statute pages return a window of structured elements (section, subsections, history, annotations); chapter pages list the sections. Annotations are skipped. Verified Nov 2026."
+  },
+  {
+    "id": "mn-revisor",
+    "name": "Minnesota Statutes (Office of the Revisor of Statutes)",
+    "url": "https://www.revisor.mn.gov/statutes/",
+    "jurisdiction": "US-MN",
+    "source_type": "official_codified_law",
+    "access_methods": [
+      "html"
+    ],
+    "status": "active",
+    "reliability_tier": 1,
+    "notes": "Whole chapters at /statutes/cite/<chapter>/full with sections, subdivisions and history. Verified Nov 2026."
+  },
+  {
+    "id": "ga-ocga-pro",
+    "name": "Official Code of Georgia (State release files, republished by Public.Resource.Org)",
+    "url": "https://archive.org/details/gov.ga.ocga.2018",
+    "jurisdiction": "US-GA",
+    "source_type": "official_publication",
+    "access_methods": [
+      "bulk"
+    ],
+    "status": "candidate",
+    "reliability_tier": 2,
+    "notes": "The State's own O.C.G.A. release files as republished by Public.Resource.Org (statute text is public domain: Georgia v. Public.Resource.Org, 2020). Verify the newest release before marking verified."
+  }
 ]

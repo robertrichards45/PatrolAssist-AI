@@ -3,7 +3,13 @@
  * no server the app runs fully offline (everything except AI and law updates).
  * AI keys live only on the server — never in the app.
  */
+import * as Crypto from "expo-crypto";
+import * as SecureStore from "expo-secure-store";
+import { Platform } from "react-native";
 import { readKey, K } from "./store";
+
+/** PatrolAssist's own server. Used when the officer hasn't set another one in Settings, Server. */
+export const DEFAULT_SERVER = "https://api-production-1d4f4369.up.railway.app";
 import type { LawVersion } from "./core/lawSync";
 
 export type Settings = { serverUrl: string; token: string; biometricLock: boolean; person: "first" | "third"; timeFormat: "24h" | "12h"; officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean };
@@ -37,9 +43,34 @@ function detailText(body: unknown, status: number): string {
   return `The server answered with an error (${status}).`;
 }
 
-async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000): Promise<T> {
+// ---- Quiet device sign-in: a phone with no account still gets a free-tier session, so AI works out of the box. ----
+const DEV_ID = "pa_device_id", DEV_SECRET = "pa_device_secret", DEV_TOKEN = "pa_device_token";
+const secure = {
+  get: (k: string) => (Platform.OS === "web" ? Promise.resolve(globalThis.localStorage?.getItem(k) ?? null) : SecureStore.getItemAsync(k)),
+  set: (k: string, v: string) => (Platform.OS === "web" ? Promise.resolve(globalThis.localStorage?.setItem(k, v)) : SecureStore.setItemAsync(k, v)),
+  del: (k: string) => (Platform.OS === "web" ? Promise.resolve(globalThis.localStorage?.removeItem(k)) : SecureStore.deleteItemAsync(k)),
+};
+const hex = (n: number) => Array.from(Crypto.getRandomBytes(n), (b) => b.toString(16).padStart(2, "0")).join("");
+let deviceTokenPromise: Promise<string> | null = null;
+async function deviceToken(server: string, fresh = false): Promise<string> {
+  if (!fresh) { const t = await secure.get(DEV_TOKEN); if (t) return t; }
+  let id = await secure.get(DEV_ID), secret = await secure.get(DEV_SECRET);
+  if (!id || !secret) { id = hex(12); secret = hex(32); await secure.set(DEV_ID, id); await secure.set(DEV_SECRET, secret); }
+  const res = await fetch(server + "/v1/auth/device", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ device_id: id, secret }) });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(detailText(body, res.status));
+  await secure.set(DEV_TOKEN, (body as { token: string }).token);
+  return (body as { token: string }).token;
+}
+
+async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000, retried = false): Promise<T> {
   const s = { ...DEFAULT_SETTINGS, ...(await readKey<Partial<Settings>>(K.settings, {})) };
-  if (!s.serverUrl) throw new OfflineError();
+  s.serverUrl = (s.serverUrl || DEFAULT_SERVER).replace(/\/$/, "");
+  const usingDevice = !s.token && !path.startsWith("/v1/auth/");
+  if (usingDevice) {
+    try { s.token = await (deviceTokenPromise ??= deviceToken(s.serverUrl).finally(() => { deviceTokenPromise = null; })); }
+    catch { setReachable(false); throw new NetworkError(false); }
+  }
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
   let res: Response;
@@ -57,6 +88,11 @@ async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000):
   }
   setReachable(true);
   const body = await res.json().catch(() => ({}));
+  if (res.status === 401 && usingDevice && !retried) {
+    // Device session expired: get a new one with the same device secret and retry once.
+    await secure.del(DEV_TOKEN);
+    return call<T>(path, init, timeoutMs, true);
+  }
   if (!res.ok) throw new Error(detailText(body, res.status));
   return body as T;
 }
