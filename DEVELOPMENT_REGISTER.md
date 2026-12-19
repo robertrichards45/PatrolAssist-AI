@@ -99,3 +99,4 @@ Constraints found so far:
 - Tested: typecheck, 79 mobile tests, 194 backend tests; web-render screenshots at Duo closed (466x678 pt) and open (626x890 pt) sizes, dark and light.
 - Not verified: on a real iPhone Duo; first Xcode 27 CI build.
 - Blocked: MCPD psycopg fix (auto mode denied the push to robertrichards45/MCPD; needs owner).
+- Build 1005 (1.2.0): built on xcode-27 runner (Xcode 27.3, iOS 27.3 SDK) and uploaded to TestFlight 2026-12-19 ~06:00 ET. Run 50477494118.
