@@ -99,7 +99,7 @@ test("an invented citation gets one automatic retry, then is removed if still un
 test("case law comes only from the app's case library", async () => {
   const { io } = memIo();
   const out = await runTool("search_case_law", { topic: "frisk pat down reasonable suspicion" }, { lib, juris, io });
-  const res = out.result as { case: string }[];
+  const res = (out.result as { decisions: { case: string }[] }).decisions;
   assert.ok(res.some((x) => x.case.startsWith("Terry v. Ohio")));
   const t: AgentMsg[] = [{ role: "tool", tool_call_id: "x", content: JSON.stringify(out.result) }];
   assert.deepEqual(unverifiedCitations("Under Terry v. Ohio you may frisk.", groundedSources(t)), []);
@@ -180,4 +180,57 @@ test("update_report rewords actions; removing an action needs confirmation", asy
   assert.equal(ask.needs_confirmation, true);
   await runTool("update_report", { report_id: id, replace_actions: [{ index: 0, text: "" }, { index: 1, text: "Released subject with a citation" }], confirmed: true }, { lib, juris, io });
   assert.deepEqual((db.get("reports") as { w: { actions: string[] } }[])[0].w.actions, ["Released subject with a citation"]);
+});
+
+test("check_elements keeps elements whose quotes are in the official text and drops invented ones", async () => {
+  const { io, db } = memIo();
+  const out = await runTool("check_elements", {
+    citation: "Tex. Penal Code § 30.02",
+    elements: [
+      { element: "Without the owner's consent", quote: "without the effective consent of the owner", status: "met", facts: "Owner says no one had permission (owner)" },
+      { element: "Entered a habitation or building", quote: "enters a habitation, or a building ... not then open to the public", status: "met", facts: "Officer saw him climb through the window" },
+      { element: "Intent to commit theft", quote: "with intent to commit a felony, theft, or an assault", status: "not_shown", facts: "" },
+      { element: "Carried a burglary tool", quote: "possesses a burglary tool at night", status: "met", facts: "" },
+    ],
+    missing_facts: ["Anything taken or moved inside?"],
+  }, { lib, juris, io });
+  const r = out.result as { elements_checked: number; dropped: string[]; not_shown: string[] };
+  assert.equal(r.elements_checked, 3);
+  assert.deepEqual(r.dropped, ["Carried a burglary tool"]);
+  assert.deepEqual(r.not_shown, ["Intent to commit theft"]);
+  const saved = db.get("element_checks") as { id: string; elements: unknown[]; missing: string[] }[];
+  assert.equal(saved[0].elements.length, 3);
+  assert.equal(out.effect?.href, "/elements");
+  assert.equal(out.effect?.params?.ids, saved[0].id);
+});
+
+test("check_elements with no real quotes is refused, and comparing shows both offenses", async () => {
+  const { io } = memIo();
+  const bad = await runTool("check_elements", { citation: "Tex. Penal Code § 30.05", elements: [{ element: "Made up", quote: "knowingly loiters near a school", status: "met" }] }, { lib, juris, io });
+  assert.match(String((bad.result as { error: string }).error), /word for word/);
+  const first = await runTool("check_elements", { citation: "Tex. Penal Code § 30.02", elements: [{ element: "Entered a building", quote: "enters a habitation, or a building", status: "met" }] }, { lib, juris, io });
+  const second = await runTool("check_elements", { citation: "Tex. Penal Code § 30.05", compare_with: "Tex. Penal Code § 30.02", elements: [{ element: "Had notice entry was forbidden", quote: "had notice that the entry was forbidden", status: "not_shown" }] }, { lib, juris, io });
+  assert.equal(second.effect?.label, "Compare elements");
+  assert.equal(second.effect?.params?.ids, `${first.effect!.params!.ids},${(second.effect!.params!.ids).split(",")[1]}`);
+  assert.equal(second.effect!.params!.ids.split(",").length, 2);
+});
+
+test("published decisions from the server come first, are citable, and a failed search falls back to the cards", async () => {
+  const { io } = memIo();
+  const hit = { case: "Rodriguez v. United States, 575 U.S. 348", case_name: "Rodriguez v. United States", citation: "575 U.S. 348", court: "Supreme Court of the United States", court_id: "scotus", date: "2015-04-21", url: "https://www.courtlistener.com/opinion/x/", excerpt: "prolonging a traffic stop" };
+  const seen: string[][] = [];
+  io.caseLaw = async (_q, j) => { seen.push(j); return { configured: true, results: [hit, { ...hit, case: "Smith v. State, 1 S.W.3d 2", court_id: "texapp" }] }; };
+  const out = await runTool("search_case_law", { topic: "extend traffic stop dog sniff" }, { lib, juris, io });
+  const d = (out.result as { decisions: { case: string; authority: string; link?: string }[] }).decisions;
+  assert.equal(d[0].case, "Rodriguez v. United States, 575 U.S. 348");
+  assert.match(d[0].authority, /Supreme Court/);
+  assert.match(d[1].authority, /intermediate/);
+  assert.deepEqual(seen[0], juris);
+  const t: AgentMsg[] = [{ role: "tool", tool_call_id: "x", content: JSON.stringify(out.result) }];
+  assert.deepEqual(unverifiedCitations("Rodriguez v. United States says you can't extend the stop.", groundedSources(t)), []);
+  io.caseLaw = async () => { throw new Error("offline"); };
+  const off = await runTool("search_case_law", { topic: "frisk reasonable suspicion" }, { lib, juris, io });
+  const r = off.result as { decisions: { case: string }[]; note: string };
+  assert.ok(r.decisions.some((x) => x.case.startsWith("Terry v. Ohio")));
+  assert.match(r.note, /offline/);
 });

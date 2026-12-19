@@ -83,6 +83,25 @@ const SCENARIOS: Scenario[] = [
     id: "dv-multiple-offenses", juris: ["US-OH", "US-FED"],
     turns: [{ say: "boyfriend choked his girlfriend and broke her phone when she tried to call 911", expect: (r, c) => check(c.filter((x) => x.startsWith("search_law")).length >= 2, "searched only one offense") ?? check(has(r.text, "2919.25") || has(r.text, "2903"), "missed domestic violence/assault") ?? check(has(r.text, "2909") || has(r.text, "2921") || has(r.text, "phone"), "ignored the phone / interference") }],
   },
+  {
+    id: "elements-tx-burglary (assessment #2)", juris: ["US-TX", "US-FED"],
+    turns: [{ say: "Caught a guy climbing out of a house window at 2am, owner says nobody had permission. What do I need for burglary and what am I missing?",
+      expect: (r, c, db) => {
+        const chk = (db.get("element_checks") as { citation: string; elements: unknown[] }[] | undefined)?.[0];
+        return check(c.some((x) => x.startsWith("check_elements")), "didn't build an elements checklist") ?? check(!!chk && /30\.02/.test(chk.citation), `checklist not for § 30.02 (${chk?.citation})`)
+          ?? check(!!chk && chk.elements.length >= 3, "fewer than 3 verified elements") ?? check(/intent/i.test(r.text), "didn't flag intent as a fact to establish") ?? check(r.unverified.length === 0, `unverified ${r.unverified}`);
+      } }],
+  },
+  {
+    id: "compare-ga-trespass-burglary (assessment example)", juris: ["US-GA", "US-FED"],
+    turns: [{ say: "What's the difference between criminal trespass and burglary in Georgia?",
+      expect: (r, c, db) => {
+        const checks = (db.get("element_checks") as { citation: string }[] | undefined) ?? [];
+        const cites = checks.map((x) => x.citation).join(" ");
+        return check(has(r.text, "16-7-21") && has(r.text, "16-7-1"), "didn't cite both § 16-7-21 and § 16-7-1") ?? check(/16-7-21/.test(cites) && /16-7-1\b/.test(cites), `didn't check elements of both (${cites})`)
+          ?? check(c.some((x) => x.startsWith("check_elements") && x.includes("compare_with")), "didn't use compare") ?? check(/intent/i.test(r.text), "didn't name intent as a key difference");
+      } }],
+  },
 ];
 
 async function main() {

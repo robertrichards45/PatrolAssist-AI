@@ -100,3 +100,9 @@ Constraints found so far:
 - Not verified: on a real iPhone Duo; first Xcode 27 CI build.
 - Blocked: MCPD psycopg fix (auto mode denied the push to robertrichards45/MCPD; needs owner).
 - Build 1005 (1.2.0): built on xcode-27 runner (Xcode 27.3, iOS 27.3 SDK) and uploaded to TestFlight 2026-12-19 ~06:00 ET. Run 50477494118.
+
+## 2026-12-19 batch 5: the assessment's top gaps
+- Implemented: check_elements tool + Elements screen (quotes verified against official text, compare two offenses); case law via CourtListener (backend /v1/caselaw/search, court lists for loaded states, 24h cache, fallback to cards); policy manual import (PDF/DOCX/TXT split by headings, preview, batch publish); Department card restyle.
+- Tested: 82 mobile tests, 201 backend tests (mocked CourtListener responses; synthetic manual).
+- Not verified: CourtListener live (needs owner's free API token in PATROLASSIST_COURTLISTENER_TOKEN on Railway); policy import from a real phone; new real-AI scenarios (elements, compare) pending run.
+- Decision for owner/legal review: CourtListener is a nonprofit repository of court opinions, not an official court site; results are labeled with source and link to the full opinion.

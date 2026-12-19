@@ -9,7 +9,7 @@ import hashlib
 import secrets
 from datetime import date, datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -129,6 +129,23 @@ def build_router(get_session, current_user) -> APIRouter:
         m.role = req.role
         s.commit()
         return {"ok": True}
+
+    @r.post("/{org_id}/policies/import")
+    async def import_policies(org_id: int, file: UploadFile = File(...), user: User = Depends(current_user), s: Session = Depends(get_session)):
+        """Split an uploaded policy manual into draft policies. Publishes nothing; the supervisor reviews first."""
+        from . import policy_import as pi
+        membership(s, user, org_id, "supervisor")
+        data = await file.read(pi.MAX_BYTES + 1)
+        try:
+            text = pi.extract_text(file.filename or "", data)
+            drafts = pi.split_policies(text, (file.filename or "Imported policy").rsplit(".", 1)[0])
+        except pi.ImportError_ as e:
+            raise HTTPException(400, str(e))
+        except Exception as e:  # unreadable or damaged file
+            raise HTTPException(400, f"Couldn't read that file ({type(e).__name__}). Try exporting it again as PDF or Word.")
+        s.add(AuditLog(actor=user.email, action="policy.import_previewed", subject=f"org {org_id}", detail={"file": file.filename, "drafts": len(drafts)}))
+        s.commit()
+        return {"drafts": drafts}
 
     @r.post("/{org_id}/policies")
     def publish_policy(org_id: int, req: PolicyReq, user: User = Depends(current_user), s: Session = Depends(get_session)):

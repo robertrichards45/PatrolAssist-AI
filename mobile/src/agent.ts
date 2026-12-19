@@ -6,7 +6,7 @@ import { remindOn } from "./notify";
 import { readKey, uid, writeKey } from "./store";
 
 export type { Effect, LawCard } from "./core/agentCore";
-const io: Io = { read: readKey, write: writeKey, remind: remindOn, uid };
+const io: Io = { read: readKey, write: writeKey, remind: remindOn, uid, caseLaw: api.caseLaw };
 
 export function askAgent(transcript: AgentMsg[], lib: LawLibrary, juris: string[], agency: string): Promise<TurnResult> {
   const ctx: Ctx = { lib, juris, io };

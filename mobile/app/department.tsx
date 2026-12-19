@@ -30,9 +30,9 @@ export default function DepartmentScreen() {
       {dept ? (
         <>
           {/* Your department: a blue identity card with what it gives you. */}
-          <View style={{ borderRadius: 26, shadowColor: "#1D5FE0", shadowOpacity: 0.4, shadowRadius: 20, shadowOffset: { width: 0, height: 12 }, elevation: 8 }}>
-            <LinearGradient colors={["#2B6CF0", "#1A47B8", "#14306F"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 26, padding: 20, gap: 12, overflow: "hidden" }}>
-              <View style={{ position: "absolute", right: -30, bottom: -34, opacity: 0.12 }}><Icon name="shield" size={170} color="#FFFFFF" /></View>
+          <View style={{ borderRadius: 14, overflow: "hidden" }}>
+            <LinearGradient colors={["#172741", "#111D31"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 14, padding: 20, gap: 12, overflow: "hidden" }}>
+              <View style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, backgroundColor: "#8FB2E6" }} />
               <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                 <BadgeEmblem size={50} />
                 <View style={{ flex: 1 }}>
@@ -53,7 +53,7 @@ export default function DepartmentScreen() {
         </>
       ) : (
         <>
-          <View style={[{ backgroundColor: c.card, borderRadius: 24, padding: 18, gap: 14 }, elevation(c)]}>
+          <View style={[{ backgroundColor: c.card, borderRadius: 14, padding: 18, gap: 14 }, elevation(c)]}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
               <Glyph icon="people" hue="blue" size={44} />
               <View style={{ flex: 1 }}>
@@ -66,7 +66,7 @@ export default function DepartmentScreen() {
               style={{ backgroundColor: c.bg, color: c.text, borderRadius: 16, borderWidth: 1.5, borderColor: code.trim().length >= 6 ? c.hues.blue.solid[0] : c.border, paddingVertical: 16, textAlign: "center", fontSize: 24, letterSpacing: 3, fontFamily: FONTS.condBold }} />
             <Button icon="enter-outline" label="Join" disabled={!ready || busy || code.trim().length < 6} onPress={() => run(async () => { await api.orgJoin(code.trim()); setCode(""); await syncDepartment(); })} />
           </View>
-          <View style={[{ backgroundColor: c.card, borderRadius: 24, padding: 18, gap: 14 }, elevation(c)]}>
+          <View style={[{ backgroundColor: c.card, borderRadius: 14, padding: 18, gap: 14 }, elevation(c)]}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
               <Glyph icon="business" hue="violet" size={44} />
               <View style={{ flex: 1 }}>

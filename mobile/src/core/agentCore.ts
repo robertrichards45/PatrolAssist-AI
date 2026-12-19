@@ -4,7 +4,7 @@
  * qualifications) and sends the results back. So law answers are always grounded in the official text on the phone,
  * and nothing about the officer's reports or notes is stored on the server.
  */
-import type { AgentMsg, ToolCall } from "../api";
+import type { AgentMsg, CaseHit, ToolCall } from "../api";
 import { guideFor, INCIDENT_GUIDES } from "./incidents";
 import { CARDS } from "./lessons";
 import { LIVE_CALLS } from "./liveCalls";
@@ -16,8 +16,39 @@ import { newReport, Report } from "../reports";
 import { toolById } from "../tools";
 
 /** Storage and reminders, injected so this logic runs (and is tested) without the phone's native modules. */
-export type Io = { read: <T>(key: string, fallback: T) => Promise<T>; write: <T>(key: string, v: T) => Promise<void>; remind: (dateIso: string, title: string, body: string) => Promise<string | null>; uid: () => string };
-const KEYS = { reports: "reports", notes: "notebook", quals: "qualifications", policies: "policy_library" } as const;
+export type Io = {
+  read: <T>(key: string, fallback: T) => Promise<T>; write: <T>(key: string, v: T) => Promise<void>; remind: (dateIso: string, title: string, body: string) => Promise<string | null>; uid: () => string;
+  /** Published court decisions from the server (CourtListener). Optional: offline or unconfigured, the built-in cards are used. */
+  caseLaw?: (query: string, jurisdictions: string[]) => Promise<{ configured: boolean; results: CaseHit[] }>;
+};
+/** What a court's decision means for an officer in these jurisdictions, by court. */
+function authorityOf(courtId: string): string {
+  if (courtId === "scotus") return "U.S. Supreme Court: binding on every U.S. court on federal constitutional questions. A state can give more protection under its own constitution or statutes.";
+  if (/^ca\d+$|^cadc$/.test(courtId)) return "Federal court of appeals: binding on federal courts in its circuit on federal questions; state courts often follow it but aren't bound.";
+  if (courtId === "armfor") return "Court of Appeals for the Armed Forces: binding in military courts.";
+  if (/app|ctapp|super|commw|distct/.test(courtId)) return "State intermediate appeals court: generally followed in that state unless the state's highest court says otherwise.";
+  return "State highest court: binding in that state on state law.";
+}
+const KEYS = { reports: "reports", notes: "notebook", quals: "qualifications", policies: "policy_library", checks: "element_checks" } as const;
+
+/** One offense broken into its elements: each element quotes the official text, checked word for word on the phone. */
+export type ElementStatus = "met" | "not_shown" | "contradicted" | "unclear";
+export type ElementCheck = {
+  id: string; at: string; key: string; citation: string; title: string; jurisdiction: string;
+  elements: { element: string; quote: string; status: ElementStatus; facts: string }[];
+  missing: string[]; exceptions: { text: string; quote: string }[]; rejected: string[];
+};
+/** Normalize for quote matching: case, whitespace, curly quotes, dashes. */
+export const normText = (t: string) => t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\s+/g, " ").trim();
+/** True when every part of `quote` (split at ellipses) appears in the official text, in order, and the quote has substance. */
+export function quoteInText(quote: string, official: string): boolean {
+  const parts = normText(quote).replace(/^["'\s]+|["'\s]+$/g, "").split(/\s*(?:\.\.\.|\u2026)\s*/).filter(Boolean);
+  if (!parts.length || parts.join(" ").length < 8) return false;
+  const text = normText(official);
+  let from = 0;
+  for (const p of parts) { const i = text.indexOf(p, from); if (i < 0) return false; from = i + p.length; }
+  return true;
+}
 
 export type LawCard = { key: string; citation: string; title: string; jurisdiction: string; excerpt: string };
 export type Effect = { label: string; href: string; params?: Record<string, string>; go?: boolean };
@@ -54,17 +85,64 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
       };
     }
     case "search_case_law": {
-      const words = str(args.topic).toLowerCase().match(/[a-z]{3,}/g) ?? [];
-      const scored = CARDS.filter((c) => c.cite).map((c) => {
+      const topic = str(args.topic);
+      const words = topic.toLowerCase().match(/[a-z]{3,}/g) ?? [];
+      const cards = CARDS.filter((c) => c.cite).map((c) => {
         const hay = `${c.front} ${c.back} ${c.cite} ${c.deck}`.toLowerCase();
         return { c, n: words.filter((w) => hay.includes(w)).length };
-      }).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 4);
-      if (!scored.length) return { result: { found: 0, note: "No decision on this topic in the app's case library. Don't cite one." } };
-      return { result: scored.map(({ c }) => ({ case: c.cite, holding: c.back, question: c.front, authority: c.cite!.includes("U.S.") ? "U.S. Supreme Court: binding on every U.S. court on federal constitutional questions. A state can give more protection under its own constitution or statutes." : "Military authority (UCMJ).", review_status: "Educational summary pending qualified legal review." })) };
+      }).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 3)
+        .map(({ c }) => ({ case: c.cite, holding: c.back, question: c.front, authority: c.cite!.includes("U.S.") ? authorityOf("scotus") : "Military authority (UCMJ).", source: "PatrolAssist case card", review_status: "Educational summary pending qualified legal review." }));
+      let online: Record<string, string>[] = []; let note = "";
+      if (ctx.io.caseLaw) {
+        try {
+          const r = await ctx.io.caseLaw(topic, ctx.juris);
+          if (r.configured) online = r.results.map((h) => ({ case: h.case, court: h.court, date: h.date, excerpt_from_opinion: h.excerpt, link: h.url, authority: authorityOf(h.court_id), source: "CourtListener (published opinion)" }));
+          else note = "Only the app's built-in case cards are available right now.";
+        } catch { note = "The online case law search didn't answer (offline?). Only the built-in case cards were searched."; }
+      }
+      const hits = [...online.slice(0, 5), ...cards.filter((c) => !online.some((o) => o.case.toLowerCase().startsWith(String(c.case).split(",")[0].toLowerCase())))];
+      if (!hits.length) return { result: { found: 0, note: `No decision found on this topic. Don't cite one. ${note}`.trim() } };
+      return { result: { decisions: hits, how_to_use: "Cite only these cases, by the name given. Opinion excerpts are search snippets, not holdings: describe what a case decided only from a case card's holding or a clear excerpt, and point the officer to the link for the full opinion. Prefer U.S. Supreme Court and the officer's own state courts.", ...(note ? { note } : {}) } };
     }
     case "read_law": {
       const e = findByCitation(ctx.lib, ctx.juris, str(args.citation));
       return e ? { result: { citation: e.current.citation, title: e.current.title, official_text: e.current.official_text.slice(0, 9000), source: e.current.official_source_url }, laws: [card(e)] } : { result: { error: "That citation isn't in the law library on this phone." } };
+    }
+    case "check_elements": {
+      const e = findByCitation(ctx.lib, ctx.juris, str(args.citation));
+      if (!e) return { result: { error: "That citation isn't in the law library on this phone. Find it with search_law first." } };
+      const official = e.current.official_text;
+      const STATUS: ElementStatus[] = ["met", "not_shown", "contradicted", "unclear"];
+      const given = (Array.isArray(args.elements) ? (args.elements as Record<string, unknown>[]) : []).map((x) => ({
+        element: str(x.element).trim(), quote: str(x.quote).trim(),
+        status: (STATUS.includes(str(x.status) as ElementStatus) ? str(x.status) : "unclear") as ElementStatus, facts: str(x.facts).trim(),
+      })).filter((x) => x.element);
+      const elements = given.filter((x) => quoteInText(x.quote, official));
+      const rejected = given.filter((x) => !elements.includes(x)).map((x) => x.element);
+      if (!elements.length) return { result: { error: "None of the element quotes match the official text word for word. Call read_law and quote the statute exactly (use ... between separate parts)." } };
+      const exceptions = (Array.isArray(args.exceptions) ? (args.exceptions as Record<string, unknown>[]) : [])
+        .map((x) => ({ text: str(x.text).trim(), quote: str(x.quote).trim() })).filter((x) => x.text && quoteInText(x.quote, official));
+      const check: ElementCheck = {
+        id: ctx.io.uid(), at: new Date().toISOString(), key: `${e.current.jurisdiction}|${e.current.citation}`, citation: e.current.citation, title: e.current.title,
+        jurisdiction: e.current.jurisdiction, elements, missing: (Array.isArray(args.missing_facts) ? (args.missing_facts as unknown[]).map(str).filter(Boolean) : []).slice(0, 12), exceptions, rejected,
+      };
+      const prev = await ctx.io.read<ElementCheck[]>(KEYS.checks, []);
+      await ctx.io.write(KEYS.checks, [check, ...prev].slice(0, 12));
+      // Comparing: show this check next to the most recent check of the offense it's compared with.
+      const other = str(args.compare_with) ? prev.find((p) => p.citation.toLowerCase() === str(args.compare_with).trim().toLowerCase()) : undefined;
+      const ids = other ? `${other.id},${check.id}` : check.id;
+      return {
+        result: {
+          citation: check.citation, elements_checked: elements.length,
+          met: elements.filter((x) => x.status === "met").map((x) => x.element),
+          not_shown: elements.filter((x) => x.status === "not_shown" || x.status === "unclear").map((x) => x.element),
+          contradicted: elements.filter((x) => x.status === "contradicted").map((x) => x.element),
+          ...(rejected.length ? { dropped: rejected, dropped_reason: "These quotes weren't found word for word in the official text, so they aren't shown. Re-read with read_law and call again if they matter." } : {}),
+          next: "The checklist is on the officer's screen. Answer in a few lines: which elements the facts cover, which are missing, and the facts to get. It's a potential offense, not a charging decision.",
+        },
+        effect: { label: other ? "Compare elements" : "Open elements checklist", href: "/elements", params: { ids } },
+        laws: [card(e)],
+      };
     }
     case "show_law": {
       const e = findByCitation(ctx.lib, ctx.juris, str(args.citation));

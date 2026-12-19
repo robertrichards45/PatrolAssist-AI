@@ -146,8 +146,9 @@ export default function Law() {
           place={jName(open.current.jurisdiction)} effective={open.current.effective_date ?? undefined} />
         <View style={{ flexDirection: "row", gap: 10 }}>
           <MiniAction label="Ask about this law" icon="sparkles" hue="violet" onPress={() => router.push({ pathname: "/assistant", params: { q: `Explain ${open.current.citation} (${open.current.title}) in plain words. When does it apply on patrol?` } })} />
-          <MiniAction label="Official source" icon="open-outline" hue="blue" onPress={() => Linking.openURL(open.current.official_source_url)} />
+          <MiniAction label="Check elements" icon="list" hue="green" onPress={() => router.push({ pathname: "/assistant", params: { q: `Break down the elements of ${open.current.citation} (${open.current.title}) and what facts I'd need for each.` } })} />
         </View>
+        <Button small kind="ghost" icon="open-outline" label="Official source" onPress={() => Linking.openURL(open.current.official_source_url)} />
         {cur && cur.entry.cite === `${open.current.jurisdiction}|${open.current.citation}` ? <CuratedCard m={cur} /> : v ? <AtAGlance text={v.official_text} /> : null}
         {v ? (
           <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 18, gap: 10 }, elevation(c)]}>

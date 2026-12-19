@@ -1,5 +1,9 @@
 # 1.2.0
 
+- **Elements checklist.** Ask what an offense requires, what's missing, or the difference between two offenses. The Assistant breaks the statute into its elements, each quoting the official text (checked word for word on the phone; anything that doesn't match is dropped), marks which facts cover each element, and lists the facts still to get. Two offenses show side by side. Also from any law page: "Check elements".
+- **Real case law.** Case law searches published opinions from the U.S. Supreme Court, the officer's state appellate courts and federal circuit (CourtListener), with a link to each full opinion, plus the built-in Supreme Court cards. The Assistant can still only cite cases a search returned.
+- **Policy manual import.** Supervisors can import a PDF or Word policy manual. It's split into separate policies by heading, in the department's exact words, for review before publishing.
+
 - **Professional look.** One navy base, steel-gray panels, flat icon plates in muted tool colors, amber only for the main action. The cartoon night scene, glossy rainbow tiles and red light-bar glow are gone. Tool headers are one navy style with the tool's color on the edge.
 - **iPhone Duo.** Built with Xcode 27 and the iOS 27.1 SDK so the app fills both screens (closed and open) instead of running at a fixed size in the middle. Closed: single column. Open: two-column cards and three-column tools; list-and-detail side by side only on wider screens (open and sideways, or iPad), so the open portrait screen isn't cramped.
 

@@ -18,6 +18,7 @@ export const DEFAULT_SETTINGS: Settings = { serverUrl: "", token: "", biometricL
 export type Policy = { number: string; title: string; category: string; version: number; text: string; effective_date: string | null; change_note: string; published_at: string; status: string; changed_since: boolean; history: { version: number; published_at: string; change_note: string; status: string }[] };
 
 export type ToolCall = { id: string; type: "function"; function: { name: string; arguments: string } };
+export type CaseHit = { case: string; case_name: string; citation: string; court: string; court_id: string; date: string; url: string; excerpt: string };
 export type AgentMsg = { role: "user" | "assistant" | "tool"; content: string; tool_calls?: ToolCall[]; tool_call_id?: string };
 
 export class OfflineError extends Error { constructor() { super("No server is connected. This feature turns on when your agency connects one in Settings, then Server."); } }
@@ -78,7 +79,7 @@ async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000, 
     res = await fetch(s.serverUrl.replace(/\/$/, "") + path, {
       ...init,
       signal: ctl.signal,
-      headers: { "Content-Type": "application/json", ...(s.token ? { Authorization: `Bearer ${s.token}` } : {}), ...(init.headers ?? {}) },
+      headers: { ...(init.body instanceof FormData ? {} : { "Content-Type": "application/json" }), ...(s.token ? { Authorization: `Bearer ${s.token}` } : {}), ...(init.headers ?? {}) },
     });
   } catch {
     setReachable(false);
@@ -114,6 +115,8 @@ export const api = {
     call<{ text: string; unsupported: { token: string; kind: string }[] }>("/v1/ai/report", { method: "POST", body: JSON.stringify({ facts, draft, person, terms }) }, 60000),
   aiAgent: (messages: AgentMsg[], jurisdictions: string[], agency: string, today: string) =>
     call<AgentMsg>("/v1/ai/agent", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency, today }) }, 90000),
+  caseLaw: (query: string, jurisdictions: string[]) =>
+    call<{ configured: boolean; results: CaseHit[] }>("/v1/caselaw/search", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000),
   aiInterpret: (query: string, jurisdictions: string[]) =>
     call<{ understood: string; searches: string[] }>("/v1/ai/interpret", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000),
   aiAssistant: (messages: { role: "user" | "assistant"; content: string }[], jurisdictions: string[], agency: string) =>
@@ -124,6 +127,12 @@ export const api = {
   orgCreate: (name: string, agency_type: string) => call<{ id: number; name: string; invite_code: string }>("/v1/orgs", { method: "POST", body: JSON.stringify({ name, agency_type }) }),
   orgLeave: (id: number) => call<{ left: boolean }>(`/v1/orgs/${id}/leave`, { method: "POST" }),
   policies: (orgId: number, since: string | null) => call<{ server_time: string; policies: Policy[] }>(`/v1/orgs/${orgId}/policies${since ? `?since=${encodeURIComponent(since)}` : ""}`),
+  /** Upload a policy manual (PDF, Word, text); the server splits it into drafts and publishes nothing. */
+  importPolicies: (orgId: number, file: { uri: string; name: string; mimeType?: string | null }) => {
+    const form = new FormData();
+    form.append("file", { uri: file.uri, name: file.name, type: file.mimeType || "application/octet-stream" } as unknown as Blob);
+    return call<{ drafts: { number: string; title: string; text: string }[] }>(`/v1/orgs/${orgId}/policies/import`, { method: "POST", body: form }, 120000);
+  },
   publishPolicy: (orgId: number, p: { number: string; title: string; category: string; text: string; effective_date?: string | null; change_note: string }) =>
     call<{ version: number }>(`/v1/orgs/${orgId}/policies`, { method: "POST", body: JSON.stringify(p) }),
   registerPush: (token: string, jurisdictions: string[]) => call<{ ok: boolean }>("/v1/push/register", { method: "POST", body: JSON.stringify({ token, jurisdictions }) }),

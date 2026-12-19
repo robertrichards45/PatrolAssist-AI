@@ -74,6 +74,11 @@ class AgentReq(BaseModel):
     today: str = ""
 
 
+class CaseLawReq(BaseModel):
+    query: str = Field(min_length=2, max_length=300)
+    jurisdictions: list[str] = Field(default_factory=list, max_length=12)
+
+
 class InterpretReq(BaseModel):
     query: str = Field(max_length=500)
     jurisdictions: list[str] = Field(default_factory=list, max_length=12)
@@ -447,6 +452,19 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             raise HTTPException(502, f"The AI service didn't answer: {type(e).__name__}")
         record_spend(s, out.pop("_usage", None))
         return out
+
+    caselaw_limit = RateLimiter(120, 3600)
+
+    @app.post("/v1/caselaw/search")
+    def caselaw_search(req: CaseLawReq, user: User = Depends(current_user)):
+        """Published court decisions on a topic, from CourtListener, limited to courts that matter for the officer."""
+        from . import caselaw
+        if not caselaw_limit.allow(f"u{user.id}"):
+            raise HTTPException(429, "Too many case law searches. Try again later.")
+        try:
+            return caselaw.search(req.query, req.jurisdictions)
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"The case law service didn't answer: {type(e).__name__}")
 
     # ---------------- feedback / content ----------------
     @app.post("/v1/feedback")
