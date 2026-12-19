@@ -46,7 +46,7 @@ The single place any developer or AI session reads first to see what is done, ho
 | 15 | Security | Partial | Face ID, TOTP, scrypt, tokens, rate limits, device sign-in rate-limited, keys server-only. No CJIS claim; synthetic data only |
 | 16 | AI cost controls | Implemented, tested | Per-user daily limit (free 40/day during testing); one charge per question; failed calls not charged; daily token use per model recorded; estimated $ on the owner dashboard (/admin); daily budget cutoff `PATROLASSIST_AI_DAILY_BUDGET_USD` (default $10) pauses AI with a clear message. Owner portal needs `PATROLASSIST_ADMIN_TOKEN` set on Railway by the owner. Todo: caching, per-department usage |
 | 18 | Diagnostics | Not started | |
-| 19 | Real-AI conversational test suite | Started | tools-eval/realai-tools.ts harness + Test log below. Needs an automated runner (blocked: this workspace can't reach the server directly) |
+| 19 | Real-AI conversational test suite | Implemented, running | `mobile/tools-eval/realai-suite.ts` + GitHub Actions "Real-AI suite" (manual run; input `only` filters scenarios). 9 scenarios / 14 turns: directive §4 DUI chain, plain-words resisting (TX), test-drive theft (FL), nonexistent-section trap, Terry frisk (case library), state not loaded, report edit with confirm-before-remove, no policies published, DV with multiple offenses (OH). Report artifact `realai-report.json`. Todo: latency/cost per conversation in the report; more states and Live Calls |
 | 20 | TestFlight | Done for build 1001 | See builds table |
 
 ## Test log (actual results)
@@ -67,6 +67,8 @@ The single place any developer or AI session reads first to see what is done, ho
 - Law Lookup interpret: "he swallowed a baggie when I walked up" (TX) → tampering with physical evidence + possession; "test drive, never came back" (FL) → grand theft / unauthorized use / theft by fraud. Polish with AI: grammar fixed, no facts added, 0 unsupported tokens.
 
 **2026-12-19 02:35, real-AI report editing (gpt-6.2-sol, new conversation):** "Add to my DUI report that he refused the breath test at 0125. And the beer wasn't in the console, it was in the passenger's cupholder." → list_reports → read_report → update_report (correct fact by id, add refusal at 01:25, no invented source) → "Saved… You can undo." Then "Take out the line about the beer belonging to the passenger" → it asked for confirmation first; on "yes" it called update_report with the right fact id and confirmed:true. It resent the unchanged location (fixed: unchanged values are ignored).
+
+**2026-12-19 03:35–03:50, Real-AI suite (GitHub Actions, live server, gpt-6.2-sol):** run 1: 11/14. Faults: DUI first turn asked a question without naming DUI or searching; the trap didn't say § 99.99 doesn't exist (it answered with the real jaywalking statutes instead); and one test bug (curly apostrophe). Also found: update_report couldn't edit actions. Fixed instructions and the tool. Run 2: 13/14; the remaining "failure" was a test-pattern bug (the answer correctly said "I couldn't find the Penal Code section you gave"), fixed in the suite. Typical turn 2–9 s; the DV scenario took 12 s with 4 law searches (it found Ohio strangulation § 2903.18 and advised EMS first).
 
 ## Open decisions for the owner
 
