@@ -14,7 +14,7 @@ export default function LiveCallScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const call = LIVE_CALLS.find((x) => x.id === id);
   const c = usePalette();
-  const { wide } = useLayout();
+  const { split: wide } = useLayout();
   const [mastery, setMastery] = useStored<Mastery>(K.mastery, {});
   const [run, setRun] = useState<LiveRun | null>(call ? startLive(call) : null);
   const [draft, setDraft] = useState("");

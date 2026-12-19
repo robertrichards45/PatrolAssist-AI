@@ -14,103 +14,103 @@ import { useColorScheme } from "react-native";
 type Hue = { solid: [string, string]; soft: string; fg: string; ink: string };
 const dark = {
   scheme: "dark" as "dark" | "light",
-  bg: "#0A1019",
-  bgTop: "#0F1824",
-  glow: "rgba(38,84,150,0.55)", // the blue wash at the top of every screen
-  card: "#121C29",
-  cardTop: "#152131",           // cards shade from cardTop to card
-  cardAlt: "#1A2636",           // pressed / inset
-  border: "#223043",
-  hairline: "rgba(255,255,255,0.07)",
-  highlight: "rgba(255,255,255,0.05)",
-  text: "#EEF2F7",
-  muted: "#8A98AC",
-  faint: "#7E8CA0",             // ≥ 4.5:1 on every dark surface
-  accent: "#F5A524",            // dash amber — fills
-  accent2: "#E8891A",           // amber gradient end
-  accentText: "#F5A524",
+  bg: "#0B1017",
+  bgTop: "#0E1520",
+  glow: "rgba(30,58,104,0.35)",
+  card: "#121922",
+  cardTop: "#141C26",
+  cardAlt: "#1A2330",
+  border: "#222C39",
+  hairline: "rgba(255,255,255,0.06)",
+  highlight: "rgba(255,255,255,0.03)",
+  text: "#E7ECF2",
+  muted: "#8F9AA9",
+  faint: "#818C9B",             // ≥ 4.5:1 on every dark surface
+  accent: "#E3A534",            // amber: the one primary action
+  accent2: "#C98A1E",
+  accentText: "#E8AE45",
   onAccent: "#1B1206",
-  accentSoft: "rgba(245,165,36,0.14)",
-  gold: "#F5A524",
-  goldSoft: "rgba(245,165,36,0.14)",
-  info: "#6EA1FF",
-  infoSoft: "rgba(110,161,255,0.14)",
-  warn: "#F5A524",
-  success: "#34D399",
-  successSoft: "rgba(52,211,153,0.14)",
-  danger: "#F87171",
-  dangerSoft: "rgba(248,113,113,0.14)",
+  accentSoft: "rgba(227,165,52,0.13)",
+  gold: "#E3A534",
+  goldSoft: "rgba(227,165,52,0.13)",
+  info: "#7AA2E0",
+  infoSoft: "rgba(122,162,224,0.12)",
+  warn: "#E3A534",
+  success: "#4CC495",
+  successSoft: "rgba(76,196,149,0.12)",
+  danger: "#EF7676",
+  dangerSoft: "rgba(239,118,118,0.12)",
   shadow: "#000000",
-  band: ["rgba(0,0,0,0)", "rgba(0,0,0,0)"] as [string, string], // no band at night: the glow does the job
-  bandText: "#EEF2F7",
-  bandMuted: "#8A98AC",
-  tabBar: "rgba(16,24,38,0.94)",
-  headerBg: "#182C4C",          // matches the top of the glow so the header melts into it
+  band: ["rgba(0,0,0,0)", "rgba(0,0,0,0)"] as [string, string],
+  bandText: "#E7ECF2",
+  bandMuted: "#8F9AA9",
+  tabBar: "rgba(14,20,29,0.96)",
+  headerBg: "#14243C",          // matches the top of the navy wash so the header melts into it
   statusBar: "light" as "light" | "dark",
+  // Muted tool-family tints: enough to find a tool by color, quiet enough to look like work equipment.
   hues: {
-    blue: { solid: ["#4FA3FF", "#1D5FE0"], soft: "rgba(79,163,255,0.16)", fg: "#FFFFFF", ink: "#7DB8FF" },
-    violet: { solid: ["#8B7BFF", "#4B2FD6"], soft: "rgba(139,123,255,0.18)", fg: "#FFFFFF", ink: "#A99CFF" },
-    green: { solid: ["#2FD9A0", "#0A8F6A"], soft: "rgba(47,217,160,0.16)", fg: "#FFFFFF", ink: "#5EE6B8" },
-    cyan: { solid: ["#38BDF8", "#0284C7"], soft: "rgba(56,189,248,0.16)", fg: "#FFFFFF", ink: "#6CCFFA" },
-    amber: { solid: ["#FFC24D", "#F07A16"], soft: "rgba(255,194,77,0.16)", fg: "#1B1206", ink: "#FFC24D" },
-    rose: { solid: ["#FB7185", "#E11D48"], soft: "rgba(251,113,133,0.16)", fg: "#FFFFFF", ink: "#FD8A9B" },
-    slate: { solid: ["#94A3B8", "#56657C"], soft: "rgba(148,163,184,0.16)", fg: "#FFFFFF", ink: "#B4C0D0" },
+    blue: { solid: ["#355A8A", "#2A4870"], soft: "rgba(122,162,224,0.12)", fg: "#FFFFFF", ink: "#8FB2E6" },
+    violet: { solid: ["#55548A", "#444373"], soft: "rgba(160,156,220,0.12)", fg: "#FFFFFF", ink: "#ABA8E0" },
+    green: { solid: ["#2C6A58", "#235647"], soft: "rgba(111,191,158,0.12)", fg: "#FFFFFF", ink: "#7FC9AA" },
+    cyan: { solid: ["#2D627B", "#244F64"], soft: "rgba(121,184,208,0.12)", fg: "#FFFFFF", ink: "#86C2DA" },
+    amber: { solid: ["#E3A534", "#C98A1E"], soft: "rgba(227,165,52,0.13)", fg: "#1B1206", ink: "#E8AE45" },
+    rose: { solid: ["#854450", "#6E3843"], soft: "rgba(220,130,142,0.12)", fg: "#FFFFFF", ink: "#DE97A1" },
+    slate: { solid: ["#465264", "#394353"], soft: "rgba(148,163,184,0.12)", fg: "#FFFFFF", ink: "#AEB9C8" },
   } as Record<HueKey, Hue>,
 };
 export type HueKey = "blue" | "violet" | "green" | "cyan" | "amber" | "rose" | "slate";
 
 const light: typeof dark = {
   scheme: "light",
-  bg: "#F3F5F9",
-  bgTop: "#F3F5F9",
+  bg: "#F3F5F8",
+  bgTop: "#F3F5F8",
   glow: "rgba(0,0,0,0)",
   card: "#FFFFFF",
   cardTop: "#FFFFFF",
-  cardAlt: "#EEF3FA",
-  border: "#E2E7EF",
-  hairline: "#E6EAF0",
+  cardAlt: "#EEF2F6",
+  border: "#E1E6ED",
+  hairline: "#E5E9EF",
   highlight: "rgba(255,255,255,0)",
-  text: "#0F1B2E",
-  muted: "#5E6A7D",
-  faint: "#66728A",             // ≥ 4.5:1 on white and on the page
-  accent: "#F0A030",
-  accent2: "#E8891A",
-  accentText: "#A65A00",        // amber dark enough to read on white
+  text: "#0F172A",
+  muted: "#586477",
+  faint: "#64708A",             // ≥ 4.5:1 on white and on the page
+  accent: "#E5A23A",
+  accent2: "#C98A1E",
+  accentText: "#94580A",        // amber dark enough to read on white
   onAccent: "#1B1206",
-  accentSoft: "rgba(232,137,26,0.12)",
-  gold: "#A65A00",
-  goldSoft: "rgba(232,137,26,0.12)",
-  info: "#2F6FED",
-  infoSoft: "#E8F0FF",
-  warn: "#A65A00",
-  success: "#0E8A5F",
-  successSoft: "#E4F7EE",
-  danger: "#C9362B",
-  dangerSoft: "#FDECEA",
-  shadow: "#0F1B2E",
-  band: ["#13233B", "#0B1626"],
+  accentSoft: "rgba(201,138,30,0.12)",
+  gold: "#94580A",
+  goldSoft: "rgba(201,138,30,0.12)",
+  info: "#2D5A94",
+  infoSoft: "#EAF0F8",
+  warn: "#94580A",
+  success: "#1D7A57",
+  successSoft: "#E6F3ED",
+  danger: "#B9332A",
+  dangerSoft: "#FBECEA",
+  shadow: "#0F172A",
+  band: ["#132440", "#0E1B30"],
   bandText: "#FFFFFF",
-  bandMuted: "#9FB0C8",
-  tabBar: "rgba(255,255,255,0.97)",
-  headerBg: "#F3F5F9",
+  bandMuted: "#A3B1C6",
+  tabBar: "rgba(255,255,255,0.98)",
+  headerBg: "#F3F5F8",
   statusBar: "dark",
   hues: {
-    blue: { solid: ["#4FA3FF", "#1D5FE0"], soft: "#E8F0FF", fg: "#FFFFFF", ink: "#1D5FE0" },
-    violet: { solid: ["#8B7BFF", "#4B2FD6"], soft: "#F0ECFF", fg: "#FFFFFF", ink: "#5B3FE0" },
-    green: { solid: ["#2FD9A0", "#0A8F6A"], soft: "#E2F7EF", fg: "#FFFFFF", ink: "#0A7F5E" },
-    cyan: { solid: ["#38BDF8", "#0284C7"], soft: "#E1F4FC", fg: "#FFFFFF", ink: "#0270AC" },
-    amber: { solid: ["#FFC24D", "#F07A16"], soft: "#FFF1DD", fg: "#1B1206", ink: "#A65A00" },
-    rose: { solid: ["#FB7185", "#E11D48"], soft: "#FDECEF", fg: "#FFFFFF", ink: "#C81E43" },
-    slate: { solid: ["#94A3B8", "#56657C"], soft: "#EEF1F5", fg: "#FFFFFF", ink: "#4B5B72" },
+    blue: { solid: ["#355A8A", "#2A4870"], soft: "#EAF0F8", fg: "#FFFFFF", ink: "#2D5A94" },
+    violet: { solid: ["#55548A", "#444373"], soft: "#EFEEF8", fg: "#FFFFFF", ink: "#4F4C99" },
+    green: { solid: ["#2C6A58", "#235647"], soft: "#E7F3EE", fg: "#FFFFFF", ink: "#2A6B55" },
+    cyan: { solid: ["#2D627B", "#244F64"], soft: "#E6F1F6", fg: "#FFFFFF", ink: "#28637E" },
+    amber: { solid: ["#E5A23A", "#C98A1E"], soft: "#FBF1DF", fg: "#1B1206", ink: "#94580A" },
+    rose: { solid: ["#854450", "#6E3843"], soft: "#F8ECEE", fg: "#FFFFFF", ink: "#93394A" },
+    slate: { solid: ["#465264", "#394353"], soft: "#EEF1F5", fg: "#FFFFFF", ink: "#4B5B72" },
   },
 };
 
 /** Lift for cards and panels: a soft shadow in daylight, a hairline and top highlight at night. */
 export function elevation(c: Palette, level: 1 | 2 = 1) {
-  if (c.scheme === "dark") return { borderWidth: 1, borderColor: c.hairline, borderTopColor: "rgba(255,255,255,0.10)" };
+  if (c.scheme === "dark") return { borderWidth: 1, borderColor: c.border };
   return {
-    borderWidth: 0,
-    shadowColor: c.shadow, shadowOpacity: level === 1 ? 0.07 : 0.13, shadowRadius: level === 1 ? 14 : 24, shadowOffset: { width: 0, height: level === 1 ? 6 : 12 },
+    shadowColor: c.shadow, borderWidth: 1, borderColor: c.border, shadowOpacity: level === 1 ? 0.04 : 0.08, shadowRadius: level === 1 ? 6 : 14, shadowOffset: { width: 0, height: level === 1 ? 2 : 6 },
     elevation: level === 1 ? 2 : 6,
   };
 }
@@ -152,7 +152,7 @@ export const TYPE = {
 } as const;
 
 /** Radius by role, not one radius for everything. */
-export const RADIUS = { plate: 8, control: 14, row: 16, panel: 20 } as const;
+export const RADIUS = { plate: 6, control: 10, row: 12, panel: 14 } as const;
 
 /** Tool families by hue. Older call sites pass these names to Tile's color. */
 export const TOOL_COLORS: Record<string, HueKey> = {

@@ -42,7 +42,7 @@ function GlassButton({ icon, label, onPress, dot }: { icon: IconName; label: str
 export default function Home() {
   const c = usePalette();
   const insets = useSafeAreaInsets();
-  const { wide } = useLayout();
+  const { wide, width } = useLayout();
   const big = (useWindowDimensions().fontScale || 1) >= 1.3;
   const { profile, pack } = useAgency();
   const [settings] = useSettings();
@@ -74,7 +74,7 @@ export default function Home() {
   const greeting = hour < 5 ? "Stay safe tonight" : hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening";
   const stamp = new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }).toUpperCase();
   const who = settings.officerName ? `Officer ${settings.officerName}` : [pack.label, ...names.slice(0, 1)].join(", ");
-  const sceneH = 300 + insets.top * 0.5;
+  const sceneH = 236 + insets.top * 0.5;
 
   const askEnd = () => Alert.alert("End your shift?", "Your shift counts reset. Reports and notes stay saved.", [
     { text: "Keep working", style: "cancel" }, { text: "End shift", style: "destructive", onPress: () => setShift(endShift()) },
@@ -98,7 +98,7 @@ export default function Home() {
         </View>
       </NightScene>
 
-      <View style={{ paddingHorizontal: 16, gap: 14, marginTop: -78, width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center" }}>
+      <View style={{ paddingHorizontal: 16, gap: 14, marginTop: -64, width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center" }}>
         <DutyCard shift={shift} callSign={settings.callSign} reports={reportsThisShift(shift, reports)} mastery={avgMastery}
           onStart={() => setShift(startShift())} onEnd={askEnd} />
 
@@ -122,7 +122,7 @@ export default function Home() {
             ["Write a report", "Facts to signed PDF", "document-text", "blue", () => openTool(TOOLS.find((t) => t.id === "reports")!)],
             ["Incident guide", "What to cover, by call", "clipboard", "green", () => openTool(TOOLS.find((t) => t.id === "incidents")!)],
           ] as const).map(([title, sub, icon, hue, go]) => (
-            <View key={title} style={{ width: big ? "100%" : wide ? "23%" : "48%", flexGrow: 1 }}>
+            <View key={title} style={{ width: big ? "100%" : width >= 900 ? "23%" : "48%", flexGrow: 1 }}>
               <ActionCard title={title} sub={sub} icon={icon} hue={hue} onPress={go} />
             </View>
           ))}

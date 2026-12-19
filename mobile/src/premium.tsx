@@ -1,7 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import React, { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Dimensions, Easing, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
-import Svg, { Circle, Defs, G, Path, RadialGradient, Rect, Stop, LinearGradient as SvgLinear } from "react-native-svg";
+import Svg, { Circle, Defs, G, Path, Pattern, RadialGradient, Rect, Stop, LinearGradient as SvgLinear } from "react-native-svg";
 import { elapsed, onDuty, Shift } from "./core/shift";
 import { HueKey, usePalette } from "./theme";
 import { toolById } from "./tools";
@@ -35,69 +35,27 @@ function useLightBar() {
  * patrol car whose light bar washes the street red and blue. In daylight mode it's dusk.
  * Purely decorative, hidden from screen readers.
  */
+/**
+ * The header band at the top of Home: deep navy with a faint grid and the badge as a watermark.
+ * Purely decorative, hidden from screen readers. (Name kept for existing call sites.)
+ */
 export function NightScene({ height = 300, children }: { height?: number; children?: ReactNode }) {
   const c = usePalette();
-  const day = c.scheme === "light";
-  const { red, blue } = useLightBar();
-  const road = height - 114;
-  // Drawn 1:1 at the screen's width: the skyline repeats on wide screens instead of being blown up and cropped.
-  const [vw, setVw] = useState(Math.max(W, Math.round(Dimensions.get("window").width)));
-  const sky = day ? ["#1B3A6B", "#2C4F86", "#E79A5B"] : ["#050914", "#0D1A33", "#1B2E57"];
-  const towers = useMemo(() => {
-    const spec: [number, number, number][] = [[0, 48, 120], [52, 36, 170], [92, 60, 90], [156, 40, 200], [200, 70, 130], [274, 34, 160], [312, 50, 105], [366, 40, 140]];
-    const reps = Math.ceil(vw / 410);
-    const all: [number, number, number][] = [];
-    for (let r = 0; r < reps; r++) for (const [x, w, h] of spec) all.push([x + r * 410, w, (h * (r % 2 ? 0.85 : 1) + (r % 3) * 14) | 0]);
-    return all.map(([x, w, h], k) => {
-      const windows: { x: number; y: number; lit: boolean }[] = [];
-      for (let i = 0; i < Math.max(1, Math.floor((w - 8) / 11)); i++)
-        for (let j = 0; j < Math.max(1, Math.floor(h / 14)); j++) windows.push({ x: x + 6 + i * 11, y: road - h + 10 + j * 14, lit: (i * 7 + j * 3 + x + k) % 5 === 0 });
-      return { x, w, h, windows };
-    });
-  }, [road, vw]);
-  const svgProps = { width: "100%" as const, height, viewBox: `0 0 ${vw} ${height}`, preserveAspectRatio: "xMidYMax slice" as const };
-  const carX = vw / 2 - 45; // centered (on a phone this lands where the original drawing had it)
-  const car = `translate(${carX},${height - 168}) scale(.82)`;
-  const moonX = vw - 118; // low between the towers, clear of the top-right buttons
+  const dark = c.scheme === "dark";
   return (
-    <View style={{ height, overflow: "hidden" }} onLayout={(e) => { const w = Math.max(W, Math.round(e.nativeEvent.layout.width)); if (w !== vw) setVw(w); }}>
+    <View style={{ height, overflow: "hidden" }}>
       <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Svg {...svgProps}>
+        <LinearGradient colors={dark ? ["#17294A", "#101C30", c.bg] : ["#132440", "#18304F", "#1E3A5E"]} locations={[0, 0.6, 1]} style={StyleSheet.absoluteFill} />
+        <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
           <Defs>
-            <SvgLinear id="sky" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={sky[0]} /><Stop offset="0.6" stopColor={sky[1]} /><Stop offset="1" stopColor={sky[2]} /></SvgLinear>
+            <Pattern id="grid" width={28} height={28} patternUnits="userSpaceOnUse">
+              <Path d="M28 0H0V28" fill="none" stroke="#FFFFFF" strokeOpacity={0.045} strokeWidth={1} />
+            </Pattern>
           </Defs>
-          <Rect width={vw} height={height} fill="url(#sky)" />
-          <Circle cx={moonX} cy={112} r={70} fill={day ? "#FFD08A" : "#9DB4DA"} opacity={0.1} />
-          {towers.map((t) => (
-            <G key={t.x}>
-              <Rect x={t.x} y={road - t.h} width={t.w} height={t.h + 30} fill={day ? "#22385F" : "#0F1E3A"} />
-              {t.windows.map((w, i) => <Rect key={i} x={w.x} y={w.y} width={5} height={7} fill={w.lit ? "#F6C86B" : day ? "#30486F" : "#1B2D50"} opacity={0.9} />)}
-            </G>
-          ))}
-          <Rect y={road} width={vw} height={114} fill={day ? "#1A2B48" : "#070C18"} />
-          <G transform={car}>
-            <Path d="M8 46 L22 24 Q28 14 44 13 L110 13 Q126 14 134 24 L150 40 Q160 42 162 52 L162 60 L0 60 L0 52 Q0 46 8 46Z" fill="#0A0F1A" />
-            <Path d="M30 26 L44 17 L74 17 L74 33 L24 33Z M80 17 L108 17 Q120 18 128 33 L80 33Z" fill="#2B4A7A" opacity={0.8} />
-            <Rect x={0} y={40} width={162} height={6} fill="#E5EBF3" opacity={0.85} />
-            <Circle cx={34} cy={60} r={12} fill="#05070C" stroke="#3A4558" strokeWidth={3} />
-            <Circle cx={128} cy={60} r={12} fill="#05070C" stroke="#3A4558" strokeWidth={3} />
-            <Path d="M162 48 L240 38 L240 66 Z" fill="#FFF3C4" opacity={0.18} />
-          </G>
+          <Rect width="100%" height="100%" fill="url(#grid)" />
         </Svg>
-        {/* Light bar: each color is its own layer so it can flash without redrawing the city. */}
-        {([["r", red, "#EF4444", -0.22, 58, "#FF4D4D"], ["b", blue, "#3B82F6", 0.22, 82, "#4D8DFF"]] as const).map(([id, op, col, off, lampX, lamp]) => (
-          <Animated.View key={id} style={[StyleSheet.absoluteFill, { opacity: op }]}>
-            <Svg {...svgProps}>
-              <Defs>
-                <RadialGradient id={`g${id}`} cx={(carX + 81) / vw + off * (W / vw)} cy={0.78} r={0.5 * Math.min(1, W / vw) + 0.1 * (1 - Math.min(1, W / vw))}><Stop offset="0" stopColor={col} stopOpacity={day ? 0.6 : 0.75} /><Stop offset="1" stopColor={col} stopOpacity={0} /></RadialGradient>
-              </Defs>
-              <Rect width={vw} height={height} fill={`url(#g${id})`} />
-              <G transform={car}><Rect x={lampX} y={5} width={22} height={8} rx={2} fill={lamp} /></G>
-            </Svg>
-          </Animated.View>
-        ))}
-        {/* Fade into the page so the cards below sit on solid ground. */}
-        <LinearGradient colors={["rgba(0,0,0,0)", c.bg]} locations={[0.55, 1]} style={StyleSheet.absoluteFill} />
+        <View style={{ position: "absolute", right: -30, top: 20, opacity: 0.04 }}><BadgeEmblem size={200} /></View>
+        {dark ? <LinearGradient colors={["rgba(0,0,0,0)", c.bg]} locations={[0.55, 1]} style={StyleSheet.absoluteFill} /> : null}
       </View>
       {children}
     </View>
@@ -196,10 +154,9 @@ export function DutyCard({ shift, callSign, reports, mastery, onStart, onEnd }: 
   const clock = on ? elapsed(shift, now) : "00:00:00";
   return (
     <View style={{ borderRadius: 26, shadowColor: "#000", shadowOpacity: dark ? 0.55 : 0.2, shadowRadius: 26, shadowOffset: { width: 0, height: 16 }, elevation: 10 }}>
-      <LinearGradient colors={dark ? ["#22304F", "#33476F", "#1A2640", "#101A2E"] : ["#FFFFFF", "#F4F7FC", "#E9EEF7"]} locations={dark ? [0, 0.35, 0.6, 1] : [0, 0.4, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+      <LinearGradient colors={dark ? ["#17212E", "#131B26"] : ["#FFFFFF", "#FFFFFF"]} locations={[0, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
         style={{ borderRadius: 26, padding: 16, paddingHorizontal: 18, overflow: "hidden", borderWidth: 1, borderColor: dark ? "rgba(255,255,255,0.16)" : "#FFFFFF" }}>
         {/* A faint holographic tint, like the foil on an ID card. */}
-        <LinearGradient colors={["rgba(255,120,120,0.10)", "rgba(120,170,255,0.14)", "rgba(120,255,200,0.08)", "rgba(255,220,120,0.10)"]} start={{ x: 0, y: 1 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
         <Sheen />
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
           {!big ? <BadgeEmblem size={58} /> : null}
@@ -252,10 +209,9 @@ export function LawHero({ title, citation, status, statusTone, place, effective 
   const num = sectionNumber(citation);
   const pill = statusTone === "danger" ? ["rgba(248,113,113,0.2)", "#FFD0D0"] : statusTone === "warn" ? ["rgba(255,194,77,0.22)", "#FFE3A6"] : ["rgba(47,217,160,0.2)", "#B4F5DC"];
   return (
-    <View style={{ borderRadius: 28, shadowColor: "#E0561B", shadowOpacity: 0.35, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 8 }}>
-      <LinearGradient colors={["#3A1A08", "#5A1E12", "#2A0E18"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 28, padding: 20, paddingTop: 18, overflow: "hidden", minHeight: 190 }}>
-        <LinearGradient colors={["rgba(245,158,11,0.55)", "rgba(245,158,11,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0.7, y: 0.8 }} style={StyleSheet.absoluteFill} />
-        <LinearGradient colors={["rgba(239,68,68,0.5)", "rgba(239,68,68,0)"]} start={{ x: 1, y: 0 }} end={{ x: 0.3, y: 0.7 }} style={StyleSheet.absoluteFill} />
+    <View style={{ borderRadius: 16 }}>
+      <LinearGradient colors={["#18294A", "#111D33"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 16, padding: 20, paddingTop: 18, overflow: "hidden", minHeight: 190 }}>
+        <View style={{ position: "absolute", left: 0, top: 0, right: 0, height: 3, backgroundColor: "#E3A534" }} />
         {num ? <Text condensed style={{ position: "absolute", right: -8, bottom: -26, fontSize: 132, lineHeight: 140, fontWeight: "700", color: "rgba(255,255,255,0.08)", letterSpacing: -3 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" numberOfLines={1}>{num}</Text> : null}
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pill[0], borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4 }}>
@@ -280,8 +236,8 @@ export function MiniAction({ label, icon, hue, onPress }: { label: string; icon:
   const h = c.hues[hue];
   return (
     <Pressable onPress={() => { tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={label}
-      style={({ pressed }) => ({ flex: 1, borderRadius: 20, opacity: pressed ? 0.88 : 1, shadowColor: h.solid[1], shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 5 })}>
-      <LinearGradient colors={h.solid} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ minHeight: 78, borderRadius: 20, padding: 12, justifyContent: "space-between" }}>
+      style={({ pressed }) => ({ flex: 1, borderRadius: 20, opacity: pressed ? 0.88 : 1, })}>
+      <LinearGradient colors={h.solid} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ minHeight: 78, borderRadius: 12, padding: 12, justifyContent: "space-between" }}>
         <Icon name={icon} size={20} color={h.fg} />
         <Text style={{ color: h.fg, fontSize: 13.5, fontWeight: "700" }} numberOfLines={2}>{label}</Text>
       </LinearGradient>
@@ -297,29 +253,26 @@ export function MiniAction({ label, icon, hue, onPress }: { label: string; icon:
 export function ToolHero({ id, title, sub, stat, statLabel }: { id: string; title?: string; sub?: string; stat?: string | number; statLabel?: string }) {
   const c = usePalette();
   const t = toolById(id);
-  const base = c.hues[t?.hue ?? "slate"];
-  // Slate tools (Forms, Calculators, Settings) get a steel-blue header instead of flat grey.
-  const hue = t?.hue === "slate" || !t ? { ...base, solid: ["#4A5B78", "#25324A"] as [string, string], fg: "#FFFFFF" } : base;
+  const hue = c.hues[t?.hue ?? "slate"];
   const icon = (t?.icon ?? "apps") as React.ComponentProps<typeof Icon>["name"];
+  const dark = c.scheme === "dark";
+  // Every tool header is the same navy panel; the tool's family color shows only on its edge and icon.
   return (
-    <View style={{ borderRadius: 26, shadowColor: hue.solid[1], shadowOpacity: c.scheme === "dark" ? 0.45 : 0.3, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 7 }}>
-      <LinearGradient colors={hue.solid} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 26, padding: 18, overflow: "hidden", minHeight: 112, justifyContent: "center" }}>
-        <LinearGradient colors={["rgba(255,255,255,0.22)", "rgba(255,255,255,0)"]} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 0.9 }} style={StyleSheet.absoluteFill} />
-        <View style={{ position: "absolute", right: -22, bottom: -30, opacity: 0.16 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Icon name={icon} size={150} color={hue.fg} />
-        </View>
+    <View style={[{ borderRadius: 14, overflow: "hidden" }, dark ? { borderWidth: 1, borderColor: c.border } : null]}>
+      <LinearGradient colors={["#172741", "#111D31"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 18, minHeight: 104, justifyContent: "center" }}>
+        <View style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, backgroundColor: dark ? hue.ink : c.hues[t?.hue ?? "slate"].solid[0] }} />
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-          <View style={{ width: 54, height: 54, borderRadius: 17, backgroundColor: "rgba(255,255,255,0.2)", borderWidth: 1, borderColor: "rgba(255,255,255,0.28)", alignItems: "center", justifyContent: "center" }}>
-            <Icon name={icon} size={27} color={hue.fg} />
+          <View style={{ width: 50, height: 50, borderRadius: 12, backgroundColor: "rgba(255,255,255,0.07)", borderWidth: 1, borderColor: "rgba(255,255,255,0.10)", alignItems: "center", justifyContent: "center" }}>
+            <Icon name={icon} size={25} color={dark ? hue.ink : "#DCE6F3"} />
           </View>
           <View style={{ flex: 1, gap: 2 }}>
-            <Text condensed style={{ color: hue.fg, fontSize: 30, lineHeight: 33, fontWeight: "700" }} accessibilityRole="header" numberOfLines={2}>{title ?? t?.title ?? id}</Text>
-            <Text style={{ color: hue.fg, opacity: 0.86, fontSize: 14, lineHeight: 19 }} numberOfLines={2}>{sub ?? t?.sub ?? ""}</Text>
+            <Text condensed style={{ color: "#FFFFFF", fontSize: 28, lineHeight: 31, fontWeight: "700" }} accessibilityRole="header" numberOfLines={2}>{title ?? t?.title ?? id}</Text>
+            <Text style={{ color: "#B5C2D3", fontSize: 14, lineHeight: 19 }} numberOfLines={2}>{sub ?? t?.sub ?? ""}</Text>
           </View>
           {stat !== undefined ? (
-            <View style={{ alignItems: "center", minWidth: 56, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 16, backgroundColor: "rgba(0,0,0,0.16)" }}>
-              <Text condensed style={{ color: hue.fg, fontSize: 26, lineHeight: 28, fontWeight: "700" }}>{stat}</Text>
-              {statLabel ? <Text style={{ color: hue.fg, opacity: 0.85, fontSize: 11.5, fontWeight: "600" }}>{statLabel}</Text> : null}
+            <View style={{ alignItems: "center", minWidth: 56, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, backgroundColor: "rgba(255,255,255,0.06)" }}>
+              <Text condensed style={{ color: "#FFFFFF", fontSize: 24, lineHeight: 26, fontWeight: "700" }}>{stat}</Text>
+              {statLabel ? <Text style={{ color: "#B5C2D3", fontSize: 11.5, fontWeight: "600" }}>{statLabel}</Text> : null}
             </View>
           ) : null}
         </View>

@@ -37,7 +37,7 @@ export default function ReportEditor() {
   const [style, setStyle] = useStored<StyleProfile>(K.style, emptyStyle());
   const [feedback, setFeedback] = useStored<RuleFeedback>(K.ruleFeedback, emptyRuleFeedback());
   const [tab, setTab] = useState<(typeof TABS)[number]>("Facts");
-  const { wide } = useLayout();
+  const { split: wide } = useLayout();
   const [busy, setBusy] = useState(false);
   const [aiFlags, setAiFlags] = useState<string[]>([]);
   const [newFact, setNewFact] = useState<Fact>({ id: "", text: "", attribution: "observed", source: "", time: "" });

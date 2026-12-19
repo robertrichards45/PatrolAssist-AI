@@ -64,7 +64,7 @@ export default function Law() {
   const [lib, setLib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
   const [refs, setRefs] = useStored<UserReference[]>(K.userRefs, []);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Search");
-  const { wide } = useLayout();
+  const { split: wide } = useLayout();
   const [q, setQ] = useState(typeof qParam === "string" ? qParam : "");
   useEffect(() => { if (typeof qParam === "string" && qParam) setQ(qParam); }, [qParam]);
   const [open, setOpenRaw] = useState<LawEntry | null>(null);

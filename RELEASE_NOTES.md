@@ -1,3 +1,8 @@
+# 1.2.0
+
+- **Professional look.** One navy base, steel-gray panels, flat icon plates in muted tool colors, amber only for the main action. The cartoon night scene, glossy rainbow tiles and red light-bar glow are gone. Tool headers are one navy style with the tool's color on the edge.
+- **iPhone Duo.** Built with Xcode 27 and the iOS 27.1 SDK so the app fills both screens (closed and open) instead of running at a fixed size in the middle. Closed: single column. Open: two-column cards and three-column tools; list-and-detail side by side only on wider screens (open and sideways, or iPad), so the open portrait screen isn't cramped.
+
 # PatrolAssist AI 1.1.0
 
 ## Live Calls (new)

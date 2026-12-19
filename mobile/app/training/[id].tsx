@@ -35,7 +35,7 @@ export default function ScenarioRun() {
   const [, setLog] = useStored<LogEntry[]>(K.trainingLog, []);
   const [st, setSt] = useState<RunState | null>(s ? startRun(s) : null);
   const [results, setResults] = useState<Record<string, number> | null>(null);
-  const { wide } = useLayout();
+  const { split: wide } = useLayout();
   if (!s || !st) return <Screen><Empty text="Scenario not found." /></Screen>;
   const node = s.nodes[st.nodeId];
   const last = st.log[st.log.length - 1];

@@ -93,3 +93,9 @@ Constraints found so far:
 2. Owner feedback from TestFlight builds 1002/1003 on a real phone.
 3. Law coverage (see plan above): probe-source workflow, then California and Illinois adapters.
 4. Live Calls: missing persons, mental-health crisis, welfare check.
+
+## 2026-12-19 batch 4: professional look + iPhone Duo
+- Implemented: design system restyle (theme palette, Glyph, ActionCard, Button, Glow, Home header, DutyCard, LawHero, ToolHero, MiniAction); SPLIT_MIN=840 for list/detail; TestFlight runner moved to `xcode-27` (iOS 27.1 SDK).
+- Tested: typecheck, 79 mobile tests, 194 backend tests; web-render screenshots at Duo closed (466x678 pt) and open (626x890 pt) sizes, dark and light.
+- Not verified: on a real iPhone Duo; first Xcode 27 CI build.
+- Blocked: MCPD psycopg fix (auto mode denied the push to robertrichards45/MCPD; needs owner).

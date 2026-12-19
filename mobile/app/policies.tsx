@@ -12,7 +12,7 @@ export default function Policies() {
   const [dept] = useStored<Department>(DEPT_KEY, null);
   const [lib, setLib] = useStored<PolicyLibrary>(POLICY_KEY, { lastSync: null, policies: [] });
   const [q, setQ] = useState("");
-  const { wide } = useLayout();
+  const { split: wide } = useLayout();
   const [open, setOpen] = useState<string | null>(null);
   const [draft, setDraft] = useState({ number: "", title: "", category: "General", text: "", effective_date: "", change_note: "" });
   const canPublish = dept && (dept.role === "supervisor" || dept.role === "org_admin");
