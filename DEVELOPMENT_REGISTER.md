@@ -107,3 +107,4 @@ Constraints found so far:
 - Not verified: CourtListener live (needs owner's free API token in PATROLASSIST_COURTLISTENER_TOKEN on Railway); policy import from a real phone; new real-AI scenarios (elements, compare) pending run.
 - Decision for owner/legal review: CourtListener is a nonprofit repository of court opinions, not an official court site; results are labeled with source and link to the full opinion.
 - Real-AI suite run (gpt-6.2-sol, live server f83f2c9): 15/16 turns. Elements (TX burglary) and compare (GA trespass vs burglary) both built verified checklists; the one FAIL was a test regex (answer said "intended"), fixed.
+- Build 1006 (1.2.0): elements checklist, case law, policy import, expo-document-picker. Built on xcode-27 and uploaded 2026-12-19 ~07:00 ET. Run 50482177916.
