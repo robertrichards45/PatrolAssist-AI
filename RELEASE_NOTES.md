@@ -1,3 +1,18 @@
+# PatrolAssist AI 1.1.0
+
+## Live Calls (new)
+- Free-response field training brought over from the earlier training website and rewritten for any agency: type or say what you'd do, and the call reacts. Witnesses leave, drivers reach, consent gets withdrawn.
+- 8 calls: refusal to leave, property damage, shoplifting, escalating traffic stop, medical assist, crash, domestic, search authority. Risk, backup, complaint and use-of-force flags, plus an FTO-style after-action review that feeds your training scores.
+
+## Law Lookup understands everyday descriptions
+- "Swerving and smelled like beer", "pulled his arm away when I tried to cuff him" and "80 in a 55" now find the right section.
+- 8 new call types in every state pack: arson, unlawful restraint, evidence tampering, hindering, escape, bribery, impersonation, theft of service.
+- Georgia uses the same plain-language layer as every other state.
+- Federal sections no longer outrank your state's law unless the question is federal.
+
+## TestFlight
+- New GitHub workflow uploads signed builds to TestFlight without a Mac (see TESTFLIGHT.md).
+
 # PatrolAssist AI 1.0.0
 
 The first complete release: everything an officer needs on shift works on the phone, with or without signal.
