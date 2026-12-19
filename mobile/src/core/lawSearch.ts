@@ -17,6 +17,26 @@ import { LawEntry, LawLibrary, searchLocal } from "./lawSync";
 const WEB = CORPUS as unknown as Entry[];
 const OFFX = OFF as unknown as { concepts: Record<string, { aliases: string[] }>; states: Record<string, Record<string, string[]>> };
 
+// Georgia's shipped official text includes § 16-9-33, but the older MCPD reference
+// corpus omitted it. Keep this app-side supplement separate so the website parity
+// corpus and its regression scores remain unchanged.
+const APP_GA: Entry[] = [{
+  source: "GEORGIA", code: "OCGA 16-9-33", title: "Financial Transaction Card Fraud",
+  summary: "Using a financial transaction card or card information with intent to defraud an issuer, provider, cardholder, or another person.",
+  elements: [
+    "The accused used or attempted to use a financial transaction card or card information.",
+    "The use was for obtaining money, goods, services, or another thing of value.",
+    "The accused acted with the intent to defraud an issuer, provider, cardholder, or another person.",
+  ],
+  required_elements: [
+    "The accused used or attempted to use a financial transaction card or card information.",
+    "The use was for obtaining money, goods, services, or another thing of value.",
+    "The accused acted with the intent to defraud an issuer, provider, cardholder, or another person.",
+  ],
+  keywords: ["credit card fraud", "debit card fraud", "financial transaction card fraud", "fraudulent use of a credit card", "used someone else's credit card", "unauthorized card use"],
+  official_text_available: true,
+}];
+
 /** Where a website entry's official text lives in the law packs. */
 export function packCitation(e: Entry): string | null {
   let m = e.code.match(/^OCGA (\S+)$/);
@@ -39,7 +59,7 @@ export function curatedCorpus(lib: LawLibrary, juris: string[]): Entry[] {
   const out: Entry[] = [];
   const want = new Set(juris.map((j) => SOURCE_FOR[j]).filter(Boolean));
   if (juris.includes("US-GA") && juris.includes("US-MIL")) want.add("BASE_ORDER");
-  for (const e of WEB) if (want.has(e.source)) out.push({ ...e, jurisdiction: e.source === "UCMJ" ? "US-MIL" : e.source === "FEDERAL_USC" ? "US-FED" : "US-GA", cite: packCitation(e) ?? undefined });
+  for (const e of [...WEB, ...(juris.includes("US-GA") ? APP_GA : [])]) if (want.has(e.source)) out.push({ ...e, jurisdiction: e.source === "UCMJ" ? "US-MIL" : e.source === "FEDERAL_USC" ? "US-FED" : "US-GA", cite: packCitation(e) ?? undefined });
   for (const j of juris) {
     if (SOURCE_FOR[j]) continue;
     const map = OFFX.states[j]; if (!map) continue;

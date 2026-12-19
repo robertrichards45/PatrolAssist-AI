@@ -32,6 +32,12 @@ test("Georgia results open the official 2022 Georgia text", () => {
   assert.match(searchLaw(lib, "kid bought cigarettes", GA)[0].entry!.current.citation, /^O\.C\.G\.A\. § 16-12-17/);
 });
 
+test("Georgia plain-language financial and vehicle theft searches lead with the correct offense", () => {
+  assert.equal(searchLaw(lib, "credit card fraud", GA)[0].entry?.current.citation, "O.C.G.A. § 16-9-33");
+  assert.equal(searchLaw(lib, "used someone else's credit card", GA)[0].entry?.current.citation, "O.C.G.A. § 16-9-33");
+  assert.equal(searchLaw(lib, "car theft", GA)[0].entry?.current.citation, "O.C.G.A. § 16-8-2");
+});
+
 test("other states keep the call-type search, with the website's spelling fixes", () => {
   assert.equal(fixSpelling("posession of marjauana"), "possession of marijuana");
   assert.equal(searchLaw(lib, "hit and run", ["US-TX", "US-FED"])[0].entry?.current.citation, "Tex. Transp. Code § 550.021");

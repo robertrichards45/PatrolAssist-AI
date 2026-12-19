@@ -519,6 +519,12 @@ function requiredCodes(a: Analysis, corpus: Entry[], source: string): string[] {
   if (/\bmarijuana\b|\bweed\b|\bcannabis\b/.test(n)) r.push("OCGA 16-13-75", "OCGA 16-13-30");
   if (/\bhigh on duty\b|drunk on duty|incapacitated for duty/.test(n)) r.push("Article 112", "Article 112a");
   if (/homeowner|home owner|vehicle was taken|car stolen|vehicle stolen|taken overnight/.test(n)) r.push("OCGA 16-8-2");
+  if (/\b(?:car|auto|motor vehicle|vehicle) theft\b|\bstolen (?:car|vehicle)\b|\b(?:car|vehicle) was taken\b|\b(?:car|vehicle) taken\b/.test(n) && !/recovered|found|received|possess/.test(n)) r.push("OCGA 16-8-2");
+  if (/credit card|debit card|financial transaction card|card fraud|fraudulent use of (?:a )?(?:credit|debit|financial transaction) card|unauthorized card use/.test(n)) {
+    r.push("OCGA 16-9-33");
+    if (/stolen|theft|took|retained/.test(n)) r.push("OCGA 16-9-31");
+    if (/forged|fake|altered/.test(n)) r.push("OCGA 16-9-32");
+  }
   if (/shoplifting|shoplift|retail theft|merchandise from store|from px/.test(n) && !negates(n, "shoplifting|shoplift|retail|theft|steal|stole|stolen|merchandise|property")) r.push("OCGA 16-8-14", "OCGA 16-8-2");
   if (/\bpushed\b|\bslapped\b|\bgrabbed\b|\bshoved\b|\bhit\b/.test(n)) {
     r.push("OCGA 16-5-23", "OCGA 16-5-20");

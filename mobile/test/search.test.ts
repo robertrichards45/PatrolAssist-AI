@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { applyUpdates, emptyLibrary, LawVersion, searchLocal } from "../src/core/lawSync";
 
-const v = (jurisdiction: string, citation: string, title: string, official_text: string): LawVersion => ({
-  jurisdiction, citation, title, official_text, version: 1, legal_status: "in_effect", official_source_url: "https://example.gov", effective_date: null, verified_at: "2026-11-28", summary: null,
+const v = (jurisdiction: string, citation: string, title: string, official_text: string, legal_status = "in_effect"): LawVersion => ({
+  jurisdiction, citation, title, official_text, version: 1, legal_status, official_source_url: "https://example.gov", effective_date: null, verified_at: "2026-11-28", summary: null,
 } as unknown as LawVersion);
 
 const lib = applyUpdates(emptyLibrary(), [
@@ -55,4 +55,13 @@ test("the section that defines the crime outranks procedure sections that mentio
     v("US-TX", "Tex. Penal Code § 30.05", "Criminal Trespass", "A person commits an offense if the person enters or remains on property of another without effective consent."),
   ]).library;
   assert.equal(searchLocal(l, "trespass", ["US-TX"])[0].current.citation, "Tex. Penal Code § 30.05");
+});
+
+test("current lookup excludes repealed text but keeps active text searchable", () => {
+  const l = applyUpdates(emptyLibrary(), [
+    v("US-CO", "Colo. Rev. Stat. § 18-5-703", "Criminal possession of a financial transaction device", "Repealed text.", "repealed"),
+    v("US-CO", "Colo. Rev. Stat. § 18-5-702", "Fraud by use of a financial transaction device", "A person commits an offense if the person uses a financial transaction device with intent to defraud."),
+  ]).library;
+  assert.equal(searchLocal(l, "financial transaction device", ["US-CO"])[0].current.citation, "Colo. Rev. Stat. § 18-5-702");
+  assert.ok(searchLocal(l, "financial transaction device", ["US-CO"]).every((e) => e.current.legal_status === "in_effect"));
 });
