@@ -25,7 +25,7 @@ The single place any developer or AI session reads first to see what is done, ho
 |---|---|---|---|
 | 1.1.0 (1001) | 2026-12-19 | Live Calls, plain-language law search, conversational agent, quiet device sign-in | Installed by owner on iPhone Duo (iOS 27.3). Apple warning ITMS-90725: built with iOS 26.5 SDK; Xcode 27 required from April 2027 (workflow now picks the newest Xcode, but GitHub's `macos-26` runner tops out at Xcode 26.6. **Action before April 2027:** switch `runs-on` to the first runner image with Xcode 27, e.g. `macos-27`) |
 | 1.1.0 (1002) | 2026-12-19 | + citation verification, case-law tool, DUI/traffic-stop report types, cleaner tool search results | Uploaded 01:32 (Xcode 26.6) |
-| 1.1.0 (1003) | 2026-12-19 | + edit reports by conversation (revisions, undo, confirm before removing), department policy and notes search for the AI | Uploading |
+| 1.1.0 (1003) | 2026-12-19 | + edit reports by conversation (revisions, undo, confirm before removing), department policy and notes search for the AI | Uploaded 02:57 |
 
 ## Directive status
 
