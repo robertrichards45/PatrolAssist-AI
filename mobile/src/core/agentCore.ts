@@ -92,7 +92,7 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
     case "read_report": {
       const r = (await ctx.io.read<Report[]>(KEYS.reports, [])).find((x) => x.id === str(args.report_id));
       if (!r) return { result: { error: "No report with that id. Use list_reports." } };
-      return { result: { report_id: r.id, status: r.status, incident_type: r.w.incidentType, date: r.w.date, location: r.w.location, case_number: r.w.caseNumber ?? "", people: r.w.who, facts: r.w.facts.map((f) => ({ fact_id: f.id, text: f.text, attribution: f.attribution, source: f.source ?? "", time: f.time ?? "" })), actions: r.w.actions, disposition: r.w.disposition, narrative_written: !!r.narrative.trim(), assistant_changes: r.revisions?.length ?? 0 } };
+      return { result: { report_id: r.id, status: r.status, incident_type: r.w.incidentType, date: r.w.date, location: r.w.location, case_number: r.w.caseNumber ?? "", people: r.w.who, facts: r.w.facts.map((f) => ({ fact_id: f.id, text: f.text, attribution: f.attribution, source: f.source ?? "", time: f.time ?? "" })), actions: r.w.actions.map((text, index) => ({ index, text })), disposition: r.w.disposition, narrative_written: !!r.narrative.trim(), assistant_changes: r.revisions?.length ?? 0 } };
     }
     case "update_report": {
       const all = await ctx.io.read<Report[]>(KEYS.reports, []);
@@ -101,9 +101,12 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
       const r = all[i];
       if (r.status === "final") return { result: { error: "This report is marked final and locked. The officer has to reopen it in Report Writer to change it." } };
       const remove = Array.isArray(args.remove_fact_ids) ? (args.remove_fact_ids as unknown[]).map(str) : [];
-      if (remove.length && args.confirmed !== true) {
-        // Removing facts loses the officer's information: the officer confirms first.
-        return { result: { needs_confirmation: true, would_remove: r.w.facts.filter((f) => remove.includes(f.id)).map((f) => f.text), next: "Ask the officer to confirm removing these facts. Only after they say yes, call update_report again with confirmed: true." } };
+      const actEdits = (Array.isArray(args.replace_actions) ? (args.replace_actions as Record<string, unknown>[]) : [])
+        .map((a) => ({ index: Number(a.index), text: str(a.text).trim() })).filter((a) => Number.isInteger(a.index) && a.index >= 0 && a.index < r.w.actions.length);
+      const actRemovals = actEdits.filter((a) => !a.text);
+      if ((remove.length || actRemovals.length) && args.confirmed !== true) {
+        // Removing facts or actions loses the officer's information: the officer confirms first.
+        return { result: { needs_confirmation: true, would_remove: [...r.w.facts.filter((f) => remove.includes(f.id)).map((f) => f.text), ...actRemovals.map((a) => `action: ${r.w.actions[a.index]}`)], next: "Ask the officer to confirm removing these. Only after they say yes, call update_report again with confirmed: true." } };
       }
       const before: FiveW = JSON.parse(JSON.stringify(r.w));
       const w = r.w; const changes: string[] = [];
@@ -123,6 +126,8 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
         const nf: Fact = { id: ctx.io.uid(), text: str(f.text), attribution: att(f.attribution, "unknown"), source: str(f.source) || undefined, time: /^\d{2}:\d{2}$/.test(str(f.time)) ? str(f.time) : undefined };
         w.facts.push(nf); changes.push(`added "${nf.text}"`);
       }
+      for (const a of actEdits.filter((x) => x.text && x.text !== w.actions[x.index])) { changes.push(`reworded action "${w.actions[a.index]}" to "${a.text}"`); w.actions[a.index] = a.text; }
+      if (actRemovals.length) { const drop = new Set(actRemovals.map((a) => a.index)); w.actions.filter((_, k) => drop.has(k)).forEach((a) => changes.push(`removed action "${a}"`)); w.actions = w.actions.filter((_, k) => !drop.has(k)); }
       for (const a of Array.isArray(args.add_actions) ? (args.add_actions as unknown[]).map(str).filter(Boolean) : []) { w.actions.push(a); changes.push(`added action "${a}"`); }
       // Models often resend fields they didn't mean to change; only real changes count.
       if (str(args.location) && str(args.location) !== w.location) { w.location = str(args.location); changes.push(`location set to "${w.location}"`); }

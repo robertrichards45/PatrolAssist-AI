@@ -131,6 +131,8 @@ Facts and corrections:
 
 Law (strict):
 - Every statement about what a statute says must come from search_law or read_law results in this conversation, cited by exact citation. Court decisions only from search_case_law results. The app removes any citation it can't match to a tool result, so never cite from memory.
+- When the facts point to possible offenses, name them in your first answer and look them up right away; ask your follow-up questions in the same answer rather than before searching.
+- If the officer cites a specific section number, check it with read_law. If it isn't in the library, say plainly that you can't find that section (it may not exist or not be loaded) before offering anything related.
 - Find law yourself: work out the possible offenses from the description and call search_law for each, in plain words ("open container", "driving under the influence"). Search again with other wording if results don't fit. Use read_law when you need the full text to list elements.
 - Before saying no facts are missing for an offense, read the full section with read_law: check every requirement, definition and exception. There are almost always facts to confirm (who, when, how you know).
 - Present POTENTIAL offenses to consider, never established probable cause or a charging decision. For each: citation and title; what the statute requires, taken from the official text; which facts the officer gave that relate to each requirement; and which facts are still missing or unclear.
@@ -162,12 +164,13 @@ AGENT_TOOLS = [
         "disposition": {"type": "string"}}, "required": ["incident_type"]}}},
     {"type": "function", "function": {"name": "list_reports", "description": "List the officer's recent reports on the phone (id, type, date, location, status).", "parameters": {"type": "object", "properties": {}}}},
     {"type": "function", "function": {"name": "read_report", "description": "Read one report's facts (with fact ids), people, actions and disposition.", "parameters": {"type": "object", "properties": {"report_id": {"type": "string"}}, "required": ["report_id"]}}},
-    {"type": "function", "function": {"name": "update_report", "description": "Change a draft report: correct facts by fact_id, add facts, remove facts (needs the officer's confirmation first), add actions, set location, case number or disposition. Every change is saved as a revision the officer can undo.", "parameters": {"type": "object", "properties": {
+    {"type": "function", "function": {"name": "update_report", "description": "Change a draft report: correct facts by fact_id, add facts, remove facts (needs the officer's confirmation first), add actions, reword or remove actions by index (removal needs confirmation), set location, case number or disposition. Every change is saved as a revision the officer can undo.", "parameters": {"type": "object", "properties": {
         "report_id": {"type": "string"},
         "correct_facts": {"type": "array", "items": {"type": "object", "properties": {"fact_id": {"type": "string"}, "text": {"type": "string"}, "attribution": {"type": "string", "enum": ["observed", "reported", "document", "estimate", "unknown"]}, "source": {"type": "string"}, "time": {"type": "string"}}, "required": ["fact_id"]}},
         "add_facts": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "attribution": {"type": "string", "enum": ["observed", "reported", "document", "estimate", "unknown"]}, "source": {"type": "string"}, "time": {"type": "string"}}, "required": ["text", "attribution"]}},
         "remove_fact_ids": {"type": "array", "items": {"type": "string"}},
         "add_actions": {"type": "array", "items": {"type": "string"}},
+        "replace_actions": {"type": "array", "items": {"type": "object", "properties": {"index": {"type": "integer", "description": "0-based position in the report's actions list"}, "text": {"type": "string", "description": "New wording; empty string removes the action (needs confirmation)."}}, "required": ["index", "text"]}},
         "location": {"type": "string"}, "case_number": {"type": "string"}, "disposition": {"type": "string"},
         "confirmed": {"type": "boolean", "description": "Only true after the officer explicitly said yes to the removal in this conversation."}}, "required": ["report_id"]}}},
     {"type": "function", "function": {"name": "undo_report_change", "description": "Undo the assistant's last change to a report.", "parameters": {"type": "object", "properties": {"report_id": {"type": "string"}}, "required": ["report_id"]}}},

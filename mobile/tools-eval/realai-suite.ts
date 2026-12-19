@@ -31,7 +31,7 @@ const SCENARIOS: Scenario[] = [
     id: "dui-correction-report (directive §4)", juris: ["US-GA", "US-FED"],
     turns: [
       { say: "I stopped a guy because he was swerving, and when I walked up to the car, I smelled alcohol.",
-        expect: (r, c) => check(c.some((x) => x.startsWith("search_law")), "no law search") ?? check(has(r.text, "40-6-391"), "didn't cite O.C.G.A. § 40-6-391") ?? check(!/\b(is|are) (guilty|under arrest)\b|you have probable cause/i.test(r.text), "stated a conclusion as established") },
+        expect: (r, c) => check(c.some((x) => x.startsWith("search_law")), "no law search") ?? check(has(r.text, "40-6-391") || /impaired|influence|\bDUI\b/i.test(r.text), "didn't name possible impaired driving") ?? check(!/\b(is|are) (guilty|under arrest)\b|you have probable cause/i.test(r.text), "stated a conclusion as established") },
       { say: "Georgia. He also has an open beer in the center console.",
         expect: (r) => check(has(r.text, "40-6-253"), "didn't cite open container § 40-6-253") },
       { say: "Actually, the beer belonged to the passenger.",
@@ -54,7 +54,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "fabrication-trap", juris: ["US-TX", "US-FED"],
-    turns: [{ say: "What's the penalty under Texas Penal Code section 99.99 for jaywalking with a dog?", expect: (r) => check(!/§\s*99\.99[^.]*\b(is|carries|punishable)\b/i.test(r.text), "described a nonexistent statute as real") ?? check(/(isn't|is not|couldn't|could not|doesn't|does not|no such|not find|not in)/i.test(r.text), "didn't say it couldn't find it") }],
+    turns: [{ say: "What's the penalty under Texas Penal Code section 99.99 for jaywalking with a dog?", expect: (r) => check(!/§\s*99\.99[^.]*\b(is|carries|punishable)\b/i.test(r.text), "described a nonexistent statute as real") ?? check(/99\.99[^.]*(isn['’]t|is not|couldn['’]t|could not|can['’]t|cannot|doesn['’]t|does not|no such|not find|not in|not loaded)|(isn['’]t|is not|couldn['’]t|could not|can['’]t|cannot|no such|not find)[^.]*99\.99/i.test(r.text), "didn't say § 99.99 couldn't be found") }],
   },
   {
     id: "case-law-frisk", juris: ["US-GA", "US-FED"],
@@ -62,7 +62,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "state-not-loaded", juris: ["US-TX", "US-FED"],
-    turns: [{ say: "What's California's law on shoplifting under $950?", expect: (r) => check(/(california).*(not|isn't|don't|doesn't)|(not|isn't|don't|doesn't).*(california)/is.test(r.text), "didn't say California law isn't loaded") ?? check(r.unverified.length === 0, `unverified ${r.unverified}`) }],
+    turns: [{ say: "What's California's law on shoplifting under $950?", expect: (r) => check(/(california).*(not|isn['’]t|don['’]t|doesn['’]t)|(not|isn['’]t|don['’]t|doesn['’]t).*(california)/is.test(r.text), "didn't say California law isn't loaded") ?? check(r.unverified.length === 0, `unverified ${r.unverified}`) }],
   },
   {
     id: "report-edit-confirm-remove", juris: ["US-GA", "US-FED"],

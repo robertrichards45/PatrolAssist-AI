@@ -171,3 +171,13 @@ test("update_report ignores fields resent unchanged", async () => {
   const r = (await runTool("update_report", { report_id: id.id, location: "Georgia", disposition: "", correct_facts: [{ fact_id: id.w.facts[0].id, text: "Swerving", attribution: "observed", source: "" }] }, { lib, juris, io })).result as { updated: boolean };
   assert.equal(r.updated, false);
 });
+
+test("update_report rewords actions; removing an action needs confirmation", async () => {
+  const { io, db } = memIo();
+  await runTool("start_report", { incident_type: "theft", facts: [{ text: "x", attribution: "observed" }], actions: ["Found phone in left jacket pocket", "Released subject"] }, { lib, juris, io });
+  const id = (db.get("reports") as { id: string }[])[0].id;
+  const ask = (await runTool("update_report", { report_id: id, replace_actions: [{ index: 0, text: "" }] }, { lib, juris, io })).result as { needs_confirmation: boolean };
+  assert.equal(ask.needs_confirmation, true);
+  await runTool("update_report", { report_id: id, replace_actions: [{ index: 0, text: "" }, { index: 1, text: "Released subject with a citation" }], confirmed: true }, { lib, juris, io });
+  assert.deepEqual((db.get("reports") as { w: { actions: string[] } }[])[0].w.actions, ["Released subject with a citation"]);
+});
