@@ -24,7 +24,8 @@ The single place any developer or AI session reads first to see what is done, ho
 | Build | Date | Contents | Status |
 |---|---|---|---|
 | 1.1.0 (1001) | 2026-12-19 | Live Calls, plain-language law search, conversational agent, quiet device sign-in | Installed by owner on iPhone Duo (iOS 27.3). Apple warning ITMS-90725: built with iOS 26.5 SDK; Xcode 27 required from April 2027 (workflow now picks the newest Xcode, but GitHub's `macos-26` runner tops out at Xcode 26.6. **Action before April 2027:** switch `runs-on` to the first runner image with Xcode 27, e.g. `macos-27`) |
-| 1.1.0 (1002) | 2026-12-19 | + citation verification, case-law tool, DUI/traffic-stop report types, cleaner tool search results | Uploaded 01:32 (Xcode 26.6). Apple processing; then appears in TestFlight for the internal group |
+| 1.1.0 (1002) | 2026-12-19 | + citation verification, case-law tool, DUI/traffic-stop report types, cleaner tool search results | Uploaded 01:32 (Xcode 26.6) |
+| 1.1.0 (1003) | 2026-12-19 | + edit reports by conversation (revisions, undo, confirm before removing), department policy and notes search for the AI | Uploading |
 
 ## Directive status
 
@@ -32,18 +33,18 @@ The single place any developer or AI session reads first to see what is done, ho
 |---|---|---|---|
 | 3 | PatrolAssist branding; no MCPD/MCLB/installation references | Implemented, tested | Base orders removed from search and UI; regression test drops MCLB-only cases. Onboarding already asks state(s), agency type, role |
 | 4 | Conversational AI: informal language, follow-ups, corrections, multi-requests, actions | Implemented, real-AI tested (partly) | Directive's DUI scenario run live (see Test log). Corrections are applied and the law is re-read. Gaps: verbose follow-ups, "potential" framing slips, "nothing missing" overconfidence |
-| 5 | Unified AI with app tools; verified action results; confirmation before consequential actions | Implemented, tested | One agent (server relay + phone tools): search_law, read_law, show_law, search_case_law, start_report, incident_checklist, add_note, list_qualifications, start_training, open_tool. Tools return confirmed results. **Todo:** confirmation step before any external/destructive action (none of today's tools send or delete anything) |
+| 5 | Unified AI with app tools; verified action results; confirmation before consequential actions | Implemented, real-AI tested | One agent (server relay + phone tools): search_law, read_law, show_law, search_case_law, start_report, list_reports, read_report, update_report, undo_report_change, search_policies, search_notes, incident_checklist, add_note, list_qualifications, start_training, open_tool. Tools return confirmed results. Removing report facts needs the officer's yes (enforced in the tool, not just the prompt); real-AI test: the model asked before removing and passed confirmed only after "yes" |
 | 6 | Nationwide Law Lookup; incident descriptions → offenses | Partial | Packs: federal, UCMJ, AZ CO FL GA MI MN MO NC OH PA TX VA WA WI (14 states). 36 states + DC + territories not yet integrated. Plain-language: fresh held-out set 17/25 top-3 without AI; AI interpretation added (Law Lookup + agent). Per-result elements/missing-facts only in AI answers |
 | 7 | Citation verification, no fabrication | Implemented, tested | Phone checks every statute/case the AI cites against tool results; one automatic retry; unsupported citations removed and flagged (`unverifiedCitations` in mobile/src/core/agentCore.ts). **Todo:** repealed/amended detection exists in law sync; freshness indicator shown in Law Lookup; qualified legal review before commercial launch (owner) |
 | 8 | Constitutional and case law | Partial | 19 Supreme Court / UCMJ decisions in the case library (educational summaries, pending legal review). Needs expansion and binding vs persuasive labeling beyond SCOTUS |
-| 9 | Conversational report writing | Partial | Agent creates report drafts from conversation facts with attribution; returns still-needed items. Gaps: model invented a fact source once; editing an existing report by conversation not built; revision history not built |
+| 9 | Conversational report writing | Implemented, real-AI tested | Create from conversation (no invented sources on gpt-6.2-sol); edit an existing draft by conversation (correct/add/remove facts, actions, location, case number, disposition); every assistant change saved as a revision with Undo in Report Writer; final reports locked. Gaps: department report formats; supervisor review flow |
 | 10 | Live Calls | Implemented, tested | 8 free-response calls with live events and FTO debrief (scoring is rubric-based, not AI). Categories still missing: missing persons, mental-health crisis, welfare check, community, supervisor decisions. AI-driven dynamic calls not built |
-| 11 | Department policy integration | Partial (pre-existing) | Department Edition: versioned policy library per org, invite codes, roles. Conversational policy Q&A not wired into the agent yet |
+| 11 | Department policy integration | Implemented, tested (mocked) | Department Edition: versioned policy library per org, invite codes, roles, data separated by org on the server. The agent's search_policies tool answers from the policies on the phone, labeled "department policy, not law", with number/version/effective date. Not yet real-AI tested (no department set up) |
 | 12 | Premium UI | Pre-existing | Not re-assessed this batch |
 | 13 | Voice | Partial | Keyboard dictation and read-aloud. True voice conversation not built |
 | 14 | Offline | Implemented (pre-existing) | Law packs, reports, notes offline; assistant falls back to on-phone law search with an explicit "no connection" message |
 | 15 | Security | Partial | Face ID, TOTP, scrypt, tokens, rate limits, device sign-in rate-limited, keys server-only. No CJIS claim; synthetic data only |
-| 16 | AI cost controls | Partial | Per-user daily AI limit (free tier 40/day during testing), one charge per question, failed calls not charged. **Todo:** owner spend dashboard, global budget cutoff, caching |
+| 16 | AI cost controls | Implemented, tested | Per-user daily limit (free 40/day during testing); one charge per question; failed calls not charged; daily token use per model recorded; estimated $ on the owner dashboard (/admin); daily budget cutoff `PATROLASSIST_AI_DAILY_BUDGET_USD` (default $10) pauses AI with a clear message. Owner portal needs `PATROLASSIST_ADMIN_TOKEN` set on Railway by the owner. Todo: caching, per-department usage |
 | 18 | Diagnostics | Not started | |
 | 19 | Real-AI conversational test suite | Started | tools-eval/realai-tools.ts harness + Test log below. Needs an automated runner (blocked: this workspace can't reach the server directly) |
 | 20 | TestFlight | Done for build 1001 | See builds table |
@@ -65,17 +66,18 @@ The single place any developer or AI session reads first to see what is done, ho
 - "Start my report": start_report with incident type `dui`, the traffic stop as an action, the beer's ownership marked `unknown` (no invented source), then four follow-up questions (where/when, how you learned whose beer, odor source and driver observations, tests and outcome).
 - Law Lookup interpret: "he swallowed a baggie when I walked up" (TX) → tampering with physical evidence + possession; "test drive, never came back" (FL) → grand theft / unauthorized use / theft by fraud. Polish with AI: grammar fixed, no facts added, 0 unsupported tokens.
 
+**2026-12-19 02:35, real-AI report editing (gpt-6.2-sol, new conversation):** "Add to my DUI report that he refused the breath test at 0125. And the beer wasn't in the console, it was in the passenger's cupholder." → list_reports → read_report → update_report (correct fact by id, add refusal at 01:25, no invented source) → "Saved… You can undo." Then "Take out the line about the beer belonging to the passenger" → it asked for confirmation first; on "yes" it called update_report with the right fact id and confirmed:true. It resent the unchanged location (fixed: unchanged values are ignored).
+
 ## Open decisions for the owner
 
 1. ~~AI model~~: done, upgraded to gpt-6.2-sol (see Test log). `gpt-6.3-astra` is available at 4× the price if needed.
 2. **MCPD site fix:** one line (`psycopg[binary]` in MCPD's requirements.txt). Auto mode blocked the change because the project rules protect MCPD. Needs the owner's explicit approval.
 3. **Merging `live-calls` into `main`** when the owner is happy with TestFlight testing.
+4. **Owner portal access:** set `PATROLASSIST_ADMIN_TOKEN` (a long random secret) on the Railway `api` service to open https://api-production-1d4f4369.up.railway.app/admin (AI spending, users, law monitors). It's a secret, so the owner sets it.
 
 ## Next batch (priority order)
 
-1. Re-run the §4 scenario on the new build/server; then automate real-AI runs (needs a runner that can reach the server, e.g. a GitHub Action calling the live API with a test device account).
-2. Confirmation flow for consequential actions; conversational editing of an existing report (add/correct facts) with revision history.
-3. Agent access to the department policy library (with policy vs statute labeling) and saved notes.
-4. Law coverage: next states by officer population (CA, NY, IL, NJ, TN, IN, MA…), each from its official publisher with checksums.
-5. Owner AI-spend dashboard and global budget cutoff.
-6. Live Calls: missing persons, mental-health crisis, welfare check.
+1. Automate the real-AI conversation suite (GitHub Action calling the live API with a test device account, running the phone tools in Node).
+2. Owner feedback from TestFlight builds 1002/1003 on a real phone.
+3. Law coverage: next states by officer population (CA, NY, IL, NJ, TN, IN, MA…), each from its official publisher with checksums.
+4. Live Calls: missing persons, mental-health crisis, welfare check.

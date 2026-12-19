@@ -110,12 +110,12 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
       const att = (v: unknown, d: Attribution): Attribution => (["observed", "reported", "document", "estimate", "unknown"].includes(str(v)) ? (v as Attribution) : d);
       for (const f of Array.isArray(args.correct_facts) ? (args.correct_facts as Record<string, unknown>[]) : []) {
         const cur = w.facts.find((x) => x.id === str(f.fact_id)); if (!cur) continue;
-        const old = cur.text;
+        const old = cur.text; const was = JSON.stringify(cur);
         if (str(f.text)) cur.text = str(f.text);
         if (f.attribution !== undefined) cur.attribution = att(f.attribution, cur.attribution);
-        if (f.source !== undefined) cur.source = str(f.source) || undefined;
+        if (f.source !== undefined && (str(f.source) || undefined) !== cur.source) cur.source = str(f.source) || undefined;
         if (/^\d{2}:\d{2}$/.test(str(f.time))) cur.time = str(f.time);
-        changes.push(`corrected "${old}" to "${cur.text}"`);
+        if (JSON.stringify(cur) !== was) changes.push(old === cur.text ? `updated details of "${cur.text}"` : `corrected "${old}" to "${cur.text}"`);
       }
       if (remove.length) { const gone = w.facts.filter((f) => remove.includes(f.id)); w.facts = w.facts.filter((f) => !remove.includes(f.id)); gone.forEach((f) => changes.push(`removed "${f.text}"`)); }
       for (const f of Array.isArray(args.add_facts) ? (args.add_facts as Record<string, unknown>[]) : []) {
@@ -124,9 +124,10 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
         w.facts.push(nf); changes.push(`added "${nf.text}"`);
       }
       for (const a of Array.isArray(args.add_actions) ? (args.add_actions as unknown[]).map(str).filter(Boolean) : []) { w.actions.push(a); changes.push(`added action "${a}"`); }
-      if (str(args.location)) { w.location = str(args.location); changes.push(`location set to "${w.location}"`); }
-      if (str(args.case_number)) { w.caseNumber = str(args.case_number); changes.push(`case number set to "${w.caseNumber}"`); }
-      if (str(args.disposition)) { w.disposition = str(args.disposition); changes.push(`disposition set to "${w.disposition}"`); }
+      // Models often resend fields they didn't mean to change; only real changes count.
+      if (str(args.location) && str(args.location) !== w.location) { w.location = str(args.location); changes.push(`location set to "${w.location}"`); }
+      if (str(args.case_number) && str(args.case_number) !== (w.caseNumber ?? "")) { w.caseNumber = str(args.case_number); changes.push(`case number set to "${w.caseNumber}"`); }
+      if (str(args.disposition) && str(args.disposition) !== w.disposition) { w.disposition = str(args.disposition); changes.push(`disposition set to "${w.disposition}"`); }
       if (!changes.length) return { result: { updated: false, note: "Nothing to change." } };
       const summary = changes.join("; ");
       all[i] = { ...r, w, updatedAt: new Date().toISOString(), reviewedByOfficer: false, revisions: [...(r.revisions ?? []), { at: new Date().toISOString(), summary, before }].slice(-30) };

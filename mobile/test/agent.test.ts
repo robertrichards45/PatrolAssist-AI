@@ -163,3 +163,11 @@ test("policy search returns department policy labeled as policy, not law; nothin
   assert.match(r[0].kind, /not law/);
   assert.equal(r.length, 1);
 });
+
+test("update_report ignores fields resent unchanged", async () => {
+  const { io, db } = memIo();
+  await runTool("start_report", { incident_type: "dui", location: "Georgia", facts: [{ text: "Swerving", attribution: "observed" }] }, { lib, juris, io });
+  const id = (db.get("reports") as { id: string; w: { facts: { id: string }[] } }[])[0];
+  const r = (await runTool("update_report", { report_id: id.id, location: "Georgia", disposition: "", correct_facts: [{ fact_id: id.w.facts[0].id, text: "Swerving", attribution: "observed", source: "" }] }, { lib, juris, io })).result as { updated: boolean };
+  assert.equal(r.updated, false);
+});
