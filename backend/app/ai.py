@@ -182,6 +182,10 @@ def to_responses_request(payload: dict) -> dict:
             items.append({"type": "function_call_output", "call_id": m["tool_call_id"], "output": m["content"]})
     req: dict = {"model": os.environ.get("PATROLASSIST_OPENAI_MODEL", "gpt-6.2-sol"), "input": items, "store": False,
                  "reasoning": {"effort": os.environ.get("PATROLASSIST_OPENAI_REASONING", "low")}}
+    if not items:
+        # The Responses API needs at least one input item; a system-only request becomes a single user turn.
+        items.append({"role": "user", "content": instructions})
+        instructions = ""
     if instructions:
         req["instructions"] = instructions
     if payload.get("tools"):
@@ -262,7 +266,8 @@ Reply with JSON only: {{"understood": "<one short sentence of what happened>", "
 def interpret(query: str, jurisdictions: list[str], provider: RawProvider | None = None) -> dict:
     import json
     provider = provider or get_raw_provider()
-    msg = provider({"messages": [{"role": "system", "content": INTERPRET_SYSTEM.format(query=query[:500], jurisdictions=", ".join(jurisdictions))}],
+    msg = provider({"messages": [{"role": "system", "content": INTERPRET_SYSTEM.format(query=query[:500], jurisdictions=", ".join(jurisdictions))},
+                                 {"role": "user", "content": query[:500]}],
                     "response_format": {"type": "json_object"}, "temperature": 0})
     try:
         data = json.loads(msg.get("content") or "{}")

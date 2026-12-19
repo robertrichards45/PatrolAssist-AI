@@ -78,3 +78,9 @@ def test_responses_api_conversion_round_trip():
                                                {"type": "message", "content": [{"type": "output_text", "text": "ok"}]}]})
     assert out == {"content": "ok", "tool_calls": [{"id": "c2", "type": "function", "function": {"name": "read_law", "arguments": "{}"}}]}
     assert ai.to_responses_request({"messages": [{"role": "system", "content": "x"}], "response_format": {"type": "json_object"}})["text"] == {"format": {"type": "json_object"}}
+
+
+def test_system_only_request_still_has_input():
+    from app import ai
+    req = ai.to_responses_request({"messages": [{"role": "system", "content": "Reply with JSON"}]})
+    assert req["input"] == [{"role": "user", "content": "Reply with JSON"}] and "instructions" not in req
