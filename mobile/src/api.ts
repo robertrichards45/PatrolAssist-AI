@@ -11,6 +11,9 @@ export const DEFAULT_SETTINGS: Settings = { serverUrl: "", token: "", biometricL
 
 export type Policy = { number: string; title: string; category: string; version: number; text: string; effective_date: string | null; change_note: string; published_at: string; status: string; changed_since: boolean; history: { version: number; published_at: string; change_note: string; status: string }[] };
 
+export type ToolCall = { id: string; type: "function"; function: { name: string; arguments: string } };
+export type AgentMsg = { role: "user" | "assistant" | "tool"; content: string; tool_calls?: ToolCall[]; tool_call_id?: string };
+
 export class OfflineError extends Error { constructor() { super("No server is connected. This feature turns on when your agency connects one in Settings, then Server."); } }
 
 /** The server couldn't be reached (no signal, server down, or it took too long). */
@@ -73,6 +76,10 @@ export const api = {
   coverage: () => call<{ jurisdictions: { code: string; coverage_status: string; verified_records: number }[] }>("/v1/coverage"),
   aiReport: (facts: string, draft: string, person: string, terms: Record<string, string>) =>
     call<{ text: string; unsupported: { token: string; kind: string }[] }>("/v1/ai/report", { method: "POST", body: JSON.stringify({ facts, draft, person, terms }) }, 60000),
+  aiAgent: (messages: AgentMsg[], jurisdictions: string[], agency: string, today: string) =>
+    call<AgentMsg>("/v1/ai/agent", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency, today }) }, 90000),
+  aiInterpret: (query: string, jurisdictions: string[]) =>
+    call<{ understood: string; searches: string[] }>("/v1/ai/interpret", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000),
   aiAssistant: (messages: { role: "user" | "assistant"; content: string }[], jurisdictions: string[], agency: string) =>
     call<{ text: string; citations: { citation: string; jurisdiction: string; url: string; verified_at: string | null }[] }>("/v1/ai/assistant", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency }) }, 60000),
   feedback: (category: string, message: string) => call<{ id: number }>("/v1/feedback", { method: "POST", body: JSON.stringify({ category, message }) }),

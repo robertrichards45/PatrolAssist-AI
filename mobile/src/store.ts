@@ -133,5 +133,6 @@ export const K = {
   userRefs: "law_user_refs",
   settings: "settings",
   assistant: "assistant_history",
+  agentTranscript: "assistant_agent_transcript",
   checklists: "checklist_state",
 } as const;

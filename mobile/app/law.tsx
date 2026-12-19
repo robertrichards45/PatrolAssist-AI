@@ -58,7 +58,7 @@ export default function Law() {
   // Deep link from the Assistant or a notification: /law?cite=<jurisdiction>|<citation>
   const { cite, q: qParam } = useLocalSearchParams<{ cite?: string; q?: string }>();
   // Federal law applies everywhere in the U.S., so it's always searchable.
-  // Military police and DoD police also need the UCMJ (and, at MCLB Albany, the base orders).
+  // Military police and DoD police also need the UCMJ.
   const military = (agencyPack?.suggestedJurisdictions ?? []).includes("US-MIL");
   const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED", ...(military ? ["US-MIL"] : [])])];
   const [lib, setLib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
@@ -84,7 +84,26 @@ export default function Law() {
   const [pack] = useStored<PackInfo | null>(PACK_KEY, null);
   const count = Object.values(lib.entries).filter((e) => juris.includes(e.current.jurisdiction)).length;
   const missing = juris.filter((j) => !Object.values(lib.entries).some((e) => e.current.jurisdiction === j));
-  const allResults = useMemo(() => (q.trim() ? searchLaw(lib, q, juris) : []), [lib, q, juris.join(",")]);
+  // AI reads what the officer described ("took a car for a test drive and never came back") and names the likely
+  // offenses; the phone then searches its own official text for each. The AI never supplies a citation.
+  const [ai, setAi] = useState<{ q: string; understood: string; searches: string[] } | null>(null);
+  useEffect(() => {
+    const text = q.trim();
+    if (text.split(/\s+/).length < 3 || /^[\d§.\s-]+$/.test(text)) { setAi(null); return; }
+    let live = true;
+    const t = setTimeout(() => { api.aiInterpret(text, juris).then((r) => { if (live) setAi({ q: text, ...r }); }).catch(() => { if (live) setAi(null); }); }, 700);
+    return () => { live = false; clearTimeout(t); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, juris.join(",")]);
+  const allResults = useMemo(() => {
+    if (!q.trim()) return [];
+    const base = searchLaw(lib, q, juris);
+    if (!ai || ai.q !== q.trim() || !ai.searches.length) return base;
+    // The top matches for each offense the AI named lead, then the word search fills in the rest.
+    const lead: Found[] = []; const seen = new Set<string>();
+    for (const s of ai.searches) for (const f of searchLaw(lib, s, juris).slice(0, 2)) if (!seen.has(f.key)) { seen.add(f.key); lead.push(f); }
+    return [...lead, ...base.filter((f) => !seen.has(f.key))];
+  }, [lib, q, juris.join(","), ai]);
   const [cur, setCur] = useState<Match | null>(null);
   const openFound = (f: Found) => { setCur(f.curated ?? null); if (f.entry) setOpen(f.entry); else { setOpenRaw(null); void countLookup(); } };
   const [more, setMore] = useState(0);
@@ -176,7 +195,7 @@ export default function Law() {
 
   const curOnly = !open && cur ? (
     <>
-      <LawHero title={cur.entry.title} citation={cur.entry.code} status="Reference" statusTone="warn" place={cur.entry.source === "BASE_ORDER" ? "MCLB Albany base order" : jName(cur.entry.jurisdiction ?? "")} />
+      <LawHero title={cur.entry.title} citation={cur.entry.code} status="Reference" statusTone="warn" place={jName(cur.entry.jurisdiction ?? "")} />
       <CuratedCard m={cur} />
       <P muted small>This reference comes from your department's lookup data; its official text isn't in the app. Check the order or code itself before acting.</P>
     </>
@@ -234,7 +253,12 @@ export default function Law() {
 
       {tab === "Search" && (
         <>
-          {concept ? (
+          {ai && ai.q === q.trim() && ai.understood ? (
+            <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
+              <Icon name="sparkles" size={16} color={c.hues.violet.ink} />
+              <Text style={{ color: c.muted, fontSize: 14, flex: 1, lineHeight: 20 }}>{`Understood: ${ai.understood} Showing ${ai.searches.join(", ")}.`}</Text>
+            </View>
+          ) : concept ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <Text style={{ color: c.muted, fontSize: 14 }}>Showing laws for</Text>
               <View style={{ borderRadius: 14, paddingHorizontal: 12, paddingVertical: 5, backgroundColor: c.hues.amber.soft }}>
@@ -244,7 +268,7 @@ export default function Law() {
           ) : null}
           {results.length > 0 ? (
             <View style={{ gap: 10 }}>
-              {results.map((f, i) => <LawResult key={f.key} f={f} best={i === 0} words={qWords} place={(() => { if (f.curated?.entry.source === "BASE_ORDER") return "MCLB Albany base order"; const j = f.entry?.current.jurisdiction ?? f.curated?.entry.jurisdiction; return juris.length > 2 && j ? jName(j) : undefined; })()} onPress={() => openFound(f)} />)}
+              {results.map((f, i) => <LawResult key={f.key} f={f} best={i === 0} words={qWords} place={(() => { const j = f.entry?.current.jurisdiction ?? f.curated?.entry.jurisdiction; return juris.length > 2 && j ? jName(j) : undefined; })()} onPress={() => openFound(f)} />)}
               {allResults.length > results.length ? <Button kind="ghost" label={`Show more results (${allResults.length - results.length})`} onPress={() => setMore(more + 25)} /> : null}
             </View>
           ) : null}
@@ -393,7 +417,7 @@ function CuratedCard({ m }: { m: Match }) {
         </View>
       ) : null}
       {m.warning ? <Text style={{ color: c.hues.amber.ink, fontSize: 13, lineHeight: 18 }}>{m.warning}</Text> : null}
-      <Text style={{ color: c.faint, fontSize: 12 }}>From the department reference used by the MCPD website. The official text, where the app has it, follows below.</Text>
+      <Text style={{ color: c.faint, fontSize: 12 }}>Reference summary. The official text, where the app has it, follows below.</Text>
     </View>
   );
 }

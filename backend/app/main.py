@@ -62,6 +62,18 @@ class AssistantReq(BaseModel):
     agency: str = ""
 
 
+class AgentReq(BaseModel):
+    messages: list[dict] = Field(max_length=60)
+    jurisdictions: list[str] = Field(default_factory=list, max_length=12)
+    agency: str = ""
+    today: str = ""
+
+
+class InterpretReq(BaseModel):
+    query: str = Field(max_length=500)
+    jurisdictions: list[str] = Field(default_factory=list, max_length=12)
+
+
 class FeedbackReq(BaseModel):
     category: str = Field(max_length=60)
     message: str = Field(min_length=1, max_length=4000)
@@ -87,6 +99,7 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
     app = FastAPI(title="PatrolAssist AI API", version="0.2.0", lifespan=lifespan)
     app.state.session_factory = SessionLocal
     app.state.ai_provider = None  # tests inject a fake provider here
+    app.state.ai_raw_provider = None  # tests inject a fake chat provider here
     app.include_router(admin_router)
 
     def get_session():
@@ -347,6 +360,38 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             return ai.answer([m.model_dump() for m in req.messages if m.role in ("user", "assistant")], sources, req.agency, provider())
         except ai.AIUnavailable as e:
             raise HTTPException(503, str(e))
+
+    def raw_provider():
+        return app.state.ai_raw_provider or ai.get_raw_provider()
+
+    @app.post("/v1/ai/agent")
+    def ai_agent(req: AgentReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        """One step of a conversation. The phone runs any tool calls and posts the results back."""
+        if not req.messages or req.messages[-1].get("role") not in ("user", "tool"):
+            raise HTTPException(400, "Last message must be from the user or a tool result")
+        try:
+            prov = raw_provider()
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        # A question and the tool steps that answer it count as one use; a server that can't answer charges nothing.
+        if req.messages[-1].get("role") == "user":
+            charge_ai(s, user)
+        try:
+            return ai.agent_turn(req.messages, req.jurisdictions, req.agency, req.today or date.today().isoformat(), prov)
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"The AI service didn't answer: {type(e).__name__}")
+
+    @app.post("/v1/ai/interpret")
+    def ai_interpret(req: InterpretReq, user: User = Depends(current_user)):
+        """Turn an officer's description into search phrases. Never returns citations; the phone searches its own law text."""
+        try:
+            prov = raw_provider()
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        try:
+            return ai.interpret(req.query, req.jurisdictions, prov)
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"The AI service didn't answer: {type(e).__name__}")
 
     # ---------------- feedback / content ----------------
     @app.post("/v1/feedback")

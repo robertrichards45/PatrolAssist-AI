@@ -4,7 +4,7 @@
  * website's engine (./mcpd/engine), then the full official code fills in anything else.
  *
  * Curated entries:
- * - Georgia, UCMJ, federal and MCLB Albany base orders: the website's own entries (./mcpd/corpus.json), unchanged.
+ * - Georgia, UCMJ and federal: the website's own reference entries (./mcpd/corpus.json). Its installation base orders are excluded.
  * - Every other state: one entry per section mapped to a call type (offenses.json), with the call type's
  *   everyday phrasings as keywords and the defining sentence of the official text as the summary.
  */
@@ -32,13 +32,13 @@ const SOURCE_FOR: Record<string, string> = { "US-GA": "GEORGIA", "US-MIL": "UCMJ
 
 let cache: { lib: LawLibrary; key: string; corpus: Entry[] } | null = null;
 
-/** Curated entries for the officer's jurisdictions. Base orders come with Georgia + military (MCLB Albany). */
+/** Curated entries for the officer's jurisdictions. */
 export function curatedCorpus(lib: LawLibrary, juris: string[]): Entry[] {
   const key = [...juris].sort().join(",");
   if (cache && cache.lib === lib && cache.key === key) return cache.corpus;
   const out: Entry[] = [];
   const want = new Set(juris.map((j) => SOURCE_FOR[j]).filter(Boolean));
-  if (juris.includes("US-GA") && juris.includes("US-MIL")) want.add("BASE_ORDER");
+  // Installation base orders from the earlier single-base website are never shown: PatrolAssist serves every agency.
   for (const e of WEB) if (want.has(e.source)) out.push({ ...e, jurisdiction: e.source === "UCMJ" ? "US-MIL" : e.source === "FEDERAL_USC" ? "US-FED" : "US-GA", cite: packCitation(e) ?? undefined });
   for (const j of juris) {
     if (SOURCE_FOR[j]) continue;

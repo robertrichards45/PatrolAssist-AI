@@ -10,10 +10,13 @@ for (const f of readdirSync("assets/law/")) all = all.concat(JSON.parse(readFile
 const lib = applyUpdates(emptyLibrary(), all).library;
 const GA = ["US-GA", "US-MIL", "US-FED"];
 
-test("the website's regression searches pass in the app for a Georgia + military officer", () => {
+test("the website's regression searches pass in the app for a Georgia + military officer (base orders excluded)", () => {
   const src = readFileSync("test/fixtures/mcpd_regression_cases.py", "utf8");
   const cases = [...src.matchAll(/Case\(\s*"([^"]+)",\s*\(((?:"[^"]*",?\s*)+)\)/g)].map((m) => ({ q: m[1], want: [...m[2].matchAll(/"([^"]+)"/g)].map((x) => x[1]) }));
   assert.ok(cases.length >= 85);
+  // Installation base orders (MCLB Albany) are deliberately not part of PatrolAssist; drop expectations that only they could meet.
+  for (const c of cases) c.want = c.want.filter((w) => !w.startsWith("MCLBAO"));
+  cases.splice(0, cases.length, ...cases.filter((c) => c.want.length));
   let pass = 0;
   for (const c of cases) {
     const codes = searchLaw(lib, c.q, GA).filter((f) => f.curated).map((f) => f.curated!.entry.code);
