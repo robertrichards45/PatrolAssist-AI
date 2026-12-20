@@ -6,6 +6,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -18,7 +19,7 @@ from .admin import router as admin_router
 from .orgs import build_router as build_org_router
 from .db import Base, make_engine, make_session_factory
 from .legal import pending_future_version, search, version_as_of
-from .models import TIERS, AIUsage, Feedback, Membership, PushToken, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
+from .models import TIERS, AISpend, AIUsage, Feedback, Membership, PushToken, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
 from .registry import seed_registries
 from .security import RateLimiter, hash_password, new_token, token_hash, verify_password
 
@@ -27,6 +28,11 @@ DISCLAIMER = (
     "Verify against the official source and your agency's policy."
 )
 PACKS_DIR = Path(__file__).parent / "data" / "packs"
+
+
+class DeviceCredentials(BaseModel):
+    device_id: str = Field(min_length=16, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+    secret: str = Field(min_length=32, max_length=128)
 
 
 class Credentials(BaseModel):
@@ -62,6 +68,23 @@ class AssistantReq(BaseModel):
     agency: str = ""
 
 
+class AgentReq(BaseModel):
+    messages: list[dict] = Field(max_length=60)
+    jurisdictions: list[str] = Field(default_factory=list, max_length=12)
+    agency: str = ""
+    today: str = ""
+
+
+class CaseLawReq(BaseModel):
+    query: str = Field(min_length=2, max_length=300)
+    jurisdictions: list[str] = Field(default_factory=list, max_length=12)
+
+
+class InterpretReq(BaseModel):
+    query: str = Field(max_length=500)
+    jurisdictions: list[str] = Field(default_factory=list, max_length=12)
+
+
 class FeedbackReq(BaseModel):
     category: str = Field(max_length=60)
     message: str = Field(min_length=1, max_length=4000)
@@ -87,6 +110,7 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
     app = FastAPI(title="PatrolAssist AI API", version="0.2.0", lifespan=lifespan)
     app.state.session_factory = SessionLocal
     app.state.ai_provider = None  # tests inject a fake provider here
+    app.state.ai_raw_provider = None  # tests inject a fake chat provider here
     app.include_router(admin_router)
 
     def get_session():
@@ -122,7 +146,30 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.commit()
 
     def provider():
+        check_budget()
         return app.state.ai_provider or ai.get_provider()
+
+    def spent_today(s: Session) -> float:
+        rows = s.scalars(select(AISpend).where(AISpend.day == date.today())).all()
+        return sum(ai.estimate_usd(r.input_tokens, r.output_tokens) for r in rows)
+
+    def check_budget():
+        with app.state.session_factory() as s:
+            if spent_today(s) >= ai.daily_budget_usd():
+                raise HTTPException(503, "AI is paused for today: the owner's daily AI budget has been reached. Everything else in the app still works.")
+
+    def record_spend(s: Session, usage: dict | None) -> None:
+        if not usage:
+            return
+        model = (usage.get("model") or os.environ.get("PATROLASSIST_OPENAI_MODEL", "unknown"))[:80]
+        row = s.scalar(select(AISpend).where(AISpend.day == date.today(), AISpend.model == model))
+        if row is None:
+            row = AISpend(day=date.today(), model=model, requests=0, input_tokens=0, output_tokens=0)
+            s.add(row)
+        row.requests += 1
+        row.input_tokens += int(usage.get("input_tokens") or 0)
+        row.output_tokens += int(usage.get("output_tokens") or 0)
+        s.commit()
 
     app.include_router(build_org_router(get_session, current_user))
     # Explicit pilot opt-in only; never automatically activate enterprise personnel workflows.
@@ -148,6 +195,28 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.commit()
         return {"token": t}
 
+    device_limit = RateLimiter(5, 3600)
+
+    @app.post("/v1/auth/device")
+    def device_signin(c: DeviceCredentials, request: Request, s: Session = Depends(get_session)):
+        """Quiet sign-in for a phone that hasn't created an account: the app makes a random device id and secret,
+        keeps them in the phone's secure storage, and gets a free-tier session. An officer can create a real account later."""
+        email = f"device-{c.device_id.lower()}@devices.patrolassist.invalid"
+        u = s.scalar(select(User).where(User.email == email))
+        if u is None:
+            # New device accounts are rate limited per network address so the AI quota can't be farmed.
+            if not device_limit.allow(request.client.host if request.client else "?"):
+                raise HTTPException(429, "Too many new devices from this network — try again later")
+            u = User(email=email, password_hash=hash_password(c.secret))
+            s.add(u)
+            s.flush()
+        elif not verify_password(c.secret, u.password_hash):
+            raise HTTPException(401, "Device not recognized")
+        t, h, exp = new_token()
+        s.add(SessionToken(token_hash=h, user_id=u.id, expires_at=exp))
+        s.commit()
+        return {"token": t}
+
     @app.post("/v1/auth/login")
     def login(c: Credentials, request: Request, s: Session = Depends(get_session)):
         if not login_limit.allow(request.client.host if request.client else "?"):
@@ -162,11 +231,18 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.commit()
         return {"token": t}
 
+    TIER_FEATURES = {
+        "free": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": False},
+        "officer_pro": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": False},
+        "professional": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": False},
+        "department": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": True},
+    }
+
     @app.get("/v1/me")
     def me(user: User = Depends(current_user), s: Session = Depends(get_session)):
         used = s.scalar(select(AIUsage.count).where(AIUsage.user_id == user.id, AIUsage.day == date.today())) or 0
         return {"id": user.id, "email": user.email, "tier": user.tier, "tier_source": user.tier_source, "mfa_enabled": user.mfa_enabled,
-                "ai_limit_per_day": TIERS.get(user.tier), "ai_used_today": used}
+                "ai_limit_per_day": TIERS.get(user.tier), "ai_used_today": used, "features": TIER_FEATURES.get(user.tier, TIER_FEATURES["free"])}
 
     # ---------------- two-step sign-in (TOTP) ----------------
     @app.post("/v1/auth/mfa/setup")
@@ -228,11 +304,20 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             best = "professional" if "professional" in ents else ("officer_pro" if "officer_pro" in ents else None)
             if best:
                 user.tier, user.tier_source = PRODUCT_TIERS[best], "appstore" if ev.get("store") == "APP_STORE" else "playstore"
-        elif kind == "EXPIRATION":
+        elif kind in ("EXPIRATION", "REVOCATION"):
             in_dept = s.scalar(select(Membership).where(Membership.user_id == user.id))
             user.tier, user.tier_source = ("department", "department") if in_dept else ("free", "")
+        elif kind in ("CANCELLATION", "BILLING_ISSUE", "SUBSCRIPTION_PAUSED"):
+            # Cancelled subscriptions remain active until expiration; billing issues keep grace-period access until EXPIRATION/REVOCATION.
+            pass
         s.commit()
-        return {"tier": user.tier}
+        return {"tier": user.tier, "event": kind}
+
+    @app.post("/v1/billing/restore")
+    def restore_billing(user: User = Depends(current_user)):
+        """Return server-verified subscription entitlements. Never trusts client-claimed receipts."""
+        return {"tier": user.tier, "tier_source": user.tier_source, "ai_limit_per_day": TIERS.get(user.tier),
+                "features": TIER_FEATURES.get(user.tier, TIER_FEATURES["free"])}
 
     @app.delete("/v1/me")
     def delete_me(user: User = Depends(current_user), s: Session = Depends(get_session)):
@@ -348,6 +433,57 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         except ai.AIUnavailable as e:
             raise HTTPException(503, str(e))
 
+    def raw_provider():
+        check_budget()
+        return app.state.ai_raw_provider or ai.get_raw_provider()
+
+    @app.post("/v1/ai/agent")
+    def ai_agent(req: AgentReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        """One step of a conversation. The phone runs any tool calls and posts the results back."""
+        if not req.messages or req.messages[-1].get("role") not in ("user", "tool"):
+            raise HTTPException(400, "Last message must be from the user or a tool result")
+        try:
+            prov = raw_provider()
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        # A question and the tool steps that answer it count as one use; a server that can't answer charges nothing.
+        if req.messages[-1].get("role") == "user":
+            charge_ai(s, user)
+        try:
+            out = ai.agent_turn(req.messages, req.jurisdictions, req.agency, req.today or date.today().isoformat(), prov)
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"The AI service didn't answer: {type(e).__name__}")
+        record_spend(s, out.pop("_usage", None))
+        return out
+
+    @app.post("/v1/ai/interpret")
+    def ai_interpret(req: InterpretReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        """Turn an officer's description into search phrases. Never returns citations; the phone searches its own law text."""
+        try:
+            prov = raw_provider()
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        charge_ai(s, user)
+        try:
+            out = ai.interpret(req.query, req.jurisdictions, prov)
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"The AI service didn't answer: {type(e).__name__}")
+        record_spend(s, out.pop("_usage", None))
+        return out
+
+    caselaw_limit = RateLimiter(120, 3600)
+
+    @app.post("/v1/caselaw/search")
+    def caselaw_search(req: CaseLawReq, user: User = Depends(current_user)):
+        """Published court decisions on a topic, from CourtListener, limited to courts that matter for the officer."""
+        from . import caselaw
+        if not caselaw_limit.allow(f"u{user.id}"):
+            raise HTTPException(429, "Too many case law searches. Try again later.")
+        try:
+            return caselaw.search(req.query, req.jurisdictions)
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"The case law service didn't answer: {type(e).__name__}")
+
     # ---------------- feedback / content ----------------
     @app.post("/v1/feedback")
     def feedback(req: FeedbackReq, user: User | None = Depends(optional_user), s: Session = Depends(get_session)):
@@ -364,6 +500,31 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             for p in sorted(PACKS_DIR.glob("*.json")):
                 out.append(json.loads(p.read_text(encoding="utf-8")))
         return {"packs": out}
+
+    _DOC_STYLE = "body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;max-width:740px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111827}h1,h2{color:#0f172a}small{color:#475569}"
+
+    @app.get("/privacy", response_class=HTMLResponse)
+    def privacy_page():
+        return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PatrolAssist AI — Privacy Policy</title><style>{_DOC_STYLE}</style></head><body>
+<h1>PatrolAssist AI — Privacy Policy</h1><p><small>Last updated: December 19, 2026</small></p>
+<p>PatrolAssist AI is an independent legal reference and productivity application for law enforcement officers. Reports, notes, statements, diagrams, scans, forms, and training progress are stored locally on your device. Statements are never sent to an AI service.</p>
+<h2>No Ads or Tracking</h2><p>PatrolAssist AI does not use advertising IDs, third-party analytics, or cross-app tracking, and never sells your data.</p>
+<h2>Online Features</h2><p>When you use the AI Assistant, optional AI Law Lookup analysis, AI narrative polish, Case Law search, law-pack update checks, or Feedback, the app connects to the PatrolAssist server (or your agency server if configured). To enforce daily AI limits without requiring sign-in, the app registers a random device identifier stored in your device Keychain. Text sent to the Assistant, optional AI Law Lookup analysis, or narrative polish is forwarded to OpenAI; case law queries are sent to CourtListener. Do not enter NCIC/CJIS records, criminal histories, or real PII into the AI Assistant or Feedback.</p>
+<h2>Optional Accounts</h2><p>If you create an account, your email, hashed password, department membership, and push notification token are stored on the server.</p>
+<h2>Deleting Your Data</h2><p>You can delete all local data in Settings → Your data, and delete any server account in Settings → Agency server → Delete my account. Deleting an account does not automatically cancel an Apple App Store subscription.</p>
+<h2>Contact</h2><p>Report privacy questions or issues in Settings → Feedback or at <a href="https://github.com/robertrichards45/PatrolAssist-AI/issues">github.com/robertrichards45/PatrolAssist-AI/issues</a>.</p>
+</body></html>"""
+
+    @app.get("/terms", response_class=HTMLResponse)
+    def terms_page():
+        return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PatrolAssist AI — Terms &amp; Disclaimers</title><style>{_DOC_STYLE}</style></head><body>
+<h1>PatrolAssist AI — Terms &amp; Disclaimers</h1><p><small>Last updated: December 19, 2026</small></p>
+<p>PatrolAssist AI is an independent reference and productivity tool. It is not affiliated with, endorsed by, or an official publication of any government agency.</p>
+<h2>No Legal Advice or Enforcement Authority</h2><p>Statutes, summaries, elements checklists, case law excerpts, and AI responses are for general educational reference only. They do not constitute legal advice, establish probable cause or reasonable suspicion, or determine enforcement authority. Always verify against official publications, agency policy, supervisors, and legal counsel.</p>
+<h2>AI Limitations</h2><p>AI-generated explanations and draft narrative polish may contain errors. You are responsible for reviewing and verifying all reports, citations, and decisions before official use.</p>
+<h2>Restricted Data</h2><p>PatrolAssist AI is not a CJIS-certified or agency-authorized records management system. Do not submit NCIC/CJIS records, classified data, or real personal identifying information to the AI Assistant or Feedback.</p>
+<h2>Officer Safety</h2><p>Do not interact with PatrolAssist AI while driving or when device use would compromise safety.</p>
+</body></html>"""
 
     return app
 # Run with:  uvicorn app.main:create_app --factory --reload

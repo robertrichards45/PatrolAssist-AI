@@ -10,10 +10,13 @@ for (const f of readdirSync("assets/law/")) all = all.concat(JSON.parse(readFile
 const lib = applyUpdates(emptyLibrary(), all).library;
 const GA = ["US-GA", "US-MIL", "US-FED"];
 
-test("the website's regression searches pass in the app for a Georgia + military officer", () => {
+test("the website's regression searches pass in the app for a Georgia + military officer (base orders excluded)", () => {
   const src = readFileSync("test/fixtures/mcpd_regression_cases.py", "utf8");
   const cases = [...src.matchAll(/Case\(\s*"([^"]+)",\s*\(((?:"[^"]*",?\s*)+)\)/g)].map((m) => ({ q: m[1], want: [...m[2].matchAll(/"([^"]+)"/g)].map((x) => x[1]) }));
   assert.ok(cases.length >= 85);
+  // Installation base orders (MCLB Albany) are deliberately not part of PatrolAssist; drop expectations that only they could meet.
+  for (const c of cases) c.want = c.want.filter((w) => !w.startsWith("MCLBAO"));
+  cases.splice(0, cases.length, ...cases.filter((c) => c.want.length));
   let pass = 0;
   for (const c of cases) {
     const codes = searchLaw(lib, c.q, GA).filter((f) => f.curated).map((f) => f.curated!.entry.code);
@@ -36,4 +39,17 @@ test("other states keep the call-type search, with the website's spelling fixes"
   assert.equal(fixSpelling("posession of marjauana"), "possession of marijuana");
   assert.equal(searchLaw(lib, "hit and run", ["US-TX", "US-FED"])[0].entry?.current.citation, "Tex. Transp. Code § 550.021");
   assert.equal(searchLaw(lib, "posession of marjauana", ["US-TX", "US-FED"])[0].entry?.current.citation, "Tex. Health & Safety Code § 481.121");
+});
+
+test("Georgia plain-language financial and vehicle theft searches lead with the correct offense", () => {
+  assert.equal(searchLaw(lib, "credit card fraud", GA)[0].entry?.current.citation, "O.C.G.A. § 16-9-33");
+  assert.equal(searchLaw(lib, "used someone else's credit card", GA)[0].entry?.current.citation, "O.C.G.A. § 16-9-33");
+  assert.equal(searchLaw(lib, "car theft", GA)[0].entry?.current.citation, "O.C.G.A. § 16-8-2");
+});
+
+test("observed backing collision references lead without asserting an offense", () => {
+  const q = "Man driving a truck back in to a pole";
+  const hits = searchLaw(lib, q, GA);
+  assert.equal(hits[0].entry?.current.citation, "O.C.G.A. § 40-6-240");
+  assert.ok(hits.slice(0, 3).some(f => f.entry?.current.citation === "O.C.G.A. § 40-6-272"));
 });

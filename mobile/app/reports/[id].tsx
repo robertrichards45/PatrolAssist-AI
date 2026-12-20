@@ -37,7 +37,7 @@ export default function ReportEditor() {
   const [style, setStyle] = useStored<StyleProfile>(K.style, emptyStyle());
   const [feedback, setFeedback] = useStored<RuleFeedback>(K.ruleFeedback, emptyRuleFeedback());
   const [tab, setTab] = useState<(typeof TABS)[number]>("Facts");
-  const { wide } = useLayout();
+  const { split: wide } = useLayout();
   const [busy, setBusy] = useState(false);
   const [aiFlags, setAiFlags] = useState<string[]>([]);
   const [newFact, setNewFact] = useState<Fact>({ id: "", text: "", attribution: "observed", source: "", time: "" });
@@ -123,6 +123,11 @@ export default function ReportEditor() {
         );
       })()}
       <Segmented options={wide ? (["Narrative", "Review", "Export"] as const) : TABS} value={rightTab} onChange={setTab} />
+      {!locked && r.revisions?.length ? (
+        <Card icon="sparkles" title="Changed by the assistant" body={`${r.revisions.at(-1)!.summary}\n${new Date(r.revisions.at(-1)!.at).toLocaleString()}${r.revisions.length > 1 ? ` · ${r.revisions.length} changes in all` : ""}`}>
+          <Button small kind="ghost" icon="arrow-undo" label="Undo last change" onPress={() => save((x) => { const last = x.revisions?.at(-1); return last ? { w: last.before, revisions: x.revisions!.slice(0, -1), reviewedByOfficer: false } : {}; })} />
+        </Card>
+      ) : null}
       {locked ? (
         <Arrive>
           <View style={{ borderRadius: 22, shadowColor: "#0A8F6A", shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 6 }}>
@@ -210,6 +215,7 @@ export default function ReportEditor() {
         <>
           <P muted small>Built only from your facts, in your agency's wording. Edit freely — the app learns the wording changes you make again and again.</P>
           {!locked && <Row><View style={{ flex: 1 }}><Button kind="ghost" small label="Rebuild from facts" onPress={build} /></View><View style={{ flex: 1 }}><Button small label={busy ? "Working…" : "Polish with AI"} disabled={busy || !r.narrative} onPress={improveWithAI} /></View></Row>}
+          {!locked && <P muted small>Polish with AI sends only these facts to the server. Do not include NCIC/CJIS records or real personal information unless authorized.</P>}
           <Field label="Narrative" value={r.narrative} onChangeText={(v) => save({ narrative: v, reviewedByOfficer: false })} multiline style={{ minHeight: 320 }} editable={!locked} />
           {(flags.length > 0 || aiFlags.length > 0) && (
             <Card tone="warn" title="Not found in your facts" body={`${[...new Set([...flags.map((f) => f.token), ...aiFlags])].join(", ")}\n\nThe app never adds details. Remove these or add them to your facts.`} />

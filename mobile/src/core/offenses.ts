@@ -6,7 +6,7 @@
  */
 import DATA from "./offenses.json";
 
-type Concept = { aliases: string[]; title: string };
+type Concept = { aliases: string[]; title: string; patterns?: string[] };
 const CONCEPTS = (DATA as unknown as { concepts: Record<string, Concept> }).concepts;
 const STATES = (DATA as unknown as { states: Record<string, Record<string, string[]>> }).states;
 
@@ -52,6 +52,11 @@ export function matchConcepts(q: string): ConceptMatch[] {
   const qw = new Set(words(q));
   if (!qw.size) return [];
   const best = new Map<string, number>(), seen = new Map<string, Set<string>>();
+  // Shapes words can't capture: "80 in a 55", "20 over".
+  for (const [concept, c] of Object.entries(CONCEPTS)) {
+    if (!c.patterns?.some((p) => new RegExp(p, "i").test(q))) continue;
+    best.set(concept, 2); seen.set(concept, new Set([...qw].filter((w) => /^\d+$/.test(w) || w === "mph" || w === "over")));
+  }
   for (const a of aliases()) {
     if (!a.w.every((w) => qw.has(w))) continue;
     best.set(a.concept, Math.max(best.get(a.concept) ?? 0, a.w.length));

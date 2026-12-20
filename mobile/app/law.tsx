@@ -1,6 +1,6 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { Alert, Linking, Pressable, View } from "react-native";
+import { Alert, Linking, Pressable, RefreshControl, View } from "react-native";
 import { api } from "../src/api";
 import { recordActivity } from "../src/activity";
 import { useAgency } from "../src/context";
@@ -14,7 +14,7 @@ import { elevation, FONTS, RADIUS, usePalette } from "../src/theme";
 import { LawHero, MiniAction, ToolHero } from "../src/premium";
 import { keySentence, lawParagraphs, offenseLevels, snippet } from "../src/core/lawText";
 import { matchConcepts } from "../src/core/offenses";
-import { Found, searchLaw } from "../src/core/lawSearch";
+import { Found, searchLaw, prioritizeObservedReferences } from "../src/core/lawSearch";
 import type { Match } from "../src/core/mcpd/engine";
 import { weightedTerms } from "../src/core/search";
 import { countLookup } from "../src/shift";
@@ -58,13 +58,19 @@ export default function Law() {
   // Deep link from the Assistant or a notification: /law?cite=<jurisdiction>|<citation>
   const { cite, q: qParam } = useLocalSearchParams<{ cite?: string; q?: string }>();
   // Federal law applies everywhere in the U.S., so it's always searchable.
-  // Military police and DoD police also need the UCMJ (and, at MCLB Albany, the base orders).
+  // Military police and DoD police also need the UCMJ.
   const military = (agencyPack?.suggestedJurisdictions ?? []).includes("US-MIL");
   const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED", ...(military ? ["US-MIL"] : [])])];
   const [lib, setLib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
   const [refs, setRefs] = useStored<UserReference[]>(K.userRefs, []);
+  const [history, setHistory] = useStored<string[]>("law_history", []);
+  const saveHistory = (term: string) => {
+    const clean = term.trim();
+    if (clean.length < 2) return;
+    setHistory([clean, ...history.filter((x) => x.toLowerCase() !== clean.toLowerCase())].slice(0, 8));
+  };
   const [tab, setTab] = useState<(typeof TABS)[number]>("Search");
-  const { wide } = useLayout();
+  const { split: wide } = useLayout();
   const [q, setQ] = useState(typeof qParam === "string" ? qParam : "");
   useEffect(() => { if (typeof qParam === "string" && qParam) setQ(qParam); }, [qParam]);
   const [open, setOpenRaw] = useState<LawEntry | null>(null);
@@ -84,7 +90,31 @@ export default function Law() {
   const [pack] = useStored<PackInfo | null>(PACK_KEY, null);
   const count = Object.values(lib.entries).filter((e) => juris.includes(e.current.jurisdiction)).length;
   const missing = juris.filter((j) => !Object.values(lib.entries).some((e) => e.current.jurisdiction === j));
-  const allResults = useMemo(() => (q.trim() ? searchLaw(lib, q, juris) : []), [lib, q, juris.join(",")]);
+  // AI reads what the officer described ("took a car for a test drive and never came back") and names the likely
+  // offenses; the phone then searches its own official text for each. The AI never supplies a citation.
+  const [ai, setAi] = useState<{ q: string; jurisdictions: string; understood: string; searches: string[] } | null>(null);
+  const [aiBusy, setAiBusy] = useState(false);
+  async function interpretSearch() {
+    const text = q.trim(), jurisdictions = juris.join(",");
+    if (aiBusy || text.split(/\s+/).length < 3) return;
+    setAiBusy(true);
+    setAi(null);
+    try {
+      const r = await api.aiInterpret(text, juris);
+      setAi({ q: text, jurisdictions, ...r });
+    } catch {
+      Alert.alert("AI search unavailable", "Local law references are still available. Check your connection or AI usage limit.");
+    } finally { setAiBusy(false); }
+  }
+  const allResults = useMemo(() => {
+    if (!q.trim()) return [];
+    const base = searchLaw(lib, q, juris);
+    if (!ai || ai.q !== q.trim() || ai.jurisdictions !== juris.join(",") || !ai.searches.length) return base;
+    // The top matches for each offense the AI named lead, then the word search fills in the rest.
+    const lead: Found[] = []; const seen = new Set<string>();
+    for (const s of ai.searches) for (const f of searchLaw(lib, s, juris).slice(0, 2)) if (!seen.has(f.key)) { seen.add(f.key); lead.push(f); }
+    return prioritizeObservedReferences(lib, q, juris, [...lead, ...base.filter((f) => !seen.has(f.key))]);
+  }, [lib, q, juris.join(","), ai]);
   const [cur, setCur] = useState<Match | null>(null);
   const openFound = (f: Found) => { setCur(f.curated ?? null); if (f.entry) setOpen(f.entry); else { setOpenRaw(null); void countLookup(); } };
   const [more, setMore] = useState(0);
@@ -127,8 +157,20 @@ export default function Law() {
           place={jName(open.current.jurisdiction)} effective={open.current.effective_date ?? undefined} />
         <View style={{ flexDirection: "row", gap: 10 }}>
           <MiniAction label="Ask about this law" icon="sparkles" hue="violet" onPress={() => router.push({ pathname: "/assistant", params: { q: `Explain ${open.current.citation} (${open.current.title}) in plain words. When does it apply on patrol?` } })} />
-          <MiniAction label="Official source" icon="open-outline" hue="blue" onPress={() => Linking.openURL(open.current.official_source_url)} />
+          <MiniAction label="Check elements" icon="list" hue="green" onPress={() => router.push({ pathname: "/assistant", params: { q: `Break down the elements of ${open.current.citation} (${open.current.title}) and what facts I'd need for each.` } })} />
         </View>
+        <Row wrap>
+          <Button small kind="ghost" icon="open-outline" label="Official source" onPress={() => Linking.openURL(open.current.official_source_url)} />
+          {(() => {
+            const saved = refs.some((r) => r.jurisdiction === open.current.jurisdiction && r.citation === open.current.citation);
+            return (
+              <Button small kind={saved ? "primary" : "ghost"} icon={saved ? "bookmark" : "bookmark-outline"} label={saved ? "Bookmarked" : "Bookmark"} onPress={() => {
+                if (saved) setRefs(refs.filter((r) => !(r.jurisdiction === open.current.jurisdiction && r.citation === open.current.citation)));
+                else setRefs([{ id: uid(), jurisdiction: open.current.jurisdiction, citation: open.current.citation, title: open.current.title, notes: open.current.summary || "", sourceUrl: open.current.official_source_url, addedAt: new Date().toISOString() }, ...refs]);
+              }} />
+            );
+          })()}
+        </Row>
         {cur && cur.entry.cite === `${open.current.jurisdiction}|${open.current.citation}` ? <CuratedCard m={cur} /> : v ? <AtAGlance text={v.official_text} /> : null}
         {v ? (
           <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 18, gap: 10 }, elevation(c)]}>
@@ -169,6 +211,10 @@ export default function Law() {
         <Row wrap>
           {open.changedAt && !open.reviewed && <Button small label="Mark change as reviewed" onPress={() => { const k = `${open.current.jurisdiction}|${open.current.citation}`; setLib({ ...lib, entries: { ...lib.entries, [k]: { ...open, reviewed: true } } }); setOpenRaw({ ...open, reviewed: true }); }} />}
         </Row>
+        {open.current.jurisdiction === "US-MIL" && (
+          <Card tone="warn" icon="shield-outline" title="Military & installation jurisdiction"
+            body="UCMJ articles apply to persons subject to the UCMJ. On federal installations, enforcement authority depends on exclusive, concurrent, or proprietary jurisdiction, the Assimilative Crimes Act (18 U.S.C. 13), installation regulations, and agency policy — not state law alone." />
+        )}
         <P muted small>Reference only. Not legal advice and not a ruling on your enforcement authority. Verified {open.current.verified_at?.slice(0, 10) ?? "at packaging"}.</P>
       </>
     );
@@ -176,7 +222,7 @@ export default function Law() {
 
   const curOnly = !open && cur ? (
     <>
-      <LawHero title={cur.entry.title} citation={cur.entry.code} status="Reference" statusTone="warn" place={cur.entry.source === "BASE_ORDER" ? "MCLB Albany base order" : jName(cur.entry.jurisdiction ?? "")} />
+      <LawHero title={cur.entry.title} citation={cur.entry.code} status="Reference" statusTone="warn" place={jName(cur.entry.jurisdiction ?? "")} />
       <CuratedCard m={cur} />
       <P muted small>This reference comes from your department's lookup data; its official text isn't in the app. Check the order or code itself before acting.</P>
     </>
@@ -212,7 +258,13 @@ export default function Law() {
     <>
       <Stack.Screen options={{ title: "" }} />
       <ToolHero id="law" sub={`Describe what happened in plain words${count ? ` · ${count.toLocaleString()} sections` : ""}`} />
-      <Field label="Search the law" value={q} onChangeText={(t) => { setQ(t); if (tab !== "Search") setTab("Search"); }} onSubmitEditing={() => void recordActivity("law:search")} placeholder="e.g. guy ran from me after a crash" returnKeyType="search" autoCorrect={false} />
+      <Field label="Search the law" value={q} onChangeText={(t) => { setQ(t); if (tab !== "Search") setTab("Search"); }} onSubmitEditing={() => { saveHistory(q); void recordActivity("law:search"); }} placeholder="e.g. guy ran from me after a crash" returnKeyType="search" autoCorrect={false} />
+      {q.trim().split(/\s+/).length >= 3 && tab === "Search" ? <View style={{gap: 5}}>
+        <Button small label={aiBusy ? "Checking references…" : "Analyze with AI"} disabled={aiBusy} onPress={() => {
+          Alert.alert("Online legal reference search", "This sends your description to the AI provider. Remove names, identifiers, and restricted case information before continuing.", [{text: "Cancel", style: "cancel"}, {text: "Analyze", onPress: () => void interpretSearch()}]);
+        }} />
+        <P muted small>Local search stays on this phone. AI analysis is optional and uses one AI request.</P>
+      </View> : null}
       <Pressable onPress={() => { tap(); setAbout(!about); }} accessibilityRole="button" accessibilityState={{ expanded: about }} style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 2 }}>
         <Status text={count ? `${count.toLocaleString()} sections on this phone` : "Loading the law library"} tone={count ? "success" : "warn"} />
         <Text style={{ color: c.muted, fontSize: 12.5, flex: 1 }} numberOfLines={1}>{juris.filter((j) => !missing.includes(j)).map(jName).join(", ")}</Text>
@@ -234,7 +286,12 @@ export default function Law() {
 
       {tab === "Search" && (
         <>
-          {concept ? (
+          {ai && ai.q === q.trim() && ai.jurisdictions === juris.join(",") && ai.understood ? (
+            <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
+              <Icon name="sparkles" size={16} color={c.hues.violet.ink} />
+              <Text style={{ color: c.muted, fontSize: 14, flex: 1, lineHeight: 20 }}>{`Understood: ${ai.understood} Showing ${ai.searches.join(", ")}.`}</Text>
+            </View>
+          ) : concept ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <Text style={{ color: c.muted, fontSize: 14 }}>Showing laws for</Text>
               <View style={{ borderRadius: 14, paddingHorizontal: 12, paddingVertical: 5, backgroundColor: c.hues.amber.soft }}>
@@ -244,7 +301,7 @@ export default function Law() {
           ) : null}
           {results.length > 0 ? (
             <View style={{ gap: 10 }}>
-              {results.map((f, i) => <LawResult key={f.key} f={f} best={i === 0} words={qWords} place={(() => { if (f.curated?.entry.source === "BASE_ORDER") return "MCLB Albany base order"; const j = f.entry?.current.jurisdiction ?? f.curated?.entry.jurisdiction; return juris.length > 2 && j ? jName(j) : undefined; })()} onPress={() => openFound(f)} />)}
+              {results.map((f, i) => <LawResult key={f.key} f={f} best={i === 0} words={qWords} place={(() => { const j = f.entry?.current.jurisdiction ?? f.curated?.entry.jurisdiction; return juris.length > 2 && j ? jName(j) : undefined; })()} onPress={() => openFound(f)} />)}
               {allResults.length > results.length ? <Button kind="ghost" label={`Show more results (${allResults.length - results.length})`} onPress={() => setMore(more + 25)} /> : null}
             </View>
           ) : null}
@@ -255,10 +312,27 @@ export default function Law() {
           ) : null}
           {!q.trim() && count > 0 && (
             <View style={{ gap: 10, marginTop: 4 }}>
+              {history.length > 0 && (
+                <View style={{ gap: 6 }}>
+                  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+                    <Text style={{ color: c.muted, fontSize: 13 }}>Recent searches</Text>
+                    <Pressable onPress={() => { tap(); setHistory([]); }} hitSlop={8}><Text style={{ color: c.accentText, fontSize: 13, fontWeight: "600" }}>Clear</Text></Pressable>
+                  </View>
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                    {history.map((h) => (
+                      <Pressable key={h} onPress={() => { tap(); setQ(h); }} accessibilityRole="button" accessibilityLabel={`Recent search ${h}`}
+                        style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 18, paddingHorizontal: 12, minHeight: 36, backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border })}>
+                        <Icon name="time-outline" size={14} color={c.muted} />
+                        <Text style={{ color: c.text, fontSize: 13.5 }}>{h}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                </View>
+              )}
               <Text style={{ color: c.muted, fontSize: 14 }}>Describe what happened in your own words, or tap a common call</Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
                 {COMMON.map(([label, query, icon]) => (
-                  <Pressable key={label} onPress={() => { tap(); setQ(query); void recordActivity("law:search"); }} accessibilityRole="button" accessibilityLabel={`Search ${label}`}
+                  <Pressable key={label} onPress={() => { tap(); setQ(query); saveHistory(query); void recordActivity("law:search"); }} accessibilityRole="button" accessibilityLabel={`Search ${label}`}
                     style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 7, borderRadius: 22, paddingHorizontal: 14, minHeight: 44, backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border })}>
                     <Icon name={icon} size={16} color={c.accentText} />
                     <Text style={{ color: c.text, fontSize: 14.5, fontWeight: "600" }}>{label}</Text>
@@ -298,7 +372,11 @@ export default function Law() {
 
   // Unfolded / tablet: search and lists on the left, the selected law's official text on the right.
   if (wide) return <TwoPane left={list} right={open ? detail(open) : curOnly ? curOnly : <Card title="Select a law" body="Search or pick a change on the left. The official text, version history and law-as-of-date appear here." />} />;
-  return <Screen>{list}</Screen>;
+  return (
+    <Screen refreshControl={<RefreshControl refreshing={syncing} onRefresh={() => void sync()} tintColor={c.accent} />}>
+      {list}
+    </Screen>
+  );
 }
 
 /** Severity chips read from the statute's own wording. */
@@ -318,7 +396,7 @@ function Levels({ levels, max = 3 }: { levels: string[]; max?: number }) {
   );
 }
 
-const CERTAINTY: Record<Match["certainty"], [string, "green" | "amber" | "slate"]> = { strong: ["Strong match", "green"], probable: ["Likely match", "amber"], possible: ["Possible match", "slate"] };
+const CERTAINTY: Record<Match["certainty"], [string, "green" | "amber" | "slate"]> = { strong: ["High text relevance", "slate"], probable: ["Related reference", "slate"], possible: ["Possible reference", "slate"] };
 
 /** One search result: what the law is, how serious, and either the curated summary or the passage that matched. */
 function LawResult({ f, best, words, place, onPress }: { f: Found; best: boolean; words: string[]; place?: string; onPress: () => void }) {
@@ -340,7 +418,7 @@ function LawResult({ f, best, words, place, onPress }: { f: Found; best: boolean
       style={({ pressed }) => [{ backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.row, padding: 14, gap: 8, borderWidth: best ? 1.5 : 1, borderColor: best ? c.accent : c.border }, best ? elevation(c) : null]}>
       {best || cert ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          {best ? <Text style={{ color: c.accentText, fontSize: 12, fontWeight: "800", letterSpacing: 0.4 }}>Best match</Text> : null}
+          {best ? <Text style={{ color: c.accentText, fontSize: 12, fontWeight: "800", letterSpacing: 0.4 }}>First reference</Text> : null}
           {cert ? <View style={{ borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, backgroundColor: c.hues[cert[1]].soft }}><Text style={{ color: c.hues[cert[1]].ink, fontSize: 11.5, fontWeight: "700" }}>{cert[0]}</Text></View> : null}
         </View>
       ) : null}
@@ -393,7 +471,7 @@ function CuratedCard({ m }: { m: Match }) {
         </View>
       ) : null}
       {m.warning ? <Text style={{ color: c.hues.amber.ink, fontSize: 13, lineHeight: 18 }}>{m.warning}</Text> : null}
-      <Text style={{ color: c.faint, fontSize: 12 }}>From the department reference used by the MCPD website. The official text, where the app has it, follows below.</Text>
+      <Text style={{ color: c.faint, fontSize: 12 }}>Reference summary. The official text, where the app has it, follows below.</Text>
     </View>
   );
 }

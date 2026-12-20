@@ -7,3 +7,5 @@ python-multipart
 alembic
 psycopg[binary]
 pytest
+pypdf>=5
+python-docx>=1.1

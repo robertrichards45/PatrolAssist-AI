@@ -10,7 +10,7 @@ import { uid, useStored } from "../src/store";
 import { Button, Card, Empty, Field, Item, P, Row, Screen } from "../src/ui";
 
 type Page = { uri: string; width: number; height: number };
-type Scan = { id: string; title: string; createdAt: string; pages: Page[] };
+type Scan = { id: string; title: string; createdAt: string; pages: Page[]; notes?: string };
 const KEY = "scans";
 
 /** Process an image (rotate, trim margins, shrink for PDF) and keep the result in the app's documents folder. */
@@ -33,7 +33,7 @@ export default function Scanner() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const scan = scans.find((s) => s.id === openId);
-  const save = (pages: Page[], title?: string) => setScans(scans.map((s) => (s.id === openId ? { ...s, pages, title: title ?? s.title } : s)));
+  const save = (pages: Page[], title?: string, notes?: string) => setScans(scans.map((s) => (s.id === openId ? { ...s, pages, title: title ?? s.title, notes: notes ?? s.notes } : s)));
 
   async function add(source: "camera" | "library") {
     try {
@@ -64,7 +64,8 @@ export default function Scanner() {
   async function exportPdf() {
     try {
     const imgs = scan!.pages.map((p) => `data:image/jpeg;base64,${new File(p.uri).base64Sync()}`);
-    await sharePdf(scan!.title, imgs.map((src, i) => `<div style="page-break-after:${i < imgs.length - 1 ? "always" : "auto"};text-align:center"><img src="${src}" style="max-width:100%;max-height:9.5in"/><p style="font-size:9pt;color:#666">${esc(scan!.title)} — page ${i + 1} of ${imgs.length}</p></div>`).join(""));
+    const noteHtml = scan!.notes?.trim() ? `<div style="page-break-before:always"><h3>Transcribed Notes</h3><p style="white-space:pre-wrap;line-height:1.5">${esc(scan!.notes)}</p></div>` : "";
+    await sharePdf(scan!.title, imgs.map((src, i) => `<div style="page-break-after:${i < imgs.length - 1 ? "always" : "auto"};text-align:center"><img src="${src}" style="max-width:100%;max-height:9.5in"/><p style="font-size:9pt;color:#666">${esc(scan!.title)} — page ${i + 1} of ${imgs.length}</p></div>`).join("") + noteHtml);
     } catch (e) { Alert.alert("Couldn't share the PDF", (e as Error).message); }
   }
 
@@ -87,8 +88,9 @@ export default function Scanner() {
           </Card>
         ))}
         <Button label="Share as PDF" disabled={!scan.pages.length || busy} onPress={() => exportPdf().catch((e) => Alert.alert("Export failed", String(e)))} />
+        <Field label="Transcribed notes (optional, on-device)" value={scan.notes ?? ""} onChangeText={(t) => save(scan.pages, scan.title, t)} multiline placeholder="Type or dictate any text you want included in the PDF. No cloud OCR is used." />
         <Button kind="ghost" label="All scans" onPress={() => setOpenId(null)} />
-        <P muted small>Scans stay on this phone. Follow your agency's rules before scanning documents with personal or case information.</P>
+        <P muted small>Scans and notes stay on this phone and are never sent to an AI service. Follow your agency's rules before scanning documents with personal or case information.</P>
       </Screen>
     );
   }

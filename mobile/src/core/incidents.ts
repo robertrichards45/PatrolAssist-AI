@@ -29,6 +29,25 @@ export const INCIDENT_GUIDES: IncidentGuide[] = [
     "Witness statements",
     "Your state's crash report form, if the crash meets its reporting threshold",
   ], ["Separate what you measured from what you estimated.", "Attribute each driver's account to that driver."]),
+  g("traffic_stop", "Traffic stop", [
+    "Reason for the stop: the specific violation or behavior observed, where and when",
+    "Vehicle: year, make, model, color, plate and state",
+    "Driver and occupants: names, dates of birth, license status",
+    "Records checks run and their results",
+    "Statements by the driver and occupants, attributed to each",
+    "Searches: the authority relied on (consent, probable cause, inventory, warrant) and what was found",
+    "Enforcement action: citation numbers, warning, or arrest",
+  ], ["State the observed violation in specific terms (\"crossed the center line three times in about half a mile\").", "Keep each occupant's statements and property separate."]),
+  g("dui", "Impaired driving (DUI/DWI)", [
+    "Driving behavior observed before the stop, with times and distances",
+    "Observations at contact: odor, speech, eyes, coordination, containers, admissions (exact words)",
+    "Who possessed any containers or substances (driver or a passenger), and how you know",
+    "Standardized field sobriety tests offered: which, conditions, clues observed, or refusal",
+    "Implied consent advisement: time given and the words used, per your state's current form",
+    "Chemical test: type, time, result, operator and instrument, or refusal",
+    "Arrest time and basis, or reason for release",
+    "Vehicle disposition (tow, released to a sober licensed driver)",
+  ], ["Describe what you saw, heard and smelled; don't write conclusions like \"he was drunk\".", "Record admissions word for word, with the time."]),
   g("theft", "Theft", [
     "Property description: brand, model, serial number, value and how value was determined",
     "When the property was last seen and when it was discovered missing",
@@ -95,7 +114,7 @@ export const incidentLabel = (id: string) => guideFor(id)?.label ?? id.replace(/
 
 /** Icon for each incident type (Ionicons names), used in pickers and lists. */
 export const INCIDENT_ICONS: Record<string, string> = {
-  traffic_crash: "car-outline", theft: "bag-handle-outline", property_damage: "hammer-outline", domestic: "home-outline",
+  traffic_crash: "car-outline", traffic_stop: "speedometer-outline", dui: "wine-outline", theft: "bag-handle-outline", property_damage: "hammer-outline", domestic: "home-outline",
   assault: "hand-left-outline", welfare_check: "heart-outline", found_property: "archive-outline", lost_property: "search-outline",
   suspicious: "eye-outline", public_assist: "people-outline", impound: "car-sport-outline", civil_process: "document-attach-outline",
   supplemental: "document-text-outline",

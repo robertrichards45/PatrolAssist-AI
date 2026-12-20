@@ -71,5 +71,13 @@ def test_revenuecat_webhook_sets_and_expires_tier(c):
     assert c.post("/v1/billing/revenuecat", json=ev("INITIAL_PURCHASE", ["officer_pro"])).status_code == 401
     auth = {"Authorization": "Bearer rc-secret"}
     assert c.post("/v1/billing/revenuecat", json=ev("INITIAL_PURCHASE", ["professional"]), headers=auth).json()["tier"] == "professional"
-    assert c.get("/v1/me", headers=h).json()["ai_limit_per_day"] == 300
+    me = c.get("/v1/me", headers=h).json()
+    assert me["ai_limit_per_day"] == 300
+    assert me["features"]["ai_assistant"] is True
+    assert c.post("/v1/billing/revenuecat", json=ev("CANCELLATION"), headers=auth).json()["tier"] == "professional"
+    assert c.post("/v1/billing/revenuecat", json=ev("BILLING_ISSUE"), headers=auth).json()["tier"] == "professional"
+    assert c.post("/v1/billing/restore", headers=h).json()["tier"] == "professional"
+    assert c.post("/v1/billing/revenuecat", json=ev("REVOCATION"), headers=auth).json()["tier"] == "free"
+    assert c.post("/v1/billing/restore", headers=h).json()["tier"] == "free"
+    assert c.post("/v1/billing/revenuecat", json=ev("INITIAL_PURCHASE", ["officer_pro"]), headers=auth).json()["tier"] == "officer_pro"
     assert c.post("/v1/billing/revenuecat", json=ev("EXPIRATION"), headers=auth).json()["tier"] == "free"

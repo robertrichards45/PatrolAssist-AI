@@ -3,13 +3,37 @@
  * no server the app runs fully offline (everything except AI and law updates).
  * AI keys live only on the server — never in the app.
  */
+import * as Crypto from "expo-crypto";
+import * as SecureStore from "expo-secure-store";
+import { Platform } from "react-native";
 import { readKey, K } from "./store";
+
+/** PatrolAssist's own server. Used when the officer hasn't set another one in Settings, Server. */
+export const DEFAULT_SERVER = "https://api-production-1d4f4369.up.railway.app";
 import type { LawVersion } from "./core/lawSync";
 
-export type Settings = { serverUrl: string; token: string; biometricLock: boolean; person: "first" | "third"; timeFormat: "24h" | "12h"; officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean };
-export const DEFAULT_SETTINGS: Settings = { serverUrl: "", token: "", biometricLock: false, person: "first", timeFormat: "24h", officerName: "", trainingLevel: 1, notificationsOn: true };
+export type AccentKey = "steel" | "slate" | "amber" | "green";
+export type Settings = {
+  serverUrl: string; token: string; biometricLock: boolean; person: "first" | "third"; timeFormat: "24h" | "12h";
+  officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean;
+  theme?: "system" | "dark" | "light"; aiDetail?: "concise" | "detailed";
+  accent?: AccentKey; density?: "comfortable" | "compact"; textScale?: "default" | "large";
+  hapticsOn?: boolean; reduceMotion?: boolean; homeTools?: string[]; defaultTab?: "home" | "laws" | "assistant" | "tools";
+};
+export const DEFAULT_SETTINGS: Settings = {
+  serverUrl: "", token: "", biometricLock: false, person: "first", timeFormat: "24h",
+  officerName: "", trainingLevel: 1, notificationsOn: true,
+  theme: "system", aiDetail: "concise", accent: "steel", density: "comfortable", textScale: "default",
+  hapticsOn: true, reduceMotion: false,
+  homeTools: ["law", "assistant", "reports", "scanner", "incidents", "notebook"],
+  defaultTab: "home",
+};
 
 export type Policy = { number: string; title: string; category: string; version: number; text: string; effective_date: string | null; change_note: string; published_at: string; status: string; changed_since: boolean; history: { version: number; published_at: string; change_note: string; status: string }[] };
+
+export type ToolCall = { id: string; type: "function"; function: { name: string; arguments: string } };
+export type CaseHit = { case: string; case_name: string; citation: string; court: string; court_id: string; date: string; url: string; excerpt: string };
+export type AgentMsg = { role: "user" | "assistant" | "tool"; content: string; tool_calls?: ToolCall[]; tool_call_id?: string };
 
 export class OfflineError extends Error { constructor() { super("No server is connected. This feature turns on when your agency connects one in Settings, then Server."); } }
 
@@ -34,9 +58,41 @@ function detailText(body: unknown, status: number): string {
   return `The server answered with an error (${status}).`;
 }
 
-async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000): Promise<T> {
+// ---- Quiet device sign-in: a phone with no account still gets a free-tier session, so AI works out of the box. ----
+const DEV_ID = "pa_device_id", DEV_SECRET = "pa_device_secret", DEV_TOKEN = "pa_device_token";
+const secure = {
+  get: (k: string) => (Platform.OS === "web" ? Promise.resolve(globalThis.localStorage?.getItem(k) ?? null) : SecureStore.getItemAsync(k)),
+  set: (k: string, v: string) => (Platform.OS === "web" ? Promise.resolve(globalThis.localStorage?.setItem(k, v)) : SecureStore.setItemAsync(k, v)),
+  del: (k: string) => (Platform.OS === "web" ? Promise.resolve(globalThis.localStorage?.removeItem(k)) : SecureStore.deleteItemAsync(k)),
+};
+const hex = (n: number) => Array.from(Crypto.getRandomBytes(n), (b) => b.toString(16).padStart(2, "0")).join("");
+let deviceTokenPromise: Promise<string> | null = null;
+async function deviceToken(server: string, fresh = false): Promise<string> {
+  if (!fresh) { const t = await secure.get(DEV_TOKEN); if (t) return t; }
+  let id = await secure.get(DEV_ID), secret = await secure.get(DEV_SECRET);
+  if (!id || !secret) { id = hex(12); secret = hex(32); await secure.set(DEV_ID, id); await secure.set(DEV_SECRET, secret); }
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  let res: Response;
+  try {
+    res = await fetch(server + "/v1/auth/device", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ device_id: id, secret }) });
+  } finally {
+    clearTimeout(timer);
+  }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(detailText(body, res.status));
+  await secure.set(DEV_TOKEN, (body as { token: string }).token);
+  return (body as { token: string }).token;
+}
+
+async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000, retried = false): Promise<T> {
   const s = { ...DEFAULT_SETTINGS, ...(await readKey<Partial<Settings>>(K.settings, {})) };
-  if (!s.serverUrl) throw new OfflineError();
+  s.serverUrl = (s.serverUrl || DEFAULT_SERVER).replace(/\/$/, "");
+  const usingDevice = !s.token && !path.startsWith("/v1/auth/");
+  if (usingDevice) {
+    try { s.token = await (deviceTokenPromise ??= deviceToken(s.serverUrl).finally(() => { deviceTokenPromise = null; })); }
+    catch { setReachable(false); throw new NetworkError(false); }
+  }
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
   let res: Response;
@@ -44,7 +100,7 @@ async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000):
     res = await fetch(s.serverUrl.replace(/\/$/, "") + path, {
       ...init,
       signal: ctl.signal,
-      headers: { "Content-Type": "application/json", ...(s.token ? { Authorization: `Bearer ${s.token}` } : {}), ...(init.headers ?? {}) },
+      headers: { ...(init.body instanceof FormData ? {} : { "Content-Type": "application/json" }), ...(s.token ? { Authorization: `Bearer ${s.token}` } : {}), ...(init.headers ?? {}) },
     });
   } catch {
     setReachable(false);
@@ -54,6 +110,11 @@ async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000):
   }
   setReachable(true);
   const body = await res.json().catch(() => ({}));
+  if (res.status === 401 && usingDevice && !retried) {
+    // Device session expired: get a new one with the same device secret and retry once.
+    await secure.del(DEV_TOKEN);
+    return call<T>(path, init, timeoutMs, true);
+  }
   if (!res.ok) throw new Error(detailText(body, res.status));
   return body as T;
 }
@@ -63,7 +124,8 @@ export const api = {
   register: (email: string, password: string) => call<{ token: string }>("/v1/auth/register", { method: "POST", body: JSON.stringify({ email, password }) }),
   login: (email: string, password: string, code?: string) => call<{ token: string }>("/v1/auth/login", { method: "POST", body: JSON.stringify({ email, password, code: code || undefined }) }),
   deleteAccount: () => call<{ deleted: boolean }>("/v1/me", { method: "DELETE" }),
-  me: () => call<{ id: number; email: string; tier: string; tier_source: string; mfa_enabled: boolean; ai_limit_per_day: number; ai_used_today: number }>("/v1/me"),
+  me: () => call<{ id: number; email: string; tier: string; tier_source: string; mfa_enabled: boolean; ai_limit_per_day: number; ai_used_today: number; features?: Record<string, boolean> }>("/v1/me"),
+  restoreBilling: () => call<{ tier: string; tier_source: string; ai_limit_per_day: number; features: Record<string, boolean> }>("/v1/billing/restore", { method: "POST" }),
   mfaSetup: () => call<{ secret: string; otpauth_uri: string }>("/v1/auth/mfa/setup", { method: "POST" }),
   mfaEnable: (code: string) => call<{ mfa_enabled: boolean }>("/v1/auth/mfa/enable", { method: "POST", body: JSON.stringify({ code }) }),
   mfaDisable: (code: string) => call<{ mfa_enabled: boolean }>("/v1/auth/mfa/disable", { method: "POST", body: JSON.stringify({ code }) }),
@@ -73,6 +135,12 @@ export const api = {
   coverage: () => call<{ jurisdictions: { code: string; coverage_status: string; verified_records: number }[] }>("/v1/coverage"),
   aiReport: (facts: string, draft: string, person: string, terms: Record<string, string>) =>
     call<{ text: string; unsupported: { token: string; kind: string }[] }>("/v1/ai/report", { method: "POST", body: JSON.stringify({ facts, draft, person, terms }) }, 60000),
+  aiAgent: (messages: AgentMsg[], jurisdictions: string[], agency: string, today: string) =>
+    call<AgentMsg>("/v1/ai/agent", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency, today }) }, 90000),
+  caseLaw: (query: string, jurisdictions: string[]) =>
+    call<{ configured: boolean; results: CaseHit[] }>("/v1/caselaw/search", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000),
+  aiInterpret: (query: string, jurisdictions: string[]) =>
+    call<{ understood: string; searches: string[] }>("/v1/ai/interpret", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000),
   aiAssistant: (messages: { role: "user" | "assistant"; content: string }[], jurisdictions: string[], agency: string) =>
     call<{ text: string; citations: { citation: string; jurisdiction: string; url: string; verified_at: string | null }[] }>("/v1/ai/assistant", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency }) }, 60000),
   feedback: (category: string, message: string) => call<{ id: number }>("/v1/feedback", { method: "POST", body: JSON.stringify({ category, message }) }),
@@ -81,6 +149,12 @@ export const api = {
   orgCreate: (name: string, agency_type: string) => call<{ id: number; name: string; invite_code: string }>("/v1/orgs", { method: "POST", body: JSON.stringify({ name, agency_type }) }),
   orgLeave: (id: number) => call<{ left: boolean }>(`/v1/orgs/${id}/leave`, { method: "POST" }),
   policies: (orgId: number, since: string | null) => call<{ server_time: string; policies: Policy[] }>(`/v1/orgs/${orgId}/policies${since ? `?since=${encodeURIComponent(since)}` : ""}`),
+  /** Upload a policy manual (PDF, Word, text); the server splits it into drafts and publishes nothing. */
+  importPolicies: (orgId: number, file: { uri: string; name: string; mimeType?: string | null }) => {
+    const form = new FormData();
+    form.append("file", { uri: file.uri, name: file.name, type: file.mimeType || "application/octet-stream" } as unknown as Blob);
+    return call<{ drafts: { number: string; title: string; text: string }[] }>(`/v1/orgs/${orgId}/policies/import`, { method: "POST", body: form }, 120000);
+  },
   publishPolicy: (orgId: number, p: { number: string; title: string; category: string; text: string; effective_date?: string | null; change_note: string }) =>
     call<{ version: number }>(`/v1/orgs/${orgId}/policies`, { method: "POST", body: JSON.stringify(p) }),
   registerPush: (token: string, jurisdictions: string[]) => call<{ ok: boolean }>("/v1/push/register", { method: "POST", body: JSON.stringify({ token, jurisdictions }) }),

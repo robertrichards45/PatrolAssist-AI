@@ -50,18 +50,33 @@ export function staleDays(lib: LawLibrary, now = Date.now()): number | null {
 
 let cached: { lib: LawLibrary; juris: string; entries: LawEntry[]; index: SearchIndex; pos: Map<string, number> } | null = null;
 
+export const FEDERAL_CUE = /\b(federal|feds?|u\.?\s?s\.?\s?c|usc|united states|interstate|across state lines|mail|postal|national park|indian country|tribal|military|base|installation|ucmj|bank robbery|immigration|customs|border|aircraft|airplane|flight|counterfeit (money|bills|currency)|title (18|21|10))\b/i;
+
 export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[]): LawEntry[] {
   if (!q.trim()) return [];
   const juris = [...jurisdictions].sort().join(",");
   if (!cached || cached.lib !== lib || cached.juris !== juris) {
     // The library object changes only when laws are added/updated, so the index is built once and reused per query.
-    const entries = Object.values(lib.entries).filter((e) => jurisdictions.includes(e.current.jurisdiction) && e.current.legal_status !== "introduced");
+    const entries = Object.values(lib.entries).filter((e) => jurisdictions.includes(e.current.jurisdiction) && e.current.legal_status === "in_effect");
     cached = { lib, juris, entries, pos: new Map(entries.map((e, i) => [key(e.current), i])), index: buildIndex(entries.map((e) => ({ citation: e.current.citation, title: e.current.title, text: e.current.official_text }))) };
   }
   const { entries, index, pos } = cached;
   // The officer's primary jurisdiction (listed first) gets a modest lift, so state law isn't buried under similarly worded federal law.
   const primary = jurisdictions[0];
-  const ranked = rankIndexed(q, index).map((r) => ({ ...r, score: r.score >= 1000 ? r.score : r.score * (entries[r.index].current.jurisdiction === primary ? 1.3 : 1) }));
+  // Federal law is always searchable, but a state officer describing a street crime means state law. Federal
+  // sections (maritime, military bases, Indian country) stay below state law unless the query is plainly federal.
+  const hasState = jurisdictions.some((j) => j !== "US-FED" && j !== "US-MIL");
+  const fedDown = hasState && !FEDERAL_CUE.test(q) ? 0.5 : 1;
+  const ranked = rankIndexed(q, index)
+    .filter((r) => {
+      const st = entries[r.index].current.legal_status;
+      return r.score >= 1000 || (st !== "repealed" && st !== "superseded");
+    })
+    .map((r) => {
+      if (r.score >= 1000) return r;
+      const j = entries[r.index].current.jurisdiction;
+      return { ...r, score: r.score * (j === primary ? 1.3 : 1) * (j === "US-FED" ? fedDown : 1) };
+    });
   // Call types ("hit and run", "drunk driver") pin the sections officers mean, right after an exact citation.
   const { pins, boosts } = callTypeHits(q, jurisdictions);
   if (boosts.length) {

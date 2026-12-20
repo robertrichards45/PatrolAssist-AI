@@ -20,6 +20,10 @@ def make_engine(url: str | None = None):
     url = url or database_url()
     if url.startswith("postgres://"):
         url = "postgresql://" + url[len("postgres://"):]
+    # Railway and most hosts hand out plain postgresql:// URLs, which SQLAlchemy maps to psycopg2.
+    # This server ships psycopg 3 (requirements.txt), so name that driver explicitly.
+    if url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://"):]
     kwargs = {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {}
     return create_engine(url, **kwargs)
 

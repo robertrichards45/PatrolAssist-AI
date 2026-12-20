@@ -26,6 +26,8 @@ guard.assert_not_original_mcpd()
 _url = database_url()
 if _url.startswith("postgres://"):
     _url = "postgresql://" + _url[len("postgres://"):]
+if _url.startswith("postgresql://"):  # psycopg 3 is the installed driver (see app/db.py)
+    _url = "postgresql+psycopg://" + _url[len("postgresql://"):]
 if guard.find_forbidden_marker(_url):
     raise guard.OriginalMCPDAccessError("Refusing to migrate a database that looks like the original MCPD database")
 config.set_main_option("sqlalchemy.url", _url)

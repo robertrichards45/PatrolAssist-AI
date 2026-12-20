@@ -7,7 +7,7 @@ from sqlalchemy import select
 from app import ai, monitor
 from app.adapters import AdapterError, parse
 from app.main import create_app
-from app.models import ContentDependency, DetectedChange, Jurisdiction, MonitorJob, SourceAuthority, User
+from app.models import TIERS, ContentDependency, DetectedChange, Jurisdiction, MonitorJob, SourceAuthority, User
 
 USLM = b"""<?xml version="1.0"?><uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0"><main><title identifier="/us/usc/t18">
 <section identifier="/us/usc/t18/s1001"><num>\xc2\xa7 1001.</num><heading>Statements or entries generally</heading>
@@ -165,7 +165,7 @@ def test_auth_flow(app):
     assert c.post("/v1/auth/login", json={"email": "officer@example.com", "password": "wrong password!"}).status_code == 401
     assert c.post("/v1/auth/login", json={"email": "OFFICER@example.com", "password": "correct horse battery"}).status_code == 200
     me = c.get("/v1/me", headers={"Authorization": f"Bearer {t}"}).json()
-    assert me["tier"] == "free" and me["ai_limit_per_day"] == 5
+    assert me["tier"] == "free" and me["ai_limit_per_day"] == TIERS["free"]
     assert c.get("/v1/me").status_code == 401
     assert c.delete("/v1/me", headers={"Authorization": f"Bearer {t}"}).json() == {"deleted": True}
     assert c.get("/v1/me", headers={"Authorization": f"Bearer {t}"}).status_code == 401
@@ -182,7 +182,7 @@ def test_ai_report_flags_fabrication_and_enforces_limits(app):
     toks = {u["token"] for u in r["unsupported"]}
     assert {"Marcus", "Lee", "ABC123"} <= toks
     assert "Deputy" in fake.calls[0][0] and "Never add" in fake.calls[0][0]
-    for _ in range(3):
+    for _ in range(TIERS["free"] - 2):
         assert c.post("/v1/ai/report", json={"facts": "a", "draft": "b"}, headers=h).status_code == 200
     assert c.post("/v1/ai/report", json={"facts": "a", "draft": "b"}, headers=h).status_code == 429
 

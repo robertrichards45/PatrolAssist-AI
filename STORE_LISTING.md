@@ -39,12 +39,16 @@ PatrolAssist is a reference tool. It isn't legal advice and doesn't replace your
 police,law enforcement,statutes,penal code,report writing,deputy,sheriff,patrol,officer,traffic law
 
 ## Support and privacy URLs
-- Privacy policy: https://robertrichards45.github.io/PatrolAssist-AI/privacy.html (built in docs/ by tools/site/build_site.py; live once GitHub Pages is turned on: repo Settings, Pages, Deploy from branch `main`, folder `/docs`)
+- Privacy policy: https://api-production-1d4f4369.up.railway.app/privacy (also in `PRIVACY.md`)
+- Terms & disclaimers: https://api-production-1d4f4369.up.railway.app/terms
 - Support URL: https://github.com/robertrichards45/PatrolAssist-AI/issues
 
 ## App Privacy (Apple "nutrition label")
-With the app as shipped (no server connected), the app collects no data. Answer **"Data Not Collected"**.
-If an agency server is enabled for App Store users later, revisit: Contact Info (email), Identifiers (user ID), User Content (assistant messages), all "Linked to you", "App Functionality" only, no tracking.
+Because the app connects to the PatrolAssist server (`https://api-production-1d4f4369.up.railway.app`) for optional AI Assistant, AI Law Lookup analysis, Case Law search, and Feedback:
+- **Identifiers -> Device ID**: Linked to you (anonymous random device ID for rate limiting), **App Functionality** only, no tracking.
+- **User Content -> Other User Content**: AI Assistant prompts, optional AI Law Lookup descriptions, narrative polish requests, and feedback, **App Functionality** only, no tracking.
+- **Contact Info -> Email Address** (optional, only if user creates a server account): **App Functionality** only, no tracking.
+- No data is used for tracking, advertising, or third-party analytics.
 
 ## Google Play data safety
 - Does the app collect or share user data? **No** (as shipped, with no server connected)

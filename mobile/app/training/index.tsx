@@ -3,6 +3,7 @@ import { ToolHero } from "../../src/premium";
 import { useSettings } from "../../src/context";
 import { CardState, isDue, Mastery } from "../../src/core/learning";
 import { CARDS } from "../../src/core/lessons";
+import { LIVE_CALLS } from "../../src/core/liveCalls";
 import { COMPETENCIES, recommend, SCENARIOS } from "../../src/core/scenarios";
 import { K, useStored } from "../../src/store";
 import { Bar, Button, Card, Chips, Group, GroupRow, H, P, Screen } from "../../src/ui";
@@ -22,6 +23,13 @@ export default function Training() {
       <ToolHero id="training" />
       <Card icon="flash" title={next.title} body={`${next.summary}\n\nBuilds ${next.competencies.slice(0, 2).join(" and ").toLowerCase()}.`} badge="Next up" tone="accent">
         <Button label="Start scenario" onPress={() => router.push({ pathname: "/training/[id]", params: { id: next.id } })} />
+      </Card>
+      <Card icon="radio" title="Live Calls" body="Type or say what you'd do. The scene reacts: witnesses leave, drivers reach, consent gets withdrawn. You're graded like an FTO would." badge="New" tone="accent">
+        <Group>
+          {LIVE_CALLS.filter((l) => l.difficulty <= settings.trainingLevel).map((l) => (
+            <GroupRow key={l.id} icon="radio-outline" title={l.title} sub={l.category} value={`L${l.difficulty}`} onPress={() => router.push({ pathname: "/training/live", params: { id: l.id } })} />
+          ))}
+        </Group>
       </Card>
       <Card icon="layers" title={`${due} lesson card${due === 1 ? "" : "s"} due`} body="Supreme Court decisions and report writing. Cards you miss come back sooner.">
         <Button kind="ghost" label="Review now" onPress={() => router.push("/training/lessons")} />

@@ -93,7 +93,7 @@ export default function DiagramScreen() {
   const stroke = useRef<Stroke | null>(null);
   // Canvas scales to the screen (phone, unfolded foldable, tablet). Shapes keep 340x420 drawing
   // coordinates, so a diagram looks the same folded or unfolded and in the PDF.
-  const { width, height, wide } = useLayout();
+  const { width, height, split: wide } = useLayout();
   // On iPad and unfolded foldables the canvas gets 62% of the width, so there is room to draw with Apple Pencil.
   const avail = wide ? (width - 32) * 0.62 - 32 : Math.min(width - 32, READ_MAX - 32);
   const k = Math.max(0.5, Math.min(avail / W, (height - 170) / H));

@@ -113,7 +113,8 @@ class AuditLog(Base):
 # ---------------------------------------------------------------------------
 # Accounts, subscriptions, AI usage
 # ---------------------------------------------------------------------------
-TIERS = {"free": 5, "officer_pro": 100, "professional": 300, "department": 1000}  # AI requests per day
+TIERS = {"free": 40,  # raised while the app is free during testing; lower before charging
+          "officer_pro": 100, "professional": 300, "department": 1000}  # AI requests per day
 
 
 class User(Base):
@@ -134,6 +135,18 @@ class SessionToken(Base):
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class AISpend(Base):
+    """Daily AI token use per model, for the owner's spending view and the daily budget cutoff."""
+    __tablename__ = "ai_spend"
+    __table_args__ = (UniqueConstraint("day", "model"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    day: Mapped[date] = mapped_column(Date, index=True)
+    model: Mapped[str] = mapped_column(String(80))
+    requests: Mapped[int] = mapped_column(Integer, default=0)
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
 
 
 class AIUsage(Base):

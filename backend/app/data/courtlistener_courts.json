@@ -1,0 +1,449 @@
+{
+ "source": "CourtListener /api/rest/v4/courts/ (jurisdiction S and SA, courts without an end date), fetched 2026-12-19; federal ids are CourtListener's standard ids",
+ "verified_state_courts": [
+  "ala",
+  "alacivapp",
+  "alacrimapp",
+  "alaska",
+  "alaskactapp",
+  "ariz",
+  "arizctapp",
+  "ark",
+  "arkctapp",
+  "cal",
+  "calappdeptsuper",
+  "calctapp",
+  "calctapp1d",
+  "calctapp2d",
+  "calctapp3d",
+  "calctapp4d",
+  "calctapp4d1",
+  "calctapp4d2",
+  "calctapp4d3",
+  "calctapp5d",
+  "calctapp6d",
+  "colo",
+  "coloctapp",
+  "conn",
+  "connappct",
+  "dc",
+  "del",
+  "fla",
+  "fladistctapp",
+  "fladistctapp1",
+  "fladistctapp2",
+  "fladistctapp3",
+  "fladistctapp4",
+  "fladistctapp5",
+  "fladistctapp6",
+  "ga",
+  "gactapp",
+  "haw",
+  "hawapp",
+  "idaho",
+  "idahoctapp",
+  "ill",
+  "illappct",
+  "ind",
+  "indctapp",
+  "iowa",
+  "iowactapp",
+  "kan",
+  "kanctapp",
+  "ky",
+  "kyctapp",
+  "la",
+  "lactapp",
+  "mass",
+  "massappct",
+  "md",
+  "mdctspecapp",
+  "me",
+  "mich",
+  "michctapp",
+  "minn",
+  "minnctapp",
+  "miss",
+  "missctapp",
+  "mo",
+  "moctapp",
+  "moctapped",
+  "moctappsd",
+  "moctappwd",
+  "mont",
+  "nc",
+  "ncctapp",
+  "nd",
+  "ndctapp",
+  "neb",
+  "nebctapp",
+  "nev",
+  "nevapp",
+  "nh",
+  "nj",
+  "njsuperctappdiv",
+  "nm",
+  "nmctapp",
+  "ny",
+  "nyappdiv",
+  "nyappterm",
+  "ohio",
+  "ohioctapp",
+  "okla",
+  "oklacivapp",
+  "oklacrimapp",
+  "or",
+  "orctapp",
+  "pa",
+  "pacommwct",
+  "pasuperct",
+  "ri",
+  "sc",
+  "scctapp",
+  "sd",
+  "tenn",
+  "tenncrimapp",
+  "tennctapp",
+  "tex",
+  "texapp",
+  "texcrimapp",
+  "txctapp1",
+  "txctapp10",
+  "txctapp11",
+  "txctapp12",
+  "txctapp13",
+  "txctapp13A",
+  "txctapp13B",
+  "txctapp14",
+  "txctapp15",
+  "txctapp2",
+  "txctapp3",
+  "txctapp4",
+  "txctapp5",
+  "txctapp6",
+  "txctapp7",
+  "txctapp8",
+  "txctapp9",
+  "utah",
+  "utahctapp",
+  "va",
+  "vactapp",
+  "vt",
+  "wash",
+  "washctapp",
+  "wis",
+  "wisctapp",
+  "wva",
+  "wvactapp",
+  "wyo"
+ ],
+ "federal_courts": [
+  "scotus",
+  "armfor",
+  "ca1",
+  "ca2",
+  "ca3",
+  "ca4",
+  "ca5",
+  "ca6",
+  "ca7",
+  "ca8",
+  "ca9",
+  "ca10",
+  "ca11",
+  "cadc"
+ ],
+ "courts": {
+  "US-AK": [
+   "alaska",
+   "alaskactapp",
+   "ca9"
+  ],
+  "US-AL": [
+   "ala",
+   "alacrimapp",
+   "alacivapp",
+   "ca11"
+  ],
+  "US-AR": [
+   "ark",
+   "arkctapp",
+   "ca8"
+  ],
+  "US-AZ": [
+   "ariz",
+   "arizctapp",
+   "ca9"
+  ],
+  "US-CA": [
+   "cal",
+   "calctapp",
+   "calappdeptsuper",
+   "calctapp1d",
+   "calctapp2d",
+   "calctapp3d",
+   "calctapp4d",
+   "calctapp4d1",
+   "calctapp4d2",
+   "calctapp4d3",
+   "calctapp5d",
+   "calctapp6d",
+   "ca9"
+  ],
+  "US-CO": [
+   "colo",
+   "coloctapp",
+   "ca10"
+  ],
+  "US-CT": [
+   "conn",
+   "connappct",
+   "ca2"
+  ],
+  "US-DC": [
+   "dc",
+   "cadc"
+  ],
+  "US-DE": [
+   "del",
+   "ca3"
+  ],
+  "US-FL": [
+   "fla",
+   "fladistctapp",
+   "fladistctapp1",
+   "fladistctapp2",
+   "fladistctapp3",
+   "fladistctapp4",
+   "fladistctapp5",
+   "fladistctapp6",
+   "ca11"
+  ],
+  "US-GA": [
+   "ga",
+   "gactapp",
+   "ca11"
+  ],
+  "US-HI": [
+   "haw",
+   "hawapp",
+   "ca9"
+  ],
+  "US-IA": [
+   "iowa",
+   "iowactapp",
+   "ca8"
+  ],
+  "US-ID": [
+   "idaho",
+   "idahoctapp",
+   "ca9"
+  ],
+  "US-IL": [
+   "ill",
+   "illappct",
+   "ca7"
+  ],
+  "US-IN": [
+   "ind",
+   "indctapp",
+   "ca7"
+  ],
+  "US-KS": [
+   "kan",
+   "kanctapp",
+   "ca10"
+  ],
+  "US-KY": [
+   "ky",
+   "kyctapp",
+   "ca6"
+  ],
+  "US-LA": [
+   "la",
+   "lactapp",
+   "ca5"
+  ],
+  "US-MA": [
+   "mass",
+   "massappct",
+   "ca1"
+  ],
+  "US-MD": [
+   "md",
+   "mdctspecapp",
+   "ca4"
+  ],
+  "US-ME": [
+   "me",
+   "ca1"
+  ],
+  "US-MI": [
+   "mich",
+   "michctapp",
+   "ca6"
+  ],
+  "US-MN": [
+   "minn",
+   "minnctapp",
+   "ca8"
+  ],
+  "US-MO": [
+   "mo",
+   "moctapp",
+   "moctapped",
+   "moctappsd",
+   "moctappwd",
+   "ca8"
+  ],
+  "US-MS": [
+   "miss",
+   "missctapp",
+   "ca5"
+  ],
+  "US-MT": [
+   "mont",
+   "ca9"
+  ],
+  "US-NC": [
+   "nc",
+   "ncctapp",
+   "ca4"
+  ],
+  "US-ND": [
+   "nd",
+   "ndctapp",
+   "ca8"
+  ],
+  "US-NE": [
+   "neb",
+   "nebctapp",
+   "ca8"
+  ],
+  "US-NH": [
+   "nh",
+   "ca1"
+  ],
+  "US-NJ": [
+   "nj",
+   "njsuperctappdiv",
+   "ca3"
+  ],
+  "US-NM": [
+   "nm",
+   "nmctapp",
+   "ca10"
+  ],
+  "US-NV": [
+   "nev",
+   "nevapp",
+   "ca9"
+  ],
+  "US-NY": [
+   "ny",
+   "nyappdiv",
+   "nyappterm",
+   "ca2"
+  ],
+  "US-OH": [
+   "ohio",
+   "ohioctapp",
+   "ca6"
+  ],
+  "US-OK": [
+   "okla",
+   "oklacrimapp",
+   "oklacivapp",
+   "ca10"
+  ],
+  "US-OR": [
+   "or",
+   "orctapp",
+   "ca9"
+  ],
+  "US-PA": [
+   "pa",
+   "pasuperct",
+   "pacommwct",
+   "ca3"
+  ],
+  "US-RI": [
+   "ri",
+   "ca1"
+  ],
+  "US-SC": [
+   "sc",
+   "scctapp",
+   "ca4"
+  ],
+  "US-SD": [
+   "sd",
+   "ca8"
+  ],
+  "US-TN": [
+   "tenn",
+   "tenncrimapp",
+   "tennctapp",
+   "ca6"
+  ],
+  "US-TX": [
+   "tex",
+   "texcrimapp",
+   "texapp",
+   "txctapp1",
+   "txctapp2",
+   "txctapp3",
+   "txctapp4",
+   "txctapp5",
+   "txctapp6",
+   "txctapp7",
+   "txctapp8",
+   "txctapp9",
+   "txctapp10",
+   "txctapp11",
+   "txctapp12",
+   "txctapp13",
+   "txctapp14",
+   "txctapp15",
+   "txctapp13A",
+   "txctapp13B",
+   "ca5"
+  ],
+  "US-UT": [
+   "utah",
+   "utahctapp",
+   "ca10"
+  ],
+  "US-VA": [
+   "va",
+   "vactapp",
+   "ca4"
+  ],
+  "US-VT": [
+   "vt",
+   "ca2"
+  ],
+  "US-WA": [
+   "wash",
+   "washctapp",
+   "ca9"
+  ],
+  "US-WI": [
+   "wis",
+   "wisctapp",
+   "ca7"
+  ],
+  "US-WV": [
+   "wva",
+   "wvactapp",
+   "ca4"
+  ],
+  "US-WY": [
+   "wyo",
+   "ca10"
+  ],
+  "US-MIL": [
+   "armfor"
+  ]
+ }
+}
