@@ -14,7 +14,7 @@ import { elevation, FONTS, RADIUS, usePalette } from "../src/theme";
 import { LawHero, MiniAction, ToolHero } from "../src/premium";
 import { keySentence, lawParagraphs, offenseLevels, snippet } from "../src/core/lawText";
 import { matchConcepts } from "../src/core/offenses";
-import { Found, searchLaw } from "../src/core/lawSearch";
+import { Found, searchLaw, prioritizeObservedReferences } from "../src/core/lawSearch";
 import type { Match } from "../src/core/mcpd/engine";
 import { weightedTerms } from "../src/core/search";
 import { countLookup } from "../src/shift";
@@ -92,23 +92,23 @@ export default function Law() {
   const missing = juris.filter((j) => !Object.values(lib.entries).some((e) => e.current.jurisdiction === j));
   // AI reads what the officer described ("took a car for a test drive and never came back") and names the likely
   // offenses; the phone then searches its own official text for each. The AI never supplies a citation.
-  const [ai, setAi] = useState<{ q: string; understood: string; searches: string[] } | null>(null);
+  const [ai, setAi] = useState<{ q: string; jurisdictions: string; understood: string; searches: string[] } | null>(null);
   useEffect(() => {
     const text = q.trim();
     if (text.split(/\s+/).length < 3 || /^[\d§.\s-]+$/.test(text)) { setAi(null); return; }
     let live = true;
-    const t = setTimeout(() => { api.aiInterpret(text, juris).then((r) => { if (live) setAi({ q: text, ...r }); }).catch(() => { if (live) setAi(null); }); }, 700);
+    const t = setTimeout(() => { api.aiInterpret(text, juris).then((r) => { if (live) setAi({ q: text, jurisdictions: juris.join(","), ...r }); }).catch(() => { if (live) setAi(null); }); }, 700);
     return () => { live = false; clearTimeout(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, juris.join(",")]);
   const allResults = useMemo(() => {
     if (!q.trim()) return [];
     const base = searchLaw(lib, q, juris);
-    if (!ai || ai.q !== q.trim() || !ai.searches.length) return base;
+    if (!ai || ai.q !== q.trim() || ai.jurisdictions !== juris.join(",") || !ai.searches.length) return base;
     // The top matches for each offense the AI named lead, then the word search fills in the rest.
     const lead: Found[] = []; const seen = new Set<string>();
     for (const s of ai.searches) for (const f of searchLaw(lib, s, juris).slice(0, 2)) if (!seen.has(f.key)) { seen.add(f.key); lead.push(f); }
-    return [...lead, ...base.filter((f) => !seen.has(f.key))];
+    return prioritizeObservedReferences(lib, q, juris, [...lead, ...base.filter((f) => !seen.has(f.key))]);
   }, [lib, q, juris.join(","), ai]);
   const [cur, setCur] = useState<Match | null>(null);
   const openFound = (f: Found) => { setCur(f.curated ?? null); if (f.entry) setOpen(f.entry); else { setOpenRaw(null); void countLookup(); } };
@@ -275,7 +275,7 @@ export default function Law() {
 
       {tab === "Search" && (
         <>
-          {ai && ai.q === q.trim() && ai.understood ? (
+          {ai && ai.q === q.trim() && ai.jurisdictions === juris.join(",") && ai.understood ? (
             <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
               <Icon name="sparkles" size={16} color={c.hues.violet.ink} />
               <Text style={{ color: c.muted, fontSize: 14, flex: 1, lineHeight: 20 }}>{`Understood: ${ai.understood} Showing ${ai.searches.join(", ")}.`}</Text>
@@ -385,7 +385,7 @@ function Levels({ levels, max = 3 }: { levels: string[]; max?: number }) {
   );
 }
 
-const CERTAINTY: Record<Match["certainty"], [string, "green" | "amber" | "slate"]> = { strong: ["Strong match", "green"], probable: ["Likely match", "amber"], possible: ["Possible match", "slate"] };
+const CERTAINTY: Record<Match["certainty"], [string, "green" | "amber" | "slate"]> = { strong: ["High text relevance", "slate"], probable: ["Related reference", "slate"], possible: ["Possible reference", "slate"] };
 
 /** One search result: what the law is, how serious, and either the curated summary or the passage that matched. */
 function LawResult({ f, best, words, place, onPress }: { f: Found; best: boolean; words: string[]; place?: string; onPress: () => void }) {
@@ -407,7 +407,7 @@ function LawResult({ f, best, words, place, onPress }: { f: Found; best: boolean
       style={({ pressed }) => [{ backgroundColor: pressed ? c.cardAlt : c.card, borderRadius: RADIUS.row, padding: 14, gap: 8, borderWidth: best ? 1.5 : 1, borderColor: best ? c.accent : c.border }, best ? elevation(c) : null]}>
       {best || cert ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          {best ? <Text style={{ color: c.accentText, fontSize: 12, fontWeight: "800", letterSpacing: 0.4 }}>Best match</Text> : null}
+          {best ? <Text style={{ color: c.accentText, fontSize: 12, fontWeight: "800", letterSpacing: 0.4 }}>First reference</Text> : null}
           {cert ? <View style={{ borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, backgroundColor: c.hues[cert[1]].soft }}><Text style={{ color: c.hues[cert[1]].ink, fontSize: 11.5, fontWeight: "700" }}>{cert[0]}</Text></View> : null}
         </View>
       ) : null}

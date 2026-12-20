@@ -40,3 +40,16 @@ test("other states keep the call-type search, with the website's spelling fixes"
   assert.equal(searchLaw(lib, "hit and run", ["US-TX", "US-FED"])[0].entry?.current.citation, "Tex. Transp. Code § 550.021");
   assert.equal(searchLaw(lib, "posession of marjauana", ["US-TX", "US-FED"])[0].entry?.current.citation, "Tex. Health & Safety Code § 481.121");
 });
+
+test("Georgia plain-language financial and vehicle theft searches lead with the correct offense", () => {
+  assert.equal(searchLaw(lib, "credit card fraud", GA)[0].entry?.current.citation, "O.C.G.A. § 16-9-33");
+  assert.equal(searchLaw(lib, "used someone else's credit card", GA)[0].entry?.current.citation, "O.C.G.A. § 16-9-33");
+  assert.equal(searchLaw(lib, "car theft", GA)[0].entry?.current.citation, "O.C.G.A. § 16-8-2");
+});
+
+test("observed backing collision references lead without asserting an offense", () => {
+  const q = "Man driving a truck back in to a pole";
+  const hits = searchLaw(lib, q, GA);
+  assert.equal(hits[0].entry?.current.citation, "O.C.G.A. § 40-6-240");
+  assert.ok(hits.slice(0, 3).some(f => f.entry?.current.citation === "O.C.G.A. § 40-6-272"));
+});

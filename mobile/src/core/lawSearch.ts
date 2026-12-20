@@ -41,6 +41,11 @@ export function curatedCorpus(lib: LawLibrary, juris: string[]): Entry[] {
   const want = new Set(juris.map((j) => SOURCE_FOR[j]).filter(Boolean));
   // Installation base orders from the earlier single-base website are never shown: PatrolAssist serves every agency.
   for (const e of WEB) if (want.has(e.source)) out.push({ ...e, jurisdiction: e.source === "UCMJ" ? "US-MIL" : e.source === "FEDERAL_USC" ? "US-FED" : "US-GA", cite: packCitation(e) ?? undefined });
+  // Index a verified pack entry missing from the older Georgia reference corpus.
+  const card = lib.entries["US-GA|O.C.G.A. § 16-9-33"];
+  if (juris.includes("US-GA") && card?.current.legal_status === "in_effect") {
+    out.push({source: "GEORGIA", jurisdiction: "US-GA", cite: "US-GA|O.C.G.A. § 16-9-33", code: "OCGA 16-9-33", title: card.current.title, summary: keySentence(card.current.official_text, 400) ?? "", keywords: OFFX.concepts["card fraud"]?.aliases ?? [], official_text_available: true});
+  }
   for (const j of juris) {
     if (SOURCE_FOR[j]) continue;
     const map = OFFX.states[j]; if (!map) continue;
@@ -49,7 +54,7 @@ export function curatedCorpus(lib: LawLibrary, juris: string[]): Entry[] {
       const x = byCite.get(c) ?? { concepts: [] }; x.concepts.push(concept); byCite.set(c, x);
     }
     for (const [c, { concepts }] of byCite) {
-      const le = lib.entries[`${j}|${c}`]; if (!le) continue;
+      const le = lib.entries[`${j}|${c}`]; if (!le || le.current.legal_status !== "in_effect") continue;
       const text = le.current.official_text;
       const kw = [...new Set(concepts.flatMap((k) => [k, ...(OFFX.concepts[k]?.aliases ?? [])]))];
       const levels = offenseLevels(text);
@@ -100,20 +105,34 @@ export function searchLaw(lib: LawLibrary, q: string, juris: string[]): Found[] 
   // the state's sections for it lead, as they do for every other state; the website engine's matches follow.
   const byKey = new Map(curated.map((m) => [m.entry.cite ?? `${m.entry.source}|${m.entry.code}`, m]));
   for (const p of pinned.slice(0, 4)) {
-    const entry = lib.entries[p.key]; if (!entry || seen.has(p.key)) continue;
+    const entry = lib.entries[p.key]; if (!entry || entry.current.legal_status !== "in_effect" || seen.has(p.key)) continue;
     seen.add(p.key); out.push({ entry, curated: byKey.get(p.key), key: p.key });
   }
   for (const m of curated) {
     const key = m.entry.cite ?? `${m.entry.source}|${m.entry.code}`;
-    if (seen.has(key)) continue; seen.add(key);
-    out.push({ entry: m.entry.cite ? lib.entries[m.entry.cite] ?? null : null, curated: m, key });
+    const entry = m.entry.cite ? lib.entries[m.entry.cite] ?? null : null;
+    if (seen.has(key) || (entry && entry.current.legal_status !== "in_effect")) continue; seen.add(key);
+    out.push({ entry, curated: m, key });
   }
   for (const e of searchLocal(lib, fixSpelling(q), juris)) {
     const key = `${e.current.jurisdiction}|${e.current.citation}`;
     if (seen.has(key) || !relevant(key, e.current.title)) continue; seen.add(key);
     out.push({ entry: e, key });
   }
-  return out;
+  return prioritizeObservedReferences(lib, q, juris, out);
+}
+
+/** Directly described backing/fixture collisions surface the relevant reference texts first.
+ * This is search relevance only, not an assertion of a violation or its elements. */
+export function prioritizeObservedReferences(lib: LawLibrary, q: string, juris: string[], results: Found[]): Found[] {
+  if (!juris.includes("US-GA") || !/\b(?:back(?:ed|ing|s)?|revers(?:ed|ing|e))\s+(?:in\s*to|into|against|over)\s+(?:(?:a|the|an)\s+)?(?:utility\s+|light\s+|telephone\s+)?(?:pole|post|fixture|sign)\b/i.test(q)) return results;
+  const keys = ["US-GA|O.C.G.A. § 40-6-240", "US-GA|O.C.G.A. § 40-6-272"];
+  const head: Found[] = [];
+  for (const key of keys) {
+    const entry = lib.entries[key];
+    if (entry?.current.legal_status === "in_effect") head.push(results.find(f => f.key === key) ?? {entry, key});
+  }
+  return [...head, ...results.filter(f => !head.some(h => h.key === f.key))];
 }
 
 /** The website's misspelling and shorthand fixes ("posession", "marjauana", "dv", "dwi"), keeping the officer's other words. */

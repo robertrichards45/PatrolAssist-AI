@@ -57,7 +57,7 @@ export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[])
   const juris = [...jurisdictions].sort().join(",");
   if (!cached || cached.lib !== lib || cached.juris !== juris) {
     // The library object changes only when laws are added/updated, so the index is built once and reused per query.
-    const entries = Object.values(lib.entries).filter((e) => jurisdictions.includes(e.current.jurisdiction) && e.current.legal_status !== "introduced");
+    const entries = Object.values(lib.entries).filter((e) => jurisdictions.includes(e.current.jurisdiction) && e.current.legal_status === "in_effect");
     cached = { lib, juris, entries, pos: new Map(entries.map((e, i) => [key(e.current), i])), index: buildIndex(entries.map((e) => ({ citation: e.current.citation, title: e.current.title, text: e.current.official_text }))) };
   }
   const { entries, index, pos } = cached;
