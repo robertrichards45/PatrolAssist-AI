@@ -65,6 +65,7 @@ export default function Settings() {
           <Chips options={["default", "large"] as const} value={s.textScale ?? "default"} onChange={(v) => set({ textScale: v })} labels={{ default: "Text: Standard", large: "Text: Large" }} />
           <Chips options={["home", "laws", "assistant", "tools"] as const} value={s.defaultTab ?? "home"} onChange={(v) => set({ defaultTab: v })} labels={{ home: "Start: Home", laws: "Start: Laws", assistant: "Start: Assistant", tools: "Start: Tools" }} />
           <Chips options={["concise", "detailed"] as const} value={s.aiDetail ?? "concise"} onChange={(v) => set({ aiDetail: v })} labels={{ concise: "AI: Concise", detailed: "AI: Detailed" }} />
+          <Chips options={["onyx", "nova", "alloy", "echo", "sage"] as const} value={s.voice ?? "onyx"} onChange={(v) => set({ voice: v })} labels={{ onyx: "Voice: Onyx", nova: "Nova", alloy: "Alloy", echo: "Echo", sage: "Sage" }} />
         </View>
         <GroupRow icon="grid-outline" title="Customize Home tools" value={`${activeTools.length} shown`} onPress={() => toggleOpen("dashboard")} />
         {open === "dashboard" ? (

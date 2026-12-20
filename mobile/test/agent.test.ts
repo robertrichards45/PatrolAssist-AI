@@ -234,3 +234,32 @@ test("published decisions from the server come first, are citable, and a failed 
   assert.ok(r.decisions.some((x) => x.case.startsWith("Terry v. Ohio")));
   assert.match(r.note, /offline/);
 });
+
+test("functional app-control tools: bookmarks, qualifications, calculator, settings, documents, statements", async () => {
+  const { io, db } = memIo();
+  const bm = await runTool("bookmark_law", { citation: "Tex. Penal Code § 30.02", notes: "Burglary ref" }, { lib, juris, io });
+  assert.equal((bm.result as { bookmarked: boolean }).bookmarked, true);
+  const badBm = await runTool("bookmark_law", { citation: "Tex. Penal Code § 999.99" }, { lib, juris, io });
+  assert.ok((badBm.result as { error: string }).error);
+  const listBm = await runTool("list_bookmarks", {}, { lib, juris, io });
+  assert.equal((listBm.result as { citation: string }[])[0].citation, "Tex. Penal Code § 30.02");
+
+  const qual = await runTool("add_qualification", { name: "EVOC", expires: "2027-06-01" }, { lib, juris, io });
+  assert.equal((qual.result as { saved: boolean }).saved, true);
+
+  const calc = await runTool("calculate", { kind: "shift_length", a: "18:00", b: "06:30" }, { lib, juris, io });
+  assert.match(String((calc.result as { shift_length: string }).shift_length), /12 h 30 min/);
+
+  const setOk = await runTool("update_setting", { key: "theme", value: "dark" }, { lib, juris, io });
+  assert.equal((setOk.result as { updated: boolean }).updated, true);
+  assert.equal((db.get("settings") as { theme: string }).theme, "dark");
+  const setBad = await runTool("update_setting", { key: "token", value: "hack" }, { lib, juris, io });
+  assert.ok((setBad.result as { error: string }).error);
+
+  const docs = await runTool("search_documents", { query: "Burglary" }, { lib, juris, io });
+  assert.equal((docs.result as { bookmarks: unknown[] }).bookmarks.length, 1);
+
+  const st = await runTool("start_statement", { mode: "verbatim", witness_name: "J. Doe", summary: "Saw suspect flee" }, { lib, juris, io });
+  assert.equal((st.result as { practice_mode: boolean }).practice_mode, true);
+  assert.equal(st.effect?.href, "/statements");
+});

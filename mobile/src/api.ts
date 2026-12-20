@@ -19,7 +19,7 @@ export type Settings = {
   officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean;
   theme?: "system" | "dark" | "light"; aiDetail?: "concise" | "detailed";
   accent?: AccentKey; density?: "comfortable" | "compact"; textScale?: "default" | "large";
-  hapticsOn?: boolean; reduceMotion?: boolean; homeTools?: string[]; defaultTab?: "home" | "laws" | "assistant" | "tools"; autoSpeak?: boolean;
+  hapticsOn?: boolean; reduceMotion?: boolean; homeTools?: string[]; defaultTab?: "home" | "laws" | "assistant" | "tools"; autoSpeak?: boolean; continuousVoice?: boolean; voice?: "onyx" | "nova" | "alloy" | "echo" | "sage";
 };
 export const DEFAULT_SETTINGS: Settings = {
   serverUrl: "", token: "", biometricLock: false, person: "first", timeFormat: "24h",

@@ -3,7 +3,7 @@ import { createAudioPlayer, RecordingPresets, requestRecordingPermissionsAsync, 
 import * as Clipboard from "expo-clipboard";
 import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, Pressable, TextInput, View } from "react-native";
+import { ActivityIndicator, Alert, AppState, Pressable, TextInput, View } from "react-native";
 import { AgentMsg, api, NetworkError, OfflineError } from "../../src/api";
 import { askAgent, Effect } from "../../src/agent";
 import { useAgency, useSettings } from "../../src/context";
@@ -62,25 +62,52 @@ export default function Assistant() {
   const [busy, setBusy] = useState(false);
   const [listening, setListening] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const playerRef = useRef<ReturnType<typeof createAudioPlayer> | null>(null);
+  const continuousRef = useRef(Boolean(settings.continuousVoice));
+  continuousRef.current = Boolean(settings.continuousVoice);
 
   function stopVoice() {
     Speech.stop();
+    setSpeaking(false);
     try { playerRef.current?.pause(); playerRef.current?.remove(); } catch { /* ignore */ }
     playerRef.current = null;
   }
 
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (st) => {
+      if (st !== "active") {
+        stopVoice();
+        if (listening) { setListening(false); void recorder.stop().catch(() => undefined); }
+      }
+    });
+    return () => { sub.remove(); stopVoice(); };
+  }, [listening]); // eslint-disable-line react-hooks/exhaustive-deps
+
   async function speakNatural(text: string) {
     stopVoice();
+    setSpeaking(true);
     try {
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
-      const uri = await api.aiSpeak(text, "onyx");
+      const uri = await api.aiSpeak(text, settings.voice ?? "onyx");
       const p = createAudioPlayer({ uri });
       playerRef.current = p;
+      const sub = p.addListener("playbackStatusUpdate", (st) => {
+        if (st.didJustFinish) {
+          sub.remove();
+          stopVoice();
+          if (continuousRef.current) void toggleMic();
+        }
+      });
       p.play();
     } catch {
-      Speech.speak(text, { rate: 1.0 });
+      Speech.speak(text, {
+        rate: 1.0,
+        onDone: () => { setSpeaking(false); if (continuousRef.current) void toggleMic(); },
+        onStopped: () => setSpeaking(false),
+        onError: () => setSpeaking(false),
+      });
     }
   }
 
@@ -162,7 +189,8 @@ export default function Assistant() {
         <Text style={{ color: c.muted, fontSize: 12.5, flex: 1 }} numberOfLines={1}>
           {juris.map(jName).join(" · ")}
         </Text>
-        <Button small kind={settings.autoSpeak ? "primary" : "ghost"} icon="volume-high-outline" label={settings.autoSpeak ? "Voice on" : "Voice"} onPress={() => { const next = !settings.autoSpeak; setSettings({ autoSpeak: next }); if (!next) stopVoice(); }} />
+        <Button small kind={settings.autoSpeak ? "primary" : "ghost"} icon="volume-high-outline" label={settings.autoSpeak ? "Voice on" : "Voice"} onPress={() => { const next = !settings.autoSpeak; setSettings({ autoSpeak: next, ...(next ? {} : { continuousVoice: false }) }); if (!next) stopVoice(); }} />
+        <Button small kind={settings.continuousVoice ? "primary" : "ghost"} icon="infinite-outline" label="Hands-free" onPress={() => { const next = !settings.continuousVoice; setSettings({ continuousVoice: next, ...(next ? { autoSpeak: true } : {}) }); }} />
         {msgs.length > 0 && (
           <Button small kind="ghost" icon="add-outline" label="New chat" onPress={() => { stopVoice(); setMsgs([]); setTranscript([]); }} />
         )}
@@ -208,6 +236,13 @@ export default function Assistant() {
           <ActivityIndicator size="small" color={c.accent} />
           <Text style={{ color: c.muted, fontSize: 14 }}>{transcribing ? "Transcribing voice…" : "Working on it…"}</Text>
         </View>
+      )}
+      {speaking && (
+        <Pressable onPress={() => { tap(); stopVoice(); }} style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.accentSoft, borderWidth: 1, borderColor: c.accent, borderRadius: RADIUS.control, padding: 10 }}>
+          <Icon name="volume-high" size={18} color={c.accentText} />
+          <Text style={{ color: c.accentText, fontSize: 13.5, fontWeight: "700", flex: 1 }}>Speaking… Tap to interrupt</Text>
+          <Icon name="close-circle" size={18} color={c.accentText} />
+        </Pressable>
       )}
       {listening && (
         <Pressable onPress={() => void toggleMic()} style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.dangerSoft, borderWidth: 1, borderColor: c.danger, borderRadius: RADIUS.control, padding: 12 }}>
