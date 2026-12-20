@@ -44,9 +44,9 @@ police,law enforcement,statutes,penal code,report writing,deputy,sheriff,patrol,
 - Support URL: https://github.com/robertrichards45/PatrolAssist-AI/issues
 
 ## App Privacy (Apple "nutrition label")
-Because the app connects to the PatrolAssist server (`https://api-production-1d4f4369.up.railway.app`) for optional AI Assistant, Case Law search, and Feedback:
+Because the app connects to the PatrolAssist server (`https://api-production-1d4f4369.up.railway.app`) for optional AI Assistant, AI Law Lookup analysis, Case Law search, and Feedback:
 - **Identifiers -> Device ID**: Linked to you (anonymous random device ID for rate limiting), **App Functionality** only, no tracking.
-- **User Content -> Other User Content**: AI Assistant prompts, narrative polish requests, and feedback, **App Functionality** only, no tracking.
+- **User Content -> Other User Content**: AI Assistant prompts, optional AI Law Lookup descriptions, narrative polish requests, and feedback, **App Functionality** only, no tracking.
 - **Contact Info -> Email Address** (optional, only if user creates a server account): **App Functionality** only, no tracking.
 - No data is used for tracking, advertising, or third-party analytics.
 

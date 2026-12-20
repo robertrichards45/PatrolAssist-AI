@@ -49,6 +49,7 @@ def test_interpret_drops_citations(app):  # noqa: F811
     r = client(app).post("/v1/ai/interpret", json={"query": "took a car for a test drive and never came back", "jurisdictions": ["US-FL"]}, headers=h).json()
     assert r["searches"] == ["unauthorized use of a motor vehicle", "theft"]
     assert r["understood"].startswith("Took a car")
+    assert client(app).get("/v1/me", headers=h).json()["ai_used_today"] == 1
 
 
 def test_device_signin_is_quiet_and_tied_to_its_secret(app):  # noqa: F811

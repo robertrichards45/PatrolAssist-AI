@@ -1,7 +1,7 @@
 # Builds PatrolAssist AI on GitHub's Mac runners, signs it with your Apple Developer account,
 # and uploads it to TestFlight. No Mac needed.
 #
-# Manual builds, plus the specifically scoped integration-validation push below.
+# Manual builds, plus the specifically scoped integration-validation push below (including privacy/usage corrections).
 #
 # One-time setup (see TESTFLIGHT.md):
 #   1. App Store Connect > Apps > + New App, bundle ID ai.patrolassist.app, name "PatrolAssist AI".

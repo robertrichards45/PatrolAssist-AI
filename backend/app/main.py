@@ -463,6 +463,7 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             prov = raw_provider()
         except ai.AIUnavailable as e:
             raise HTTPException(503, str(e))
+        charge_ai(s, user)
         try:
             out = ai.interpret(req.query, req.jurisdictions, prov)
         except Exception as e:  # pragma: no cover - network
@@ -508,7 +509,7 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
 <h1>PatrolAssist AI — Privacy Policy</h1><p><small>Last updated: December 19, 2026</small></p>
 <p>PatrolAssist AI is an independent legal reference and productivity application for law enforcement officers. Reports, notes, statements, diagrams, scans, forms, and training progress are stored locally on your device. Statements are never sent to an AI service.</p>
 <h2>No Ads or Tracking</h2><p>PatrolAssist AI does not use advertising IDs, third-party analytics, or cross-app tracking, and never sells your data.</p>
-<h2>Online Features</h2><p>When you use the AI Assistant, AI narrative polish, Case Law search, law-pack update checks, or Feedback, the app connects to the PatrolAssist server (or your agency server if configured). To enforce daily AI limits without requiring sign-in, the app registers a random device identifier stored in your device Keychain. Text sent to the Assistant or narrative polish is forwarded to OpenAI; case law queries are sent to CourtListener. Do not enter NCIC/CJIS records, criminal histories, or real PII into the AI Assistant or Feedback.</p>
+<h2>Online Features</h2><p>When you use the AI Assistant, optional AI Law Lookup analysis, AI narrative polish, Case Law search, law-pack update checks, or Feedback, the app connects to the PatrolAssist server (or your agency server if configured). To enforce daily AI limits without requiring sign-in, the app registers a random device identifier stored in your device Keychain. Text sent to the Assistant, optional AI Law Lookup analysis, or narrative polish is forwarded to OpenAI; case law queries are sent to CourtListener. Do not enter NCIC/CJIS records, criminal histories, or real PII into the AI Assistant or Feedback.</p>
 <h2>Optional Accounts</h2><p>If you create an account, your email, hashed password, department membership, and push notification token are stored on the server.</p>
 <h2>Deleting Your Data</h2><p>You can delete all local data in Settings → Your data, and delete any server account in Settings → Agency server → Delete my account. Deleting an account does not automatically cancel an Apple App Store subscription.</p>
 <h2>Contact</h2><p>Report privacy questions or issues in Settings → Feedback or at <a href="https://github.com/robertrichards45/PatrolAssist-AI/issues">github.com/robertrichards45/PatrolAssist-AI/issues</a>.</p>

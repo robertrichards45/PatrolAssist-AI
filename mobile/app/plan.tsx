@@ -38,14 +38,14 @@ export default function Plan() {
       {err ? <Empty text={err} /> : me && (
         <Card title={`Your plan: ${SUBSCRIPTION_PLANS.find((p) => p.id === me.tier)?.name ?? me.tier}`} body={me.tier_source === "department" ? "Provided by your department." : billingLive ? "Verified by PatrolAssist server." : "Beta access: core features unlocked while subscriptions are in review."}>
           <Bar label={`AI requests today: ${me.ai_used_today} of ${me.ai_limit_per_day}`} value={Math.round((me.ai_used_today / Math.max(1, me.ai_limit_per_day)) * 100)} />
-          <Row wrap>
+          {billingLive ? <Row wrap>
             <Button small kind="ghost" label={busy ? "Checking…" : "Restore purchases"} disabled={busy} onPress={() => void restore()} />
-          </Row>
+          </Row> : null}
         </Card>
       )}
       <H>Plans & features</H>
       {SUBSCRIPTION_PLANS.map((p) => (
-        <Card key={p.id} title={p.name} badge={billingLive ? p.proposedPrice : p.id === "free" ? "Active in beta" : p.proposedPrice} body={`${p.aiLimit}\n${p.features}`} tone={me?.tier === p.id ? "accent" : undefined} />
+        <Card key={p.id} title={p.name} badge={billingLive ? p.proposedPrice : p.id === "free" ? "Active in beta" : "Coming later"} body={`${p.aiLimit}\n${p.features}`} tone={me?.tier === p.id ? "accent" : undefined} />
       ))}
       <Row wrap>
         <Button small kind="ghost" label="Terms & disclaimers" onPress={() => router.push("/terms")} />

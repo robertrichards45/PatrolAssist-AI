@@ -93,14 +93,19 @@ export default function Law() {
   // AI reads what the officer described ("took a car for a test drive and never came back") and names the likely
   // offenses; the phone then searches its own official text for each. The AI never supplies a citation.
   const [ai, setAi] = useState<{ q: string; jurisdictions: string; understood: string; searches: string[] } | null>(null);
-  useEffect(() => {
-    const text = q.trim();
-    if (text.split(/\s+/).length < 3 || /^[\d§.\s-]+$/.test(text)) { setAi(null); return; }
-    let live = true;
-    const t = setTimeout(() => { api.aiInterpret(text, juris).then((r) => { if (live) setAi({ q: text, jurisdictions: juris.join(","), ...r }); }).catch(() => { if (live) setAi(null); }); }, 700);
-    return () => { live = false; clearTimeout(t); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, juris.join(",")]);
+  const [aiBusy, setAiBusy] = useState(false);
+  async function interpretSearch() {
+    const text = q.trim(), jurisdictions = juris.join(",");
+    if (aiBusy || text.split(/\s+/).length < 3) return;
+    setAiBusy(true);
+    setAi(null);
+    try {
+      const r = await api.aiInterpret(text, juris);
+      setAi({ q: text, jurisdictions, ...r });
+    } catch {
+      Alert.alert("AI search unavailable", "Local law references are still available. Check your connection or AI usage limit.");
+    } finally { setAiBusy(false); }
+  }
   const allResults = useMemo(() => {
     if (!q.trim()) return [];
     const base = searchLaw(lib, q, juris);
@@ -254,6 +259,12 @@ export default function Law() {
       <Stack.Screen options={{ title: "" }} />
       <ToolHero id="law" sub={`Describe what happened in plain words${count ? ` · ${count.toLocaleString()} sections` : ""}`} />
       <Field label="Search the law" value={q} onChangeText={(t) => { setQ(t); if (tab !== "Search") setTab("Search"); }} onSubmitEditing={() => { saveHistory(q); void recordActivity("law:search"); }} placeholder="e.g. guy ran from me after a crash" returnKeyType="search" autoCorrect={false} />
+      {q.trim().split(/\s+/).length >= 3 && tab === "Search" ? <View style={{gap: 5}}>
+        <Button small label={aiBusy ? "Checking references…" : "Analyze with AI"} disabled={aiBusy} onPress={() => {
+          Alert.alert("Online legal reference search", "This sends your description to the AI provider. Remove names, identifiers, and restricted case information before continuing.", [{text: "Cancel", style: "cancel"}, {text: "Analyze", onPress: () => void interpretSearch()}]);
+        }} />
+        <P muted small>Local search stays on this phone. AI analysis is optional and uses one AI request.</P>
+      </View> : null}
       <Pressable onPress={() => { tap(); setAbout(!about); }} accessibilityRole="button" accessibilityState={{ expanded: about }} style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 2 }}>
         <Status text={count ? `${count.toLocaleString()} sections on this phone` : "Loading the law library"} tone={count ? "success" : "warn"} />
         <Text style={{ color: c.muted, fontSize: 12.5, flex: 1 }} numberOfLines={1}>{juris.filter((j) => !missing.includes(j)).map(jName).join(", ")}</Text>

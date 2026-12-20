@@ -33,7 +33,7 @@ Online features connect to the PatrolAssist server (`https://api-production-1d4f
 | What | When | Why |
 |---|---|---|
 | Random device ID and secret | First online AI, case law, or feedback request (if not signed in) | Anonymous session for daily AI limits |
-| Text you send to the Assistant, or a narrative you ask the AI to polish | Only when you send it | Forwarded to the server's AI provider (OpenAI) to produce the answer; token usage is counted |
+| Text you send to the Assistant, optional AI Law Lookup analysis, or a narrative you ask the AI to polish | Only when you explicitly send it | Forwarded to the server's AI provider (OpenAI) to produce the answer; token usage is counted |
 | Case law search queries | When you search case law | Sent to CourtListener to retrieve published court opinions |
 | Email address and password (stored hashed) | Only if you create an account | Sign-in |
 | Authenticator secret | Only if you turn on two-step sign-in | Sign-in |
