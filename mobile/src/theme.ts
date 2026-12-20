@@ -12,51 +12,57 @@ import { K, useStored } from "./store";
  * pastel icon discs and the same amber for the primary action. Crisp in direct sun.
  */
 /** A tool family color: `solid` gradient for full-color cards (text `fg` on it), `soft` tint with `ink` icons for small plates. */
+const ACCENTS = {
+  steel: { dark: "#3978B8", darkText: "#60A5FA", light: "#2563EB", lightText: "#1D4ED8", on: "#FFFFFF", softDark: "rgba(57,120,184,0.16)", softLight: "rgba(37,99,235,0.10)" },
+  slate: { dark: "#64748B", darkText: "#94A3B8", light: "#475569", lightText: "#334155", on: "#FFFFFF", softDark: "rgba(100,116,139,0.18)", softLight: "rgba(71,85,105,0.10)" },
+  amber: { dark: "#D9A441", darkText: "#E5B85C", light: "#B45309", lightText: "#92400E", on: "#0A101C", softDark: "rgba(217,164,65,0.15)", softLight: "rgba(180,83,9,0.10)" },
+  green: { dark: "#22A06B", darkText: "#4ADE80", light: "#15803D", lightText: "#166534", on: "#FFFFFF", softDark: "rgba(34,160,107,0.16)", softLight: "rgba(21,128,61,0.10)" },
+} as const;
+
 type Hue = { solid: [string, string]; soft: string; fg: string; ink: string };
 const dark = {
   scheme: "dark" as "dark" | "light",
-  bg: "#0B1017",
-  bgTop: "#0E1520",
-  glow: "rgba(30,58,104,0.35)",
-  card: "#121922",
-  cardTop: "#141C26",
-  cardAlt: "#1A2330",
-  border: "#222C39",
-  hairline: "rgba(255,255,255,0.06)",
-  highlight: "rgba(255,255,255,0.03)",
-  text: "#E7ECF2",
-  muted: "#8F9AA9",
-  faint: "#818C9B",             // ≥ 4.5:1 on every dark surface
-  accent: "#E3A534",            // amber: the one primary action
-  accent2: "#C98A1E",
-  accentText: "#E8AE45",
-  onAccent: "#1B1206",
-  accentSoft: "rgba(227,165,52,0.13)",
-  gold: "#E3A534",
-  goldSoft: "rgba(227,165,52,0.13)",
-  info: "#7AA2E0",
-  infoSoft: "rgba(122,162,224,0.12)",
-  warn: "#E3A534",
-  success: "#4CC495",
-  successSoft: "rgba(76,196,149,0.12)",
-  danger: "#EF7676",
-  dangerSoft: "rgba(239,118,118,0.12)",
+  bg: "#0A101C",
+  bgTop: "#141D2B",
+  glow: "rgba(57,120,184,0.12)",
+  card: "#1C2737",
+  cardTop: "#1C2737",
+  cardAlt: "#141D2B",
+  border: "#2A374B",
+  hairline: "rgba(241,245,249,0.08)",
+  highlight: "rgba(241,245,249,0.04)",
+  text: "#F1F5F9",
+  muted: "#94A3B8",
+  faint: "#7B8BA1",
+  accent: "#3978B8",
+  accent2: "#2C5E92",
+  accentText: "#60A5FA",
+  onAccent: "#FFFFFF",
+  accentSoft: "rgba(57,120,184,0.16)",
+  gold: "#D9A441",
+  goldSoft: "rgba(217,164,65,0.14)",
+  info: "#60A5FA",
+  infoSoft: "rgba(57,120,184,0.16)",
+  warn: "#D9A441",
+  success: "#22A06B",
+  successSoft: "rgba(34,160,107,0.14)",
+  danger: "#DC4545",
+  dangerSoft: "rgba(220,69,69,0.14)",
   shadow: "#000000",
-  band: ["rgba(0,0,0,0)", "rgba(0,0,0,0)"] as [string, string],
-  bandText: "#E7ECF2",
-  bandMuted: "#8F9AA9",
-  tabBar: "rgba(14,20,29,0.96)",
-  headerBg: "#14243C",          // matches the top of the navy wash so the header melts into it
+  band: ["#141D2B", "#0A101C"] as [string, string],
+  bandText: "#F1F5F9",
+  bandMuted: "#94A3B8",
+  tabBar: "#0E1624",
+  headerBg: "#0A101C",
   statusBar: "light" as "light" | "dark",
-  // Muted tool-family tints: enough to find a tool by color, quiet enough to look like work equipment.
   hues: {
-    blue: { solid: ["#355A8A", "#2A4870"], soft: "rgba(122,162,224,0.12)", fg: "#FFFFFF", ink: "#8FB2E6" },
-    violet: { solid: ["#55548A", "#444373"], soft: "rgba(160,156,220,0.12)", fg: "#FFFFFF", ink: "#ABA8E0" },
-    green: { solid: ["#2C6A58", "#235647"], soft: "rgba(111,191,158,0.12)", fg: "#FFFFFF", ink: "#7FC9AA" },
-    cyan: { solid: ["#2D627B", "#244F64"], soft: "rgba(121,184,208,0.12)", fg: "#FFFFFF", ink: "#86C2DA" },
-    amber: { solid: ["#E3A534", "#C98A1E"], soft: "rgba(227,165,52,0.13)", fg: "#1B1206", ink: "#E8AE45" },
-    rose: { solid: ["#854450", "#6E3843"], soft: "rgba(220,130,142,0.12)", fg: "#FFFFFF", ink: "#DE97A1" },
-    slate: { solid: ["#465264", "#394353"], soft: "rgba(148,163,184,0.12)", fg: "#FFFFFF", ink: "#AEB9C8" },
+    blue: { solid: ["#3978B8", "#2C5E92"], soft: "rgba(57,120,184,0.15)", fg: "#FFFFFF", ink: "#60A5FA" },
+    violet: { solid: ["#5B5FC7", "#484BA3"], soft: "rgba(91,95,199,0.15)", fg: "#FFFFFF", ink: "#9397EA" },
+    green: { solid: ["#22A06B", "#1A7F54"], soft: "rgba(34,160,107,0.15)", fg: "#FFFFFF", ink: "#4ADE80" },
+    cyan: { solid: ["#0E7490", "#0C5E75"], soft: "rgba(14,116,144,0.16)", fg: "#FFFFFF", ink: "#38BDF8" },
+    amber: { solid: ["#D9A441", "#B8862B"], soft: "rgba(217,164,65,0.15)", fg: "#0A101C", ink: "#E5B85C" },
+    rose: { solid: ["#DC4545", "#B53434"], soft: "rgba(220,69,69,0.15)", fg: "#FFFFFF", ink: "#F87171" },
+    slate: { solid: ["#475569", "#334155"], soft: "rgba(148,163,184,0.14)", fg: "#FFFFFF", ink: "#94A3B8" },
   } as Record<HueKey, Hue>,
 };
 export type HueKey = "blue" | "violet" | "green" | "cyan" | "amber" | "rose" | "slate";
@@ -120,9 +126,14 @@ export type Palette = typeof dark;
 
 export function usePalette(): Palette {
   const sys = useColorScheme();
-  const [s] = useStored<{ theme?: "system" | "dark" | "light" }>(K.settings, {});
+  const [s] = useStored<{ theme?: "system" | "dark" | "light"; accent?: keyof typeof ACCENTS }>(K.settings, {});
   const mode = s.theme === "dark" || s.theme === "light" ? s.theme : sys;
-  return mode === "light" ? light : dark;
+  const base = mode === "light" ? light : dark;
+  const acc = ACCENTS[s.accent ?? "steel"] ?? ACCENTS.steel;
+  if (mode === "light") {
+    return { ...base, accent: acc.light, accentText: acc.lightText, onAccent: acc.on, accentSoft: acc.softLight };
+  }
+  return { ...base, accent: acc.dark, accentText: acc.darkText, onAccent: acc.on, accentSoft: acc.softDark };
 }
 
 /**
@@ -155,8 +166,8 @@ export const TYPE = {
   display: 34, // condensed
 } as const;
 
-/** Radius by role, not one radius for everything. */
-export const RADIUS = { plate: 6, control: 10, row: 12, panel: 14 } as const;
+/** Radius by role, restrained enterprise geometry. */
+export const RADIUS = { plate: 6, control: 8, row: 10, panel: 12 } as const;
 
 /** Tool families by hue. Older call sites pass these names to Tile's color. */
 export const TOOL_COLORS: Record<string, HueKey> = {

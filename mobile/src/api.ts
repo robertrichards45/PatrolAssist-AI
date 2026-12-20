@@ -12,8 +12,22 @@ import { readKey, K } from "./store";
 export const DEFAULT_SERVER = "https://api-production-1d4f4369.up.railway.app";
 import type { LawVersion } from "./core/lawSync";
 
-export type Settings = { serverUrl: string; token: string; biometricLock: boolean; person: "first" | "third"; timeFormat: "24h" | "12h"; officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean; theme?: "system" | "dark" | "light"; aiDetail?: "concise" | "detailed" };
-export const DEFAULT_SETTINGS: Settings = { serverUrl: "", token: "", biometricLock: false, person: "first", timeFormat: "24h", officerName: "", trainingLevel: 1, notificationsOn: true, theme: "system", aiDetail: "concise" };
+export type AccentKey = "steel" | "slate" | "amber" | "green";
+export type Settings = {
+  serverUrl: string; token: string; biometricLock: boolean; person: "first" | "third"; timeFormat: "24h" | "12h";
+  officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean;
+  theme?: "system" | "dark" | "light"; aiDetail?: "concise" | "detailed";
+  accent?: AccentKey; density?: "comfortable" | "compact"; textScale?: "default" | "large";
+  hapticsOn?: boolean; reduceMotion?: boolean; homeTools?: string[]; defaultTab?: "home" | "laws" | "assistant" | "tools";
+};
+export const DEFAULT_SETTINGS: Settings = {
+  serverUrl: "", token: "", biometricLock: false, person: "first", timeFormat: "24h",
+  officerName: "", trainingLevel: 1, notificationsOn: true,
+  theme: "system", aiDetail: "concise", accent: "steel", density: "comfortable", textScale: "default",
+  hapticsOn: true, reduceMotion: false,
+  homeTools: ["law", "assistant", "reports", "scanner", "incidents", "notebook"],
+  defaultTab: "home",
+};
 
 export type Policy = { number: string; title: string; category: string; version: number; text: string; effective_date: string | null; change_note: string; published_at: string; status: string; changed_since: boolean; history: { version: number; published_at: string; change_note: string; status: string }[] };
 

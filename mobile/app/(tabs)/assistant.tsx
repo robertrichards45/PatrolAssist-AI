@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
+import * as Clipboard from "expo-clipboard";
 import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
@@ -87,37 +88,51 @@ export default function Assistant() {
   }
 
   const c = usePalette();
+  const visibleMsgs = msgs.slice(-30);
+  const lastUser = [...msgs].reverse().find((m) => m.role === "user")?.content;
   return (
     <Screen>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, paddingBottom: 4, borderBottomWidth: 1, borderBottomColor: c.hairline }}>
+        <Text style={{ color: c.muted, fontSize: 12.5, flex: 1 }} numberOfLines={1}>
+          Jurisdictions: {juris.map(jName).join(" · ")}
+        </Text>
+        {msgs.length > 0 && (
+          <Button small kind="ghost" icon="add-outline" label="New chat" onPress={() => { Speech.stop(); setMsgs([]); setTranscript([]); }} />
+        )}
+      </View>
       {msgs.length === 0 ? (
         <>
-          <Empty icon="chatbubble-ellipses-outline" title="Ask about law or your tools" text="Talk to me like a partner. Describe what happened and I'll find the law, start the report, set the reminder or open the tool. Law answers come from the official text on this phone, with citations. I don't make the arrest decision or replace your supervisor or legal advisor." />
-          <Group title="Try asking">
+          <Empty icon="chatbubble-ellipses-outline" title="PatrolAssist Legal Reference" text="Ask in plain language. Answers are grounded in verified statutes and case law, and do not replace agency policy, supervisors, or legal counsel." />
+          <Group title="Example queries">
             {SUGGEST.map((t) => (
               <GroupRow key={t} icon="sparkles-outline" hue="violet" title={t} titleLines={2} onPress={() => { void send(t); }} />
             ))}
           </Group>
         </>
-      ) : msgs.slice(-30).map((m, i) => m.role === "user" ? (
-        <View key={i} style={{ alignSelf: "flex-end", maxWidth: "86%", backgroundColor: c.text, borderRadius: RADIUS.panel, borderBottomRightRadius: RADIUS.plate, paddingHorizontal: 14, paddingVertical: 10 }}>
-          <Text style={{ color: c.bg, fontSize: 16, lineHeight: 22 }}>{m.content}</Text>
+      ) : visibleMsgs.map((m, i) => m.role === "user" ? (
+        <View key={i} style={{ alignSelf: "flex-end", maxWidth: "86%", backgroundColor: c.accent, borderRadius: RADIUS.panel, paddingHorizontal: 14, paddingVertical: 10 }}>
+          <Text style={{ color: c.onAccent, fontSize: 15.5, lineHeight: 21 }}>{m.content}</Text>
         </View>
       ) : (
-        <View key={i} style={[{ alignSelf: "stretch", gap: 10, backgroundColor: c.card, borderRadius: RADIUS.panel, borderBottomLeftRadius: RADIUS.plate, padding: 16 }, elevation(c)]}>
-          <Text selectable style={{ color: c.text, fontSize: 16, lineHeight: 23 }}>{m.content}</Text>
+        <View key={i} style={[{ alignSelf: "stretch", gap: 10, backgroundColor: c.card, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: c.border, padding: 14 }, elevation(c)]}>
+          <Text selectable style={{ color: c.text, fontSize: 15.5, lineHeight: 22 }}>{m.content}</Text>
           {m.laws?.map((l) => (
             <Pressable key={l.key} onPress={() => { tap(); router.push({ pathname: "/law", params: { cite: l.key } }); }} accessibilityRole="button" accessibilityLabel={`Open ${l.citation}`}
               style={({ pressed }) => ({ borderLeftWidth: 3, borderLeftColor: c.accent, paddingLeft: 12, paddingVertical: 4, gap: 3, opacity: pressed ? 0.7 : 1 })}>
-              <Text condensed style={{ color: c.text, fontSize: 18, fontWeight: "600" }}>{l.citation}</Text>
-              <Text style={{ color: c.text, fontSize: 14.5, fontWeight: "500" }}>{l.title}{juris.length > 2 ? `, ${jName(l.jurisdiction)}` : ""}</Text>
-              <Text style={{ color: c.muted, fontSize: 14, lineHeight: 20 }}>{l.excerpt}</Text>
+              <Text condensed style={{ color: c.text, fontSize: 17, fontWeight: "600" }}>{l.citation}</Text>
+              <Text style={{ color: c.text, fontSize: 14, fontWeight: "500" }}>{l.title}{juris.length > 2 ? `, ${jName(l.jurisdiction)}` : ""}</Text>
+              <Text style={{ color: c.muted, fontSize: 13.5, lineHeight: 19 }}>{l.excerpt}</Text>
             </Pressable>
           ))}
-          {m.cites?.length ? <Text style={{ color: c.muted, fontSize: 13, lineHeight: 19 }}>{`Sources:\n${m.cites.join("\n")}`}</Text> : null}
+          {m.cites?.length ? <Text style={{ color: c.muted, fontSize: 12.5, lineHeight: 18 }}>{`Sources:\n${m.cites.join("\n")}`}</Text> : null}
           <Row wrap>
             {m.action ? <Button small label={m.action.label} onPress={() => router.push(m.action!.href as never)} /> : null}
             {m.effects?.filter((e, k, a) => a.findIndex((x) => x.label === e.label) === k).map((e) => <Button key={e.label} small label={e.label} onPress={() => router.push((e.params ? { pathname: e.href, params: e.params } : e.href) as never)} />)}
-            <Button small kind="ghost" icon="volume-high-outline" label="Read aloud" onPress={() => Speech.speak(m.content + (m.laws?.length ? " " + m.laws.map((l) => `${l.citation}, ${l.title}. ${l.excerpt}`).join(" ") : ""), { rate: 1.0 })} />
+            <Button small kind="ghost" icon="copy-outline" label="Copy" onPress={() => void Clipboard.setStringAsync(m.content)} />
+            <Button small kind="ghost" icon="volume-high-outline" label="Read" onPress={() => Speech.speak(m.content + (m.laws?.length ? " " + m.laws.map((l) => `${l.citation}, ${l.title}. ${l.excerpt}`).join(" ") : ""), { rate: 1.0 })} />
+            {i === visibleMsgs.length - 1 && lastUser && !busy ? (
+              <Button small kind="ghost" icon="refresh-outline" label="Regenerate" onPress={() => { setMsgs(msgs.slice(0, -1)); void send(lastUser); }} />
+            ) : null}
           </Row>
         </View>
       ))}

@@ -36,9 +36,9 @@ function ReachabilityBanner() {
 
 const TAB_ICONS = {
   home: ["home", "home-outline"],
-  tools: ["grid", "grid-outline"],
+  laws: ["book", "book-outline"],
   assistant: ["chatbubble-ellipses", "chatbubble-ellipses-outline"],
-  updates: ["notifications", "notifications-outline"],
+  tools: ["grid", "grid-outline"],
   profile: ["person-circle", "person-circle-outline"],
 } as const;
 
@@ -53,31 +53,33 @@ export default function TabsLayout() {
   }, []);
   return (
     <View style={{ flex: 1 }}>
-    <Tabs
-      safeAreaInsets={{ bottom: 0 }}
-      screenOptions={({ route }) => ({
-        ...header,
-        // A floating bar: rounded, lifted off the screen, the content scrolls under it.
-        tabBarStyle: {
-          position: "absolute", left: 0, right: 0, marginHorizontal: 16, bottom: Math.max(insets.bottom - 8, 14), height: 68, paddingTop: 8, paddingBottom: 8,
-          borderRadius: 26, backgroundColor: c.tabBar, borderTopWidth: 0, borderWidth: c.scheme === "dark" ? 1 : 0, borderColor: c.hairline,
-          shadowColor: "#000", shadowOpacity: c.scheme === "dark" ? 0.55 : 0.16, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 12,
-        },
-        tabBarActiveTintColor: c.scheme === "dark" ? c.accent : c.text,
-        tabBarInactiveTintColor: c.faint,
-        tabBarLabelStyle: { fontSize: 11, fontFamily: FONTS.semibold },
-        tabBarIcon: ({ focused, color, size }) => {
-          const icons = TAB_ICONS[route.name as keyof typeof TAB_ICONS];
-          return icons ? <Ionicons name={focused ? icons[0] : icons[1]} size={size + 1} color={color as string} /> : null;
-        },
-      })}
-    >
-      <Tabs.Screen name="home" options={{ title: "Home", headerShown: false }} />
-      <Tabs.Screen name="tools" options={{ title: "Tools" }} />
-      <Tabs.Screen name="assistant" options={{ title: "Assistant" }} />
-      <Tabs.Screen name="updates" options={{ title: "Updates" }} />
-      <Tabs.Screen name="profile" options={{ title: "Profile" }} />
-    </Tabs>
+      <Tabs
+        screenOptions={({ route }) => ({
+          ...header,
+          tabBarStyle: {
+            backgroundColor: c.tabBar,
+            borderTopWidth: 1,
+            borderTopColor: c.border,
+            height: 60 + Math.max(insets.bottom, 6),
+            paddingTop: 6,
+            paddingBottom: Math.max(insets.bottom, 8),
+          },
+          tabBarActiveTintColor: c.accentText,
+          tabBarInactiveTintColor: c.faint,
+          tabBarLabelStyle: { fontSize: 11, fontFamily: FONTS.semibold },
+          tabBarIcon: ({ focused, color, size }) => {
+            const icons = TAB_ICONS[route.name as keyof typeof TAB_ICONS];
+            return icons ? <Ionicons name={focused ? icons[0] : icons[1]} size={size} color={color as string} /> : null;
+          },
+        })}
+      >
+        <Tabs.Screen name="home" options={{ title: "Home", headerShown: false }} />
+        <Tabs.Screen name="laws" options={{ title: "Laws", headerShown: false }} />
+        <Tabs.Screen name="assistant" options={{ title: "Assistant" }} />
+        <Tabs.Screen name="tools" options={{ title: "Tools" }} />
+        <Tabs.Screen name="profile" options={{ title: "Profile" }} />
+        <Tabs.Screen name="updates" options={{ href: null, title: "Updates" }} />
+      </Tabs>
     <ReachabilityBanner />
     </View>
   );

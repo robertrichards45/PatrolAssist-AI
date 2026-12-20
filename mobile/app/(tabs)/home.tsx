@@ -12,10 +12,10 @@ import { missingFields } from "../../src/core/narrative";
 import { COMPETENCIES } from "../../src/core/scenarios";
 import { endShift, NO_SHIFT, reportsThisShift, Shift, startShift } from "../../src/core/shift";
 import { JURISDICTIONS } from "../../src/jurisdictions";
-import { DutyCard, NightScene } from "../../src/premium";
+import { DutyCard } from "../../src/premium";
 import { Report } from "../../src/reports";
 import { K, useStored } from "../../src/store";
-import { elevation, usePalette } from "../../src/theme";
+import { elevation, RADIUS, usePalette } from "../../src/theme";
 import { ActionCard, Card, Glyph, Grid, Icon, IconName, READ_MAX, Section, tap, Text, Tile, useLayout } from "../../src/ui";
 import { TOOLS } from "../../src/tools";
 import { useOpenTool } from "./tools";
@@ -51,11 +51,14 @@ export default function Home() {
   const [cards] = useStored<Record<string, CardState>>(K.cards, {});
   const [mastery] = useStored<Mastery>(K.mastery, {});
   const [lib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary());
+  const [lawHistory] = useStored<string[]>("law_history", []);
+  const [refs] = useStored<{ id: string }[]>(K.userRefs, []);
   const [usage] = useStored<Usage>(K.usage, {});
   const [shift, setShift] = useStored<Shift>(K.shift, NO_SHIFT);
   const openTool = useOpenTool();
 
   const names = (profile?.jurisdictions ?? []).map((code) => JURISDICTIONS.find((j) => j.code === code)?.name ?? code);
+  const primaryJuris = names[0] ?? "Select jurisdiction";
   const today = new Date().toISOString().slice(0, 10);
   const expiring = quals.filter((q) => q.expires && daysBetween(today, q.expires) <= 30).sort((a, b) => a.expires.localeCompare(b.expires));
   const drafts = reports.filter((r) => r.status === "draft").slice(0, 3);
@@ -67,66 +70,92 @@ export default function Home() {
   const lawCount = Object.keys(lib.entries).length;
   const lawChanged = Object.values(lib.entries).filter((e) => e.changedAt && !e.reviewed).length;
   const avgMastery = Math.round(COMPETENCIES.reduce((s, k) => s + (mastery[k]?.score ?? 0), 0) / COMPETENCIES.length);
-  const toolUsage = Object.fromEntries(Object.entries(usage).filter(([k]) => k.startsWith("tool:")).map(([k, v]) => [k.slice(5), v]));
-  // The four big cards cover law, assistant and reports; the grid shows the next most-used tools.
-  const more = rank(["training", "diagram", "statements", "scanner", "quals", "notebook", "calc"], toolUsage).slice(0, wide ? 6 : 4).map((id) => TOOLS.find((t) => t.id === id)!);
-  const hour = new Date().getHours();
-  const greeting = hour < 5 ? "Stay safe tonight" : hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening";
-  const stamp = new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }).toUpperCase();
-  const who = settings.officerName ? `Officer ${settings.officerName}` : [pack.label, ...names.slice(0, 1)].join(", ");
-  const sceneH = 236 + insets.top * 0.5;
+  const selectedIds = (settings.homeTools?.length ? settings.homeTools : ["law", "assistant", "reports", "scanner", "incidents", "notebook"]);
+  const quickTools = selectedIds.map((id) => TOOLS.find((t) => t.id === id)).filter((t): t is NonNullable<typeof t> => Boolean(t));
+  const who = settings.officerName ? `${settings.officerName}` : pack.label;
 
   const askEnd = () => Alert.alert("End your shift?", "Your shift counts reset. Reports and notes stay saved.", [
     { text: "Keep working", style: "cancel" }, { text: "End shift", style: "destructive", onPress: () => setShift(endShift()) },
   ]);
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingBottom: 120 }}>
-      <NightScene height={sceneH}>
-        <View style={{ position: "absolute", left: 0, right: 0, top: insets.top + 14, paddingHorizontal: 18, flexDirection: "row", alignItems: "flex-start", gap: 12, width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center" }}>
-          <View style={{ flex: 1, gap: 4 }}>
-            <Text style={{ color: "#C3CFE2", fontSize: 13, fontWeight: "600", letterSpacing: 1 }}>{stamp}</Text>
-            <Text condensed style={{ color: "#FFFFFF", fontSize: 38, lineHeight: 40, fontWeight: "700", textShadowColor: "rgba(0,0,0,0.5)", textShadowRadius: 18 }} numberOfLines={2} accessibilityRole="header">
-              {greeting}{settings.officerName ? `,\n${who}` : ""}
-            </Text>
-            {!settings.officerName ? <Text style={{ color: "#C3CFE2", fontSize: 14 }} numberOfLines={1}>{who}</Text> : null}
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingBottom: 40 }}>
+      {/* Authoritative Enterprise Header */}
+      <View style={{ backgroundColor: c.bgTop, borderBottomWidth: 1, borderBottomColor: c.border, paddingTop: insets.top + 10, paddingBottom: 14, paddingHorizontal: 16 }}>
+        <View style={{ width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center", gap: 10 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text condensed style={{ color: c.text, fontSize: 24, fontWeight: "700", letterSpacing: 0.3 }} accessibilityRole="header">PatrolAssist</Text>
+              <Text style={{ color: c.muted, fontSize: 13 }} numberOfLines={1}>{who}</Text>
+            </View>
+            <Pressable onPress={() => { tap(); router.push("/onboarding"); }} accessibilityRole="button" accessibilityLabel={`Current jurisdiction ${primaryJuris}. Tap to change`}
+              style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.control, paddingHorizontal: 10, paddingVertical: 6, maxWidth: 165 })}>
+              <Icon name="location-outline" size={14} color={c.accentText} />
+              <Text style={{ color: c.text, fontSize: 12.5, fontWeight: "600" }} numberOfLines={1}>{primaryJuris}</Text>
+            </Pressable>
+            <Pressable onPress={() => { tap(); router.push("/updates"); }} accessibilityRole="button" accessibilityLabel={lawChanged ? `Updates, ${lawChanged} law changes` : "Updates"} hitSlop={8}
+              style={({ pressed }) => ({ width: 38, height: 38, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border })}>
+              <Icon name="notifications-outline" size={18} color={c.text} />
+              {lawChanged > 0 ? <View style={{ position: "absolute", top: 7, right: 8, width: 7, height: 7, borderRadius: 4, backgroundColor: c.warn }} /> : null}
+            </Pressable>
+            <Pressable onPress={() => { tap(); router.push("/settings"); }} accessibilityRole="button" accessibilityLabel="Settings" hitSlop={8}
+              style={({ pressed }) => ({ width: 38, height: 38, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border })}>
+              <Icon name="settings-outline" size={18} color={c.text} />
+            </Pressable>
           </View>
-          <View style={{ flexDirection: "row", gap: 10 }}>
-            <GlassButton icon="notifications-outline" label={lawChanged ? `Updates, ${lawChanged} law changes` : "Updates"} dot={lawChanged > 0} onPress={() => router.push("/updates")} />
-            <GlassButton icon="settings-outline" label="Settings" onPress={() => router.push("/settings")} />
-          </View>
-        </View>
-      </NightScene>
 
-      <View style={{ paddingHorizontal: 16, gap: 14, marginTop: -64, width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center" }}>
+          {/* Primary Universal Law Search */}
+          <View style={[{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.card, borderRadius: RADIUS.panel, paddingLeft: 14, paddingRight: 6, minHeight: 50, borderWidth: 1, borderColor: c.border }, elevation(c)]}>
+            <Icon name="search" size={18} color={c.accentText} />
+            <TextInput value={lawQ} onChangeText={setLawQ} placeholder="Search statutes, offenses, or patrol situations…" placeholderTextColor={c.faint} returnKeyType="search"
+              accessibilityLabel="Search the law" onSubmitEditing={() => { if (lawQ.trim()) { router.push({ pathname: "/laws", params: { q: lawQ.trim() } }); setLawQ(""); } }}
+              style={{ flex: 1, color: c.text, fontSize: 15.5, paddingVertical: 10, outlineStyle: "none" } as never} />
+            <Pressable onPress={() => { tap(); router.push(lawQ.trim() ? { pathname: "/laws", params: { q: lawQ.trim() } } : "/laws"); setLawQ(""); }} accessibilityRole="button" accessibilityLabel="Search the law"
+              style={({ pressed }) => ({ width: 38, height: 38, borderRadius: RADIUS.control, backgroundColor: c.accent, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.85 : 1 })}>
+              <Icon name="arrow-forward" size={18} color={c.onAccent} />
+            </Pressable>
+          </View>
+
+          {lawHistory.length > 0 && (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+              {lawHistory.slice(0, 5).map((h) => (
+                <Pressable key={h} onPress={() => { tap(); router.push({ pathname: "/laws", params: { q: h } }); }}
+                  style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.plate, paddingHorizontal: 10, paddingVertical: 5 })}>
+                  <Icon name="time-outline" size={13} color={c.muted} />
+                  <Text style={{ color: c.muted, fontSize: 12.5 }}>{h}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          )}
+        </View>
+      </View>
+
+      <View style={{ paddingHorizontal: 16, paddingTop: 14, gap: 14, width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center" }}>
         <DutyCard shift={shift} callSign={settings.callSign} reports={reportsThisShift(shift, reports)} mastery={avgMastery}
           onStart={() => setShift(startShift())} onEnd={askEnd} />
 
-        {/* Ask the law straight from Home, in the officer's own words. */}
-        <View style={[{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.card, borderRadius: 26, paddingLeft: 16, paddingRight: 6, minHeight: 56, borderWidth: 1, borderColor: c.hues.amber.soft }, elevation(c)]}>
-          <Icon name="search" size={20} color={c.accentText} />
-          <TextInput value={lawQ} onChangeText={setLawQ} placeholder="Describe what happened" placeholderTextColor={c.faint} returnKeyType="search"
-            accessibilityLabel="Search the law in your own words" onSubmitEditing={() => { if (lawQ.trim()) { router.push({ pathname: "/law", params: { q: lawQ.trim() } }); setLawQ(""); } }}
-            style={{ flex: 1, color: c.text, fontSize: 16, paddingVertical: 12, outlineStyle: "none" } as never} />
-          <Pressable onPress={() => { tap(); router.push(lawQ.trim() ? { pathname: "/law", params: { q: lawQ.trim() } } : "/law"); setLawQ(""); }} accessibilityRole="button" accessibilityLabel="Search the law"
-            style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, backgroundColor: c.accent, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.85 : 1 })}>
-            <Icon name="arrow-forward" size={20} color="#1B1405" />
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+          <Section>Quick access</Section>
+          <Pressable onPress={() => { tap(); router.push("/settings"); }} hitSlop={8}>
+            <Text style={{ color: c.accentText, fontSize: 13, fontWeight: "600" }}>Customize</Text>
           </Pressable>
         </View>
-
-        {/* Two across normally; one per row with very large text so titles never get cut off. */}
-        <View style={{ flexDirection: big ? "column" : "row", flexWrap: "wrap", gap: 12 }}>
-          {([
-            ["Look up a law", lawCount ? `${lawCount.toLocaleString()} sections, offline` : "Loading the law library…", "search", "amber", () => router.push("/law")],
-            ["Ask PatrolAssist", "Plain answers, cited", "sparkles", "violet", () => router.push("/assistant")],
-            ["Write a report", "Facts to signed PDF", "document-text", "blue", () => openTool(TOOLS.find((t) => t.id === "reports")!)],
-            ["Incident guide", "What to cover, by call", "clipboard", "green", () => openTool(TOOLS.find((t) => t.id === "incidents")!)],
-          ] as const).map(([title, sub, icon, hue, go]) => (
-            <View key={title} style={{ width: big ? "100%" : width >= 900 ? "23%" : "48%", flexGrow: 1 }}>
-              <ActionCard title={title} sub={sub} icon={icon} hue={hue} onPress={go} />
-            </View>
-          ))}
+        <View style={{ flexDirection: big ? "column" : "row", flexWrap: "wrap", gap: 10 }}>
+          <View style={{ width: big ? "100%" : width >= 900 ? "23%" : "48%", flexGrow: 1 }}>
+            <ActionCard title="Law Lookup" sub={lawCount ? `${lawCount.toLocaleString()} sections offline` : "Loading library…"} icon="book-outline" hue="blue" onPress={() => router.push("/laws")} />
+          </View>
+          <View style={{ width: big ? "100%" : width >= 900 ? "23%" : "48%", flexGrow: 1 }}>
+            <ActionCard title="AI Assistant" sub="Source-grounded reference" icon="sparkles-outline" hue="violet" onPress={() => router.push("/assistant")} />
+          </View>
+          <View style={{ width: big ? "100%" : width >= 900 ? "23%" : "48%", flexGrow: 1 }}>
+            <ActionCard title="Report Writer" sub={`${drafts.length} active draft${drafts.length === 1 ? "" : "s"}`} icon="document-text-outline" hue="cyan" onPress={() => openTool(TOOLS.find((t) => t.id === "reports")!)} />
+          </View>
+          <View style={{ width: big ? "100%" : width >= 900 ? "23%" : "48%", flexGrow: 1 }}>
+            <ActionCard title="Saved References" sub={`${refs.length} personal bookmark${refs.length === 1 ? "" : "s"}`} icon="bookmark-outline" hue="amber" onPress={() => router.push("/laws")} />
+          </View>
         </View>
+
+        <Grid>{quickTools.filter((t) => !["law", "assistant", "reports"].includes(t.id)).map((t) => <Tile key={t.id} title={t.title} sub={t.sub} icon={t.icon} hue={t.hue} onPress={() => openTool(t)} />)}</Grid>
 
         {upcoming.length > 0 && <Section>Coming up</Section>}
         {upcoming.map((n) => {
@@ -183,9 +212,6 @@ export default function Home() {
         <Card icon="school" title={due ? `${due} lesson card${due === 1 ? "" : "s"} ready to review` : "Lessons up to date"}
           body={avgMastery === 0 ? "Start with a five-minute scenario. Training aims at your weakest areas as you go." : weak ? `Weakest area: ${weak}. Your next scenario works on it.` : undefined}
           onPress={() => router.push("/training")} />
-
-        <Section>More tools</Section>
-        <Grid>{more.map((t) => <Tile key={t.id} title={t.title} sub={t.sub} icon={t.icon} hue={t.hue} onPress={() => openTool(t)} />)}</Grid>
       </View>
     </ScrollView>
   );

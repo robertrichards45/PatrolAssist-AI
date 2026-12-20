@@ -47,6 +47,8 @@ export default function Settings() {
           <Chips options={["first", "third"] as const} value={s.person} onChange={(v) => set({ person: v })} labels={{ first: "First person (I)", third: "Third person" }} />
           <Chips options={["24h", "12h"] as const} value={s.timeFormat} onChange={(v) => set({ timeFormat: v })} labels={{ "24h": "24-hour (1405 hours)", "12h": "12-hour (2:05 PM)" }} />
           <Chips options={["system", "dark", "light"] as const} value={s.theme ?? "system"} onChange={(v) => set({ theme: v })} labels={{ system: "System theme", dark: "Night (Dark)", light: "Daylight (Light)" }} />
+          <Chips options={["steel", "slate", "amber", "green"] as const} value={s.accent ?? "steel"} onChange={(v) => set({ accent: v })} labels={{ steel: "Steel blue", slate: "Slate", amber: "Amber", green: "Emerald" }} />
+          <Chips options={["comfortable", "compact"] as const} value={s.density ?? "comfortable"} onChange={(v) => set({ density: v })} labels={{ comfortable: "Comfortable", compact: "Compact" }} />
           <Chips options={["concise", "detailed"] as const} value={s.aiDetail ?? "concise"} onChange={(v) => set({ aiDetail: v })} labels={{ concise: "AI: Concise", detailed: "AI: Detailed" }} />
         </View>
         <GroupRow icon="sparkles-outline" title="Learned wording" value={learned.length ? `${learned.length} change${learned.length === 1 ? "" : "s"}` : "None yet"}
@@ -66,6 +68,8 @@ export default function Settings() {
           set({ biometricLock: v });
         }} />
         <GroupRow icon="notifications-outline" title="Reminders and notifications" toggle={s.notificationsOn} onToggle={(v) => set({ notificationsOn: v })} />
+        <GroupRow icon="phone-portrait-outline" title="Haptic feedback" toggle={s.hapticsOn !== false} onToggle={(v) => set({ hapticsOn: v })} />
+        <GroupRow icon="eye-outline" title="Reduce motion" toggle={Boolean(s.reduceMotion)} onToggle={(v) => set({ reduceMotion: v })} />
       </Group>
 
       <Group title="Agency server" footer="Only needed for live law updates, AI writing and your department. Everything else works on the phone.">

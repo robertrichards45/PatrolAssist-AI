@@ -8,6 +8,7 @@ import {
 import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 import { elevation, FONTS, HueKey, Palette, RADIUS, TYPE, usePalette } from "./theme";
+import { K, readKey, useStored } from "./store";
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 export function Icon({ name, size = 20, color }: { name: IconName; size?: number; color?: string }) {
@@ -16,20 +17,29 @@ export function Icon({ name, size = 20, color }: { name: IconName; size?: number
   return <Ionicons name={name} size={size} color={color || c.text} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />;
 }
 
-/** Light tap feedback for actions (no-op where unsupported). */
-export const tap = () => { void Haptics.selectionAsync().catch(() => undefined); };
+/** Light tap feedback for actions (respects hapticsOn setting). */
+export const tap = () => {
+  void readKey<{ hapticsOn?: boolean }>(K.settings, {}).then((s) => {
+    if (s.hapticsOn !== false) void Haptics.selectionAsync().catch(() => undefined);
+  });
+};
 /** Success feedback for a completed action (report final, statement signed). */
-export const success = () => { void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined); };
+export const success = () => {
+  void readKey<{ hapticsOn?: boolean }>(K.settings, {}).then((s) => {
+    if (s.hapticsOn !== false) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+  });
+};
 
-/** True when the phone asks for reduced motion; animations are skipped then. */
+/** True when the phone or user setting asks for reduced motion; animations are skipped then. */
 export function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
+  const [sys, setSys] = useState(false);
+  const [s] = useStored<{ reduceMotion?: boolean }>(K.settings, {});
   useEffect(() => {
-    void AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(() => undefined);
-    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduced);
+    void AccessibilityInfo.isReduceMotionEnabled().then(setSys).catch(() => undefined);
+    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setSys);
     return () => sub.remove();
   }, []);
-  return reduced;
+  return sys || Boolean(s.reduceMotion);
 }
 
 /** Fades and settles its children in once, on mount. Used for confirmations only. */
@@ -77,30 +87,31 @@ export function useLayout() {
 export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
   const c = usePalette();
   const { wide } = useLayout();
+  const [s] = useStored<{ density?: "comfortable" | "compact" }>(K.settings, {});
+  const pad = s.density === "compact" ? 12 : 16;
+  const gap = s.density === "compact" ? 8 : 12;
   const center = wide ? { width: "100%" as const, maxWidth: READ_MAX, alignSelf: "center" as const } : null;
   const body = scroll ? (
-    <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ padding: 16, gap: 12, paddingBottom: 120 }, center]} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ padding: pad, gap, paddingBottom: 110 }, center]} keyboardShouldPersistTaps="handled">
       {children}
     </ScrollView>
-  ) : <View style={[{ flex: 1, padding: 16, gap: 12 }, center]}>{children}</View>;
+  ) : <View style={[{ flex: 1, padding: pad, gap }, center]}>{children}</View>;
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <Glow />
       {body}
     </KeyboardAvoidingView>
   );
 }
 
-/** The soft wash of light at the top of every screen: blue and a hint of the light bar at night, none in daylight. */
-export function Glow({ height = 320 }: { height?: number }) {
+/** Restrained surface placeholder for loading states. */
+export function Skeleton({ height = 56, width = "100%" }: { height?: number; width?: number | `${number}%` }) {
   const c = usePalette();
-  if (c.scheme !== "dark") return null;
-  // A faint navy wash under the header so it reads as one surface. No colored blooms.
-  return (
-    <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: 0, height }}>
-      <LinearGradient colors={["rgba(30,58,104,0.35)", "rgba(30,58,104,0.10)", "rgba(11,16,23,0)"]} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
-    </View>
-  );
+  return <View style={{ height, width, borderRadius: RADIUS.panel, backgroundColor: c.cardAlt, borderWidth: 1, borderColor: c.border }} />;
+}
+
+/** No-op kept for backward compatibility; decorative gradient blooms are removed in the enterprise theme. */
+export function Glow({ height: _h = 320 }: { height?: number }) {
+  return null;
 }
 
 /** A glossy rounded icon in a tool family's color: the gradient chip on tiles and action cards. */
