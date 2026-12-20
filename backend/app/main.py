@@ -90,6 +90,11 @@ class SpeakReq(BaseModel):
     voice: str = Field(default="onyx", max_length=24)
 
 
+class PasswordChangeReq(BaseModel):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=10, max_length=128)
+
+
 class FeedbackReq(BaseModel):
     category: str = Field(max_length=60)
     message: str = Field(min_length=1, max_length=4000)
@@ -202,6 +207,26 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.commit()
         return {"token": t}
 
+    @app.post("/v1/auth/logout")
+    def logout(authorization: str | None = Header(default=None), user: User = Depends(current_user), s: Session = Depends(get_session)):
+        if authorization and authorization.startswith("Bearer "):
+            tok = s.get(SessionToken, token_hash(authorization[7:]))
+            if tok and tok.user_id == user.id:
+                s.delete(tok)
+                s.commit()
+        return {"logged_out": True}
+
+    @app.post("/v1/auth/password")
+    def change_password(req: PasswordChangeReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        u = s.get(User, user.id)
+        if not u or not verify_password(req.current_password, u.password_hash):
+            raise HTTPException(401, "Current password is wrong")
+        if len(req.new_password.encode()) > 72:
+            raise HTTPException(400, "Password must be at most 72 bytes")
+        u.password_hash = hash_password(req.new_password)
+        s.commit()
+        return {"updated": True}
+
     device_limit = RateLimiter(5, 3600)
 
     @app.post("/v1/auth/device")
@@ -224,6 +249,26 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.commit()
         return {"token": t}
 
+    @app.post("/v1/auth/logout")
+    def logout(authorization: str | None = Header(default=None), user: User = Depends(current_user), s: Session = Depends(get_session)):
+        if authorization and authorization.startswith("Bearer "):
+            tok = s.get(SessionToken, token_hash(authorization[7:]))
+            if tok and tok.user_id == user.id:
+                s.delete(tok)
+                s.commit()
+        return {"logged_out": True}
+
+    @app.post("/v1/auth/password")
+    def change_password(req: PasswordChangeReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        u = s.get(User, user.id)
+        if not u or not verify_password(req.current_password, u.password_hash):
+            raise HTTPException(401, "Current password is wrong")
+        if len(req.new_password.encode()) > 72:
+            raise HTTPException(400, "Password must be at most 72 bytes")
+        u.password_hash = hash_password(req.new_password)
+        s.commit()
+        return {"updated": True}
+
     @app.post("/v1/auth/login")
     def login(c: Credentials, request: Request, s: Session = Depends(get_session)):
         if not login_limit.allow(request.client.host if request.client else "?"):
@@ -237,6 +282,26 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.add(SessionToken(token_hash=h, user_id=u.id, expires_at=exp))
         s.commit()
         return {"token": t}
+
+    @app.post("/v1/auth/logout")
+    def logout(authorization: str | None = Header(default=None), user: User = Depends(current_user), s: Session = Depends(get_session)):
+        if authorization and authorization.startswith("Bearer "):
+            tok = s.get(SessionToken, token_hash(authorization[7:]))
+            if tok and tok.user_id == user.id:
+                s.delete(tok)
+                s.commit()
+        return {"logged_out": True}
+
+    @app.post("/v1/auth/password")
+    def change_password(req: PasswordChangeReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        u = s.get(User, user.id)
+        if not u or not verify_password(req.current_password, u.password_hash):
+            raise HTTPException(401, "Current password is wrong")
+        if len(req.new_password.encode()) > 72:
+            raise HTTPException(400, "Password must be at most 72 bytes")
+        u.password_hash = hash_password(req.new_password)
+        s.commit()
+        return {"updated": True}
 
     TIER_FEATURES = {
         "free": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": False},

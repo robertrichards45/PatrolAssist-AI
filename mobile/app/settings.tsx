@@ -128,7 +128,7 @@ export default function Settings() {
               {!s.token ? <Button small label="Sign in" disabled={!creds.email || !creds.password} onPress={async () => { try { const r = await api.login(creds.email, creds.password, creds.code); set({ token: r.token }); setCreds({ email: "", password: "", code: "" }); setNeedCode(false); Alert.alert("Signed in"); } catch (e) { if ((e as Error).message === "mfa_required") { setNeedCode(true); Alert.alert("Enter your authenticator code"); } else Alert.alert("Sign-in failed", (e as Error).message); } }} /> : null}
               {!s.token ? <Button small kind="ghost" label="Create account" disabled={!creds.email || creds.password.length < 10} onPress={async () => { try { const r = await api.register(creds.email, creds.password); set({ token: r.token }); setCreds({ email: "", password: "", code: "" }); Alert.alert("Account created"); } catch (e) { Alert.alert("Couldn't create account", (e as Error).message); } }} /> : null}
               <Button small kind="ghost" label="Test connection" onPress={async () => { try { await api.health(); Alert.alert("Connected"); } catch (e) { Alert.alert("No connection", (e as Error).message); } }} />
-              {s.token ? <Button small kind="ghost" label="Sign out" onPress={() => set({ token: "" })} /> : null}
+              {s.token ? <Button small kind="ghost" label="Sign out" onPress={async () => { try { await api.logout(); } catch { /* clear local token even if offline */ } set({ token: "" }); }} /> : null}
             </Row>
           </View>
         ) : null}
