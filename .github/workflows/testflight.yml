@@ -1,7 +1,7 @@
 # Builds PatrolAssist AI on GitHub's Mac runners, signs it with your Apple Developer account,
 # and uploads it to TestFlight. No Mac needed.
 #
-# Runs only when you start it: GitHub > Actions > "TestFlight" > Run workflow.
+# Manual builds, plus the specifically scoped integration-validation push below.
 #
 # One-time setup (see TESTFLIGHT.md):
 #   1. App Store Connect > Apps > + New App, bundle ID ai.patrolassist.app, name "PatrolAssist AI".
@@ -15,9 +15,27 @@ name: TestFlight
 
 on:
   workflow_dispatch:
+  push:
+    branches: [codex/patrolassist-release-integration]
+    paths: ['.github/workflows/testflight.yml']
 
 jobs:
+  backend-gate:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: python -m alembic upgrade head && python -m alembic check
+        env:
+          PATROLASSIST_DATABASE_URL: sqlite:////tmp/testflight-ci.db
   testflight:
+    needs: [backend-gate]
+    if: ${{ always() && (needs.backend-gate.result == 'success' || needs.backend-gate.result == 'skipped') }}
     runs-on: xcode-27   # Xcode 27.1 + iOS 27.1 SDK: full-screen on iPhone Duo, and meets Apple's April 2027 SDK rule
     timeout-minutes: 75
     defaults: { run: { working-directory: mobile } }
