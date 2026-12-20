@@ -105,7 +105,7 @@ export function searchLaw(lib: LawLibrary, q: string, juris: string[]): Found[] 
   }
   for (const m of curated) {
     const key = m.entry.cite ?? `${m.entry.source}|${m.entry.code}`;
-    if (seen.has(key) || !relevant(key, m.entry.title ?? "")) continue; seen.add(key);
+    if (seen.has(key)) continue; seen.add(key);
     out.push({ entry: m.entry.cite ? lib.entries[m.entry.cite] ?? null : null, curated: m, key });
   }
   for (const e of searchLocal(lib, fixSpelling(q), juris)) {

@@ -57,7 +57,14 @@ async function deviceToken(server: string, fresh = false): Promise<string> {
   if (!fresh) { const t = await secure.get(DEV_TOKEN); if (t) return t; }
   let id = await secure.get(DEV_ID), secret = await secure.get(DEV_SECRET);
   if (!id || !secret) { id = hex(12); secret = hex(32); await secure.set(DEV_ID, id); await secure.set(DEV_SECRET, secret); }
-  const res = await fetch(server + "/v1/auth/device", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ device_id: id, secret }) });
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  let res: Response;
+  try {
+    res = await fetch(server + "/v1/auth/device", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ device_id: id, secret }) });
+  } finally {
+    clearTimeout(timer);
+  }
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(detailText(body, res.status));
   await secure.set(DEV_TOKEN, (body as { token: string }).token);

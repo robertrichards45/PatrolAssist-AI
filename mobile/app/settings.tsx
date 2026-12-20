@@ -88,7 +88,7 @@ export default function Settings() {
         {s.token ? <GroupRow icon="people-outline" title="Department" onPress={() => router.push("/department")} /> : null}
         {s.token ? <GroupRow icon="person-remove-outline" title="Delete my account" danger onPress={() => Alert.alert(
           "Delete your account?",
-          "Your account on this server is deleted, with your sign-ins, AI usage history and department membership. Feedback you sent stays, without your name. Reports and notes on this phone aren't affected. This can't be undone.",
+          "Your account on this server is deleted, with your sign-ins, AI usage history and department membership. Feedback you sent stays, without your name. Reports and notes on this phone aren't affected. Deleting your account does not automatically cancel an Apple App Store subscription; manage subscriptions in iOS Settings. This can't be undone.",
           [{ text: "Cancel", style: "cancel" },
            { text: "Delete account", style: "destructive", onPress: async () => { try { await api.deleteAccount(); set({ token: "" }); Alert.alert("Account deleted"); } catch (e) { Alert.alert("Couldn't delete the account", `${(e as Error).message} Try again, or ask your agency's administrator.`); } } }],
         )} /> : null}

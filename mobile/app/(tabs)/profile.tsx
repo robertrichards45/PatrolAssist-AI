@@ -39,8 +39,10 @@ export default function Profile() {
         <GroupRow icon="stats-chart-outline" title="My activity" onPress={() => router.push("/activity")} />
       </Group>
       <Group>
+        <GroupRow icon="help-circle-outline" title="Help center" onPress={() => router.push("/help")} />
         <GroupRow icon="settings-outline" title="Settings" onPress={() => router.push("/settings")} />
         <GroupRow icon="lock-closed-outline" title="Privacy" onPress={() => router.push("/privacy")} />
+        <GroupRow icon="document-text-outline" title="Terms & disclaimers" onPress={() => router.push("/terms")} />
       </Group>
     </Screen>
   );

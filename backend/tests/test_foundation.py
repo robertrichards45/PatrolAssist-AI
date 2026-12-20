@@ -169,3 +169,12 @@ def test_every_starter_monitor_points_at_a_registered_source():
     sources = {s["id"] for s in json.loads((data / "sources.json").read_text(encoding="utf-8"))}
     missing = sorted({m["source_id"] for m in json.loads((data / "monitors.json").read_text(encoding="utf-8"))} - sources)
     assert missing == []
+
+
+def test_public_privacy_and_terms_pages(client):
+    p = client.get("/privacy")
+    assert p.status_code == 200
+    assert "PatrolAssist AI" in p.text and "Privacy Policy" in p.text
+    t = client.get("/terms")
+    assert t.status_code == 200
+    assert "PatrolAssist AI" in t.text and "No Legal Advice" in t.text

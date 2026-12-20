@@ -6,6 +6,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -482,6 +483,31 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             for p in sorted(PACKS_DIR.glob("*.json")):
                 out.append(json.loads(p.read_text(encoding="utf-8")))
         return {"packs": out}
+
+    _DOC_STYLE = "body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;max-width:740px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111827}h1,h2{color:#0f172a}small{color:#475569}"
+
+    @app.get("/privacy", response_class=HTMLResponse)
+    def privacy_page():
+        return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PatrolAssist AI — Privacy Policy</title><style>{_DOC_STYLE}</style></head><body>
+<h1>PatrolAssist AI — Privacy Policy</h1><p><small>Last updated: December 19, 2026</small></p>
+<p>PatrolAssist AI is an independent legal reference and productivity application for law enforcement officers. Reports, notes, statements, diagrams, scans, forms, and training progress are stored locally on your device. Statements are never sent to an AI service.</p>
+<h2>No Ads or Tracking</h2><p>PatrolAssist AI does not use advertising IDs, third-party analytics, or cross-app tracking, and never sells your data.</p>
+<h2>Online Features</h2><p>When you use the AI Assistant, AI narrative polish, Case Law search, law-pack update checks, or Feedback, the app connects to the PatrolAssist server (or your agency server if configured). To enforce daily AI limits without requiring sign-in, the app registers a random device identifier stored in your device Keychain. Text sent to the Assistant or narrative polish is forwarded to OpenAI; case law queries are sent to CourtListener. Do not enter NCIC/CJIS records, criminal histories, or real PII into the AI Assistant or Feedback.</p>
+<h2>Optional Accounts</h2><p>If you create an account, your email, hashed password, department membership, and push notification token are stored on the server.</p>
+<h2>Deleting Your Data</h2><p>You can delete all local data in Settings → Your data, and delete any server account in Settings → Agency server → Delete my account. Deleting an account does not automatically cancel an Apple App Store subscription.</p>
+<h2>Contact</h2><p>Report privacy questions or issues in Settings → Feedback or at <a href="https://github.com/robertrichards45/PatrolAssist-AI/issues">github.com/robertrichards45/PatrolAssist-AI/issues</a>.</p>
+</body></html>"""
+
+    @app.get("/terms", response_class=HTMLResponse)
+    def terms_page():
+        return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PatrolAssist AI — Terms &amp; Disclaimers</title><style>{_DOC_STYLE}</style></head><body>
+<h1>PatrolAssist AI — Terms &amp; Disclaimers</h1><p><small>Last updated: December 19, 2026</small></p>
+<p>PatrolAssist AI is an independent reference and productivity tool. It is not affiliated with, endorsed by, or an official publication of any government agency.</p>
+<h2>No Legal Advice or Enforcement Authority</h2><p>Statutes, summaries, elements checklists, case law excerpts, and AI responses are for general educational reference only. They do not constitute legal advice, establish probable cause or reasonable suspicion, or determine enforcement authority. Always verify against official publications, agency policy, supervisors, and legal counsel.</p>
+<h2>AI Limitations</h2><p>AI-generated explanations and draft narrative polish may contain errors. You are responsible for reviewing and verifying all reports, citations, and decisions before official use.</p>
+<h2>Restricted Data</h2><p>PatrolAssist AI is not a CJIS-certified or agency-authorized records management system. Do not submit NCIC/CJIS records, classified data, or real personal identifying information to the AI Assistant or Feedback.</p>
+<h2>Officer Safety</h2><p>Do not interact with PatrolAssist AI while driving or when device use would compromise safety.</p>
+</body></html>"""
 
     return app
 # Run with:  uvicorn app.main:create_app --factory --reload
