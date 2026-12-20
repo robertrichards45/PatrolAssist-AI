@@ -5,7 +5,8 @@ import * as Print from "expo-print";
 import { router, Stack } from "expo-router";
 import { useState } from "react";
 import { Alert, View } from "react-native";
-import { api } from "../src/api";
+import { api, DEFAULT_SETTINGS } from "../src/api";
+import { TOOLS } from "../src/tools";
 import { useAgency, useSettings } from "../src/context";
 import { BUILT_IN_PACKS, importPack, packForAgencyType } from "../src/core/agency";
 import { emptyRuleFeedback, emptyStyle, RuleFeedback, StyleProfile } from "../src/core/learning";
@@ -25,9 +26,21 @@ export default function Settings() {
   const [fb, setFb] = useState({ category: "Feature request", message: "" });
   const learned = Object.entries(style.phrases).filter(([, v]) => v.count >= 2);
 
-  const [open, setOpen] = useState<"" | "server" | "feedback" | "pack">("");
+  const [open, setOpen] = useState<"" | "server" | "feedback" | "pack" | "dashboard">("");
   const toggleOpen = (k: typeof open) => setOpen(open === k ? "" : k);
   const pad = { paddingHorizontal: 14, paddingVertical: 12, gap: 10 } as const;
+  const activeTools = s.homeTools?.length ? s.homeTools : DEFAULT_SETTINGS.homeTools!;
+  const toggleHomeTool = (id: string) => {
+    const next = activeTools.includes(id) ? activeTools.filter((x) => x !== id) : [...activeTools, id];
+    set({ homeTools: next.length ? next : ["law"] });
+  };
+  const moveHomeTool = (id: string, dir: -1 | 1) => {
+    const idx = activeTools.indexOf(id);
+    if (idx < 0 || idx + dir < 0 || idx + dir >= activeTools.length) return;
+    const next = [...activeTools];
+    [next[idx], next[idx + dir]] = [next[idx + dir], next[idx]];
+    set({ homeTools: next });
+  };
 
   return (
     <Screen>
@@ -49,8 +62,36 @@ export default function Settings() {
           <Chips options={["system", "dark", "light"] as const} value={s.theme ?? "system"} onChange={(v) => set({ theme: v })} labels={{ system: "System theme", dark: "Night (Dark)", light: "Daylight (Light)" }} />
           <Chips options={["steel", "slate", "amber", "green"] as const} value={s.accent ?? "steel"} onChange={(v) => set({ accent: v })} labels={{ steel: "Steel blue", slate: "Slate", amber: "Amber", green: "Emerald" }} />
           <Chips options={["comfortable", "compact"] as const} value={s.density ?? "comfortable"} onChange={(v) => set({ density: v })} labels={{ comfortable: "Comfortable", compact: "Compact" }} />
+          <Chips options={["default", "large"] as const} value={s.textScale ?? "default"} onChange={(v) => set({ textScale: v })} labels={{ default: "Text: Standard", large: "Text: Large" }} />
+          <Chips options={["home", "laws", "assistant", "tools"] as const} value={s.defaultTab ?? "home"} onChange={(v) => set({ defaultTab: v })} labels={{ home: "Start: Home", laws: "Start: Laws", assistant: "Start: Assistant", tools: "Start: Tools" }} />
           <Chips options={["concise", "detailed"] as const} value={s.aiDetail ?? "concise"} onChange={(v) => set({ aiDetail: v })} labels={{ concise: "AI: Concise", detailed: "AI: Detailed" }} />
         </View>
+        <GroupRow icon="grid-outline" title="Customize Home tools" value={`${activeTools.length} shown`} onPress={() => toggleOpen("dashboard")} />
+        {open === "dashboard" ? (
+          <View style={pad}>
+            <P muted small>Show, hide, or reorder tools on your Home dashboard.</P>
+            {activeTools.map((id, i) => {
+              const t = TOOLS.find((x) => x.id === id);
+              if (!t) return null;
+              return (
+                <Row key={id} wrap>
+                  <Button small kind="ghost" label="↑" disabled={i === 0} onPress={() => moveHomeTool(id, -1)} />
+                  <Button small kind="ghost" label="↓" disabled={i === activeTools.length - 1} onPress={() => moveHomeTool(id, 1)} />
+                  <Button small label={`✓ ${t.title}`} onPress={() => toggleHomeTool(id)} />
+                </Row>
+              );
+            })}
+            <Row wrap>
+              {TOOLS.filter((t) => !activeTools.includes(t.id) && !["settings", "department", "policies", "plan"].includes(t.id)).map((t) => (
+                <Button key={t.id} small kind="ghost" label={`+ ${t.title}`} onPress={() => toggleHomeTool(t.id)} />
+              ))}
+            </Row>
+          </View>
+        ) : null}
+        <GroupRow icon="refresh-outline" title="Reset customization to defaults" onPress={() => Alert.alert("Reset customization?", "Resets theme, accent, layout, text size, startup tab, and Home shortcuts. Your reports, notes, and account stay untouched.", [
+          { text: "Cancel", style: "cancel" },
+          { text: "Reset", onPress: () => set({ theme: DEFAULT_SETTINGS.theme, accent: DEFAULT_SETTINGS.accent, density: DEFAULT_SETTINGS.density, textScale: DEFAULT_SETTINGS.textScale, hapticsOn: DEFAULT_SETTINGS.hapticsOn, reduceMotion: DEFAULT_SETTINGS.reduceMotion, aiDetail: DEFAULT_SETTINGS.aiDetail, homeTools: DEFAULT_SETTINGS.homeTools, defaultTab: DEFAULT_SETTINGS.defaultTab, person: DEFAULT_SETTINGS.person, timeFormat: DEFAULT_SETTINGS.timeFormat }) },
+        ])} />
         <GroupRow icon="sparkles-outline" title="Learned wording" value={learned.length ? `${learned.length} change${learned.length === 1 ? "" : "s"}` : "None yet"}
           onPress={learned.length ? () => Alert.alert("Learned wording", learned.map(([k, v]) => `"${k}" becomes "${v.replacement}" (${v.count} times)`).join("\n"), [
             { text: "Keep", style: "cancel" }, { text: "Forget all", style: "destructive", onPress: () => setStyle(emptyStyle()) }]) : undefined} />

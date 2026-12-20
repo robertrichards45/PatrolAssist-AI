@@ -46,14 +46,13 @@ export default function Onboarding() {
     <SafeAreaView style={s.screen}>
       <View style={{ position: "absolute", left: 0, right: 0, top: 0 }}><Glow height={420} /></View>
       {step === 0 && !editing ? (
-        // Welcome: the night-patrol scene, full width, with the app's name over the street.
         <View style={{ marginHorizontal: -20, marginTop: -insets.top }}>
-          <NightScene height={230 + insets.top}>
-            <View style={{ position: "absolute", left: 20, right: 20, bottom: 14, flexDirection: "row", alignItems: "center", gap: 12 }}>
-              <Image source={require("../assets/icon.png")} style={{ width: 52, height: 52, borderRadius: 14 }} />
+          <NightScene height={112 + insets.top}>
+            <View style={{ position: "absolute", left: 20, right: 20, bottom: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
+              <Image source={require("../assets/icon.png")} style={{ width: 44, height: 44, borderRadius: 10 }} />
               <View style={{ flex: 1 }}>
-                <Text condensed style={{ color: c.scheme === "dark" ? "#FFFFFF" : c.text, fontSize: 30, fontWeight: "700", lineHeight: 32 }} accessibilityRole="header">PatrolAssist AI</Text>
-                <Text style={{ color: c.scheme === "dark" ? "#C3CFE2" : c.muted, fontSize: 15 }}>Your partner on every shift</Text>
+                <Text condensed style={{ color: "#F1F5F9", fontSize: 26, fontWeight: "700", lineHeight: 28 }} accessibilityRole="header">PatrolAssist AI</Text>
+                <Text style={{ color: "#94A3B8", fontSize: 14 }}>Professional law enforcement reference &amp; field tools</Text>
               </View>
             </View>
           </NightScene>

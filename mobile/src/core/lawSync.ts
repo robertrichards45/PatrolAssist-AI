@@ -67,11 +67,16 @@ export function searchLocal(lib: LawLibrary, q: string, jurisdictions: string[])
   // sections (maritime, military bases, Indian country) stay below state law unless the query is plainly federal.
   const hasState = jurisdictions.some((j) => j !== "US-FED" && j !== "US-MIL");
   const fedDown = hasState && !FEDERAL_CUE.test(q) ? 0.5 : 1;
-  const ranked = rankIndexed(q, index).map((r) => {
-    if (r.score >= 1000) return r;
-    const j = entries[r.index].current.jurisdiction;
-    return { ...r, score: r.score * (j === primary ? 1.3 : 1) * (j === "US-FED" ? fedDown : 1) };
-  });
+  const ranked = rankIndexed(q, index)
+    .filter((r) => {
+      const st = entries[r.index].current.legal_status;
+      return r.score >= 1000 || (st !== "repealed" && st !== "superseded");
+    })
+    .map((r) => {
+      if (r.score >= 1000) return r;
+      const j = entries[r.index].current.jurisdiction;
+      return { ...r, score: r.score * (j === primary ? 1.3 : 1) * (j === "US-FED" ? fedDown : 1) };
+    });
   // Call types ("hit and run", "drunk driver") pin the sections officers mean, right after an exact citation.
   const { pins, boosts } = callTypeHits(q, jurisdictions);
   if (boosts.length) {

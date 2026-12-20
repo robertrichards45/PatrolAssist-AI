@@ -1,8 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Haptics from "expo-haptics";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactElement, ReactNode, useEffect, useRef, useState } from "react";
 import {
-  AccessibilityInfo, Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, Text as RNText, TextInput, TextInputProps, TextProps, TextStyle,
+  AccessibilityInfo, Animated, KeyboardAvoidingView, Platform, Pressable, RefreshControlProps, ScrollView, StyleSheet, Switch, Text as RNText, TextInput, TextInputProps, TextProps, TextStyle,
   useWindowDimensions, View,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -57,9 +57,12 @@ export function Arrive({ children }: { children: ReactNode }) {
  */
 export function Text({ condensed, style, ...rest }: TextProps & { condensed?: boolean }) {
   const flat = (StyleSheet.flatten(style) ?? {}) as TextStyle;
+  const [s] = useStored<{ textScale?: "default" | "large" }>(K.settings, {});
+  const mul = s.textScale === "large" ? 1.12 : 1;
   // Respect the phone's text size setting, capped so the largest accessibility sizes can't break layouts.
   const scale = { maxFontSizeMultiplier: rest.maxFontSizeMultiplier ?? 1.8 };
-  if (flat.fontFamily) return <RNText {...scale} {...rest} style={style} />;
+  const scaledSize = mul !== 1 && flat.fontSize ? { fontSize: Math.round(flat.fontSize * mul * 10) / 10, ...(flat.lineHeight ? { lineHeight: Math.round(flat.lineHeight * mul * 10) / 10 } : {}) } : null;
+  if (flat.fontFamily) return <RNText {...scale} {...rest} style={[style, scaledSize]} />;
   const w = String(flat.fontWeight ?? "400");
   const heavy = w === "bold" || Number(w) >= 700;
   const semi = Number(w) === 600;
@@ -67,7 +70,7 @@ export function Text({ condensed, style, ...rest }: TextProps & { condensed?: bo
   const fontFamily = condensed
     ? heavy ? FONTS.condBold : semi ? FONTS.condSemibold : FONTS.condMedium
     : heavy ? FONTS.bold : semi ? FONTS.semibold : medium ? FONTS.medium : FONTS.regular;
-  return <RNText {...scale} {...rest} style={[style, { fontFamily, fontWeight: undefined }]} />;
+  return <RNText {...scale} {...rest} style={[style, scaledSize, { fontFamily, fontWeight: undefined }]} />;
 }
 
 /**
@@ -84,7 +87,7 @@ export function useLayout() {
   return { width, height, wide: width >= WIDE_MIN, split: width >= SPLIT_MIN, landscape: width > height };
 }
 
-export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
+export function Screen({ children, scroll = true, refreshControl }: { children: ReactNode; scroll?: boolean; refreshControl?: ReactElement<RefreshControlProps> }) {
   const c = usePalette();
   const { wide } = useLayout();
   const [s] = useStored<{ density?: "comfortable" | "compact" }>(K.settings, {});
@@ -92,7 +95,7 @@ export function Screen({ children, scroll = true }: { children: ReactNode; scrol
   const gap = s.density === "compact" ? 8 : 12;
   const center = wide ? { width: "100%" as const, maxWidth: READ_MAX, alignSelf: "center" as const } : null;
   const body = scroll ? (
-    <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ padding: pad, gap, paddingBottom: 110 }, center]} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={[{ padding: pad, gap, paddingBottom: 110 }, center]} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" refreshControl={refreshControl}>
       {children}
     </ScrollView>
   ) : <View style={[{ flex: 1, padding: pad, gap }, center]}>{children}</View>;
@@ -203,8 +206,8 @@ export function Badge({ text, color, tone }: { text: string; color?: string; ton
   const c = usePalette();
   const col = color || toneColor(c, tone) || c.muted;
   return (
-    <View style={{ paddingHorizontal: 9, paddingVertical: 3, borderRadius: 20, backgroundColor: c.scheme === "dark" ? "rgba(255,255,255,0.07)" : c.cardAlt }}>
-      <Text style={{ color: col, fontSize: 12, fontWeight: "700", letterSpacing: 0.3 }}>{text}</Text>
+    <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: RADIUS.plate, backgroundColor: c.scheme === "dark" ? "rgba(255,255,255,0.07)" : c.cardAlt, borderWidth: 1, borderColor: c.border }}>
+      <Text style={{ color: col, fontSize: 11.5, fontWeight: "700", letterSpacing: 0.3 }}>{text}</Text>
     </View>
   );
 }

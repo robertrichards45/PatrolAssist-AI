@@ -1,6 +1,6 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { Alert, Linking, Pressable, View } from "react-native";
+import { Alert, Linking, Pressable, RefreshControl, View } from "react-native";
 import { api } from "../src/api";
 import { recordActivity } from "../src/activity";
 import { useAgency } from "../src/context";
@@ -154,7 +154,18 @@ export default function Law() {
           <MiniAction label="Ask about this law" icon="sparkles" hue="violet" onPress={() => router.push({ pathname: "/assistant", params: { q: `Explain ${open.current.citation} (${open.current.title}) in plain words. When does it apply on patrol?` } })} />
           <MiniAction label="Check elements" icon="list" hue="green" onPress={() => router.push({ pathname: "/assistant", params: { q: `Break down the elements of ${open.current.citation} (${open.current.title}) and what facts I'd need for each.` } })} />
         </View>
-        <Button small kind="ghost" icon="open-outline" label="Official source" onPress={() => Linking.openURL(open.current.official_source_url)} />
+        <Row wrap>
+          <Button small kind="ghost" icon="open-outline" label="Official source" onPress={() => Linking.openURL(open.current.official_source_url)} />
+          {(() => {
+            const saved = refs.some((r) => r.jurisdiction === open.current.jurisdiction && r.citation === open.current.citation);
+            return (
+              <Button small kind={saved ? "primary" : "ghost"} icon={saved ? "bookmark" : "bookmark-outline"} label={saved ? "Bookmarked" : "Bookmark"} onPress={() => {
+                if (saved) setRefs(refs.filter((r) => !(r.jurisdiction === open.current.jurisdiction && r.citation === open.current.citation)));
+                else setRefs([{ id: uid(), jurisdiction: open.current.jurisdiction, citation: open.current.citation, title: open.current.title, notes: open.current.summary || "", sourceUrl: open.current.official_source_url, addedAt: new Date().toISOString() }, ...refs]);
+              }} />
+            );
+          })()}
+        </Row>
         {cur && cur.entry.cite === `${open.current.jurisdiction}|${open.current.citation}` ? <CuratedCard m={cur} /> : v ? <AtAGlance text={v.official_text} /> : null}
         {v ? (
           <View style={[{ backgroundColor: c.card, borderRadius: RADIUS.panel, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 18, gap: 10 }, elevation(c)]}>
@@ -350,7 +361,11 @@ export default function Law() {
 
   // Unfolded / tablet: search and lists on the left, the selected law's official text on the right.
   if (wide) return <TwoPane left={list} right={open ? detail(open) : curOnly ? curOnly : <Card title="Select a law" body="Search or pick a change on the left. The official text, version history and law-as-of-date appear here." />} />;
-  return <Screen>{list}</Screen>;
+  return (
+    <Screen refreshControl={<RefreshControl refreshing={syncing} onRefresh={() => void sync()} tintColor={c.accent} />}>
+      {list}
+    </Screen>
+  );
 }
 
 /** Severity chips read from the statute's own wording. */
