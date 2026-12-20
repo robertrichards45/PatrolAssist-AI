@@ -1,4 +1,5 @@
 import { useColorScheme } from "react-native";
+import { K, useStored } from "./store";
 
 /**
  * PatrolAssist identity, two looks that follow the phone's appearance setting.
@@ -118,7 +119,10 @@ export function elevation(c: Palette, level: 1 | 2 = 1) {
 export type Palette = typeof dark;
 
 export function usePalette(): Palette {
-  return useColorScheme() === "light" ? light : dark;
+  const sys = useColorScheme();
+  const [s] = useStored<{ theme?: "system" | "dark" | "light" }>(K.settings, {});
+  const mode = s.theme === "dark" || s.theme === "light" ? s.theme : sys;
+  return mode === "light" ? light : dark;
 }
 
 /**

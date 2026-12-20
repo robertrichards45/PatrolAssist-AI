@@ -63,6 +63,12 @@ export default function Law() {
   const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED", ...(military ? ["US-MIL"] : [])])];
   const [lib, setLib] = useStored<LawLibrary>(K.lawLibrary, emptyLibrary(juris));
   const [refs, setRefs] = useStored<UserReference[]>(K.userRefs, []);
+  const [history, setHistory] = useStored<string[]>("law_history", []);
+  const saveHistory = (term: string) => {
+    const clean = term.trim();
+    if (clean.length < 2) return;
+    setHistory([clean, ...history.filter((x) => x.toLowerCase() !== clean.toLowerCase())].slice(0, 8));
+  };
   const [tab, setTab] = useState<(typeof TABS)[number]>("Search");
   const { split: wide } = useLayout();
   const [q, setQ] = useState(typeof qParam === "string" ? qParam : "");
@@ -189,6 +195,10 @@ export default function Law() {
         <Row wrap>
           {open.changedAt && !open.reviewed && <Button small label="Mark change as reviewed" onPress={() => { const k = `${open.current.jurisdiction}|${open.current.citation}`; setLib({ ...lib, entries: { ...lib.entries, [k]: { ...open, reviewed: true } } }); setOpenRaw({ ...open, reviewed: true }); }} />}
         </Row>
+        {open.current.jurisdiction === "US-MIL" && (
+          <Card tone="warn" icon="shield-outline" title="Military & installation jurisdiction"
+            body="UCMJ articles apply to persons subject to the UCMJ. On federal installations, enforcement authority depends on exclusive, concurrent, or proprietary jurisdiction, the Assimilative Crimes Act (18 U.S.C. 13), installation regulations, and agency policy — not state law alone." />
+        )}
         <P muted small>Reference only. Not legal advice and not a ruling on your enforcement authority. Verified {open.current.verified_at?.slice(0, 10) ?? "at packaging"}.</P>
       </>
     );
@@ -232,7 +242,7 @@ export default function Law() {
     <>
       <Stack.Screen options={{ title: "" }} />
       <ToolHero id="law" sub={`Describe what happened in plain words${count ? ` · ${count.toLocaleString()} sections` : ""}`} />
-      <Field label="Search the law" value={q} onChangeText={(t) => { setQ(t); if (tab !== "Search") setTab("Search"); }} onSubmitEditing={() => void recordActivity("law:search")} placeholder="e.g. guy ran from me after a crash" returnKeyType="search" autoCorrect={false} />
+      <Field label="Search the law" value={q} onChangeText={(t) => { setQ(t); if (tab !== "Search") setTab("Search"); }} onSubmitEditing={() => { saveHistory(q); void recordActivity("law:search"); }} placeholder="e.g. guy ran from me after a crash" returnKeyType="search" autoCorrect={false} />
       <Pressable onPress={() => { tap(); setAbout(!about); }} accessibilityRole="button" accessibilityState={{ expanded: about }} style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 2 }}>
         <Status text={count ? `${count.toLocaleString()} sections on this phone` : "Loading the law library"} tone={count ? "success" : "warn"} />
         <Text style={{ color: c.muted, fontSize: 12.5, flex: 1 }} numberOfLines={1}>{juris.filter((j) => !missing.includes(j)).map(jName).join(", ")}</Text>
@@ -280,10 +290,27 @@ export default function Law() {
           ) : null}
           {!q.trim() && count > 0 && (
             <View style={{ gap: 10, marginTop: 4 }}>
+              {history.length > 0 && (
+                <View style={{ gap: 6 }}>
+                  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+                    <Text style={{ color: c.muted, fontSize: 13 }}>Recent searches</Text>
+                    <Pressable onPress={() => { tap(); setHistory([]); }} hitSlop={8}><Text style={{ color: c.accentText, fontSize: 13, fontWeight: "600" }}>Clear</Text></Pressable>
+                  </View>
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                    {history.map((h) => (
+                      <Pressable key={h} onPress={() => { tap(); setQ(h); }} accessibilityRole="button" accessibilityLabel={`Recent search ${h}`}
+                        style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 18, paddingHorizontal: 12, minHeight: 36, backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border })}>
+                        <Icon name="time-outline" size={14} color={c.muted} />
+                        <Text style={{ color: c.text, fontSize: 13.5 }}>{h}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                </View>
+              )}
               <Text style={{ color: c.muted, fontSize: 14 }}>Describe what happened in your own words, or tap a common call</Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
                 {COMMON.map(([label, query, icon]) => (
-                  <Pressable key={label} onPress={() => { tap(); setQ(query); void recordActivity("law:search"); }} accessibilityRole="button" accessibilityLabel={`Search ${label}`}
+                  <Pressable key={label} onPress={() => { tap(); setQ(query); saveHistory(query); void recordActivity("law:search"); }} accessibilityRole="button" accessibilityLabel={`Search ${label}`}
                     style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 7, borderRadius: 22, paddingHorizontal: 14, minHeight: 44, backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border })}>
                     <Icon name={icon} size={16} color={c.accentText} />
                     <Text style={{ color: c.text, fontSize: 14.5, fontWeight: "600" }}>{label}</Text>

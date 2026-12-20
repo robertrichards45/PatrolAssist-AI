@@ -231,11 +231,18 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.commit()
         return {"token": t}
 
+    TIER_FEATURES = {
+        "free": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": False},
+        "officer_pro": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": False},
+        "professional": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": False},
+        "department": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": True},
+    }
+
     @app.get("/v1/me")
     def me(user: User = Depends(current_user), s: Session = Depends(get_session)):
         used = s.scalar(select(AIUsage.count).where(AIUsage.user_id == user.id, AIUsage.day == date.today())) or 0
         return {"id": user.id, "email": user.email, "tier": user.tier, "tier_source": user.tier_source, "mfa_enabled": user.mfa_enabled,
-                "ai_limit_per_day": TIERS.get(user.tier), "ai_used_today": used}
+                "ai_limit_per_day": TIERS.get(user.tier), "ai_used_today": used, "features": TIER_FEATURES.get(user.tier, TIER_FEATURES["free"])}
 
     # ---------------- two-step sign-in (TOTP) ----------------
     @app.post("/v1/auth/mfa/setup")
@@ -297,11 +304,20 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             best = "professional" if "professional" in ents else ("officer_pro" if "officer_pro" in ents else None)
             if best:
                 user.tier, user.tier_source = PRODUCT_TIERS[best], "appstore" if ev.get("store") == "APP_STORE" else "playstore"
-        elif kind == "EXPIRATION":
+        elif kind in ("EXPIRATION", "REVOCATION"):
             in_dept = s.scalar(select(Membership).where(Membership.user_id == user.id))
             user.tier, user.tier_source = ("department", "department") if in_dept else ("free", "")
+        elif kind in ("CANCELLATION", "BILLING_ISSUE", "SUBSCRIPTION_PAUSED"):
+            # Cancelled subscriptions remain active until expiration; billing issues keep grace-period access until EXPIRATION/REVOCATION.
+            pass
         s.commit()
-        return {"tier": user.tier}
+        return {"tier": user.tier, "event": kind}
+
+    @app.post("/v1/billing/restore")
+    def restore_billing(user: User = Depends(current_user)):
+        """Return server-verified subscription entitlements. Never trusts client-claimed receipts."""
+        return {"tier": user.tier, "tier_source": user.tier_source, "ai_limit_per_day": TIERS.get(user.tier),
+                "features": TIER_FEATURES.get(user.tier, TIER_FEATURES["free"])}
 
     @app.delete("/v1/me")
     def delete_me(user: User = Depends(current_user), s: Session = Depends(get_session)):

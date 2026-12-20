@@ -215,6 +215,7 @@ export default function ReportEditor() {
         <>
           <P muted small>Built only from your facts, in your agency's wording. Edit freely — the app learns the wording changes you make again and again.</P>
           {!locked && <Row><View style={{ flex: 1 }}><Button kind="ghost" small label="Rebuild from facts" onPress={build} /></View><View style={{ flex: 1 }}><Button small label={busy ? "Working…" : "Polish with AI"} disabled={busy || !r.narrative} onPress={improveWithAI} /></View></Row>}
+          {!locked && <P muted small>Polish with AI sends only these facts to the server. Do not include NCIC/CJIS records or real personal information unless authorized.</P>}
           <Field label="Narrative" value={r.narrative} onChangeText={(v) => save({ narrative: v, reviewedByOfficer: false })} multiline style={{ minHeight: 320 }} editable={!locked} />
           {(flags.length > 0 || aiFlags.length > 0) && (
             <Card tone="warn" title="Not found in your facts" body={`${[...new Set([...flags.map((f) => f.token), ...aiFlags])].join(", ")}\n\nThe app never adds details. Remove these or add them to your facts.`} />

@@ -46,6 +46,8 @@ export default function Settings() {
           <Field label="Unit or call sign" hint="Shown on your duty card on Home." value={s.callSign ?? ""} onChangeText={(v) => set({ callSign: v })} placeholder="Optional, e.g. 4-Adam-12" autoCapitalize="characters" />
           <Chips options={["first", "third"] as const} value={s.person} onChange={(v) => set({ person: v })} labels={{ first: "First person (I)", third: "Third person" }} />
           <Chips options={["24h", "12h"] as const} value={s.timeFormat} onChange={(v) => set({ timeFormat: v })} labels={{ "24h": "24-hour (1405 hours)", "12h": "12-hour (2:05 PM)" }} />
+          <Chips options={["system", "dark", "light"] as const} value={s.theme ?? "system"} onChange={(v) => set({ theme: v })} labels={{ system: "System theme", dark: "Night (Dark)", light: "Daylight (Light)" }} />
+          <Chips options={["concise", "detailed"] as const} value={s.aiDetail ?? "concise"} onChange={(v) => set({ aiDetail: v })} labels={{ concise: "AI: Concise", detailed: "AI: Detailed" }} />
         </View>
         <GroupRow icon="sparkles-outline" title="Learned wording" value={learned.length ? `${learned.length} change${learned.length === 1 ? "" : "s"}` : "None yet"}
           onPress={learned.length ? () => Alert.alert("Learned wording", learned.map(([k, v]) => `"${k}" becomes "${v.replacement}" (${v.count} times)`).join("\n"), [

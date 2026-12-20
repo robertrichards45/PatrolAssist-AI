@@ -12,8 +12,8 @@ import { readKey, K } from "./store";
 export const DEFAULT_SERVER = "https://api-production-1d4f4369.up.railway.app";
 import type { LawVersion } from "./core/lawSync";
 
-export type Settings = { serverUrl: string; token: string; biometricLock: boolean; person: "first" | "third"; timeFormat: "24h" | "12h"; officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean };
-export const DEFAULT_SETTINGS: Settings = { serverUrl: "", token: "", biometricLock: false, person: "first", timeFormat: "24h", officerName: "", trainingLevel: 1, notificationsOn: true };
+export type Settings = { serverUrl: string; token: string; biometricLock: boolean; person: "first" | "third"; timeFormat: "24h" | "12h"; officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean; theme?: "system" | "dark" | "light"; aiDetail?: "concise" | "detailed" };
+export const DEFAULT_SETTINGS: Settings = { serverUrl: "", token: "", biometricLock: false, person: "first", timeFormat: "24h", officerName: "", trainingLevel: 1, notificationsOn: true, theme: "system", aiDetail: "concise" };
 
 export type Policy = { number: string; title: string; category: string; version: number; text: string; effective_date: string | null; change_note: string; published_at: string; status: string; changed_since: boolean; history: { version: number; published_at: string; change_note: string; status: string }[] };
 
@@ -110,7 +110,8 @@ export const api = {
   register: (email: string, password: string) => call<{ token: string }>("/v1/auth/register", { method: "POST", body: JSON.stringify({ email, password }) }),
   login: (email: string, password: string, code?: string) => call<{ token: string }>("/v1/auth/login", { method: "POST", body: JSON.stringify({ email, password, code: code || undefined }) }),
   deleteAccount: () => call<{ deleted: boolean }>("/v1/me", { method: "DELETE" }),
-  me: () => call<{ id: number; email: string; tier: string; tier_source: string; mfa_enabled: boolean; ai_limit_per_day: number; ai_used_today: number }>("/v1/me"),
+  me: () => call<{ id: number; email: string; tier: string; tier_source: string; mfa_enabled: boolean; ai_limit_per_day: number; ai_used_today: number; features?: Record<string, boolean> }>("/v1/me"),
+  restoreBilling: () => call<{ tier: string; tier_source: string; ai_limit_per_day: number; features: Record<string, boolean> }>("/v1/billing/restore", { method: "POST" }),
   mfaSetup: () => call<{ secret: string; otpauth_uri: string }>("/v1/auth/mfa/setup", { method: "POST" }),
   mfaEnable: (code: string) => call<{ mfa_enabled: boolean }>("/v1/auth/mfa/enable", { method: "POST", body: JSON.stringify({ code }) }),
   mfaDisable: (code: string) => call<{ mfa_enabled: boolean }>("/v1/auth/mfa/disable", { method: "POST", body: JSON.stringify({ code }) }),
