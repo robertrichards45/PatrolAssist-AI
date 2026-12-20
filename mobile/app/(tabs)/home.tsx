@@ -12,6 +12,7 @@ import { missingFields } from "../../src/core/narrative";
 import { COMPETENCIES } from "../../src/core/scenarios";
 import { endShift, NO_SHIFT, reportsThisShift, Shift, startShift } from "../../src/core/shift";
 import { JURISDICTIONS } from "../../src/jurisdictions";
+import { LinearGradient } from "expo-linear-gradient";
 import { DutyCard } from "../../src/premium";
 import { Report } from "../../src/reports";
 import { K, useStored } from "../../src/store";
@@ -80,36 +81,41 @@ export default function Home() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingBottom: 40 }}>
-      {/* Authoritative Enterprise Header */}
-      <View style={{ backgroundColor: c.bgTop, borderBottomWidth: 1, borderBottomColor: c.border, paddingTop: insets.top + 10, paddingBottom: 14, paddingHorizontal: 16 }}>
+      {/* Authoritative Enterprise Header with Depth */}
+      <LinearGradient colors={c.scheme === "dark" ? ["#162642", "#0D1628"] : ["#14233C", "#0F1B30"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+        style={{ borderBottomWidth: 2, borderBottomColor: c.accent, paddingTop: insets.top + 10, paddingBottom: 16, paddingHorizontal: 16 }}>
         <View style={{ width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center", gap: 10 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
             <View style={{ flex: 1, minWidth: 0 }}>
-              <Text condensed style={{ color: c.text, fontSize: 24, fontWeight: "700", letterSpacing: 0.3 }} accessibilityRole="header">PatrolAssist</Text>
-              <Text style={{ color: c.muted, fontSize: 13 }} numberOfLines={1}>{who}</Text>
+              <Text condensed style={{ color: "#F1F5F9", fontSize: 26, fontWeight: "700", letterSpacing: 0.4 }} accessibilityRole="header">PatrolAssist</Text>
+              <Text style={{ color: "#94A3B8", fontSize: 13 }} numberOfLines={1}>{who}</Text>
             </View>
             <Pressable onPress={() => { tap(); router.push("/onboarding"); }} accessibilityRole="button" accessibilityLabel={`Current jurisdiction ${primaryJuris}. Tap to change`}
-              style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.control, paddingHorizontal: 10, paddingVertical: 6, maxWidth: 165 })}>
-              <Icon name="location-outline" size={14} color={c.accentText} />
-              <Text style={{ color: c.text, fontSize: 12.5, fontWeight: "600" }} numberOfLines={1}>{primaryJuris}</Text>
+              style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pressed ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.09)", borderWidth: 1, borderColor: "rgba(255,255,255,0.16)", borderRadius: RADIUS.control, paddingHorizontal: 10, paddingVertical: 6, maxWidth: 165 })}>
+              <Icon name="location-outline" size={14} color="#60A5FA" />
+              <Text style={{ color: "#F1F5F9", fontSize: 12.5, fontWeight: "600" }} numberOfLines={1}>{primaryJuris}</Text>
             </Pressable>
             <Pressable onPress={() => { tap(); router.push("/updates"); }} accessibilityRole="button" accessibilityLabel={lawChanged ? `Updates, ${lawChanged} law changes` : "Updates"} hitSlop={8}
-              style={({ pressed }) => ({ width: 38, height: 38, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border })}>
-              <Icon name="notifications-outline" size={18} color={c.text} />
+              style={({ pressed }) => ({ width: 38, height: 38, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.09)", borderWidth: 1, borderColor: "rgba(255,255,255,0.16)" })}>
+              <Icon name="notifications-outline" size={18} color="#F1F5F9" />
               {lawChanged > 0 ? <View style={{ position: "absolute", top: 7, right: 8, width: 7, height: 7, borderRadius: 4, backgroundColor: c.warn }} /> : null}
             </Pressable>
             <Pressable onPress={() => { tap(); router.push("/settings"); }} accessibilityRole="button" accessibilityLabel="Settings" hitSlop={8}
-              style={({ pressed }) => ({ width: 38, height: 38, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border })}>
-              <Icon name="settings-outline" size={18} color={c.text} />
+              style={({ pressed }) => ({ width: 38, height: 38, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.09)", borderWidth: 1, borderColor: "rgba(255,255,255,0.16)" })}>
+              <Icon name="settings-outline" size={18} color="#F1F5F9" />
             </Pressable>
           </View>
 
-          {/* Primary Universal Law Search */}
-          <View style={[{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.card, borderRadius: RADIUS.panel, paddingLeft: 14, paddingRight: 6, minHeight: 50, borderWidth: 1, borderColor: c.border }, elevation(c)]}>
+          {/* Primary Universal Law Search + Instant Voice Scene Input */}
+          <View style={[{ flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: c.card, borderRadius: RADIUS.panel, paddingLeft: 14, paddingRight: 6, minHeight: 50, borderWidth: 1, borderColor: c.scheme === "dark" ? "#2E4362" : c.border }, elevation(c)]}>
             <Icon name="search" size={18} color={c.accentText} />
-            <TextInput value={lawQ} onChangeText={setLawQ} placeholder="Search statutes, offenses, or patrol situations…" placeholderTextColor={c.faint} returnKeyType="search"
+            <TextInput value={lawQ} onChangeText={setLawQ} placeholder="Search statutes, offenses, or describe a scene…" placeholderTextColor={c.faint} returnKeyType="search"
               accessibilityLabel="Search the law" onSubmitEditing={() => { if (lawQ.trim()) { router.push({ pathname: "/laws", params: { q: lawQ.trim() } }); setLawQ(""); } }}
               style={{ flex: 1, color: c.text, fontSize: 15.5, paddingVertical: 10, outlineStyle: "none" } as never} />
+            <Pressable onPress={() => { tap(); router.push({ pathname: "/assistant", params: { voice: "1" } }); }} accessibilityRole="button" accessibilityLabel="Talk to PatrolAssist"
+              style={({ pressed }) => ({ width: 38, height: 38, borderRadius: RADIUS.control, backgroundColor: c.accentSoft, borderWidth: 1, borderColor: c.accent, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.8 : 1 })}>
+              <Icon name="mic" size={18} color={c.accentText} />
+            </Pressable>
             <Pressable onPress={() => { tap(); router.push(lawQ.trim() ? { pathname: "/laws", params: { q: lawQ.trim() } } : "/laws"); setLawQ(""); }} accessibilityRole="button" accessibilityLabel="Search the law"
               style={({ pressed }) => ({ width: 38, height: 38, borderRadius: RADIUS.control, backgroundColor: c.accent, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.85 : 1 })}>
               <Icon name="arrow-forward" size={18} color={c.onAccent} />
@@ -120,15 +126,15 @@ export default function Home() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
               {lawHistory.slice(0, 5).map((h) => (
                 <Pressable key={h} onPress={() => { tap(); router.push({ pathname: "/laws", params: { q: h } }); }}
-                  style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: pressed ? c.cardAlt : c.card, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.plate, paddingHorizontal: 10, paddingVertical: 5 })}>
-                  <Icon name="time-outline" size={13} color={c.muted} />
-                  <Text style={{ color: c.muted, fontSize: 12.5 }}>{h}</Text>
+                  style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: pressed ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.08)", borderWidth: 1, borderColor: "rgba(255,255,255,0.14)", borderRadius: RADIUS.plate, paddingHorizontal: 10, paddingVertical: 5 })}>
+                  <Icon name="time-outline" size={13} color="#94A3B8" />
+                  <Text style={{ color: "#E2E8F0", fontSize: 12.5 }}>{h}</Text>
                 </Pressable>
               ))}
             </ScrollView>
           )}
         </View>
-      </View>
+      </LinearGradient>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 14, gap: 14, width: "100%", maxWidth: wide ? 1100 : READ_MAX, alignSelf: "center" }}>
         <DutyCard shift={shift} callSign={settings.callSign} reports={reportsThisShift(shift, reports)} mastery={avgMastery}

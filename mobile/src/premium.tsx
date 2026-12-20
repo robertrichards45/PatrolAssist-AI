@@ -121,6 +121,7 @@ export function DutyCard({ shift, callSign, reports, mastery, onStart, onEnd }: 
   shift: Shift; callSign?: string; reports: number; mastery: number; onStart: () => void; onEnd: () => void;
 }) {
   const c = usePalette();
+  const dark = c.scheme === "dark";
   const on = onDuty(shift);
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -131,30 +132,38 @@ export function DutyCard({ shift, callSign, reports, mastery, onStart, onEnd }: 
   const status = on ? "On duty" : "Off duty";
   const clock = on ? elapsed(shift, now) : "00:00:00";
   return (
-    <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, padding: 14, borderWidth: 1, borderColor: c.border, gap: 12 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: on ? c.success : c.faint }} />
-        <Text style={{ color: on ? c.success : c.muted, fontSize: 12, fontWeight: "700", letterSpacing: 1 }}>{status.toUpperCase()}</Text>
-        {callSign ? <Text style={{ color: c.muted, fontSize: 12, fontWeight: "600", flexShrink: 1 }} numberOfLines={1}>· {callSign.toUpperCase()}</Text> : null}
-        <View style={{ flex: 1 }} />
-        <Text condensed style={{ color: c.text, fontSize: 22, fontWeight: "700", fontVariant: ["tabular-nums"], opacity: on ? 1 : 0.5 }}
-          accessibilityLabel={on ? `Shift time ${clock}` : "Off duty"}>{clock}</Text>
-        <Pressable onPress={() => { tap(); (on ? onEnd : onStart)(); }} accessibilityRole="button" accessibilityLabel={on ? "End shift" : "Start shift"} hitSlop={8}
-          style={({ pressed }) => ({
-            paddingVertical: 7, paddingHorizontal: 12, borderRadius: RADIUS.control,
-            backgroundColor: on ? c.cardAlt : c.accent, borderWidth: on ? 1 : 0, borderColor: c.border, opacity: pressed ? 0.85 : 1,
-          })}>
-          <Text style={{ color: on ? c.text : c.onAccent, fontSize: 13, fontWeight: "700" }}>{on ? "End shift" : "Start shift"}</Text>
-        </Pressable>
-      </View>
-      <View style={{ flexDirection: "row", borderTopWidth: 1, borderTopColor: c.hairline, paddingTop: 10, justifyContent: "space-between" }}>
-        {([["Reports", String(reports)], ["Lookups", String(shift.lookups)], ["Mastery", `${mastery}%`]] as const).map(([lbl, val]) => (
-          <View key={lbl} style={{ flex: 1 }}>
-            <Text condensed style={{ color: c.text, fontSize: 18, fontWeight: "700" }}>{val}</Text>
-            <Text style={{ color: c.muted, fontSize: 12 }}>{lbl}</Text>
-          </View>
-        ))}
-      </View>
+    <View style={{ borderRadius: RADIUS.panel, overflow: "hidden", borderWidth: 1, borderColor: dark ? "#2C3E58" : c.border, shadowColor: "#000", shadowOpacity: dark ? 0.35 : 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 4 }}>
+      <LinearGradient colors={dark ? ["#182742", "#111D30"] : ["#FFFFFF", "#F8FAFC"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 14, gap: 12 }}>
+        <View style={{ position: "absolute", left: 0, right: 0, top: 0, height: 2, backgroundColor: on ? c.success : c.accent }} />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: on ? c.success : c.faint }} />
+          <Text style={{ color: on ? c.success : c.muted, fontSize: 12, fontWeight: "700", letterSpacing: 1 }}>{status.toUpperCase()}</Text>
+          {callSign ? <Text style={{ color: c.muted, fontSize: 12, fontWeight: "600", flexShrink: 1 }} numberOfLines={1}>· {callSign.toUpperCase()}</Text> : null}
+          <View style={{ flex: 1 }} />
+          <Text condensed style={{ color: c.text, fontSize: 23, fontWeight: "700", fontVariant: ["tabular-nums"], opacity: on ? 1 : 0.55 }}
+            accessibilityLabel={on ? `Shift time ${clock}` : "Off duty"}>{clock}</Text>
+          <Pressable onPress={() => { tap(); (on ? onEnd : onStart)(); }} accessibilityRole="button" accessibilityLabel={on ? "End shift" : "Start shift"} hitSlop={8}
+            style={({ pressed }) => ({ borderRadius: RADIUS.control, overflow: "hidden", opacity: pressed ? 0.85 : 1 })}>
+            {on ? (
+              <View style={{ paddingVertical: 7, paddingHorizontal: 12, backgroundColor: c.cardAlt, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.control }}>
+                <Text style={{ color: c.text, fontSize: 13, fontWeight: "700" }}>End shift</Text>
+              </View>
+            ) : (
+              <LinearGradient colors={[c.accent, c.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ paddingVertical: 7, paddingHorizontal: 12 }}>
+                <Text style={{ color: c.onAccent, fontSize: 13, fontWeight: "700" }}>Start shift</Text>
+              </LinearGradient>
+            )}
+          </Pressable>
+        </View>
+        <View style={{ flexDirection: "row", borderTopWidth: 1, borderTopColor: c.hairline, paddingTop: 10, justifyContent: "space-between" }}>
+          {([["Reports", String(reports), c.accentText], ["Lookups", String(shift.lookups), c.gold], ["Mastery", `${mastery}%`, c.success]] as const).map(([lbl, val, col]) => (
+            <View key={lbl} style={{ flex: 1 }}>
+              <Text condensed style={{ color: col, fontSize: 19, fontWeight: "700" }}>{val}</Text>
+              <Text style={{ color: c.muted, fontSize: 12 }}>{lbl}</Text>
+            </View>
+          ))}
+        </View>
+      </LinearGradient>
     </View>
   );
 }
@@ -173,22 +182,26 @@ export function LawHero({ title, citation, status, statusTone, place, effective 
   title: string; citation: string; status: string; statusTone?: "success" | "warn" | "danger"; place: string; effective?: string;
 }) {
   const c = usePalette();
+  const dark = c.scheme === "dark";
   const toneColor = statusTone === "danger" ? c.danger : statusTone === "warn" ? c.warn : c.success;
   const toneBg = statusTone === "danger" ? c.dangerSoft : statusTone === "warn" ? c.goldSoft : c.successSoft;
   return (
-    <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, padding: 18, borderWidth: 1, borderColor: c.border, borderLeftWidth: 3, borderLeftColor: c.accent }}>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: toneBg, borderRadius: RADIUS.plate, paddingHorizontal: 8, paddingVertical: 3 }}>
-          <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: toneColor }} />
-          <Text style={{ color: toneColor, fontSize: 11.5, fontWeight: "700", letterSpacing: 0.5 }}>{status.toUpperCase()}</Text>
+    <View style={{ borderRadius: RADIUS.panel, overflow: "hidden", borderWidth: 1, borderColor: dark ? "#2C3E58" : c.border }}>
+      <LinearGradient colors={dark ? ["#16243B", "#0F192B"] : ["#FFFFFF", "#F8FAFC"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 18 }}>
+        <View style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, backgroundColor: c.accent }} />
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: toneBg, borderRadius: RADIUS.plate, paddingHorizontal: 8, paddingVertical: 3 }}>
+            <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: toneColor }} />
+            <Text style={{ color: toneColor, fontSize: 11.5, fontWeight: "700", letterSpacing: 0.5 }}>{status.toUpperCase()}</Text>
+          </View>
+          <View style={{ backgroundColor: c.cardAlt, borderRadius: RADIUS.plate, paddingHorizontal: 8, paddingVertical: 3, borderWidth: 1, borderColor: c.border }}>
+            <Text style={{ color: c.muted, fontSize: 11.5, fontWeight: "700", letterSpacing: 0.5 }}>{place.toUpperCase()}</Text>
+          </View>
         </View>
-        <View style={{ backgroundColor: c.cardAlt, borderRadius: RADIUS.plate, paddingHorizontal: 8, paddingVertical: 3, borderWidth: 1, borderColor: c.border }}>
-          <Text style={{ color: c.muted, fontSize: 11.5, fontWeight: "700", letterSpacing: 0.5 }}>{place.toUpperCase()}</Text>
-        </View>
-      </View>
-      <Text condensed selectable style={{ color: c.text, fontSize: title.length > 40 ? 26 : 32, lineHeight: title.length > 40 ? 30 : 36, fontWeight: "700", marginTop: 12 }} accessibilityRole="header">{title}</Text>
-      <Text condensed selectable style={{ color: c.accentText, fontSize: 19, fontWeight: "600", letterSpacing: 0.3, marginTop: 4 }}>{citation}</Text>
-      {effective ? <Text style={{ color: c.muted, fontSize: 13, marginTop: 6 }}>Effective {effective}</Text> : null}
+        <Text condensed selectable style={{ color: c.text, fontSize: title.length > 40 ? 26 : 32, lineHeight: title.length > 40 ? 30 : 36, fontWeight: "700", marginTop: 12 }} accessibilityRole="header">{title}</Text>
+        <Text condensed selectable style={{ color: c.accentText, fontSize: 19, fontWeight: "600", letterSpacing: 0.3, marginTop: 4 }}>{citation}</Text>
+        {effective ? <Text style={{ color: c.muted, fontSize: 13, marginTop: 6 }}>Effective {effective}</Text> : null}
+      </LinearGradient>
     </View>
   );
 }
@@ -214,26 +227,30 @@ export function MiniAction({ label, icon, hue, onPress }: { label: string; icon:
 /** Clean enterprise header for tool screens. */
 export function ToolHero({ id, title, sub, stat, statLabel }: { id: string; title?: string; sub?: string; stat?: string | number; statLabel?: string }) {
   const c = usePalette();
+  const dark = c.scheme === "dark";
   const t = toolById(id);
   const hue = c.hues[t?.hue ?? "slate"];
   const icon = (t?.icon ?? "apps") as React.ComponentProps<typeof Icon>["name"];
   return (
-    <View style={{ backgroundColor: c.card, borderRadius: RADIUS.panel, padding: 16, borderWidth: 1, borderColor: c.border, borderLeftWidth: 3, borderLeftColor: hue.ink }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <View style={{ width: 42, height: 42, borderRadius: RADIUS.control, backgroundColor: hue.soft, alignItems: "center", justifyContent: "center" }}>
-          <Icon name={icon} size={22} color={hue.ink} />
-        </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text condensed style={{ color: c.text, fontSize: 24, lineHeight: 28, fontWeight: "700" }} accessibilityRole="header" numberOfLines={2}>{title ?? t?.title ?? id}</Text>
-          <Text style={{ color: c.muted, fontSize: 13.5, lineHeight: 18 }} numberOfLines={2}>{sub ?? t?.sub ?? ""}</Text>
-        </View>
-        {stat !== undefined ? (
-          <View style={{ alignItems: "center", minWidth: 52, paddingHorizontal: 10, paddingVertical: 6, borderRadius: RADIUS.control, backgroundColor: c.cardAlt, borderWidth: 1, borderColor: c.border }}>
-            <Text condensed style={{ color: c.text, fontSize: 20, lineHeight: 22, fontWeight: "700" }}>{stat}</Text>
-            {statLabel ? <Text style={{ color: c.muted, fontSize: 11, fontWeight: "600" }}>{statLabel}</Text> : null}
+    <View style={{ borderRadius: RADIUS.panel, overflow: "hidden", borderWidth: 1, borderColor: dark ? "#2C3E58" : c.border }}>
+      <LinearGradient colors={dark ? ["#16243B", "#0F192B"] : ["#FFFFFF", "#F8FAFC"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 16 }}>
+        <View style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, backgroundColor: hue.ink }} />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+          <View style={{ width: 44, height: 44, borderRadius: RADIUS.control, backgroundColor: hue.soft, borderWidth: 1, borderColor: hue.ink, alignItems: "center", justifyContent: "center" }}>
+            <Icon name={icon} size={22} color={hue.ink} />
           </View>
-        ) : null}
-      </View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text condensed style={{ color: c.text, fontSize: 24, lineHeight: 28, fontWeight: "700" }} accessibilityRole="header" numberOfLines={2}>{title ?? t?.title ?? id}</Text>
+            <Text style={{ color: c.muted, fontSize: 13.5, lineHeight: 18 }} numberOfLines={2}>{sub ?? t?.sub ?? ""}</Text>
+          </View>
+          {stat !== undefined ? (
+            <View style={{ alignItems: "center", minWidth: 52, paddingHorizontal: 10, paddingVertical: 6, borderRadius: RADIUS.control, backgroundColor: c.cardAlt, borderWidth: 1, borderColor: c.border }}>
+              <Text condensed style={{ color: c.text, fontSize: 20, lineHeight: 22, fontWeight: "700" }}>{stat}</Text>
+              {statLabel ? <Text style={{ color: c.muted, fontSize: 11, fontWeight: "600" }}>{statLabel}</Text> : null}
+            </View>
+          ) : null}
+        </View>
+      </LinearGradient>
     </View>
   );
 }

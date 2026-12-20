@@ -178,3 +178,15 @@ def test_public_privacy_and_terms_pages(client):
     t = client.get("/terms")
     assert t.status_code == 200
     assert "PatrolAssist AI" in t.text and "No Legal Advice" in t.text
+
+
+def test_voice_transcribe_and_speak_endpoints(client):
+    assert client.post("/v1/ai/speak", json={"text": "Hello"}).status_code == 401
+    tok = client.post("/v1/auth/device", json={"device_id": "device-1234567890ab", "secret": "s" * 32}).json()["token"]
+    h = {"Authorization": f"Bearer {tok}"}
+    client.app.state.ai_transcribe = lambda raw, name, ct: "driver ran from the scene"
+    client.app.state.ai_speak = lambda text, voice: b"ID3fake-mp3"
+    r1 = client.post("/v1/ai/transcribe", headers=h, files={"file": ("speech.m4a", b"audio-bytes", "audio/m4a")})
+    assert r1.status_code == 200 and r1.json()["text"] == "driver ran from the scene"
+    r2 = client.post("/v1/ai/speak", headers=h, json={"text": "Check Georgia Code 40-6-270", "voice": "onyx"})
+    assert r2.status_code == 200 and r2.content == b"ID3fake-mp3" and r2.headers["content-type"] == "audio/mpeg"

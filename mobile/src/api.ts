@@ -4,6 +4,7 @@
  * AI keys live only on the server — never in the app.
  */
 import * as Crypto from "expo-crypto";
+import { File, Paths } from "expo-file-system";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import { readKey, K } from "./store";
@@ -18,7 +19,7 @@ export type Settings = {
   officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean;
   theme?: "system" | "dark" | "light"; aiDetail?: "concise" | "detailed";
   accent?: AccentKey; density?: "comfortable" | "compact"; textScale?: "default" | "large";
-  hapticsOn?: boolean; reduceMotion?: boolean; homeTools?: string[]; defaultTab?: "home" | "laws" | "assistant" | "tools";
+  hapticsOn?: boolean; reduceMotion?: boolean; homeTools?: string[]; defaultTab?: "home" | "laws" | "assistant" | "tools"; autoSpeak?: boolean;
 };
 export const DEFAULT_SETTINGS: Settings = {
   serverUrl: "", token: "", biometricLock: false, person: "first", timeFormat: "24h",
@@ -141,6 +142,34 @@ export const api = {
     call<{ configured: boolean; results: CaseHit[] }>("/v1/caselaw/search", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000),
   aiInterpret: (query: string, jurisdictions: string[]) =>
     call<{ understood: string; searches: string[] }>("/v1/ai/interpret", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000),
+  aiTranscribe: (uri: string, mimeType = "audio/m4a") => {
+    const form = new FormData();
+    form.append("file", { uri, name: "speech.m4a", type: mimeType } as unknown as Blob);
+    return call<{ text: string }>("/v1/ai/transcribe", { method: "POST", body: form }, 45000);
+  },
+  aiSpeak: async (text: string, voice = "onyx"): Promise<string> => {
+    const s = { ...DEFAULT_SETTINGS, ...(await readKey<Partial<Settings>>(K.settings, {})) };
+    const server = (s.serverUrl || DEFAULT_SERVER).replace(/\/$/, "");
+    let token = s.token;
+    if (!token) token = await (deviceTokenPromise ??= deviceToken(server).finally(() => { deviceTokenPromise = null; }));
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 30000);
+    try {
+      const res = await fetch(`${server}/v1/ai/speak`, {
+        method: "POST",
+        signal: ctl.signal,
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ text: text.slice(0, 4000), voice }),
+      });
+      if (!res.ok) throw new Error(detailText(await res.json().catch(() => ({})), res.status));
+      const buf = new Uint8Array(await res.arrayBuffer());
+      const out = new File(Paths.cache, `pa-tts-${Date.now()}.mp3`);
+      out.write(buf);
+      return out.uri;
+    } finally {
+      clearTimeout(timer);
+    }
+  },
   aiAssistant: (messages: { role: "user" | "assistant"; content: string }[], jurisdictions: string[], agency: string) =>
     call<{ text: string; citations: { citation: string; jurisdiction: string; url: string; verified_at: string | null }[] }>("/v1/ai/assistant", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency }) }, 60000),
   feedback: (category: string, message: string) => call<{ id: number }>("/v1/feedback", { method: "POST", body: JSON.stringify({ category, message }) }),

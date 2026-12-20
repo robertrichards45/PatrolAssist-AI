@@ -1,11 +1,12 @@
 import { router, useLocalSearchParams } from "expo-router";
+import { createAudioPlayer, RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from "expo-audio";
 import * as Clipboard from "expo-clipboard";
 import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
-import { AgentMsg, NetworkError, OfflineError } from "../../src/api";
+import { ActivityIndicator, Alert, Pressable, TextInput, View } from "react-native";
+import { AgentMsg, api, NetworkError, OfflineError } from "../../src/api";
 import { askAgent, Effect } from "../../src/agent";
-import { useAgency } from "../../src/context";
+import { useAgency, useSettings } from "../../src/context";
 import { emptyLibrary, LawLibrary } from "../../src/core/lawSync";
 import { searchLaw } from "../../src/core/lawSearch";
 import { K, useStored } from "../../src/store";
@@ -46,6 +47,7 @@ function route(q: string): Msg | null {
 
 export default function Assistant() {
   const { profile, pack } = useAgency();
+  const [settings, setSettings] = useSettings();
   // Federal law applies everywhere in the U.S., so it's always searchable.
   const military = (pack?.suggestedJurisdictions ?? []).includes("US-MIL");
   const juris = [...new Set([...(profile?.jurisdictions ?? []), "US-FED", ...(military ? ["US-MIL"] : [])])];
@@ -53,11 +55,74 @@ export default function Assistant() {
   const [msgs, setMsgs] = useStored<Msg[]>(K.assistant, []);
   const [transcript, setTranscript] = useStored<AgentMsg[]>(K.agentTranscript, []);
   const [q, setQ] = useState("");
-  // Opened from a law ("Ask about this law"): ask that question straight away, once.
-  const { q: asked } = useLocalSearchParams<{ q?: string }>();
+  const { q: asked, voice } = useLocalSearchParams<{ q?: string; voice?: string }>();
   const askedRef = useRef<string | undefined>(undefined);
+  const voiceRef = useRef<string | undefined>(undefined);
   useEffect(() => { if (asked && askedRef.current !== asked) { askedRef.current = asked; void send(asked); } }, [asked]); // eslint-disable-line react-hooks/exhaustive-deps
   const [busy, setBusy] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [transcribing, setTranscribing] = useState(false);
+  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const playerRef = useRef<ReturnType<typeof createAudioPlayer> | null>(null);
+
+  function stopVoice() {
+    Speech.stop();
+    try { playerRef.current?.pause(); playerRef.current?.remove(); } catch { /* ignore */ }
+    playerRef.current = null;
+  }
+
+  async function speakNatural(text: string) {
+    stopVoice();
+    try {
+      await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
+      const uri = await api.aiSpeak(text, "onyx");
+      const p = createAudioPlayer({ uri });
+      playerRef.current = p;
+      p.play();
+    } catch {
+      Speech.speak(text, { rate: 1.0 });
+    }
+  }
+
+  async function toggleMic() {
+    if (listening) {
+      setListening(false);
+      setTranscribing(true);
+      try {
+        await recorder.stop();
+        const uri = recorder.uri;
+        if (!uri) throw new Error("No audio captured");
+        const res = await api.aiTranscribe(uri);
+        if (res.text.trim()) {
+          void send(res.text.trim());
+        } else {
+          Alert.alert("Didn't catch that", "Speak clearly and try again.");
+        }
+      } catch (e) {
+        Alert.alert("Voice input unavailable", (e as Error).message);
+      } finally {
+        setTranscribing(false);
+      }
+      return;
+    }
+    stopVoice();
+    const perm = await requestRecordingPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert("Microphone access is off", "Turn on Microphone in iOS Settings → PatrolAssist to talk to the Assistant.");
+      return;
+    }
+    await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+    await recorder.prepareToRecordAsync();
+    recorder.record();
+    setListening(true);
+  }
+
+  useEffect(() => {
+    if (voice === "1" && voiceRef.current !== "1") {
+      voiceRef.current = "1";
+      void toggleMic();
+    }
+  }, [voice]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function send(asked?: string) {
     const text = (asked ?? q).trim(); if (!text) return;
@@ -71,6 +136,7 @@ export default function Assistant() {
       const turn = await askAgent([...transcript, { role: "user", content: text }], lib, juris, pack.label);
       setTranscript(turn.transcript.slice(-60));
       setMsgs([...history, { role: "assistant", content: turn.text, laws: turn.laws, effects: turn.effects }]);
+      if (settings.autoSpeak) void speakNatural(turn.text);
       const go = [...turn.effects].reverse().find((e) => e.go);
       if (go) router.push((go.params ? { pathname: go.href, params: go.params } : go.href) as never);
     } catch (e) {
@@ -92,12 +158,13 @@ export default function Assistant() {
   const lastUser = [...msgs].reverse().find((m) => m.role === "user")?.content;
   return (
     <Screen>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, paddingBottom: 4, borderBottomWidth: 1, borderBottomColor: c.hairline }}>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 6, paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: c.hairline }}>
         <Text style={{ color: c.muted, fontSize: 12.5, flex: 1 }} numberOfLines={1}>
-          Jurisdictions: {juris.map(jName).join(" · ")}
+          {juris.map(jName).join(" · ")}
         </Text>
+        <Button small kind={settings.autoSpeak ? "primary" : "ghost"} icon="volume-high-outline" label={settings.autoSpeak ? "Voice on" : "Voice"} onPress={() => { const next = !settings.autoSpeak; setSettings({ autoSpeak: next }); if (!next) stopVoice(); }} />
         {msgs.length > 0 && (
-          <Button small kind="ghost" icon="add-outline" label="New chat" onPress={() => { Speech.stop(); setMsgs([]); setTranscript([]); }} />
+          <Button small kind="ghost" icon="add-outline" label="New chat" onPress={() => { stopVoice(); setMsgs([]); setTranscript([]); }} />
         )}
       </View>
       {msgs.length === 0 ? (
@@ -129,26 +196,37 @@ export default function Assistant() {
             {m.action ? <Button small label={m.action.label} onPress={() => router.push(m.action!.href as never)} /> : null}
             {m.effects?.filter((e, k, a) => a.findIndex((x) => x.label === e.label) === k).map((e) => <Button key={e.label} small label={e.label} onPress={() => router.push((e.params ? { pathname: e.href, params: e.params } : e.href) as never)} />)}
             <Button small kind="ghost" icon="copy-outline" label="Copy" onPress={() => void Clipboard.setStringAsync(m.content)} />
-            <Button small kind="ghost" icon="volume-high-outline" label="Read" onPress={() => Speech.speak(m.content + (m.laws?.length ? " " + m.laws.map((l) => `${l.citation}, ${l.title}. ${l.excerpt}`).join(" ") : ""), { rate: 1.0 })} />
+            <Button small kind="ghost" icon="volume-high-outline" label="Speak" onPress={() => void speakNatural(m.content + (m.laws?.length ? " " + m.laws.map((l) => `${l.citation}, ${l.title}.`).join(" ") : ""))} />
             {i === visibleMsgs.length - 1 && lastUser && !busy ? (
               <Button small kind="ghost" icon="refresh-outline" label="Regenerate" onPress={() => { setMsgs(msgs.slice(0, -1)); void send(lastUser); }} />
             ) : null}
           </Row>
         </View>
       ))}
-      {busy && (
+      {(busy || transcribing) && (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 4 }}>
           <ActivityIndicator size="small" color={c.accent} />
-          <Text style={{ color: c.muted, fontSize: 14 }}>Working on it…</Text>
+          <Text style={{ color: c.muted, fontSize: 14 }}>{transcribing ? "Transcribing voice…" : "Working on it…"}</Text>
         </View>
       )}
+      {listening && (
+        <Pressable onPress={() => void toggleMic()} style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.dangerSoft, borderWidth: 1, borderColor: c.danger, borderRadius: RADIUS.control, padding: 12 }}>
+          <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: c.danger }} />
+          <Text style={{ color: c.danger, fontSize: 14, fontWeight: "700", flex: 1 }}>Listening… Describe what happened, then tap to send</Text>
+          <Icon name="stop-circle" size={20} color={c.danger} />
+        </Pressable>
+      )}
       <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, marginTop: 4 }}>
-        <TextInput value={q} onChangeText={setQ} multiline placeholder="Ask, or tap the keyboard mic to speak" placeholderTextColor={c.faint} accessibilityLabel="Ask PatrolAssist" selectionColor={c.accent}
+        <Pressable onPress={() => { tap(); void toggleMic(); }} disabled={busy || transcribing} accessibilityRole="button" accessibilityLabel={listening ? "Stop recording and send" : "Talk to Assistant"}
+          style={{ width: 50, height: 50, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: listening ? c.danger : c.cardAlt, borderWidth: 1, borderColor: listening ? c.danger : c.border }}>
+          <Icon name={listening ? "stop" : "mic"} size={22} color={listening ? "#FFFFFF" : c.accentText} />
+        </Pressable>
+        <TextInput value={q} onChangeText={setQ} multiline placeholder="Ask, or tap Mic to speak…" placeholderTextColor={c.faint} accessibilityLabel="Ask PatrolAssist" selectionColor={c.accent}
           onSubmitEditing={() => void send()} blurOnSubmit returnKeyType="send"
           style={{ flex: 1, minHeight: 50, maxHeight: 140, backgroundColor: c.card, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: RADIUS.control, paddingHorizontal: 13, paddingTop: 13, paddingBottom: 13, fontSize: 16, fontFamily: FONTS.regular }} />
-        <Pressable onPress={() => { tap(); void send(); }} disabled={busy || !q.trim()} accessibilityRole="button" accessibilityLabel="Send"
-          style={{ width: 50, height: 50, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: busy || !q.trim() ? c.cardAlt : c.accent }}>
-          <Icon name="arrow-up" size={22} color={busy || !q.trim() ? c.faint : c.onAccent} />
+        <Pressable onPress={() => { tap(); void send(); }} disabled={busy || transcribing || !q.trim()} accessibilityRole="button" accessibilityLabel="Send"
+          style={{ width: 50, height: 50, borderRadius: RADIUS.control, alignItems: "center", justifyContent: "center", backgroundColor: busy || transcribing || !q.trim() ? c.cardAlt : c.accent }}>
+          <Icon name="arrow-up" size={22} color={busy || transcribing || !q.trim() ? c.faint : c.onAccent} />
         </Pressable>
       </View>
       {msgs.length > 0 && <Button small kind="ghost" label="Clear conversation" onPress={() => { Speech.stop(); setMsgs([]); setTranscript([]); }} />}

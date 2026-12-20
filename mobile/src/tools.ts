@@ -22,4 +22,12 @@ export const TOOLS: Tool[] = [
   { id: "settings", title: "Settings", sub: "Agency pack, server, privacy", href: "/settings", icon: "settings", group: "Admin", hue: "slate" },
 ];
 
-export const toolById = (id: string) => TOOLS.find((t) => t.id === id);
+const EXTRA_SCREENS: Tool[] = [
+  { id: "help", title: "Help Center", sub: "Guides and support", href: "/help", icon: "help-buoy", group: "Admin", hue: "slate" },
+  { id: "plan", title: "Plan & Usage", sub: "Subscription and AI quota", href: "/plan", icon: "card", group: "Admin", hue: "slate" },
+  { id: "updates", title: "Updates", sub: "Law and policy alerts", href: "/updates", icon: "notifications", group: "Admin", hue: "amber" },
+  { id: "privacy", title: "Privacy", sub: "Data handling", href: "/privacy", icon: "lock-closed", group: "Admin", hue: "slate" },
+  { id: "terms", title: "Terms & Disclaimers", sub: "Legal notices", href: "/terms", icon: "document-text", group: "Admin", hue: "slate" },
+];
+
+export const toolById = (id: string) => TOOLS.find((t) => t.id === id) ?? EXTRA_SCREENS.find((t) => t.id === id);

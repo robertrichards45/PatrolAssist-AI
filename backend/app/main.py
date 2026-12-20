@@ -5,8 +5,8 @@ from contextlib import asynccontextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Request, UploadFile
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -85,6 +85,11 @@ class InterpretReq(BaseModel):
     jurisdictions: list[str] = Field(default_factory=list, max_length=12)
 
 
+class SpeakReq(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+    voice: str = Field(default="onyx", max_length=24)
+
+
 class FeedbackReq(BaseModel):
     category: str = Field(max_length=60)
     message: str = Field(min_length=1, max_length=4000)
@@ -111,6 +116,8 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
     app.state.session_factory = SessionLocal
     app.state.ai_provider = None  # tests inject a fake provider here
     app.state.ai_raw_provider = None  # tests inject a fake chat provider here
+    app.state.ai_transcribe = None
+    app.state.ai_speak = None
     app.include_router(admin_router)
 
     def get_session():
@@ -456,6 +463,35 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         record_spend(s, out.pop("_usage", None))
         return out
 
+    @app.post("/v1/ai/transcribe")
+    async def ai_transcribe(file: UploadFile = File(...), user: User = Depends(current_user)):
+        check_budget()
+        raw = await file.read()
+        if not raw:
+            raise HTTPException(400, "No audio recorded")
+        if len(raw) > 25 * 1024 * 1024:
+            raise HTTPException(413, "Audio file too large")
+        fn = app.state.ai_transcribe or ai.transcribe_audio
+        try:
+            text = fn(raw, file.filename or "speech.m4a", file.content_type or "audio/m4a")
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"Voice transcription failed: {type(e).__name__}")
+        return {"text": text}
+
+    @app.post("/v1/ai/speak")
+    def ai_speak(req: SpeakReq, user: User = Depends(current_user)):
+        check_budget()
+        fn = app.state.ai_speak or ai.synthesize_speech
+        try:
+            audio = fn(req.text, req.voice)
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"Voice synthesis failed: {type(e).__name__}")
+        return Response(content=audio, media_type="audio/mpeg")
+
     @app.post("/v1/ai/interpret")
     def ai_interpret(req: InterpretReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
         """Turn an officer's description into search phrases. Never returns citations; the phone searches its own law text."""
@@ -470,6 +506,35 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             raise HTTPException(502, f"The AI service didn't answer: {type(e).__name__}")
         record_spend(s, out.pop("_usage", None))
         return out
+
+    @app.post("/v1/ai/transcribe")
+    async def ai_transcribe(file: UploadFile = File(...), user: User = Depends(current_user)):
+        check_budget()
+        raw = await file.read()
+        if not raw:
+            raise HTTPException(400, "No audio recorded")
+        if len(raw) > 25 * 1024 * 1024:
+            raise HTTPException(413, "Audio file too large")
+        fn = app.state.ai_transcribe or ai.transcribe_audio
+        try:
+            text = fn(raw, file.filename or "speech.m4a", file.content_type or "audio/m4a")
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"Voice transcription failed: {type(e).__name__}")
+        return {"text": text}
+
+    @app.post("/v1/ai/speak")
+    def ai_speak(req: SpeakReq, user: User = Depends(current_user)):
+        check_budget()
+        fn = app.state.ai_speak or ai.synthesize_speech
+        try:
+            audio = fn(req.text, req.voice)
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"Voice synthesis failed: {type(e).__name__}")
+        return Response(content=audio, media_type="audio/mpeg")
 
     caselaw_limit = RateLimiter(120, 3600)
 
