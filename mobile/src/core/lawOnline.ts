@@ -3,7 +3,9 @@
  * official publishers twice a week and publishes it with a manifest (see .github/workflows/law-update.yml).
  * The phone reads the manifest and installs only the packs it uses that are newer than what it has.
  */
+import type { DiagnosticEvent } from "./diagnostics";
 import type { LawVersion } from "./lawSync";
+import { verifyAndRollbackPack, type LawPackSnapshot } from "./recovery";
 
 export const LAW_DATA_BASE = "https://raw.githubusercontent.com/robertrichards45/PatrolAssist-AI/law-data/";
 export const CHECK_EVERY_MS = 12 * 3600_000;
@@ -30,4 +32,42 @@ export function packIsValid(p: unknown, id: string, entry: ManifestEntry): p is 
   const x = p as OnlinePack;
   return !!x && x.pack === id && x.built_at === entry.built_at && Array.isArray(x.versions) && x.versions.length === entry.versions &&
     x.versions.every((v) => v && typeof v.citation === "string" && typeof v.jurisdiction === "string" && typeof v.version === "number" && typeof v.official_text === "string");
+}
+
+/** Validate a downloaded online pack against manifest expectations and fail-closed integrity gates, rolling back if defective. */
+export function validateOnlinePackWithRollback(opts: {
+  pack: unknown;
+  id: string;
+  entry: ManifestEntry;
+  previous?: LawPackSnapshot<LawVersion> | null;
+  events: DiagnosticEvent[];
+  corrId?: string;
+}): {
+  valid: boolean;
+  rolledBack: boolean;
+  pack: OnlinePack | null;
+  defect?: string;
+  events: DiagnosticEvent[];
+} {
+  const rawPack = opts.pack;
+  const validShape = packIsValid(rawPack, opts.id, opts.entry);
+  const candidateItems = validShape ? rawPack.versions : [];
+  const res = verifyAndRollbackPack<LawVersion>({
+    candidate: {
+      version: validShape ? rawPack.built_at : `${opts.id}_invalid`,
+      items: candidateItems,
+      expectedCount: Math.max(1, opts.entry.versions),
+      checksumOk: validShape,
+    },
+    previous: opts.previous ?? null,
+    corrId: opts.corrId ?? `pack-${opts.id}`,
+    events: opts.events,
+  });
+  return {
+    valid: validShape && !res.rolledBack && res.active !== null,
+    rolledBack: res.rolledBack,
+    pack: validShape && !res.rolledBack && res.active ? rawPack : null,
+    defect: res.defect,
+    events: res.events,
+  };
 }

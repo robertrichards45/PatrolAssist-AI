@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { validateOnlinePackWithRollback } from "../src/core/lawOnline";
 import { recoverDrafts, runWithRecovery, verifyAndRollbackPack } from "../src/core/recovery";
 
 describe("autonomous recovery & self-repair", () => {
@@ -68,5 +69,51 @@ describe("autonomous recovery & self-repair", () => {
     const bad = recoverDrafts({ rawJson: "{corrupt", corrId: "c5", events: [] });
     assert.equal(bad.recoveredCount, 0);
     assert.equal(bad.events.at(-1)?.outcome, "error");
+  });
+
+  it("fails closed and rolls back even at 100% count when critical/corrupt/unauthorized gates fail", () => {
+    const prev = {
+      version: "2026.1",
+      items: [{ citation: "O.C.G.A. § 16-8-2", jurisdiction: "US-GA", version: 1, official_text: "Theft", legal_status: "in_effect" }],
+      expectedCount: 1,
+    };
+    const emptyText = {
+      version: "2026.2",
+      items: [{ citation: "O.C.G.A. § 16-8-2", jurisdiction: "US-GA", version: 2, official_text: "   ", legal_status: "in_effect" }],
+      expectedCount: 1,
+    };
+    const r1 = verifyAndRollbackPack({ candidate: emptyText, previous: prev, corrId: "c6", events: [] });
+    assert.equal(r1.rolledBack, true);
+    assert.equal(r1.defect, "empty_statute_text");
+    assert.equal(r1.active?.version, "2026.1");
+
+    const unauth = { version: "2026.3", items: prev.items, expectedCount: 1, authorized: false };
+    const r2 = verifyAndRollbackPack({ candidate: unauth, previous: prev, corrId: "c7", events: [] });
+    assert.equal(r2.rolledBack, true);
+    assert.equal(r2.defect, "unauthorized_source");
+
+    const missingCrit = verifyAndRollbackPack({
+      candidate: prev,
+      previous: prev,
+      corrId: "c8",
+      events: [],
+      criticalCitations: ["O.C.G.A. § 40-6-391"],
+    });
+    assert.equal(missingCrit.rolledBack, true);
+    assert.equal(missingCrit.defect, "missing_critical_O.C.G.A. § 40-6-391");
+  });
+
+  it("validates online packs with rollback on manifest mismatch", () => {
+    const res = validateOnlinePackWithRollback({
+      pack: { pack: "ga", built_at: "2026-12-20", versions: [] },
+      id: "ga",
+      entry: { built_at: "2026-12-20", versions: 5, bytes: 100, publisher: "GA", path: "ga.json" },
+      previous: { version: "2026-12-10", items: [], expectedCount: 0 },
+      events: [],
+    });
+    assert.equal(res.valid, false);
+    assert.equal(res.rolledBack, true);
+    assert.equal(res.pack, null);
+    assert.equal(res.events.at(-1)?.outcome, "recovered");
   });
 });

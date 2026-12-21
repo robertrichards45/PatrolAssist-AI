@@ -88,7 +88,39 @@ export type LawPackSnapshot<T = unknown> = {
   items: T[];
   expectedCount: number;
   checksumOk?: boolean;
+  authorized?: boolean;
 };
+
+const ALLOWED_STATUSES = new Set([
+  "in_effect",
+  "repealed",
+  "superseded",
+  "suspended",
+  "enjoined",
+  "future_effective",
+]);
+
+function hasCriticalDefect<T>(items: T[], criticalCitations?: string[]): string | null {
+  const seen = new Set<string>();
+  for (const raw of items) {
+    if (!raw || typeof raw !== "object") return "corrupt_item";
+    const obj = raw as Record<string, unknown>;
+    if ("citation" in obj && "official_text" in obj) {
+      const cite = String(obj.citation ?? "").trim();
+      const text = String(obj.official_text ?? "").trim();
+      const status = String(obj.legal_status ?? "").trim();
+      if (!cite || !text) return "empty_statute_text";
+      if (status && !ALLOWED_STATUSES.has(status)) return `invalid_status_${status}`;
+      seen.add(cite);
+    }
+  }
+  if (criticalCitations?.length) {
+    for (const req of criticalCitations) {
+      if (!seen.has(req)) return `missing_critical_${req}`;
+    }
+  }
+  return null;
+}
 
 export function verifyAndRollbackPack<T>(opts: {
   candidate: LawPackSnapshot<T>;
@@ -96,18 +128,27 @@ export function verifyAndRollbackPack<T>(opts: {
   corrId: string;
   events: DiagnosticEvent[];
   minIntegrityRatio?: number;
+  criticalCitations?: string[];
 }): {
   active: LawPackSnapshot<T> | null;
   rolledBack: boolean;
   integrityRatio: number;
+  defect?: string;
   events: DiagnosticEvent[];
 } {
   const minRatio = opts.minIntegrityRatio ?? 0.9;
   const expected = Math.max(1, opts.candidate.expectedCount);
   const ratio = opts.candidate.items.length / expected;
-  const valid = (opts.candidate.checksumOk ?? true) && ratio >= minRatio;
+  const defect =
+    opts.candidate.authorized === false
+      ? "unauthorized_source"
+      : opts.candidate.checksumOk === false
+        ? "checksum_mismatch"
+        : ratio < minRatio
+          ? `integrity_${Math.round(ratio * 100)}pct`
+          : hasCriticalDefect(opts.candidate.items, opts.criticalCitations);
 
-  if (valid) {
+  if (!defect) {
     return {
       active: opts.candidate,
       rolledBack: false,
@@ -126,12 +167,13 @@ export function verifyAndRollbackPack<T>(opts: {
       active: opts.previous,
       rolledBack: true,
       integrityRatio: ratio,
+      defect,
       events: appendDiagnostic(opts.events, {
         corrId: opts.corrId,
         subsystem: "pack_sync",
         action: `verify_${opts.candidate.version}`,
         outcome: "recovered",
-        code: `integrity_${Math.round(ratio * 100)}pct`,
+        code: defect,
         recoveredBy: `rollback_${opts.previous.version}`,
       }),
     };
@@ -141,12 +183,13 @@ export function verifyAndRollbackPack<T>(opts: {
     active: null,
     rolledBack: false,
     integrityRatio: ratio,
+    defect,
     events: appendDiagnostic(opts.events, {
       corrId: opts.corrId,
       subsystem: "pack_sync",
       action: `verify_${opts.candidate.version}`,
       outcome: "error",
-      code: `integrity_${Math.round(ratio * 100)}pct`,
+      code: defect,
     }),
   };
 }

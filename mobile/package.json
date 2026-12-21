@@ -52,7 +52,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "build:ios:preview": "eas build --platform ios --profile preview",
     "build:ios:testflight": "eas build --platform ios --profile production --auto-submit",
-    "test": "node --import tsx --test test/*.test.ts"
+    "test": "node --import tsx --test --test-concurrency=1 test/*.test.ts"
   },
   "private": true
 }

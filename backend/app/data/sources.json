@@ -311,7 +311,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -324,7 +324,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -337,7 +337,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -350,7 +350,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -363,7 +363,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -376,7 +376,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -389,7 +389,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -402,7 +402,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -415,7 +415,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -428,7 +428,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -441,7 +441,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -454,7 +454,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -467,7 +467,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -480,7 +480,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -493,7 +493,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -506,7 +506,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -519,7 +519,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -532,7 +532,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -545,7 +545,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -558,7 +558,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -571,7 +571,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -584,7 +584,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -597,7 +597,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -610,7 +610,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -623,7 +623,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -636,7 +636,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -649,7 +649,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -662,7 +662,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -675,7 +675,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -688,7 +688,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -701,7 +701,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -714,7 +714,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -727,7 +727,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -740,7 +740,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -753,7 +753,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -766,7 +766,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -779,7 +779,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -792,7 +792,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -805,7 +805,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -818,7 +818,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -831,7 +831,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -844,7 +844,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   },
   {
@@ -857,7 +857,7 @@
       "html"
     ],
     "status": "candidate",
-    "reliability_tier": "official_primary",
+    "reliability_tier": 1,
     "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
   }
 ]

@@ -71,19 +71,24 @@ export function curatedCorpus(lib: LawLibrary, juris: string[]): Entry[] {
   return out;
 }
 
-export type Found = { entry: LawEntry | null; curated?: Match; key: string };
+export type Found = { entry: LawEntry | null; curated?: Match; key: string; provenance?: "official_primary_pack" | "mcpd_reference_corpus_pending_clearance" };
+
+let mcpdCorpusEnabled = true;
+export function setMcpdCorpusEnabled(enabled: boolean) { mcpdCorpusEnabled = enabled; }
+export function isMcpdCorpusEnabled(): boolean { return mcpdCorpusEnabled; }
 
 /**
  * Results in display order: curated matches (with confidence, summary, elements) first, then the rest of
  * the official code. A curated entry without official text in the packs (base orders) is still shown.
  */
-export function searchLaw(lib: LawLibrary, q: string, juris: string[]): Found[] {
+export function searchLaw(lib: LawLibrary, q: string, juris: string[], opts?: { allowMcpdCorpus?: boolean }): Found[] {
   if (!q.trim()) return [];
+  const allowMcpd = opts?.allowMcpdCorpus ?? mcpdCorpusEnabled;
   // Georgia and military officers get the website's engine exactly as it runs there. Other states use the
   // call-type search, which tests better on their codes (see test/lawSearch.test.ts); the website's
   // spelling and shorthand fixes are applied to their queries too.
-  const engine = juris.includes("US-GA") || juris.includes("US-MIL");
-  if (!engine) return searchLocal(lib, fixSpelling(q), juris).map((e) => ({ entry: e, key: `${e.current.jurisdiction}|${e.current.citation}` }));
+  const engine = allowMcpd && (juris.includes("US-GA") || juris.includes("US-MIL"));
+  if (!engine) return searchLocal(lib, fixSpelling(q), juris).map((e) => ({ entry: e, key: `${e.current.jurisdiction}|${e.current.citation}`, provenance: "official_primary_pack" }));
   const corpus = curatedCorpus(lib, juris);
   const curated = corpus.length ? searchEntries(corpus, q) : [];
   const out: Found[] = []; const seen = new Set<string>();
