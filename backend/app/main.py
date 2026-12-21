@@ -19,7 +19,7 @@ from .admin import router as admin_router
 from .orgs import build_router as build_org_router
 from .db import Base, make_engine, make_session_factory
 from .legal import pending_future_version, search, version_as_of
-from .models import TIERS, AISpend, AIUsage, Feedback, Membership, PushToken, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
+from .models import TIERS, AISpend, AIUsage, DiagnosticIncident, Feedback, Membership, PushToken, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
 from .registry import seed_registries
 from .security import RateLimiter, hash_password, new_token, token_hash, verify_password
 
@@ -98,6 +98,15 @@ class PasswordChangeReq(BaseModel):
 class FeedbackReq(BaseModel):
     category: str = Field(max_length=60)
     message: str = Field(min_length=1, max_length=4000)
+
+
+class IncidentReq(BaseModel):
+    subsystem: str = Field(min_length=2, max_length=40)
+    action: str = Field(min_length=2, max_length=80)
+    code: str = Field(default="", max_length=120)
+    severity: str = Field(default="P2", pattern=r"^P[0-3]$")
+    recovery_action: str = Field(default="", max_length=120)
+    app_version: str = Field(default="", max_length=24)
 
 
 def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = False) -> FastAPI:
@@ -621,6 +630,36 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.add(f)
         s.commit()
         return {"id": f.id}
+
+    incident_limit = RateLimiter(60, 3600)
+
+    @app.post("/v1/diagnostics/incidents")
+    def report_incident(req: IncidentReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        """Deduplicated, privacy-minimized incident register with automatic recurrence reopening."""
+        if not incident_limit.allow(f"inc:{user.id}"):
+            raise HTTPException(429, "Too many diagnostic reports")
+        fp = f"{req.subsystem}:{req.action}:{req.code}"[:120]
+        now = datetime.now(timezone.utc)
+        inc = s.scalar(select(DiagnosticIncident).where(DiagnosticIncident.fingerprint == fp))
+        reopened = False
+        if inc is None:
+            inc = DiagnosticIncident(
+                fingerprint=fp, subsystem=req.subsystem, action=req.action, code=req.code,
+                severity=req.severity, status="contained" if req.recovery_action else "detected",
+                occurrences=1, recovery_action=req.recovery_action, app_version=req.app_version,
+                first_seen_at=now, last_seen_at=now,
+            )
+            s.add(inc)
+        else:
+            inc.occurrences += 1
+            inc.last_seen_at = now
+            if req.recovery_action:
+                inc.recovery_action = req.recovery_action
+            if inc.status == "resolved":
+                inc.status = "detected"
+                reopened = True
+        s.commit()
+        return {"id": inc.id, "status": inc.status, "occurrences": inc.occurrences, "reopened": reopened}
 
     @app.get("/v1/content/packs")
     def packs():

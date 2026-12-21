@@ -327,3 +327,20 @@ class LeaveCategoryVersion(Base):
     policy_reference: Mapped[str] = mapped_column(String(300))
     enabled: Mapped[bool] = mapped_column(default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class DiagnosticIncident(Base):
+    """Privacy-minimized technical incident register (Part V §20–21). Never stores PII or report prose."""
+    __tablename__ = "diagnostic_incidents"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    fingerprint: Mapped[str] = mapped_column(String(120), unique=True, index=True)
+    subsystem: Mapped[str] = mapped_column(String(40))
+    action: Mapped[str] = mapped_column(String(80))
+    code: Mapped[str] = mapped_column(String(120), default="")
+    severity: Mapped[str] = mapped_column(String(4), default="P2")       # P0 | P1 | P2 | P3
+    status: Mapped[str] = mapped_column(String(24), default="detected")  # detected|contained|reproducing|corrected|verified|resolved
+    occurrences: Mapped[int] = mapped_column(Integer, default=1)
+    recovery_action: Mapped[str] = mapped_column(String(120), default="")
+    app_version: Mapped[str] = mapped_column(String(24), default="")
+    first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
