@@ -135,4 +135,5 @@ export const K = {
   assistant: "assistant_history",
   agentTranscript: "assistant_agent_transcript",
   checklists: "checklist_state",
+  diagnosticsRing: "diagnostics_ring",
 } as const;

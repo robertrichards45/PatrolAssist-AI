@@ -4,9 +4,12 @@
  * AI keys live only on the server — never in the app.
  */
 import * as Crypto from "expo-crypto";
+import { File, Paths } from "expo-file-system";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import { readKey, K } from "./store";
+import type { DiagnosticSubsystem } from "./core/diagnostics";
+import { recordDiagnosticEvent, setIncidentReporter, withClientRecovery } from "./diagnosticSink";
 
 /** PatrolAssist's own server. Used when the officer hasn't set another one in Settings, Server. */
 export const DEFAULT_SERVER = "https://api-production-1d4f4369.up.railway.app";
@@ -18,7 +21,7 @@ export type Settings = {
   officerName: string; callSign?: string; trainingLevel: 1 | 2 | 3; notificationsOn: boolean;
   theme?: "system" | "dark" | "light"; aiDetail?: "concise" | "detailed";
   accent?: AccentKey; density?: "comfortable" | "compact"; textScale?: "default" | "large";
-  hapticsOn?: boolean; reduceMotion?: boolean; homeTools?: string[]; defaultTab?: "home" | "laws" | "assistant" | "tools";
+  hapticsOn?: boolean; reduceMotion?: boolean; homeTools?: string[]; defaultTab?: "home" | "laws" | "assistant" | "tools"; autoSpeak?: boolean; continuousVoice?: boolean; voice?: "onyx" | "nova" | "alloy" | "echo" | "sage";
 };
 export const DEFAULT_SETTINGS: Settings = {
   serverUrl: "", token: "", biometricLock: false, person: "first", timeFormat: "24h",
@@ -119,30 +122,68 @@ async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 20000, 
   return body as T;
 }
 
+async function recover<T>(subsystem: DiagnosticSubsystem, action: string, run: () => Promise<T>, maxRetries = 1): Promise<T> {
+  const res = await withClientRecovery({ subsystem, action, maxRetries, run });
+  if (res.ok && res.value !== undefined) return res.value;
+  throw new Error(res.errorCode || `${action}_failed`);
+}
+
 export const api = {
   health: () => call<{ status: string }>("/v1/health"),
   register: (email: string, password: string) => call<{ token: string }>("/v1/auth/register", { method: "POST", body: JSON.stringify({ email, password }) }),
   login: (email: string, password: string, code?: string) => call<{ token: string }>("/v1/auth/login", { method: "POST", body: JSON.stringify({ email, password, code: code || undefined }) }),
+  logout: () => call<{ logged_out: boolean }>("/v1/auth/logout", { method: "POST" }),
+  changePassword: (current_password: string, new_password: string) => call<{ updated: boolean }>("/v1/auth/password", { method: "POST", body: JSON.stringify({ current_password, new_password }) }),
   deleteAccount: () => call<{ deleted: boolean }>("/v1/me", { method: "DELETE" }),
   me: () => call<{ id: number; email: string; tier: string; tier_source: string; mfa_enabled: boolean; ai_limit_per_day: number; ai_used_today: number; features?: Record<string, boolean> }>("/v1/me"),
-  restoreBilling: () => call<{ tier: string; tier_source: string; ai_limit_per_day: number; features: Record<string, boolean> }>("/v1/billing/restore", { method: "POST" }),
+  restoreBilling: () => recover("billing_event", "restore_billing", () => call<{ tier: string; tier_source: string; ai_limit_per_day: number; features: Record<string, boolean> }>("/v1/billing/restore", { method: "POST" })),
   mfaSetup: () => call<{ secret: string; otpauth_uri: string }>("/v1/auth/mfa/setup", { method: "POST" }),
   mfaEnable: (code: string) => call<{ mfa_enabled: boolean }>("/v1/auth/mfa/enable", { method: "POST", body: JSON.stringify({ code }) }),
   mfaDisable: (code: string) => call<{ mfa_enabled: boolean }>("/v1/auth/mfa/disable", { method: "POST", body: JSON.stringify({ code }) }),
   lawChanges: (jurisdictions: string[], since: string | null) =>
-    call<{ versions: LawVersion[]; server_time: string }>(`/v1/legal/changes?${jurisdictions.map((j) => `jurisdiction=${encodeURIComponent(j)}`).join("&")}${since ? `&since=${encodeURIComponent(since)}` : ""}`),
-  updates: (jurisdictions: string[]) => call<{ updates: { id: number; headline: string; category: string; jurisdiction: string; published_at: string; effective_date: string | null; summary: string; source_url: string; verification: string }[] }>(`/v1/updates?${jurisdictions.map((j) => `jurisdiction=${encodeURIComponent(j)}`).join("&")}`),
+    recover("pack_sync", "law_changes", () => call<{ versions: LawVersion[]; server_time: string }>(`/v1/legal/changes?${jurisdictions.map((j) => `jurisdiction=${encodeURIComponent(j)}`).join("&")}${since ? `&since=${encodeURIComponent(since)}` : ""}`)),
+  updates: (jurisdictions: string[]) => recover("pack_sync", "updates", () => call<{ updates: { id: number; headline: string; category: string; jurisdiction: string; published_at: string; effective_date: string | null; summary: string; source_url: string; verification: string }[] }>(`/v1/updates?${jurisdictions.map((j) => `jurisdiction=${encodeURIComponent(j)}`).join("&")}`)),
   coverage: () => call<{ jurisdictions: { code: string; coverage_status: string; verified_records: number }[] }>("/v1/coverage"),
   aiReport: (facts: string, draft: string, person: string, terms: Record<string, string>) =>
-    call<{ text: string; unsupported: { token: string; kind: string }[] }>("/v1/ai/report", { method: "POST", body: JSON.stringify({ facts, draft, person, terms }) }, 60000),
+    recover("report_action", "ai_report", () => call<{ text: string; unsupported: { token: string; kind: string }[] }>("/v1/ai/report", { method: "POST", body: JSON.stringify({ facts, draft, person, terms }) }, 60000)),
   aiAgent: (messages: AgentMsg[], jurisdictions: string[], agency: string, today: string) =>
-    call<AgentMsg>("/v1/ai/agent", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency, today }) }, 90000),
+    recover("ai_turn", "ai_agent", () => call<AgentMsg>("/v1/ai/agent", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency, today }) }, 90000)),
   caseLaw: (query: string, jurisdictions: string[]) =>
-    call<{ configured: boolean; results: CaseHit[] }>("/v1/caselaw/search", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000),
+    recover("law_search", "caselaw_search", () => call<{ configured: boolean; results: CaseHit[] }>("/v1/caselaw/search", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000)),
   aiInterpret: (query: string, jurisdictions: string[]) =>
-    call<{ understood: string; searches: string[] }>("/v1/ai/interpret", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000),
+    recover("law_search", "ai_interpret", () => call<{ understood: string; searches: string[] }>("/v1/ai/interpret", { method: "POST", body: JSON.stringify({ query, jurisdictions }) }, 25000)),
+  aiTranscribe: (uri: string, mimeType = "audio/m4a") => {
+    const form = new FormData();
+    form.append("file", { uri, name: "speech.m4a", type: mimeType } as unknown as Blob);
+    return recover("voice_input", "ai_transcribe", () => call<{ text: string }>("/v1/ai/transcribe", { method: "POST", body: form }, 45000), 0);
+  },
+  aiSpeak: (text: string, voice = "onyx"): Promise<string> => recover("voice_output", "ai_speak", async () => {
+    const s = { ...DEFAULT_SETTINGS, ...(await readKey<Partial<Settings>>(K.settings, {})) };
+    const server = (s.serverUrl || DEFAULT_SERVER).replace(/\/$/, "");
+    let token = s.token;
+    if (!token) token = await (deviceTokenPromise ??= deviceToken(server).finally(() => { deviceTokenPromise = null; }));
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 30000);
+    try {
+      const res = await fetch(`${server}/v1/ai/speak`, {
+        method: "POST",
+        signal: ctl.signal,
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ text: text.slice(0, 4000), voice }),
+      });
+      if (!res.ok) throw new Error(detailText(await res.json().catch(() => ({})), res.status));
+      const buf = new Uint8Array(await res.arrayBuffer());
+      const out = new File(Paths.cache, `pa-tts-${Date.now()}.mp3`);
+      out.write(buf);
+      return out.uri;
+    } finally {
+      clearTimeout(timer);
+    }
+  }),
   aiAssistant: (messages: { role: "user" | "assistant"; content: string }[], jurisdictions: string[], agency: string) =>
-    call<{ text: string; citations: { citation: string; jurisdiction: string; url: string; verified_at: string | null }[] }>("/v1/ai/assistant", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency }) }, 60000),
+    recover("ai_turn", "ai_assistant", () => call<{ text: string; citations: { citation: string; jurisdiction: string; url: string; verified_at: string | null }[] }>("/v1/ai/assistant", { method: "POST", body: JSON.stringify({ messages, jurisdictions, agency }) }, 60000)),
+  reportIncident: (payload: { subsystem: DiagnosticSubsystem; action: string; code: string; severity: "P0" | "P1" | "P2" | "P3"; recovery_action: string; app_version: string }) =>
+    call<{ id: number; status: string; occurrences: number; reopened: boolean }>("/v1/diagnostics/incidents", { method: "POST", body: JSON.stringify(payload) }),
   feedback: (category: string, message: string) => call<{ id: number }>("/v1/feedback", { method: "POST", body: JSON.stringify({ category, message }) }),
   orgsMine: () => call<{ orgs: { id: number; name: string; agency_type: string; role: string; pack: Record<string, unknown> }[] }>("/v1/orgs/mine"),
   orgJoin: (code: string) => call<{ id: number; name: string }>("/v1/orgs/join", { method: "POST", body: JSON.stringify({ code }) }),
@@ -160,3 +201,6 @@ export const api = {
   registerPush: (token: string, jurisdictions: string[]) => call<{ ok: boolean }>("/v1/push/register", { method: "POST", body: JSON.stringify({ token, jurisdictions }) }),
   packs: () => call<{ packs: unknown[] }>("/v1/content/packs"),
 };
+
+setIncidentReporter((payload) => api.reportIncident(payload));
+void recordDiagnosticEvent;

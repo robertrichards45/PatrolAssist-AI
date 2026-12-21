@@ -17,7 +17,8 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from . import monitor
-from .models import TIERS, AISpend, AIUsage, AuditLog, DetectedChange, Feedback, Jurisdiction, LegalRecord, MonitorJob, SourceAuthority, User
+from fastapi.responses import RedirectResponse
+from .models import TIERS, AISpend, AIUsage, AuditLog, DetectedChange, DiagnosticIncident, Feedback, Jurisdiction, LegalRecord, MonitorJob, SourceAuthority, User
 
 router = APIRouter()
 e = lambda v: html.escape(str(v if v is not None else ""))
@@ -227,3 +228,45 @@ def audit(request: Request, s: Session = Depends(_session)):
     rows = s.scalars(select(AuditLog).order_by(AuditLog.id.desc()).limit(300)).all()
     return page("Audit log", "<table><tr><th>When</th><th>Actor</th><th>Action</th><th>Subject</th><th>Detail</th></tr>" + "".join(
         f"<tr><td class=m>{e(a.at)}</td><td>{e(a.actor)}</td><td>{e(a.action)}</td><td>{e(a.subject)}</td><td class=m>{e(a.detail)}</td></tr>" for a in rows) + "</table>")
+
+
+@router.get("/admin/incidents", response_class=HTMLResponse)
+def incidents(request: Request, s: Session = Depends(_session)):
+    _check(request)
+    rows = s.scalars(select(DiagnosticIncident).order_by(DiagnosticIncident.last_seen_at.desc(), DiagnosticIncident.id.desc()).limit(200)).all()
+    body = "<table><tr><th>ID</th><th>Subsystem</th><th>Code</th><th>Action</th><th>Status</th><th>Count</th><th>Last Seen</th><th>Update</th></tr>"
+    for r in rows:
+        opts = "".join(
+            f"<option value='{st}'{' selected' if r.status == st else ''}>{st}</option>"
+            for st in ("detected", "contained", "reproducing", "corrected", "verified", "resolved")
+        )
+        form = (
+            f"<form method='post' action='/admin/incidents/{r.id}' style='display:flex;gap:4px'>"
+            f"<select name='status'>{opts}</select>"
+            f"<input name='recovery_action' value='{e(r.recovery_action or '')}' placeholder='recovery action'/>"
+            f"<button type='submit'>Save</button></form>"
+        )
+        body += (
+            f"<tr><td class=m>{r.id}</td><td>{e(r.subsystem)}</td><td class=m>{e(r.code)}</td>"
+            f"<td>{e(r.action)}</td><td>{e(r.status)}</td><td>{r.occurrences}</td>"
+            f"<td class=m>{e(r.last_seen_at)}</td><td>{form}</td></tr>"
+        )
+    body += "</table>"
+    return page("Diagnostic Incidents", body)
+
+
+@router.post("/admin/incidents/{iid}")
+async def update_incident(iid: int, request: Request, s: Session = Depends(_session)):
+    _check(request)
+    row = s.get(DiagnosticIncident, iid)
+    if not row:
+        return RedirectResponse("/admin/incidents", status_code=303)
+    form = await request.form()
+    status = str(form.get("status") or "").strip().lower()
+    if status in ("detected", "contained", "reproducing", "corrected", "verified", "resolved"):
+        row.status = status
+    action = form.get("recovery_action")
+    if action is not None:
+        row.recovery_action = str(action)[:120]
+    s.commit()
+    return RedirectResponse("/admin/incidents", status_code=303)

@@ -190,8 +190,15 @@ AGENT_TOOLS = [
     {"type": "function", "function": {"name": "incident_checklist", "description": "Get what to document for an incident type (the app's incident guide).", "parameters": {"type": "object", "properties": {"incident_type": {"type": "string"}}, "required": ["incident_type"]}}},
     {"type": "function", "function": {"name": "add_note", "description": "Add a note to the officer's shift notebook, optionally with a reminder on a date.", "parameters": {"type": "object", "properties": {"text": {"type": "string"}, "category": {"type": "string", "enum": ["General", "Court", "Follow-up", "Evidence", "Training"]}, "due_date": {"type": "string", "description": "YYYY-MM-DD, for a reminder."}}, "required": ["text"]}}},
     {"type": "function", "function": {"name": "list_qualifications", "description": "List the officer's qualifications and when each expires.", "parameters": {"type": "object", "properties": {}}}},
+    {"type": "function", "function": {"name": "add_qualification", "description": "Add or update a certification/qualification record with its expiration date.", "parameters": {"type": "object", "properties": {"name": {"type": "string"}, "expires": {"type": "string", "description": "YYYY-MM-DD"}, "completed": {"type": "string", "description": "YYYY-MM-DD"}}, "required": ["name", "expires"]}}},
+    {"type": "function", "function": {"name": "bookmark_law", "description": "Save a verified statute from the phone's library to the officer's bookmarks (My references).", "parameters": {"type": "object", "properties": {"citation": {"type": "string"}, "notes": {"type": "string"}}, "required": ["citation"]}}},
+    {"type": "function", "function": {"name": "list_bookmarks", "description": "List the officer's saved statute bookmarks (My references).", "parameters": {"type": "object", "properties": {}}}},
+    {"type": "function", "function": {"name": "calculate", "description": "Run an exact PatrolAssist calculation (shift length, overtime, days between dates, speed/distance conversions).", "parameters": {"type": "object", "properties": {"kind": {"type": "string", "enum": ["shift_length", "overtime", "days_between", "mph_to_kph", "kph_to_mph", "feet_per_second", "feet_to_meters"]}, "a": {"type": "string", "description": "First input (HH:MM, hours, YYYY-MM-DD, or number)"}, "b": {"type": "string", "description": "Second input if needed (HH:MM, threshold, YYYY-MM-DD)"}, "c": {"type": "string", "description": "Third input if needed (hourly rate)"}}, "required": ["kind", "a"]}}},
+    {"type": "function", "function": {"name": "update_setting", "description": "Update an app preference (theme, accent, density, textScale, aiDetail, person, timeFormat, autoSpeak, voice).", "parameters": {"type": "object", "properties": {"key": {"type": "string", "enum": ["theme", "accent", "density", "textScale", "aiDetail", "person", "timeFormat", "autoSpeak", "voice"]}, "value": {"type": "string"}}, "required": ["key", "value"]}}},
+    {"type": "function", "function": {"name": "search_documents", "description": "Search across the officer's saved reports, notes, bookmarks, forms, and scans on this phone.", "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}}},
+    {"type": "function", "function": {"name": "start_statement", "description": "Create a practice/demo witness or victim statement draft on the phone and open Statements for review/signature.", "parameters": {"type": "object", "properties": {"mode": {"type": "string", "enum": ["verbatim", "summary"]}, "witness_name": {"type": "string"}, "summary": {"type": "string"}}, "required": ["mode"]}}},
     {"type": "function", "function": {"name": "start_training", "description": "Start training: a Live Call (free-response scenario) or the training home.", "parameters": {"type": "object", "properties": {"live_call": {"type": "string", "enum": ["refuse_leave", "property_damage", "shoplifting", "escalating_stop", "medical_conflict", "crash_scene", "domestic", "search_authority", "welfare_check", "crisis_response", "missing_child", "home"]}}, "required": ["live_call"]}}},
-    {"type": "function", "function": {"name": "open_tool", "description": "Open a tool in the app.", "parameters": {"type": "object", "properties": {"tool": {"type": "string", "enum": ["reports", "incidents", "diagram", "statements", "scanner", "forms", "law", "policies", "calc", "training", "quals", "notebook", "activity", "department", "settings"]}}, "required": ["tool"]}}},
+    {"type": "function", "function": {"name": "open_tool", "description": "Open any tool or screen in the app.", "parameters": {"type": "object", "properties": {"tool": {"type": "string", "enum": ["reports", "incidents", "diagram", "statements", "scanner", "forms", "law", "policies", "calc", "training", "quals", "notebook", "activity", "department", "settings", "help", "plan", "updates", "privacy", "terms"]}}, "required": ["tool"]}}},
 ]
 
 RawProvider = Callable[[dict], dict]
@@ -328,3 +335,35 @@ def interpret(query: str, jurisdictions: list[str], provider: RawProvider | None
     # The model must not hand back citations; drop anything that looks like one.
     searches = [s for s in searches if not re.search(r"§|\d+[.\-:]\d+|u\.?s\.?c", s, re.I)]
     return {"understood": str(data.get("understood") or "")[:200], "searches": searches, "_usage": msg.get("_usage")}
+
+
+def transcribe_audio(audio_bytes: bytes, filename: str = "speech.m4a", content_type: str = "audio/m4a") -> str:  # pragma: no cover - network
+    import httpx
+    key = os.environ.get("PATROLASSIST_OPENAI_API_KEY")
+    if not key:
+        raise AIUnavailable("Voice transcription is not configured on this server")
+    r = httpx.post(
+        "https://api.openai.com/v1/audio/transcriptions",
+        timeout=60,
+        headers={"Authorization": f"Bearer {key}"},
+        data={"model": "whisper-1"},
+        files={"file": (filename or "speech.m4a", audio_bytes, content_type or "audio/m4a")},
+    )
+    r.raise_for_status()
+    return str(r.json().get("text") or "").strip()
+
+
+def synthesize_speech(text: str, voice: str = "onyx") -> bytes:  # pragma: no cover - network
+    import httpx
+    key = os.environ.get("PATROLASSIST_OPENAI_API_KEY")
+    if not key:
+        raise AIUnavailable("Natural voice output is not configured on this server")
+    chosen = voice if voice in {"alloy", "ash", "coral", "echo", "fable", "nova", "onyx", "sage", "shimmer"} else "onyx"
+    r = httpx.post(
+        "https://api.openai.com/v1/audio/speech",
+        timeout=60,
+        headers={"Authorization": f"Bearer {key}"},
+        json={"model": "tts-1", "voice": chosen, "input": text[:4000], "response_format": "mp3"},
+    )
+    r.raise_for_status()
+    return r.content

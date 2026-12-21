@@ -5,8 +5,8 @@ from contextlib import asynccontextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Request, UploadFile
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -19,7 +19,7 @@ from .admin import router as admin_router
 from .orgs import build_router as build_org_router
 from .db import Base, make_engine, make_session_factory
 from .legal import pending_future_version, search, version_as_of
-from .models import TIERS, AISpend, AIUsage, Feedback, Membership, PushToken, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
+from .models import TIERS, AISpend, AIUsage, DiagnosticIncident, Feedback, Membership, PushToken, Jurisdiction, LegalRecord, LegalRecordVersion, SessionToken, SourceAuthority, UpdateItem, User
 from .registry import seed_registries
 from .security import RateLimiter, hash_password, new_token, token_hash, verify_password
 
@@ -85,9 +85,28 @@ class InterpretReq(BaseModel):
     jurisdictions: list[str] = Field(default_factory=list, max_length=12)
 
 
+class SpeakReq(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+    voice: str = Field(default="onyx", max_length=24)
+
+
+class PasswordChangeReq(BaseModel):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=10, max_length=128)
+
+
 class FeedbackReq(BaseModel):
     category: str = Field(max_length=60)
     message: str = Field(min_length=1, max_length=4000)
+
+
+class IncidentReq(BaseModel):
+    subsystem: str = Field(min_length=2, max_length=40)
+    action: str = Field(min_length=2, max_length=80)
+    code: str = Field(default="", max_length=120)
+    severity: str = Field(default="P2", pattern=r"^P[0-3]$")
+    recovery_action: str = Field(default="", max_length=120)
+    app_version: str = Field(default="", max_length=24)
 
 
 def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = False) -> FastAPI:
@@ -111,6 +130,8 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
     app.state.session_factory = SessionLocal
     app.state.ai_provider = None  # tests inject a fake provider here
     app.state.ai_raw_provider = None  # tests inject a fake chat provider here
+    app.state.ai_transcribe = None
+    app.state.ai_speak = None
     app.include_router(admin_router)
 
     def get_session():
@@ -195,6 +216,26 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.commit()
         return {"token": t}
 
+    @app.post("/v1/auth/logout")
+    def logout(authorization: str | None = Header(default=None), user: User = Depends(current_user), s: Session = Depends(get_session)):
+        if authorization and authorization.startswith("Bearer "):
+            tok = s.get(SessionToken, token_hash(authorization[7:]))
+            if tok and tok.user_id == user.id:
+                s.delete(tok)
+                s.commit()
+        return {"logged_out": True}
+
+    @app.post("/v1/auth/password")
+    def change_password(req: PasswordChangeReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        u = s.get(User, user.id)
+        if not u or not verify_password(req.current_password, u.password_hash):
+            raise HTTPException(401, "Current password is wrong")
+        if len(req.new_password.encode()) > 72:
+            raise HTTPException(400, "Password must be at most 72 bytes")
+        u.password_hash = hash_password(req.new_password)
+        s.commit()
+        return {"updated": True}
+
     device_limit = RateLimiter(5, 3600)
 
     @app.post("/v1/auth/device")
@@ -217,6 +258,26 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.commit()
         return {"token": t}
 
+    @app.post("/v1/auth/logout")
+    def logout(authorization: str | None = Header(default=None), user: User = Depends(current_user), s: Session = Depends(get_session)):
+        if authorization and authorization.startswith("Bearer "):
+            tok = s.get(SessionToken, token_hash(authorization[7:]))
+            if tok and tok.user_id == user.id:
+                s.delete(tok)
+                s.commit()
+        return {"logged_out": True}
+
+    @app.post("/v1/auth/password")
+    def change_password(req: PasswordChangeReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        u = s.get(User, user.id)
+        if not u or not verify_password(req.current_password, u.password_hash):
+            raise HTTPException(401, "Current password is wrong")
+        if len(req.new_password.encode()) > 72:
+            raise HTTPException(400, "Password must be at most 72 bytes")
+        u.password_hash = hash_password(req.new_password)
+        s.commit()
+        return {"updated": True}
+
     @app.post("/v1/auth/login")
     def login(c: Credentials, request: Request, s: Session = Depends(get_session)):
         if not login_limit.allow(request.client.host if request.client else "?"):
@@ -230,6 +291,26 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.add(SessionToken(token_hash=h, user_id=u.id, expires_at=exp))
         s.commit()
         return {"token": t}
+
+    @app.post("/v1/auth/logout")
+    def logout(authorization: str | None = Header(default=None), user: User = Depends(current_user), s: Session = Depends(get_session)):
+        if authorization and authorization.startswith("Bearer "):
+            tok = s.get(SessionToken, token_hash(authorization[7:]))
+            if tok and tok.user_id == user.id:
+                s.delete(tok)
+                s.commit()
+        return {"logged_out": True}
+
+    @app.post("/v1/auth/password")
+    def change_password(req: PasswordChangeReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        u = s.get(User, user.id)
+        if not u or not verify_password(req.current_password, u.password_hash):
+            raise HTTPException(401, "Current password is wrong")
+        if len(req.new_password.encode()) > 72:
+            raise HTTPException(400, "Password must be at most 72 bytes")
+        u.password_hash = hash_password(req.new_password)
+        s.commit()
+        return {"updated": True}
 
     TIER_FEATURES = {
         "free": {"ai_assistant": True, "ai_report_polish": True, "caselaw_search": True, "offline_law_packs": True, "department_policies": False},
@@ -456,6 +537,35 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         record_spend(s, out.pop("_usage", None))
         return out
 
+    @app.post("/v1/ai/transcribe")
+    async def ai_transcribe(file: UploadFile = File(...), user: User = Depends(current_user)):
+        check_budget()
+        raw = await file.read()
+        if not raw:
+            raise HTTPException(400, "No audio recorded")
+        if len(raw) > 25 * 1024 * 1024:
+            raise HTTPException(413, "Audio file too large")
+        fn = app.state.ai_transcribe or ai.transcribe_audio
+        try:
+            text = fn(raw, file.filename or "speech.m4a", file.content_type or "audio/m4a")
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"Voice transcription failed: {type(e).__name__}")
+        return {"text": text}
+
+    @app.post("/v1/ai/speak")
+    def ai_speak(req: SpeakReq, user: User = Depends(current_user)):
+        check_budget()
+        fn = app.state.ai_speak or ai.synthesize_speech
+        try:
+            audio = fn(req.text, req.voice)
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"Voice synthesis failed: {type(e).__name__}")
+        return Response(content=audio, media_type="audio/mpeg")
+
     @app.post("/v1/ai/interpret")
     def ai_interpret(req: InterpretReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
         """Turn an officer's description into search phrases. Never returns citations; the phone searches its own law text."""
@@ -470,6 +580,35 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
             raise HTTPException(502, f"The AI service didn't answer: {type(e).__name__}")
         record_spend(s, out.pop("_usage", None))
         return out
+
+    @app.post("/v1/ai/transcribe")
+    async def ai_transcribe(file: UploadFile = File(...), user: User = Depends(current_user)):
+        check_budget()
+        raw = await file.read()
+        if not raw:
+            raise HTTPException(400, "No audio recorded")
+        if len(raw) > 25 * 1024 * 1024:
+            raise HTTPException(413, "Audio file too large")
+        fn = app.state.ai_transcribe or ai.transcribe_audio
+        try:
+            text = fn(raw, file.filename or "speech.m4a", file.content_type or "audio/m4a")
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"Voice transcription failed: {type(e).__name__}")
+        return {"text": text}
+
+    @app.post("/v1/ai/speak")
+    def ai_speak(req: SpeakReq, user: User = Depends(current_user)):
+        check_budget()
+        fn = app.state.ai_speak or ai.synthesize_speech
+        try:
+            audio = fn(req.text, req.voice)
+        except ai.AIUnavailable as e:
+            raise HTTPException(503, str(e))
+        except Exception as e:  # pragma: no cover - network
+            raise HTTPException(502, f"Voice synthesis failed: {type(e).__name__}")
+        return Response(content=audio, media_type="audio/mpeg")
 
     caselaw_limit = RateLimiter(120, 3600)
 
@@ -491,6 +630,36 @@ def create_app(database_url: str | None = None, *, enable_leave_catalog: bool = 
         s.add(f)
         s.commit()
         return {"id": f.id}
+
+    incident_limit = RateLimiter(60, 3600)
+
+    @app.post("/v1/diagnostics/incidents")
+    def report_incident(req: IncidentReq, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        """Deduplicated, privacy-minimized incident register with automatic recurrence reopening."""
+        if not incident_limit.allow(f"inc:{user.id}"):
+            raise HTTPException(429, "Too many diagnostic reports")
+        fp = f"{req.subsystem}:{req.action}:{req.code}"[:120]
+        now = datetime.now(timezone.utc)
+        inc = s.scalar(select(DiagnosticIncident).where(DiagnosticIncident.fingerprint == fp))
+        reopened = False
+        if inc is None:
+            inc = DiagnosticIncident(
+                fingerprint=fp, subsystem=req.subsystem, action=req.action, code=req.code,
+                severity=req.severity, status="contained" if req.recovery_action else "detected",
+                occurrences=1, recovery_action=req.recovery_action, app_version=req.app_version,
+                first_seen_at=now, last_seen_at=now,
+            )
+            s.add(inc)
+        else:
+            inc.occurrences += 1
+            inc.last_seen_at = now
+            if req.recovery_action:
+                inc.recovery_action = req.recovery_action
+            if inc.status == "resolved":
+                inc.status = "detected"
+                reopened = True
+        s.commit()
+        return {"id": inc.id, "status": inc.status, "occurrences": inc.occurrences, "reopened": reopened}
 
     @app.get("/v1/content/packs")
     def packs():

@@ -8,7 +8,8 @@ import type { AgentMsg, CaseHit, ToolCall } from "../api";
 import { guideFor, INCIDENT_GUIDES } from "./incidents";
 import { CARDS } from "./lessons";
 import { LIVE_CALLS } from "./liveCalls";
-import { LawEntry, LawLibrary } from "./lawSync";
+import { daysBetween, feetPerSecond, feetToMeters, hoursText, kphToMph, minutesBetween, mphToKph, overtime } from "./calculators";
+import { LawEntry, LawLibrary, UserReference } from "./lawSync";
 import { searchLaw } from "./lawSearch";
 import { offenseLevels } from "./lawText";
 import { Attribution, Fact, FiveW } from "./narrative";
@@ -29,7 +30,7 @@ function authorityOf(courtId: string): string {
   if (/app|ctapp|super|commw|distct/.test(courtId)) return "State intermediate appeals court: generally followed in that state unless the state's highest court says otherwise.";
   return "State highest court: binding in that state on state law.";
 }
-const KEYS = { reports: "reports", notes: "notebook", quals: "qualifications", policies: "policy_library", checks: "element_checks" } as const;
+const KEYS = { reports: "reports", notes: "notebook", quals: "qualifications", policies: "policy_library", checks: "element_checks", settings: "settings" } as const;
 
 /** One offense broken into its elements: each element quotes the official text, checked word for word on the phone. */
 export type ElementStatus = "met" | "not_shown" | "contradicted" | "unclear";
@@ -263,6 +264,85 @@ export async function runTool(name: string, args: Record<string, unknown>, ctx: 
     case "list_qualifications": {
       const quals = await ctx.io.read<{ name: string; expires: string; completed: string }[]>(KEYS.quals, []);
       return { result: quals.length ? quals.map((q) => ({ name: q.name, completed: q.completed, expires: q.expires })) : { none: "No qualifications recorded yet." }, effect: { label: "Open qualifications", href: "/quals" } };
+    }
+    case "add_qualification": {
+      const qName = str(args.name), expires = str(args.expires);
+      if (!qName || !/^\d{4}-\d{2}-\d{2}$/.test(expires)) return { result: { error: "Provide qualification name and YYYY-MM-DD expiration date." } };
+      const completed = /^\d{4}-\d{2}-\d{2}$/.test(str(args.completed)) ? str(args.completed) : new Date().toISOString().slice(0, 10);
+      const quals = await ctx.io.read<{ id: string; name: string; completed: string; expires: string }[]>(KEYS.quals, []);
+      await ctx.io.write(KEYS.quals, [{ id: ctx.io.uid(), name: qName, completed, expires }, ...quals]);
+      return { result: { saved: true, name: qName, expires }, effect: { label: "Open qualifications", href: "/quals" } };
+    }
+    case "bookmark_law": {
+      const hit = findByCitation(ctx.lib, ctx.juris, str(args.citation));
+      if (!hit) return { result: { error: "That citation wasn't found in the phone's verified law library." } };
+      const refs = await ctx.io.read<UserReference[]>("user_refs", []);
+      const exists = refs.some((r) => r.jurisdiction === hit.current.jurisdiction && r.citation === hit.current.citation);
+      if (!exists) {
+        await ctx.io.write("user_refs", [{
+          id: ctx.io.uid(), jurisdiction: hit.current.jurisdiction, citation: hit.current.citation,
+          title: hit.current.title, notes: str(args.notes) || hit.current.summary || "", sourceUrl: hit.current.official_source_url, addedAt: new Date().toISOString(),
+        }, ...refs]);
+      }
+      return { result: { bookmarked: true, citation: hit.current.citation, title: hit.current.title }, effect: { label: "Open bookmarks", href: "/law" } };
+    }
+    case "list_bookmarks": {
+      const refs = await ctx.io.read<UserReference[]>("user_refs", []);
+      return { result: refs.length ? refs.slice(0, 20).map((r) => ({ citation: r.citation, jurisdiction: r.jurisdiction, title: r.title })) : { none: "No bookmarked references yet." }, effect: { label: "Open bookmarks", href: "/law" } };
+    }
+    case "calculate": {
+      const kind = str(args.kind), a = str(args.a), b = str(args.b), c = str(args.c);
+      try {
+        if (kind === "shift_length") return { result: { shift_length: hoursText(minutesBetween(a, b)) }, effect: { label: "Open calculators", href: "/calc" } };
+        if (kind === "overtime") return { result: overtime(Number(a), Number(b || 40), Number(c || 0)), effect: { label: "Open calculators", href: "/calc" } };
+        if (kind === "days_between") return { result: { days: daysBetween(a, b || new Date().toISOString().slice(0, 10)) }, effect: { label: "Open calculators", href: "/calc" } };
+        if (kind === "mph_to_kph") return { result: { mph: Number(a), kph: mphToKph(Number(a)) } };
+        if (kind === "kph_to_mph") return { result: { kph: Number(a), mph: kphToMph(Number(a)) } };
+        if (kind === "feet_per_second") return { result: { mph: Number(a), feet_per_second: feetPerSecond(Number(a)) } };
+        if (kind === "feet_to_meters") return { result: { feet: Number(a), meters: feetToMeters(Number(a)) } };
+        return { result: { error: "Unsupported calculation kind." } };
+      } catch (e) {
+        return { result: { error: (e as Error).message } };
+      }
+    }
+    case "update_setting": {
+      const k = str(args.key), v = str(args.value);
+      const ALLOWED: Record<string, string[]> = {
+        theme: ["system", "dark", "light"], accent: ["steel", "slate", "amber", "green"],
+        density: ["comfortable", "compact"], textScale: ["default", "large"],
+        aiDetail: ["concise", "detailed"], person: ["first", "third"], timeFormat: ["24h", "12h"],
+        autoSpeak: ["true", "false"], voice: ["onyx", "nova", "alloy", "echo", "sage"],
+      };
+      if (!ALLOWED[k]?.includes(v)) return { result: { error: `Invalid setting or value. Allowed for ${k}: ${ALLOWED[k]?.join(", ") ?? "none"}` } };
+      const cur = await ctx.io.read<Record<string, unknown>>(KEYS.settings, {});
+      const parsed: unknown = k === "autoSpeak" ? v === "true" : v;
+      await ctx.io.write(KEYS.settings, { ...cur, [k]: parsed });
+      return { result: { updated: true, key: k, value: parsed }, effect: { label: "Open settings", href: "/settings" } };
+    }
+    case "search_documents": {
+      const ql = str(args.query).toLowerCase();
+      if (!ql) return { result: { error: "Provide a search query." } };
+      const [reports, notes, refs, scans] = await Promise.all([
+        ctx.io.read<Report[]>(KEYS.reports, []),
+        ctx.io.read<{ id: string; category: string; text: string; dueDate?: string }[]>(KEYS.notes, []),
+        ctx.io.read<UserReference[]>("user_refs", []),
+        ctx.io.read<{ id: string; title: string; notes?: string }[]>("scans", []),
+      ]);
+      return {
+        result: {
+          reports: reports.filter((r) => `${r.w.incidentType} ${r.w.location} ${r.narrative}`.toLowerCase().includes(ql)).slice(0, 5).map((r) => ({ id: r.id, type: r.w.incidentType, location: r.w.location, status: r.status })),
+          notes: notes.filter((n) => `${n.category} ${n.text}`.toLowerCase().includes(ql)).slice(0, 5).map((n) => ({ category: n.category, text: n.text, dueDate: n.dueDate })),
+          bookmarks: refs.filter((r) => `${r.citation} ${r.title} ${r.notes}`.toLowerCase().includes(ql)).slice(0, 5).map((r) => ({ citation: r.citation, title: r.title })),
+          scans: scans.filter((s) => `${s.title} ${s.notes ?? ""}`.toLowerCase().includes(ql)).slice(0, 5).map((s) => ({ id: s.id, title: s.title })),
+        },
+      };
+    }
+    case "start_statement": {
+      const mode = str(args.mode) === "verbatim" ? "verbatim" : "summary";
+      const list = await ctx.io.read<Record<string, unknown>[]>("statements", []);
+      const st = { id: ctx.io.uid(), mode, witnessName: str(args.witness_name), summary: str(args.summary), createdAt: new Date().toISOString(), practice: true, locked: false };
+      await ctx.io.write("statements", [st, ...list]);
+      return { result: { created: true, practice_mode: true, mode }, effect: { label: "Open statements", href: "/statements", go: true } };
     }
     case "start_training": {
       const id = str(args.live_call);

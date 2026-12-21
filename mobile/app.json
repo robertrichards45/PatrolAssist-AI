@@ -86,6 +86,12 @@
           "cameraPermission": "PatrolAssist uses the camera to scan documents you choose to capture.",
           "photosPermission": "PatrolAssist lets you pick photos of documents to scan."
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "PatrolAssist uses the microphone when you tap Talk to speak to the Assistant or describe a scene."
+        }
       ]
     ]
   }

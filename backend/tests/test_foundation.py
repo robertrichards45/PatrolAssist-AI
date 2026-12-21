@@ -178,3 +178,28 @@ def test_public_privacy_and_terms_pages(client):
     t = client.get("/terms")
     assert t.status_code == 200
     assert "PatrolAssist AI" in t.text and "No Legal Advice" in t.text
+
+
+def test_voice_transcribe_and_speak_endpoints(client):
+    assert client.post("/v1/ai/speak", json={"text": "Hello"}).status_code == 401
+    tok = client.post("/v1/auth/device", json={"device_id": "device-1234567890ab", "secret": "s" * 32}).json()["token"]
+    h = {"Authorization": f"Bearer {tok}"}
+    client.app.state.ai_transcribe = lambda raw, name, ct: "driver ran from the scene"
+    client.app.state.ai_speak = lambda text, voice: b"ID3fake-mp3"
+    r1 = client.post("/v1/ai/transcribe", headers=h, files={"file": ("speech.m4a", b"audio-bytes", "audio/m4a")})
+    assert r1.status_code == 200 and r1.json()["text"] == "driver ran from the scene"
+    r2 = client.post("/v1/ai/speak", headers=h, json={"text": "Check Georgia Code 40-6-270", "voice": "onyx"})
+    assert r2.status_code == 200 and r2.content == b"ID3fake-mp3" and r2.headers["content-type"] == "audio/mpeg"
+
+
+def test_logout_revokes_session_and_password_change(client):
+    r = client.post("/v1/auth/register", json={"email": "sec@example.com", "password": "old-password-1234"})
+    assert r.status_code == 200
+    tok = r.json()["token"]
+    h = {"Authorization": f"Bearer {tok}"}
+    assert client.get("/v1/me", headers=h).status_code == 200
+    assert client.post("/v1/auth/password", headers=h, json={"current_password": "wrong", "new_password": "new-password-5678"}).status_code == 401
+    assert client.post("/v1/auth/password", headers=h, json={"current_password": "old-password-1234", "new_password": "new-password-5678"}).status_code == 200
+    assert client.post("/v1/auth/logout", headers=h).status_code == 200
+    assert client.get("/v1/me", headers=h).status_code == 401
+    assert client.post("/v1/auth/login", json={"email": "sec@example.com", "password": "new-password-5678"}).status_code == 200
