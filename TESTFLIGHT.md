@@ -1,38 +1,21 @@
-# Putting PatrolAssist AI on TestFlight (no Mac needed)
+# Manual TestFlight signing: PatrolAssist AI
 
-GitHub's Mac machines build the app, sign it with your Apple Developer account, and upload it. You do the four setup steps once, from any browser on your PC.
+**Current policy (2026-12-21).** Existing App Store Connect app ID `ai.patrolassist.app` and Apple team are unchanged. GitHub Actions signs using an existing owner-approved Apple Distribution identity and the matching, app-specific App Store provisioning profile. It never requests automatic provisioning or revokes Apple resources. Missing or mismatched credentials stop the signed job, not the installed app. Do not uninstall existing TestFlight apps.
 
-## One-time setup
+## Secure one-time credential setup
 
-1. **Create the app record.** Go to [App Store Connect](https://appstoreconnect.apple.com) > Apps > **+** > New App.
-   - Platform: iOS. Name: **PatrolAssist AI**. Primary language: English (U.S.).
-   - Bundle ID: **ai.patrolassist.app**. If it isn't in the list, register it first at developer.apple.com > Certificates, Identifiers & Profiles > Identifiers > **+** > App IDs > App, with Explicit Bundle ID `ai.patrolassist.app`.
-   - SKU: anything, e.g. `patrolassist-ai`.
-2. **Create an API key.** App Store Connect > Users and Access > Integrations > App Store Connect API > Team Keys > **+**. Name it `GitHub TestFlight` and give it **Admin** access (Xcode needs it to create the signing certificate). Download the `.p8` file. Apple lets you download it **once**.
-3. **Find your Team ID** at developer.apple.com > Account > Membership details (10 characters).
-4. **Add four secrets to GitHub.** github.com/robertrichards45/PatrolAssist-AI > Settings > Secrets and variables > Actions > **New repository secret**:
+In this repository's Settings > Secrets and variables > Actions, retain the existing `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_KEY_P8` settings (Alice has the established non-secret ID defaults). Add these three repository secrets from the owner's secure local signing backup:
 
-   | Name | Value |
-   |---|---|
-   | `ASC_KEY_ID` | The key's ID from step 2 (e.g. `ABC123DEFG`) |
-   | `ASC_ISSUER_ID` | The Issuer ID shown above the keys list |
-   | `ASC_KEY_P8` | Open the `.p8` file in Notepad and paste **all** of it, including the BEGIN and END lines |
-   | `APPLE_TEAM_ID` | Your Team ID from step 3 |
+- `IOS_DISTRIBUTION_P12_BASE64`: base64 of the existing Apple Distribution .p12 identity with its private key. Use the identity matching the app profile; a public .cer is insufficient.
+- `IOS_DISTRIBUTION_P12_PASSWORD`: the .p12 password.
+- `IOS_PROVISIONING_PROFILE_BASE64`: base64 of the regenerated App Store profile for this exact app, not another app's profile.
 
-   Keep the `.p8` file somewhere safe and don't share it. Anyone with it can manage your apps.
+Never print or commit these values, extract them from another workflow's secret store, create a replacement certificate, or revoke certificates to address a mismatch. Use the existing local backup or an authorized signing administrator. Each profile is app-specific. Keep credentials only in GitHub's encrypted secrets and the owner's approved secure storage.
 
-## Each upload
+## Validation and upload
 
-1. GitHub > **Actions** > **TestFlight** > **Run workflow** > pick the branch > Run.
-2. It takes about 30–45 minutes. When it turns green, Apple takes another 10–30 minutes to process the build.
-3. App Store Connect > your app > **TestFlight**. The build appears there. Answer the export-compliance question if asked (the app declares it uses no non-exempt encryption).
-4. **Internal testing** (you and up to 100 people on your App Store Connect team): add yourself under Internal Testing and install the **TestFlight** app on your iPhone. No Apple review is needed.
-5. **External testing** (other departments, up to 10,000 testers by email or public link): create an external group and submit the build for Beta App Review. Apple usually responds within a day.
+Run the TestFlight workflow using the established trigger. Alice's signed job requires the testflight input on manual dispatch; pushes to main retain its existing upload policy. PatrolAssist's existing explicit manual and integration validation triggers remain intact. The workflow validates the App Store profile, expiry, exact team/app, and certificate fingerprint, then uses a temporary keychain and explicit Release target signing, exports and verifies the signed IPA, and uploads to TestFlight. No App Store production release or external group distribution is performed. Apple processing and device installation are separate checks.
 
-Each run gets a new build number automatically (1000 + the run number), so TestFlight never rejects an upload as a duplicate.
+Local logic check: `python3 scripts/manual-testflight.py --self-test`.
 
-## If a run fails
-
-- "Secret … is missing": recheck step 4. Names must match exactly.
-- "No profiles for 'ai.patrolassist.app'" or "Cloud signing permission error": the API key needs **Admin** access, and the bundle ID must be registered (step 1).
-- "job was not acquired": GitHub's Mac machines were busy. Run it again.
+If a signed run fails, inspect the exact diagnostic and resolve credentials or profile mismatch without changing Apple resources. Preserve existing installed apps and the working BeyondRep configuration.
