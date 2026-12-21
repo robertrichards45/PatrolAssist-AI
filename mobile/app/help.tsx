@@ -30,6 +30,7 @@ export default function HelpCenter() {
       <P>You do not need an account to use PatrolAssist. If you create a server account, you can delete it anytime in Settings → Agency server → Delete my account. To wipe all local data, go to Settings → Your data → Delete all data on this phone. Deleting an account does not automatically cancel an Apple App Store subscription.</P>
 
       <Group title="Support & legal">
+        <GroupRow icon="pulse-outline" title="System diagnostics" sub="Privacy-minimized 5-minute event log" onPress={() => router.push("/diagnostics")} />
         <GroupRow icon="chatbox-ellipses-outline" title="Report an issue or incorrect law" sub="Send feedback in Settings" onPress={() => router.push("/settings")} />
         <GroupRow icon="shield-checkmark-outline" title="Privacy policy" onPress={() => router.push("/privacy")} />
         <GroupRow icon="document-text-outline" title="Terms & disclaimers" onPress={() => router.push("/terms")} />
