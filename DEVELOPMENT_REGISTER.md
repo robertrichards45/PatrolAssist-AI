@@ -123,3 +123,4 @@ Constraints found so far:
 - Probe source workflow and law-staging branch for reviewing single-pack builds.
 - Known: scheduled law updates on Dec 17/21 had wi timeouts and mi cancelled (time limit); others published.
 - Build 1017 (1.3.0, California + build fix + search feedback) uploaded 2026-12-22 ~05:30 ET.
+- 2026-12-22 automation: scheduled workflows on main now check out live-calls (law updates Mon/Thu 08:23 UTC incl. California, time limit 345 min; nightly CI 07:17 UTC; weekly real-AI suite Mon 09:41 UTC; hourly Server health opening/closing a 'Server down' issue). Health check verified. A full published law update was started from live-calls to prove the path. California's Jan 1 amendments clear automatically on the Thu Jan 1 run.
