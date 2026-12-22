@@ -95,6 +95,8 @@ PUBLISHERS = {
            "Ohio Revised Code from codes.ohio.gov, with each section's effective date. Authenticated PDFs are on codes.ohio.gov. Reference only."),
     "ga": ("Georgia Code Revision Commission (via Public.Resource.Org)",
            "Official Code of Georgia statute text from the State's release files, republished by Public.Resource.Org. The release date is shown on every section; Georgia's newest bulk release is from November 2022, so recent amendments may be missing. Check the official code before charging. Reference only."),
+    "ca": ("California Legislative Counsel",
+           "California codes from the Legislative Counsel's bulk database (downloads.leginfo.legislature.ca.gov), the version of each section in effect on the build date. California sections have no official headings; each title is the heading of its chapter or article. Reference only."),
     "nc": ("North Carolina General Assembly",
            "North Carolina General Statutes from ncleg.gov, current through the session law shown. The website copy is not the official printed set. Reference only."),
 }

@@ -882,5 +882,139 @@
   },
   "pack": "ga",
   "interval_minutes": 10080
+ },
+ {
+  "source_id": "ca-leginfo",
+  "jurisdiction": "US-CA",
+  "url": "https://downloads.leginfo.legislature.ca.gov/",
+  "adapter": "ca_codes",
+  "pack": "ca",
+  "interval_minutes": 1440,
+  "title_hint": "Penal Code (all)",
+  "options": {
+   "code": "PEN"
+  }
+ },
+ {
+  "source_id": "ca-leginfo",
+  "jurisdiction": "US-CA",
+  "url": "https://downloads.leginfo.legislature.ca.gov/",
+  "adapter": "ca_codes",
+  "pack": "ca",
+  "interval_minutes": 1440,
+  "title_hint": "Vehicle Code: definitions, registration, licenses, insurance, accidents, rules of the road, DUI, offenses",
+  "options": {
+   "code": "VEH",
+   "ranges": [
+    [
+     100,
+     680.99
+    ],
+    [
+     4000,
+     4465.99
+    ],
+    [
+     12500,
+     15326.99
+    ],
+    [
+     16000,
+     16078.99
+    ],
+    [
+     20000,
+     20019.99
+    ],
+    [
+     21000,
+     23336.99
+    ],
+    [
+     23500,
+     23690.99
+    ],
+    [
+     40000,
+     40616.99
+    ]
+   ]
+  }
+ },
+ {
+  "source_id": "ca-leginfo",
+  "jurisdiction": "US-CA",
+  "url": "https://downloads.leginfo.legislature.ca.gov/",
+  "adapter": "ca_codes",
+  "pack": "ca",
+  "interval_minutes": 1440,
+  "title_hint": "Health and Safety Code: Uniform Controlled Substances Act (11000-11651)",
+  "options": {
+   "code": "HSC",
+   "ranges": [
+    [
+     11000,
+     11651.99
+    ]
+   ]
+  }
+ },
+ {
+  "source_id": "ca-leginfo",
+  "jurisdiction": "US-CA",
+  "url": "https://downloads.leginfo.legislature.ca.gov/",
+  "adapter": "ca_codes",
+  "pack": "ca",
+  "interval_minutes": 1440,
+  "title_hint": "Business and Professions Code: alcohol offenses (25600-25668)",
+  "options": {
+   "code": "BPC",
+   "ranges": [
+    [
+     25600,
+     25668.99
+    ]
+   ]
+  }
+ },
+ {
+  "source_id": "ca-leginfo",
+  "jurisdiction": "US-CA",
+  "url": "https://downloads.leginfo.legislature.ca.gov/",
+  "adapter": "ca_codes",
+  "pack": "ca",
+  "interval_minutes": 1440,
+  "title_hint": "Welfare and Institutions Code: minors taken into custody (601-628), mental health holds (5150-5157)",
+  "options": {
+   "code": "WIC",
+   "ranges": [
+    [
+     601,
+     628.99
+    ],
+    [
+     5150,
+     5157.99
+    ]
+   ]
+  }
+ },
+ {
+  "source_id": "ca-leginfo",
+  "jurisdiction": "US-CA",
+  "url": "https://downloads.leginfo.legislature.ca.gov/",
+  "adapter": "ca_codes",
+  "pack": "ca",
+  "interval_minutes": 1440,
+  "title_hint": "Family Code: Domestic Violence Prevention Act (6200-6460)",
+  "options": {
+   "code": "FAM",
+   "ranges": [
+    [
+     6200,
+     6460.99
+    ]
+   ]
+  }
  }
 ]

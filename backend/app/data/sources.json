@@ -1,863 +1,863 @@
 [
-  {
-    "id": "govinfo",
-    "name": "GovInfo",
-    "url": "https://www.govinfo.gov/",
-    "jurisdiction": "US-FED",
-    "source_type": "official_publication",
-    "access_methods": [
-      "api",
-      "bulk",
-      "rss"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
-  },
-  {
-    "id": "govinfo-dev",
-    "name": "GovInfo Developer Hub",
-    "url": "https://www.govinfo.gov/developers",
-    "jurisdiction": "US-FED",
-    "source_type": "official_publication",
-    "access_methods": [
-      "api"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
-  },
-  {
-    "id": "congress",
-    "name": "Congress.gov",
-    "url": "https://www.congress.gov/",
-    "jurisdiction": "US-FED",
-    "source_type": "legislative_tracking",
-    "access_methods": [
-      "api"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
-  },
-  {
-    "id": "uscode",
-    "name": "United States Code (OLRC)",
-    "url": "https://uscode.house.gov/",
-    "jurisdiction": "US-FED",
-    "source_type": "statutory_code",
-    "access_methods": [
-      "bulk"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official U.S. Code (OLRC). Monitored via the download page's current release point. Verify terms, then mark verified in the owner portal to auto-publish."
-  },
-  {
-    "id": "fedreg",
-    "name": "Federal Register",
-    "url": "https://www.federalregister.gov/",
-    "jurisdiction": "US-FED",
-    "source_type": "regulatory_register",
-    "access_methods": [
-      "api",
-      "rss"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
-  },
-  {
-    "id": "ecfr",
-    "name": "Electronic Code of Federal Regulations",
-    "url": "https://www.ecfr.gov/",
-    "jurisdiction": "US-FED",
-    "source_type": "regulatory_code",
-    "access_methods": [
-      "api"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
-  },
-  {
-    "id": "scotus",
-    "name": "Supreme Court of the United States",
-    "url": "https://www.supremecourt.gov/",
-    "jurisdiction": "US-FED",
-    "source_type": "court",
-    "access_methods": [
-      "website"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
-  },
-  {
-    "id": "uscourts",
-    "name": "United States Courts",
-    "url": "https://www.uscourts.gov/",
-    "jurisdiction": "US-FED",
-    "source_type": "court",
-    "access_methods": [
-      "website"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
-  },
-  {
-    "id": "doj",
-    "name": "Department of Justice",
-    "url": "https://www.justice.gov/",
-    "jurisdiction": "US-FED",
-    "source_type": "agency_publication",
-    "access_methods": [
-      "website"
-    ],
-    "status": "candidate",
-    "reliability_tier": 2,
-    "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
-  },
-  {
-    "id": "tx-tlc",
-    "name": "Texas Constitution and Statutes (Texas Legislative Council)",
-    "url": "https://statutes.capitol.texas.gov/",
-    "jurisdiction": "US-TX",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "bulk"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Official statutes published by the Texas Legislative Council. Whole-code HTML zips at https://tcss.legis.texas.gov/resources/zips/<CODE>.htm.zip, one file per chapter, updated as new laws take effect. Verified Nov 2026."
-  },
-  {
-    "id": "fl-senate",
-    "name": "Florida Statutes (The Florida Senate)",
-    "url": "https://www.flsenate.gov/Laws/Statutes",
-    "jurisdiction": "US-FL",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Florida Statutes published by the Florida Legislature, one page per chapter (/Laws/Statutes/<year>/Chapter<n>/All). The monitor reads the edition index and moves to each new annual edition. Florida public records can't be copyrighted (Art. I \u00a724; s. 119.011). Verified Nov 2026."
-  },
-  {
-    "id": "nc-ga",
-    "name": "North Carolina General Statutes (NC General Assembly)",
-    "url": "https://www.ncleg.gov/Laws/GeneralStatutes",
-    "jurisdiction": "US-NC",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "General Statutes published by the NC General Assembly, one HTML file per chapter (/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_<n>.html), updated as session laws are codified. The GS index shows 'changes through S.L. ####-##'. The website copy is labeled 'not official'; the official copy is the printed set. Verified Nov 2026."
-  },
-  {
-    "id": "va-dlas",
-    "name": "Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems)",
-    "url": "https://law.lis.virginia.gov/vacode/",
-    "jurisdiction": "US-VA",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "api"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Virginia Law web services (law.lis.virginia.gov/api/CoV...Json), one section per request. The online Code excludes the publisher's copyrighted annotations; statute text only. Verified Nov 2026."
-  },
-  {
-    "id": "az-leg",
-    "name": "Arizona Revised Statutes (Arizona State Legislature)",
-    "url": "https://www.azleg.gov/arstitle/",
-    "jurisdiction": "US-AZ",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Title pages list each section; sections are HTML pages from the Arizona Legislative Council with a creation date. Verified Nov 2026."
-  },
-  {
-    "id": "wa-leg",
-    "name": "Revised Code of Washington (Washington State Legislature)",
-    "url": "https://app.leg.wa.gov/rcw/",
-    "jurisdiction": "US-WA",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Full-chapter pages (default.aspx?cite=<chapter>&full=true) from the Office of the Code Reviser. History and notes are dropped. Verified Nov 2026."
-  },
-  {
-    "id": "oh-lsc",
-    "name": "Ohio Revised Code (Ohio Legislative Service Commission)",
-    "url": "https://codes.ohio.gov/ohio-revised-code",
-    "jurisdiction": "US-OH",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Chapter pages with each section's text, effective date and latest legislation; authenticated PDFs are linked per section. Verified Nov 2026."
-  },
-  {
-    "id": "mi-leg",
-    "name": "Michigan Compiled Laws (Michigan Legislature)",
-    "url": "https://www.legislature.mi.gov/Laws/ChapterIndex",
-    "jurisdiction": "US-MI",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "One page per section with the full history line (effective dates per amendment); act and division pages list the sections. Verified Nov 2026."
-  },
-  {
-    "id": "co-olls",
-    "name": "Colorado Revised Statutes (Office of Legislative Legal Services)",
-    "url": "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
-    "jurisdiction": "US-CO",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Uncertified per-title HTML printouts published by OLLS each year (olls.info/crs/crs<year>-title-<n>.htm); section history ('Source:') gives effective dates. Annotations are skipped. The URL changes each year. Verified Nov 2026."
-  },
-  {
-    "id": "pa-lrb",
-    "name": "Pennsylvania Consolidated Statutes (Legislative Reference Bureau, palegis.us)",
-    "url": "https://www.palegis.us/statutes/consolidated",
-    "jurisdiction": "US-PA",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Title and chapter HTML served in the statute viewer's iframe (view-statute?iFrame=true&txtType=HTM&ttl=N[&chpt=NNN.]); history lines give enactment and effective dates. Unconsolidated acts (Controlled Substance Act, Liquor Code, Vehicle Code is consolidated) are not here. Verified Nov 2026."
-  },
-  {
-    "id": "mo-revisor",
-    "name": "Revised Statutes of Missouri (Joint Committee on Legislative Research, Revisor of Statutes)",
-    "url": "https://revisor.mo.gov/main/Home.aspx",
-    "jurisdiction": "US-MO",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Chapter pages list every enactment of each section with its effective date (including delayed-effective versions); section pages by bid. The version in effect on the build date is kept. Verified Nov 2026."
-  },
-  {
-    "id": "wi-lrb",
-    "name": "Wisconsin Statutes (Legislative Reference Bureau, docs.legis.wisconsin.gov)",
-    "url": "https://docs.legis.wisconsin.gov/statutes/prefaces/toc",
-    "jurisdiction": "US-WI",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Per-statute pages return a window of structured elements (section, subsections, history, annotations); chapter pages list the sections. Annotations are skipped. Verified Nov 2026."
-  },
-  {
-    "id": "mn-revisor",
-    "name": "Minnesota Statutes (Office of the Revisor of Statutes)",
-    "url": "https://www.revisor.mn.gov/statutes/",
-    "jurisdiction": "US-MN",
-    "source_type": "official_codified_law",
-    "access_methods": [
-      "html"
-    ],
-    "status": "active",
-    "reliability_tier": 1,
-    "notes": "Whole chapters at /statutes/cite/<chapter>/full with sections, subdivisions and history. Verified Nov 2026."
-  },
-  {
-    "id": "ga-ocga-pro",
-    "name": "Official Code of Georgia (State release files, republished by Public.Resource.Org)",
-    "url": "https://archive.org/details/gov.ga.ocga.2018",
-    "jurisdiction": "US-GA",
-    "source_type": "official_publication",
-    "access_methods": [
-      "bulk"
-    ],
-    "status": "candidate",
-    "reliability_tier": 2,
-    "notes": "The State's own O.C.G.A. release files as republished by Public.Resource.Org (statute text is public domain: Georgia v. Public.Resource.Org, 2020). Verify the newest release before marking verified."
-  },
-  {
-    "id": "al-legislature",
-    "name": "Code of Alabama (Alabama Legislature)",
-    "url": "https://alisondb.legislature.state.al.us/alison/CodeOfAlabama/1975/coatoc.htm",
-    "jurisdiction": "US-AL",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ak-legislature",
-    "name": "Alaska Statutes (Alaska Legislature)",
-    "url": "https://www.akleg.gov/basis/statutes.asp",
-    "jurisdiction": "US-AK",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ar-legislature",
-    "name": "Arkansas Code (Arkansas Legislature)",
-    "url": "https://www.arkleg.state.ar.us/Acts/SearchByRange",
-    "jurisdiction": "US-AR",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ca-leginfo",
-    "name": "California Legislative Information (Penal & Vehicle Codes)",
-    "url": "https://leginfo.legislature.ca.gov/faces/codes.xhtml",
-    "jurisdiction": "US-CA",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ct-cga",
-    "name": "Connecticut General Statutes (CGA)",
-    "url": "https://www.cga.ct.gov/current/pub/titles.htm",
-    "jurisdiction": "US-CT",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "de-code",
-    "name": "Delaware Code Online",
-    "url": "https://delcode.delaware.gov/",
-    "jurisdiction": "US-DE",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "hi-capitol",
-    "name": "Hawaii Revised Statutes (Hawaii Legislature)",
-    "url": "https://www.capitol.hawaii.gov/hrscurrent/",
-    "jurisdiction": "US-HI",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "id-legislature",
-    "name": "Idaho Statutes (Idaho Legislature)",
-    "url": "https://legislature.idaho.gov/statutesrules/idstat/",
-    "jurisdiction": "US-ID",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "il-ilga",
-    "name": "Illinois Compiled Statutes (ILGA)",
-    "url": "https://www.ilga.gov/legislation/ilcs/ilcs.asp",
-    "jurisdiction": "US-IL",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "in-iga",
-    "name": "Indiana Code (Indiana General Assembly)",
-    "url": "https://iga.in.gov/laws/2024/ic/titles/1",
-    "jurisdiction": "US-IN",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ia-legis",
-    "name": "Iowa Code (Iowa Legislature)",
-    "url": "https://www.legis.iowa.gov/law/statutory",
-    "jurisdiction": "US-IA",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ks-revisor",
-    "name": "Kansas Statutes (Office of Revisor of Statutes)",
-    "url": "https://www.ksrevisor.org/ksa.html",
-    "jurisdiction": "US-KS",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ky-lrc",
-    "name": "Kentucky Revised Statutes (LRC)",
-    "url": "https://apps.legislature.ky.gov/law/statutes/",
-    "jurisdiction": "US-KY",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "la-legis",
-    "name": "Louisiana Revised Statutes (Louisiana Legislature)",
-    "url": "https://www.legis.la.gov/legis/Laws_Toc.aspx?folder=75",
-    "jurisdiction": "US-LA",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "me-legislature",
-    "name": "Maine Revised Statutes (Maine Legislature)",
-    "url": "https://legislature.maine.gov/statutes/",
-    "jurisdiction": "US-ME",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "md-mgaleg",
-    "name": "Maryland Code (Maryland General Assembly)",
-    "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/Statutes",
-    "jurisdiction": "US-MD",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ma-malegislature",
-    "name": "Massachusetts General Laws (MA Legislature)",
-    "url": "https://malegislature.gov/Laws/GeneralLaws",
-    "jurisdiction": "US-MA",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ms-legislature",
-    "name": "Mississippi Code (Mississippi Legislature)",
-    "url": "https://www.legislature.ms.gov/laws-and-statutes/",
-    "jurisdiction": "US-MS",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "mt-leg",
-    "name": "Montana Code Annotated (MT Legislature)",
-    "url": "https://leg.mt.gov/bills/mca/index.html",
-    "jurisdiction": "US-MT",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ne-legislature",
-    "name": "Nebraska Revised Statutes (NE Legislature)",
-    "url": "https://nebraskalegislature.gov/laws/browse-statutes.php",
-    "jurisdiction": "US-NE",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "nv-leg",
-    "name": "Nevada Revised Statutes (NV Legislature)",
-    "url": "https://www.leg.state.nv.us/NRS/",
-    "jurisdiction": "US-NV",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "nh-gencourt",
-    "name": "New Hampshire Revised Statutes Annotated",
-    "url": "https://www.gencourt.state.nh.us/rsa/html/indexes/",
-    "jurisdiction": "US-NH",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "nj-njleg",
-    "name": "New Jersey Statutes (NJ Legislature)",
-    "url": "https://www.njleg.state.nj.us/laws-and-statutes",
-    "jurisdiction": "US-NJ",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "nm-nmlegis",
-    "name": "New Mexico Statutes Annotated (NMOneSource)",
-    "url": "https://nmonesource.com/nmos/nmsa/en/nav_date.do",
-    "jurisdiction": "US-NM",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ny-nysenate",
-    "name": "Laws of New York (NY Senate / Legislature)",
-    "url": "https://www.nysenate.gov/legislation/laws/all",
-    "jurisdiction": "US-NY",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "nd-legis",
-    "name": "North Dakota Century Code (ND Legislature)",
-    "url": "https://www.ndlegis.gov/general-information/north-dakota-century-code",
-    "jurisdiction": "US-ND",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ok-oscn",
-    "name": "Oklahoma Statutes (OSCN / OK Legislature)",
-    "url": "https://www.oscn.net/applications/oscn/index.asp?ftdb=STOKST",
-    "jurisdiction": "US-OK",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "or-oregonlegislature",
-    "name": "Oregon Revised Statutes (OR Legislature)",
-    "url": "https://www.oregonlegislature.gov/bills_laws/Pages/ORS.aspx",
-    "jurisdiction": "US-OR",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ri-rilin",
-    "name": "Rhode Island General Laws (RI Legislature)",
-    "url": "https://webserver.rilegislature.gov/Statutes/",
-    "jurisdiction": "US-RI",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "sc-scstatehouse",
-    "name": "South Carolina Code of Laws (SC Legislature)",
-    "url": "https://www.scstatehouse.gov/code/statmast.php",
-    "jurisdiction": "US-SC",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "sd-sdlegislature",
-    "name": "South Dakota Codified Laws (SD Legislature)",
-    "url": "https://sdlegislature.gov/Statutes/Codified_Laws",
-    "jurisdiction": "US-SD",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "tn-capitol",
-    "name": "Tennessee Code Annotated (TN General Assembly)",
-    "url": "https://www.capitol.tn.gov/Bills/laws/TNCODE.html",
-    "jurisdiction": "US-TN",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ut-le",
-    "name": "Utah Code (Utah State Legislature)",
-    "url": "https://le.utah.gov/xcode/code.html",
-    "jurisdiction": "US-UT",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "vt-legislature",
-    "name": "Vermont Statutes Online (VT Legislature)",
-    "url": "https://legislature.vermont.gov/statutes/",
-    "jurisdiction": "US-VT",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "wv-wvlegislature",
-    "name": "West Virginia Code (WV Legislature)",
-    "url": "https://code.wvlegislature.gov/",
-    "jurisdiction": "US-WV",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "wy-wyoleg",
-    "name": "Wyoming Statutes (WY Legislature)",
-    "url": "https://wyoleg.gov/StateStatutes/Statutes",
-    "jurisdiction": "US-WY",
-    "source_type": "state_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "dc-code",
-    "name": "Code of the District of Columbia (DC Council)",
-    "url": "https://code.dccouncil.gov/",
-    "jurisdiction": "US-DC",
-    "source_type": "district_code",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "pr-osl",
-    "name": "Laws of Puerto Rico (Office of Legislative Services)",
-    "url": "https://bvirtualogp.pr.gov/",
-    "jurisdiction": "US-PR",
-    "source_type": "territory_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "gu-compiler",
-    "name": "Guam Code Annotated (Compiler of Laws)",
-    "url": "https://www.guamcourts.org/CompilerofLaws/gca.html",
-    "jurisdiction": "US-GU",
-    "source_type": "territory_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "vi-legvi",
-    "name": "Virgin Islands Code (Legislature of the USVI)",
-    "url": "https://www.legvi.org/",
-    "jurisdiction": "US-VI",
-    "source_type": "territory_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "as-asbar",
-    "name": "American Samoa Code Annotated",
-    "url": "https://new.asbar.org/code-annotated/",
-    "jurisdiction": "US-AS",
-    "source_type": "territory_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "mp-cnmilaw",
-    "name": "Commonwealth Code (CNMI Law Revision Commission)",
-    "url": "https://www.cnmilaw.org/cmc.php",
-    "jurisdiction": "US-MP",
-    "source_type": "territory_legislature",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  },
-  {
-    "id": "ucmj-dod-jsc",
-    "name": "UCMJ & Manual for Courts-Martial (DoD Joint Service Committee)",
-    "url": "https://jsc.defense.gov/Military-Law/Current-Publications-and-Updates/",
-    "jurisdiction": "US-MIL",
-    "source_type": "federal_military",
-    "access_methods": [
-      "html"
-    ],
-    "status": "candidate",
-    "reliability_tier": 1,
-    "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
-  }
+ {
+  "id": "govinfo",
+  "name": "GovInfo",
+  "url": "https://www.govinfo.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "official_publication",
+  "access_methods": [
+   "api",
+   "bulk",
+   "rss"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "govinfo-dev",
+  "name": "GovInfo Developer Hub",
+  "url": "https://www.govinfo.gov/developers",
+  "jurisdiction": "US-FED",
+  "source_type": "official_publication",
+  "access_methods": [
+   "api"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "congress",
+  "name": "Congress.gov",
+  "url": "https://www.congress.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "legislative_tracking",
+  "access_methods": [
+   "api"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "uscode",
+  "name": "United States Code (OLRC)",
+  "url": "https://uscode.house.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "statutory_code",
+  "access_methods": [
+   "bulk"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official U.S. Code (OLRC). Monitored via the download page's current release point. Verify terms, then mark verified in the owner portal to auto-publish."
+ },
+ {
+  "id": "fedreg",
+  "name": "Federal Register",
+  "url": "https://www.federalregister.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "regulatory_register",
+  "access_methods": [
+   "api",
+   "rss"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "ecfr",
+  "name": "Electronic Code of Federal Regulations",
+  "url": "https://www.ecfr.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "regulatory_code",
+  "access_methods": [
+   "api"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "scotus",
+  "name": "Supreme Court of the United States",
+  "url": "https://www.supremecourt.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "court",
+  "access_methods": [
+   "website"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "uscourts",
+  "name": "United States Courts",
+  "url": "https://www.uscourts.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "court",
+  "access_methods": [
+   "website"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "doj",
+  "name": "Department of Justice",
+  "url": "https://www.justice.gov/",
+  "jurisdiction": "US-FED",
+  "source_type": "agency_publication",
+  "access_methods": [
+   "website"
+  ],
+  "status": "candidate",
+  "reliability_tier": 2,
+  "notes": "From V2.0 directive. Verify URL, terms, access method and completeness before enabling ingestion."
+ },
+ {
+  "id": "tx-tlc",
+  "name": "Texas Constitution and Statutes (Texas Legislative Council)",
+  "url": "https://statutes.capitol.texas.gov/",
+  "jurisdiction": "US-TX",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "bulk"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Official statutes published by the Texas Legislative Council. Whole-code HTML zips at https://tcss.legis.texas.gov/resources/zips/<CODE>.htm.zip, one file per chapter, updated as new laws take effect. Verified Nov 2026."
+ },
+ {
+  "id": "fl-senate",
+  "name": "Florida Statutes (The Florida Senate)",
+  "url": "https://www.flsenate.gov/Laws/Statutes",
+  "jurisdiction": "US-FL",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Florida Statutes published by the Florida Legislature, one page per chapter (/Laws/Statutes/<year>/Chapter<n>/All). The monitor reads the edition index and moves to each new annual edition. Florida public records can't be copyrighted (Art. I §24; s. 119.011). Verified Nov 2026."
+ },
+ {
+  "id": "nc-ga",
+  "name": "North Carolina General Statutes (NC General Assembly)",
+  "url": "https://www.ncleg.gov/Laws/GeneralStatutes",
+  "jurisdiction": "US-NC",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "General Statutes published by the NC General Assembly, one HTML file per chapter (/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_<n>.html), updated as session laws are codified. The GS index shows 'changes through S.L. ####-##'. The website copy is labeled 'not official'; the official copy is the printed set. Verified Nov 2026."
+ },
+ {
+  "id": "va-dlas",
+  "name": "Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems)",
+  "url": "https://law.lis.virginia.gov/vacode/",
+  "jurisdiction": "US-VA",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "api"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Virginia Law web services (law.lis.virginia.gov/api/CoV...Json), one section per request. The online Code excludes the publisher's copyrighted annotations; statute text only. Verified Nov 2026."
+ },
+ {
+  "id": "az-leg",
+  "name": "Arizona Revised Statutes (Arizona State Legislature)",
+  "url": "https://www.azleg.gov/arstitle/",
+  "jurisdiction": "US-AZ",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Title pages list each section; sections are HTML pages from the Arizona Legislative Council with a creation date. Verified Nov 2026."
+ },
+ {
+  "id": "wa-leg",
+  "name": "Revised Code of Washington (Washington State Legislature)",
+  "url": "https://app.leg.wa.gov/rcw/",
+  "jurisdiction": "US-WA",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Full-chapter pages (default.aspx?cite=<chapter>&full=true) from the Office of the Code Reviser. History and notes are dropped. Verified Nov 2026."
+ },
+ {
+  "id": "oh-lsc",
+  "name": "Ohio Revised Code (Ohio Legislative Service Commission)",
+  "url": "https://codes.ohio.gov/ohio-revised-code",
+  "jurisdiction": "US-OH",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Chapter pages with each section's text, effective date and latest legislation; authenticated PDFs are linked per section. Verified Nov 2026."
+ },
+ {
+  "id": "mi-leg",
+  "name": "Michigan Compiled Laws (Michigan Legislature)",
+  "url": "https://www.legislature.mi.gov/Laws/ChapterIndex",
+  "jurisdiction": "US-MI",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "One page per section with the full history line (effective dates per amendment); act and division pages list the sections. Verified Nov 2026."
+ },
+ {
+  "id": "co-olls",
+  "name": "Colorado Revised Statutes (Office of Legislative Legal Services)",
+  "url": "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
+  "jurisdiction": "US-CO",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Uncertified per-title HTML printouts published by OLLS each year (olls.info/crs/crs<year>-title-<n>.htm); section history ('Source:') gives effective dates. Annotations are skipped. The URL changes each year. Verified Nov 2026."
+ },
+ {
+  "id": "pa-lrb",
+  "name": "Pennsylvania Consolidated Statutes (Legislative Reference Bureau, palegis.us)",
+  "url": "https://www.palegis.us/statutes/consolidated",
+  "jurisdiction": "US-PA",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Title and chapter HTML served in the statute viewer's iframe (view-statute?iFrame=true&txtType=HTM&ttl=N[&chpt=NNN.]); history lines give enactment and effective dates. Unconsolidated acts (Controlled Substance Act, Liquor Code, Vehicle Code is consolidated) are not here. Verified Nov 2026."
+ },
+ {
+  "id": "mo-revisor",
+  "name": "Revised Statutes of Missouri (Joint Committee on Legislative Research, Revisor of Statutes)",
+  "url": "https://revisor.mo.gov/main/Home.aspx",
+  "jurisdiction": "US-MO",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Chapter pages list every enactment of each section with its effective date (including delayed-effective versions); section pages by bid. The version in effect on the build date is kept. Verified Nov 2026."
+ },
+ {
+  "id": "wi-lrb",
+  "name": "Wisconsin Statutes (Legislative Reference Bureau, docs.legis.wisconsin.gov)",
+  "url": "https://docs.legis.wisconsin.gov/statutes/prefaces/toc",
+  "jurisdiction": "US-WI",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Per-statute pages return a window of structured elements (section, subsections, history, annotations); chapter pages list the sections. Annotations are skipped. Verified Nov 2026."
+ },
+ {
+  "id": "mn-revisor",
+  "name": "Minnesota Statutes (Office of the Revisor of Statutes)",
+  "url": "https://www.revisor.mn.gov/statutes/",
+  "jurisdiction": "US-MN",
+  "source_type": "official_codified_law",
+  "access_methods": [
+   "html"
+  ],
+  "status": "active",
+  "reliability_tier": 1,
+  "notes": "Whole chapters at /statutes/cite/<chapter>/full with sections, subdivisions and history. Verified Nov 2026."
+ },
+ {
+  "id": "ga-ocga-pro",
+  "name": "Official Code of Georgia (State release files, republished by Public.Resource.Org)",
+  "url": "https://archive.org/details/gov.ga.ocga.2018",
+  "jurisdiction": "US-GA",
+  "source_type": "official_publication",
+  "access_methods": [
+   "bulk"
+  ],
+  "status": "candidate",
+  "reliability_tier": 2,
+  "notes": "The State's own O.C.G.A. release files as republished by Public.Resource.Org (statute text is public domain: Georgia v. Public.Resource.Org, 2020). Verify the newest release before marking verified."
+ },
+ {
+  "id": "al-legislature",
+  "name": "Code of Alabama (Alabama Legislature)",
+  "url": "https://alisondb.legislature.state.al.us/alison/CodeOfAlabama/1975/coatoc.htm",
+  "jurisdiction": "US-AL",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ak-legislature",
+  "name": "Alaska Statutes (Alaska Legislature)",
+  "url": "https://www.akleg.gov/basis/statutes.asp",
+  "jurisdiction": "US-AK",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ar-legislature",
+  "name": "Arkansas Code (Arkansas Legislature)",
+  "url": "https://www.arkleg.state.ar.us/Acts/SearchByRange",
+  "jurisdiction": "US-AR",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ca-leginfo",
+  "name": "California codes (Legislative Counsel bulk database)",
+  "url": "https://downloads.leginfo.legislature.ca.gov/",
+  "jurisdiction": "US-CA",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "bulk_zip"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "The Legislature's weekly database export (pubinfo_<session>.zip): LAW_SECTION_TBL.dat + CAML .lob text, LAW_TOC_TBL.dat headings. leginfo.legislature.ca.gov pages block automated access (Cloudflare challenge), so the bulk site is used. Adapter: ca_codes. Status stays candidate until the first built pack is reviewed."
+ },
+ {
+  "id": "ct-cga",
+  "name": "Connecticut General Statutes (CGA)",
+  "url": "https://www.cga.ct.gov/current/pub/titles.htm",
+  "jurisdiction": "US-CT",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "de-code",
+  "name": "Delaware Code Online",
+  "url": "https://delcode.delaware.gov/",
+  "jurisdiction": "US-DE",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "hi-capitol",
+  "name": "Hawaii Revised Statutes (Hawaii Legislature)",
+  "url": "https://www.capitol.hawaii.gov/hrscurrent/",
+  "jurisdiction": "US-HI",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "id-legislature",
+  "name": "Idaho Statutes (Idaho Legislature)",
+  "url": "https://legislature.idaho.gov/statutesrules/idstat/",
+  "jurisdiction": "US-ID",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "il-ilga",
+  "name": "Illinois Compiled Statutes (ILGA)",
+  "url": "https://www.ilga.gov/legislation/ilcs/ilcs.asp",
+  "jurisdiction": "US-IL",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "in-iga",
+  "name": "Indiana Code (Indiana General Assembly)",
+  "url": "https://iga.in.gov/laws/2024/ic/titles/1",
+  "jurisdiction": "US-IN",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ia-legis",
+  "name": "Iowa Code (Iowa Legislature)",
+  "url": "https://www.legis.iowa.gov/law/statutory",
+  "jurisdiction": "US-IA",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ks-revisor",
+  "name": "Kansas Statutes (Office of Revisor of Statutes)",
+  "url": "https://www.ksrevisor.org/ksa.html",
+  "jurisdiction": "US-KS",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ky-lrc",
+  "name": "Kentucky Revised Statutes (LRC)",
+  "url": "https://apps.legislature.ky.gov/law/statutes/",
+  "jurisdiction": "US-KY",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "la-legis",
+  "name": "Louisiana Revised Statutes (Louisiana Legislature)",
+  "url": "https://www.legis.la.gov/legis/Laws_Toc.aspx?folder=75",
+  "jurisdiction": "US-LA",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "me-legislature",
+  "name": "Maine Revised Statutes (Maine Legislature)",
+  "url": "https://legislature.maine.gov/statutes/",
+  "jurisdiction": "US-ME",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "md-mgaleg",
+  "name": "Maryland Code (Maryland General Assembly)",
+  "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/Statutes",
+  "jurisdiction": "US-MD",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ma-malegislature",
+  "name": "Massachusetts General Laws (MA Legislature)",
+  "url": "https://malegislature.gov/Laws/GeneralLaws",
+  "jurisdiction": "US-MA",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ms-legislature",
+  "name": "Mississippi Code (Mississippi Legislature)",
+  "url": "https://www.legislature.ms.gov/laws-and-statutes/",
+  "jurisdiction": "US-MS",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "mt-leg",
+  "name": "Montana Code Annotated (MT Legislature)",
+  "url": "https://leg.mt.gov/bills/mca/index.html",
+  "jurisdiction": "US-MT",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ne-legislature",
+  "name": "Nebraska Revised Statutes (NE Legislature)",
+  "url": "https://nebraskalegislature.gov/laws/browse-statutes.php",
+  "jurisdiction": "US-NE",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "nv-leg",
+  "name": "Nevada Revised Statutes (NV Legislature)",
+  "url": "https://www.leg.state.nv.us/NRS/",
+  "jurisdiction": "US-NV",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "nh-gencourt",
+  "name": "New Hampshire Revised Statutes Annotated",
+  "url": "https://www.gencourt.state.nh.us/rsa/html/indexes/",
+  "jurisdiction": "US-NH",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "nj-njleg",
+  "name": "New Jersey Statutes (NJ Legislature)",
+  "url": "https://www.njleg.state.nj.us/laws-and-statutes",
+  "jurisdiction": "US-NJ",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "nm-nmlegis",
+  "name": "New Mexico Statutes Annotated (NMOneSource)",
+  "url": "https://nmonesource.com/nmos/nmsa/en/nav_date.do",
+  "jurisdiction": "US-NM",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ny-nysenate",
+  "name": "Laws of New York (NY Senate / Legislature)",
+  "url": "https://www.nysenate.gov/legislation/laws/all",
+  "jurisdiction": "US-NY",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "nd-legis",
+  "name": "North Dakota Century Code (ND Legislature)",
+  "url": "https://www.ndlegis.gov/general-information/north-dakota-century-code",
+  "jurisdiction": "US-ND",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ok-oscn",
+  "name": "Oklahoma Statutes (OSCN / OK Legislature)",
+  "url": "https://www.oscn.net/applications/oscn/index.asp?ftdb=STOKST",
+  "jurisdiction": "US-OK",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "or-oregonlegislature",
+  "name": "Oregon Revised Statutes (OR Legislature)",
+  "url": "https://www.oregonlegislature.gov/bills_laws/Pages/ORS.aspx",
+  "jurisdiction": "US-OR",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ri-rilin",
+  "name": "Rhode Island General Laws (RI Legislature)",
+  "url": "https://webserver.rilegislature.gov/Statutes/",
+  "jurisdiction": "US-RI",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "sc-scstatehouse",
+  "name": "South Carolina Code of Laws (SC Legislature)",
+  "url": "https://www.scstatehouse.gov/code/statmast.php",
+  "jurisdiction": "US-SC",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "sd-sdlegislature",
+  "name": "South Dakota Codified Laws (SD Legislature)",
+  "url": "https://sdlegislature.gov/Statutes/Codified_Laws",
+  "jurisdiction": "US-SD",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "tn-capitol",
+  "name": "Tennessee Code Annotated (TN General Assembly)",
+  "url": "https://www.capitol.tn.gov/Bills/laws/TNCODE.html",
+  "jurisdiction": "US-TN",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ut-le",
+  "name": "Utah Code (Utah State Legislature)",
+  "url": "https://le.utah.gov/xcode/code.html",
+  "jurisdiction": "US-UT",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "vt-legislature",
+  "name": "Vermont Statutes Online (VT Legislature)",
+  "url": "https://legislature.vermont.gov/statutes/",
+  "jurisdiction": "US-VT",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "wv-wvlegislature",
+  "name": "West Virginia Code (WV Legislature)",
+  "url": "https://code.wvlegislature.gov/",
+  "jurisdiction": "US-WV",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "wy-wyoleg",
+  "name": "Wyoming Statutes (WY Legislature)",
+  "url": "https://wyoleg.gov/StateStatutes/Statutes",
+  "jurisdiction": "US-WY",
+  "source_type": "state_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "dc-code",
+  "name": "Code of the District of Columbia (DC Council)",
+  "url": "https://code.dccouncil.gov/",
+  "jurisdiction": "US-DC",
+  "source_type": "district_code",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "pr-osl",
+  "name": "Laws of Puerto Rico (Office of Legislative Services)",
+  "url": "https://bvirtualogp.pr.gov/",
+  "jurisdiction": "US-PR",
+  "source_type": "territory_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "gu-compiler",
+  "name": "Guam Code Annotated (Compiler of Laws)",
+  "url": "https://www.guamcourts.org/CompilerofLaws/gca.html",
+  "jurisdiction": "US-GU",
+  "source_type": "territory_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "vi-legvi",
+  "name": "Virgin Islands Code (Legislature of the USVI)",
+  "url": "https://www.legvi.org/",
+  "jurisdiction": "US-VI",
+  "source_type": "territory_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "as-asbar",
+  "name": "American Samoa Code Annotated",
+  "url": "https://new.asbar.org/code-annotated/",
+  "jurisdiction": "US-AS",
+  "source_type": "territory_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "mp-cnmilaw",
+  "name": "Commonwealth Code (CNMI Law Revision Commission)",
+  "url": "https://www.cnmilaw.org/cmc.php",
+  "jurisdiction": "US-MP",
+  "source_type": "territory_legislature",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ },
+ {
+  "id": "ucmj-dod-jsc",
+  "name": "UCMJ & Manual for Courts-Martial (DoD Joint Service Committee)",
+  "url": "https://jsc.defense.gov/Military-Law/Current-Publications-and-Updates/",
+  "jurisdiction": "US-MIL",
+  "source_type": "federal_military",
+  "access_methods": [
+   "html"
+  ],
+  "status": "candidate",
+  "reliability_tier": 1,
+  "notes": "Official primary legislative source registered as candidate; adapter integration and human verification required before publishing."
+ }
 ]
