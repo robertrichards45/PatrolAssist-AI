@@ -1,0 +1,21 @@
+name: Probe source
+# Fetches one public page from GitHub's machines and prints it, so a law adapter can be written against the
+# real page (the development workspace can't reach state websites). Read-only; changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "Page to fetch", required: true }
+      bytes: { description: "How many bytes of the body to print", required: false, default: "60000" }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch
+        env: { URL: "${{ inputs.url }}", N: "${{ inputs.bytes }}" }
+        run: |
+          curl -sS -L -A "PatrolAssist law updater (+https://github.com/robertrichards45/PatrolAssist-AI)" -D headers.txt -o body.bin "$URL" -w "status %{http_code}  size %{size_download}  final %{url_effective}\n"
+          echo "----- headers"; cat headers.txt
+          echo "----- links"; grep -o 'href="[^"]*"' body.bin | sort -u | head -300 || true
+          echo "----- body (first $N bytes)"; head -c "$N" body.bin
