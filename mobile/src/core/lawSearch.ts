@@ -99,9 +99,13 @@ export function searchLaw(lib: LawLibrary, q: string, juris: string[], opts?: { 
   const titles = matchConcepts(q).map((m) => titlePattern(m.concept)).filter((t): t is RegExp => !!t);
   const GENERIC = new Set(["public", "person", "someon", "peopl", "place", "thing", "car", "vehicl", "hous", "home", "guy", "man", "woman", "kid", "said", "told", "got", "had", "took", "use", "used"]);
   const specific = words(q).map(stem).filter((w) => w.length > 2 && !GENERIC.has(w));
+  // Installation officers enforce federal law every day, so a military profile keeps federal results.
+  const fedOk = juris.includes("US-MIL") || FEDERAL_CUE.test(q);
+  const isFed = (key: string) => key.startsWith("US-FED|") || key.startsWith("FEDERAL|");
+  const curatedOk = (key: string) => !strong || fedOk || !isFed(key);
   const relevant = (key: string, title: string) => {
     if (!strong) return true;
-    if (key.startsWith("US-FED|") && !FEDERAL_CUE.test(q)) return false;
+    if (isFed(key) && !fedOk) return false;
     if (titles.some((t) => t.test(title))) return true;
     const tw = new Set(words(title).map(stem));
     return specific.some((w) => tw.has(w));
@@ -116,7 +120,7 @@ export function searchLaw(lib: LawLibrary, q: string, juris: string[], opts?: { 
   for (const m of curated) {
     const key = m.entry.cite ?? `${m.entry.source}|${m.entry.code}`;
     const entry = m.entry.cite ? lib.entries[m.entry.cite] ?? null : null;
-    if (seen.has(key) || (entry && entry.current.legal_status !== "in_effect")) continue; seen.add(key);
+    if (seen.has(key) || !curatedOk(key) || (entry && entry.current.legal_status !== "in_effect")) continue; seen.add(key);
     out.push({ entry, curated: m, key });
   }
   for (const e of searchLocal(lib, fixSpelling(q), juris)) {
