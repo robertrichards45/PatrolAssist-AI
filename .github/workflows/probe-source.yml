@@ -18,4 +18,13 @@ jobs:
           curl -sS -L -A "PatrolAssist law updater (+https://github.com/robertrichards45/PatrolAssist-AI)" -D headers.txt -o body.bin "$URL" -w "status %{http_code}  size %{size_download}  final %{url_effective}\n"
           echo "----- headers"; cat headers.txt
           echo "----- links"; grep -o 'href="[^"]*"' body.bin | sort -u | head -300 || true
-          echo "----- body (first $N bytes)"; head -c "$N" body.bin
+          if [ "$(head -c 2 body.bin)" = "PK" ]; then
+            echo "----- zip contents"; unzip -l body.bin | head -120
+            for f in $(unzip -Z1 body.bin | grep -iE 'LAW_(SECTION|TOC|TOC_SECTIONS)_TBL\.dat$|CODES_TBL\.dat$'); do
+              echo "----- $f (first 4000 bytes)"; unzip -p body.bin "$f" | head -c 4000; echo
+            done
+            first_lob=$(unzip -Z1 body.bin | grep -i '\.lob$' | grep -i law | head -1)
+            [ -n "$first_lob" ] && { echo "----- $first_lob"; unzip -p body.bin "$first_lob" | head -c 3000; echo; }
+          else
+            echo "----- body (first $N bytes)"; head -c "$N" body.bin
+          fi
