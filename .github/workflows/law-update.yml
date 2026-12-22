@@ -18,16 +18,16 @@ concurrency: { group: law-update, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 345   # slow state sites (Wisconsin, Michigan) ran out of time at 200
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
-        pack: ${{ fromJSON(inputs.pack && format('["{0}"]', inputs.pack) || '["us-code","tx","fl","nc","va","wa","az","mn","wi","mi","mo","pa","co","oh","ga"]') }}
+        pack: ${{ fromJSON(inputs.pack && format('["{0}"]', inputs.pack) || '["us-code","tx","fl","nc","va","wa","az","mn","wi","mi","mo","pa","co","oh","ga","ca"]') }}
     defaults: { run: { working-directory: backend } }
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with: { fetch-depth: 1, ref: "${{ github.event_name == 'schedule' && 'live-calls' || '' }}" }  # scheduled runs start on main; build the current code
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Previous published pack (or the one bundled in the app, the first time)
@@ -58,6 +58,16 @@ jobs:
           for k in ("changed", "added", "missing", "held"):
               if r[k]: print(f"- **{k}** ({len(r[k])}): " + ", ".join(r[k][:40]) + (" …" if len(r[k]) > 40 else ""))
           PY
+      - name: Stage an unpublished single-pack build on the law-staging branch (for review)
+        if: github.event_name == 'workflow_dispatch' && inputs.pack != '' && !inputs.publish
+        working-directory: .
+        run: |
+          git config user.name "law-staging"; git config user.email "actions@users.noreply.github.com"
+          git fetch --depth 1 origin law-staging 2>/dev/null && git checkout -q -B law-staging FETCH_HEAD || git checkout -q --orphan law-staging
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p staging && cp work/out/* staging/
+          git add -f staging/${{ matrix.pack }}.lawpack staging/${{ matrix.pack }}.json
+          git commit -qm "Staged ${{ matrix.pack }} pack for review" && git push -q origin HEAD:law-staging
       - uses: actions/upload-artifact@v4
         with:
           name: pack-${{ matrix.pack }}
@@ -70,7 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with: { fetch-depth: 1, ref: "${{ github.event_name == 'schedule' && 'live-calls' || '' }}" }  # scheduled runs start on main; build the current code
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/download-artifact@v4
@@ -79,7 +89,7 @@ jobs:
         run: |
           mkdir -p site/packs reports
           git fetch --depth 1 origin law-data 2>/dev/null || true
-          for p in us-code tx fl nc va wa az mn wi mi mo pa co oh ga; do
+          for p in us-code tx fl nc va wa az mn wi mi mo pa co oh ga ca; do
             if [ -f "fresh/$p.lawpack" ]; then
               cp "fresh/$p.lawpack" site/packs/; cp "fresh/$p.json" reports/
             elif git show "origin/law-data:packs/$p.lawpack" > "site/packs/$p.lawpack" 2>/dev/null; then
