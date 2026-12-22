@@ -1,3 +1,10 @@
+# 1.3.0
+
+- **California.** 8,336 sections from the Legislature's own database: the full Penal Code, the Vehicle Code's patrol divisions (licenses, rules of the road, DUI, evading, vehicle theft, hit and run, equipment, insurance), controlled substances, alcohol offenses, juvenile custody and 5150 holds, and domestic violence orders. Everyday searches ("stole a car", "ran from police", "had weed") lead with the right California section. California sections have no official headings, so each shows its chapter's heading. About 260 sections were amended effective January 1, 2027 and the Legislature's file only has the new text; those show it with a notice until that date.
+- **Builds fixed.** TestFlight builds stopped on Dec 20 when Apple's certificate limit was reached. Builds now sign at upload with Apple's cloud signing and no longer create a certificate each time.
+- **"Not the right law?"** under Law Lookup results sends the search words and results to the developers so the search can learn new wording.
+- Law Lookup: credit/debit card fraud for every state, plain words for fleeing, no more car-theft searches landing on vehicle burglary, and unrelated filler trimmed after a clear match.
+
 # 1.2.0
 
 - **Elements checklist.** Ask what an offense requires, what's missing, or the difference between two offenses. The Assistant breaks the statute into its elements, each quoting the official text (checked word for word on the phone; anything that doesn't match is dropped), marks which facts cover each element, and lists the facts still to get. Two offenses show side by side. Also from any law page: "Check elements".

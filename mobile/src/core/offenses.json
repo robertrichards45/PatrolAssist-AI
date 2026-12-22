@@ -4913,6 +4913,262 @@
     "O.C.G.A. § 16-9-33",
     "O.C.G.A. § 16-9-31"
    ]
+  },
+  "US-CA": {
+   "aggravated assault": [
+    "Cal. Penal Code § 245"
+   ],
+   "animal cruelty": [
+    "Cal. Penal Code § 597",
+    "Cal. Penal Code § 597.1"
+   ],
+   "arrest without warrant": [
+    "Cal. Penal Code § 836"
+   ],
+   "arson": [
+    "Cal. Penal Code § 451",
+    "Cal. Penal Code § 452"
+   ],
+   "assault": [
+    "Cal. Penal Code § 242",
+    "Cal. Penal Code § 243",
+    "Cal. Penal Code § 240"
+   ],
+   "auto theft": [
+    "Cal. Veh. Code § 10851",
+    "Cal. Penal Code § 487",
+    "Cal. Penal Code § 215"
+   ],
+   "bribery": [
+    "Cal. Penal Code § 67",
+    "Cal. Penal Code § 67.5"
+   ],
+   "burglary": [
+    "Cal. Penal Code § 459",
+    "Cal. Penal Code § 460"
+   ],
+   "card fraud": [
+    "Cal. Penal Code § 484g",
+    "Cal. Penal Code § 484e"
+   ],
+   "child endangerment": [
+    "Cal. Penal Code § 273a"
+   ],
+   "curfew": [
+    "Cal. Welf. & Inst. Code § 601"
+   ],
+   "disorderly": [
+    "Cal. Penal Code § 415",
+    "Cal. Penal Code § 647"
+   ],
+   "domestic": [
+    "Cal. Penal Code § 273.5",
+    "Cal. Penal Code § 243"
+   ],
+   "drug possession": [
+    "Cal. Health & Safety Code § 11350",
+    "Cal. Health & Safety Code § 11377"
+   ],
+   "drug sale": [
+    "Cal. Health & Safety Code § 11352",
+    "Cal. Health & Safety Code § 11351",
+    "Cal. Health & Safety Code § 11379"
+   ],
+   "dui": [
+    "Cal. Veh. Code § 23152",
+    "Cal. Veh. Code § 23153"
+   ],
+   "dui child": [
+    "Cal. Veh. Code § 23572"
+   ],
+   "dui death": [
+    "Cal. Penal Code § 191.5",
+    "Cal. Veh. Code § 23153"
+   ],
+   "escape": [
+    "Cal. Penal Code § 4532"
+   ],
+   "fake id": [
+    "Cal. Penal Code § 529.5",
+    "Cal. Veh. Code § 14610"
+   ],
+   "false info": [
+    "Cal. Penal Code § 148.9",
+    "Cal. Penal Code § 148.5"
+   ],
+   "felon with gun": [
+    "Cal. Penal Code § 29800"
+   ],
+   "fleeing": [
+    "Cal. Veh. Code § 2800.1",
+    "Cal. Veh. Code § 2800.2",
+    "Cal. Penal Code § 148"
+   ],
+   "forgery": [
+    "Cal. Penal Code § 470",
+    "Cal. Penal Code § 475"
+   ],
+   "gun at school": [
+    "Cal. Penal Code § 626.9"
+   ],
+   "harassment": [
+    "Cal. Penal Code § 653m",
+    "Cal. Penal Code § 653.2"
+   ],
+   "hindering": [
+    "Cal. Penal Code § 32",
+    "Cal. Penal Code § 148"
+   ],
+   "hit and run": [
+    "Cal. Veh. Code § 20001",
+    "Cal. Veh. Code § 20002"
+   ],
+   "hit parked car": [
+    "Cal. Veh. Code § 20002"
+   ],
+   "identity theft": [
+    "Cal. Penal Code § 530.5"
+   ],
+   "impersonation": [
+    "Cal. Penal Code § 538d",
+    "Cal. Penal Code § 146a"
+   ],
+   "indecent exposure": [
+    "Cal. Penal Code § 314"
+   ],
+   "kidnapping": [
+    "Cal. Penal Code § 207",
+    "Cal. Penal Code § 209"
+   ],
+   "littering": [
+    "Cal. Penal Code § 374.4"
+   ],
+   "loitering": [
+    "Cal. Penal Code § 647"
+   ],
+   "marijuana": [
+    "Cal. Health & Safety Code § 11357",
+    "Cal. Health & Safety Code § 11358",
+    "Cal. Health & Safety Code § 11362.3"
+   ],
+   "minor alcohol": [
+    "Cal. Bus. & Prof. Code § 25662",
+    "Cal. Bus. & Prof. Code § 25658"
+   ],
+   "murder": [
+    "Cal. Penal Code § 187",
+    "Cal. Penal Code § 189"
+   ],
+   "no insurance": [
+    "Cal. Veh. Code § 16028"
+   ],
+   "noise": [
+    "Cal. Penal Code § 415"
+   ],
+   "open container": [
+    "Cal. Veh. Code § 23222",
+    "Cal. Veh. Code § 23223",
+    "Cal. Veh. Code § 23225"
+   ],
+   "paraphernalia": [
+    "Cal. Health & Safety Code § 11364"
+   ],
+   "prostitution": [
+    "Cal. Penal Code § 647"
+   ],
+   "protective order": [
+    "Cal. Penal Code § 273.6",
+    "Cal. Penal Code § 166"
+   ],
+   "public intox": [
+    "Cal. Penal Code § 647"
+   ],
+   "racing": [
+    "Cal. Veh. Code § 23109"
+   ],
+   "reckless driving": [
+    "Cal. Veh. Code § 23103"
+   ],
+   "red light": [
+    "Cal. Veh. Code § 21453"
+   ],
+   "registration": [
+    "Cal. Veh. Code § 4000"
+   ],
+   "resisting": [
+    "Cal. Penal Code § 148",
+    "Cal. Penal Code § 69"
+   ],
+   "robbery": [
+    "Cal. Penal Code § 211",
+    "Cal. Penal Code § 212.5"
+   ],
+   "search": [
+    "Cal. Penal Code § 1524",
+    "Cal. Penal Code § 1525"
+   ],
+   "seat belt": [
+    "Cal. Veh. Code § 27315"
+   ],
+   "sexual assault": [
+    "Cal. Penal Code § 261",
+    "Cal. Penal Code § 243.4"
+   ],
+   "speeding": [
+    "Cal. Veh. Code § 22350",
+    "Cal. Veh. Code § 22349"
+   ],
+   "stalking": [
+    "Cal. Penal Code § 646.9"
+   ],
+   "suspended license": [
+    "Cal. Veh. Code § 12500",
+    "Cal. Veh. Code § 14601",
+    "Cal. Veh. Code § 14601.1"
+   ],
+   "tampering evidence": [
+    "Cal. Penal Code § 135",
+    "Cal. Penal Code § 141"
+   ],
+   "texting": [
+    "Cal. Veh. Code § 23123.5"
+   ],
+   "theft": [
+    "Cal. Penal Code § 484",
+    "Cal. Penal Code § 488",
+    "Cal. Penal Code § 490.2"
+   ],
+   "theft of service": [
+    "Cal. Penal Code § 537"
+   ],
+   "threats": [
+    "Cal. Penal Code § 422"
+   ],
+   "trespass": [
+    "Cal. Penal Code § 602"
+   ],
+   "unlawful restraint": [
+    "Cal. Penal Code § 236",
+    "Cal. Penal Code § 237"
+   ],
+   "use of force": [
+    "Cal. Penal Code § 835a",
+    "Cal. Penal Code § 835"
+   ],
+   "vandalism": [
+    "Cal. Penal Code § 594"
+   ],
+   "vehicle burglary": [
+    "Cal. Penal Code § 459"
+   ],
+   "weapons": [
+    "Cal. Penal Code § 25400",
+    "Cal. Penal Code § 25850",
+    "Cal. Penal Code § 21310"
+   ],
+   "window tint": [
+    "Cal. Veh. Code § 26708"
+   ]
   }
  }
 }

@@ -349,9 +349,9 @@
   "access_methods": [
    "bulk_zip"
   ],
-  "status": "candidate",
+  "status": "active",
   "reliability_tier": 1,
-  "notes": "The Legislature's weekly database export (pubinfo_<session>.zip): LAW_SECTION_TBL.dat + CAML .lob text, LAW_TOC_TBL.dat headings. leginfo.legislature.ca.gov pages block automated access (Cloudflare challenge), so the bulk site is used. Adapter: ca_codes. Status stays candidate until the first built pack is reviewed."
+  "notes": "The Legislature's weekly database export (pubinfo_<session>.zip): LAW_SECTION_TBL.dat + CAML .lob text, LAW_TOC_TBL.dat headings. leginfo.legislature.ca.gov pages block automated access (Cloudflare challenge), so the bulk site is used. Adapter: ca_codes. First pack reviewed 2026-12-22: 8,336 sections."
  },
  {
   "id": "ct-cga",
