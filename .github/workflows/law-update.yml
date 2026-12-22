@@ -7,7 +7,7 @@ on:
     - cron: "23 8 * * 1,4"   # Monday and Thursday, 08:23 UTC
   workflow_dispatch:
     inputs:
-      packs: { description: "Only these packs, comma-separated (blank = all)", required: false, default: "" }
+      pack: { description: "Only this pack, e.g. ca (blank = all)", required: false, default: "" }
       publish: { description: "Publish to the app's update feed", type: boolean, required: false, default: true }
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        pack: ${{ fromJSON(inputs.packs != '' && inputs.packs != null && format('["{0}"]', replace(inputs.packs, ',', '","')) || '["us-code","tx","fl","nc","va","wa","az","mn","wi","mi","mo","pa","co","oh","ga","ca"]') }}
+        pack: ${{ fromJSON(inputs.pack && format('["{0}"]', inputs.pack) || '["us-code","tx","fl","nc","va","wa","az","mn","wi","mi","mo","pa","co","oh","ga","ca"]') }}
     defaults: { run: { working-directory: backend } }
     steps:
       - uses: actions/checkout@v4
