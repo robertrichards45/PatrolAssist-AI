@@ -122,3 +122,4 @@ Constraints found so far:
 - California pack: ca_codes adapter on the Legislative Counsel bulk zip (leginfo pages block automation via Cloudflare; not bypassed). 8,336 sections; 71 call types mapped and checked against the pack. 262 sections only have 2027-01-01 text in the database: shown with a notice. Rebuild after Jan 1. NOTE: scheduled law updates run main's workflow, which doesn't build ca yet; CA refreshes only via manual runs on live-calls until live-calls is merged to main.
 - Probe source workflow and law-staging branch for reviewing single-pack builds.
 - Known: scheduled law updates on Dec 17/21 had wi timeouts and mi cancelled (time limit); others published.
+- Build 1017 (1.3.0, California + build fix + search feedback) uploaded 2026-12-22 ~05:30 ET.
