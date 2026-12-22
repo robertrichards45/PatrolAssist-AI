@@ -53,6 +53,8 @@ export default function Law() {
   const c = usePalette();
   const { profile, pack: agencyPack } = useAgency();
   const [about, setAbout] = useState(false);
+  // "Not the right law?": the officer's search words, what was shown, and what they expected go to the developers.
+  const [miss, setMiss] = useState<{ open: boolean; note: string; sentFor: string }>({ open: false, note: "", sentFor: "" });
   // Opened from a link or notification before the tabs loaded? Load the built-in laws here too (no-op if already loaded).
   useEffect(() => { void seedLawPack(); }, []);
   // Deep link from the Assistant or a notification: /law?cite=<jurisdiction>|<citation>
@@ -341,6 +343,23 @@ export default function Law() {
               </View>
             </View>
           )}
+          {q.trim() && lib && Object.keys(lib.entries).length ? (
+            miss.sentFor === q.trim() ? (
+              <P muted small>Thanks. That search was sent so the search can learn it.</P>
+            ) : miss.open ? (
+              <Card title="Not the right law?" body="We'll get your search words and the results you saw, so the search can learn this wording. Don't include names or case details.">
+                <Field label="What law or offense were you looking for? (optional)" value={miss.note} onChangeText={(note) => setMiss({ ...miss, note })} placeholder="e.g. criminal trespass" />
+                <Button label="Send" icon="send-outline" onPress={() => {
+                  const shown = allResults.slice(0, 5).map((f) => f.key);
+                  void api.feedback("search_miss", JSON.stringify({ q: q.trim(), jurisdictions: juris, shown, expected: miss.note.trim() })).catch(() => undefined);
+                  setMiss({ open: false, note: "", sentFor: q.trim() });
+                }} />
+                <Button kind="ghost" label="Cancel" onPress={() => setMiss({ ...miss, open: false })} />
+              </Card>
+            ) : (
+              <Button kind="ghost" small icon="help-circle-outline" label="Not the right law?" onPress={() => setMiss({ ...miss, open: true })} />
+            )
+          ) : null}
           {q.trim() && !results.length && !myHits.length && <Empty text={Object.keys(lib.entries).length ? "No matches. Try fewer words, describe it another way (“left the scene”), or type a section number." : "The law library is still loading."} />}
         </>
       )}
