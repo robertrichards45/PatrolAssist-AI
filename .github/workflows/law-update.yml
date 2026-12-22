@@ -18,7 +18,7 @@ concurrency: { group: law-update, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 345   # slow state sites (Wisconsin, Michigan) ran out of time at 200
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -27,7 +27,7 @@ jobs:
     defaults: { run: { working-directory: backend } }
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with: { fetch-depth: 1, ref: "${{ github.event_name == 'schedule' && 'live-calls' || '' }}" }  # scheduled runs start on main; build the current code
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Previous published pack (or the one bundled in the app, the first time)
@@ -80,7 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with: { fetch-depth: 1, ref: "${{ github.event_name == 'schedule' && 'live-calls' || '' }}" }  # scheduled runs start on main; build the current code
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/download-artifact@v4

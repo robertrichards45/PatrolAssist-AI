@@ -1,0 +1,34 @@
+# Hourly check that the PatrolAssist server answers. If it doesn't (twice, a minute apart), an issue titled
+# "Server down" is opened so GitHub notifies the owner; the next healthy check closes it.
+name: Server health
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions: { issues: write, contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check
+        id: check
+        run: |
+          URL="https://api-production-1d4f4369.up.railway.app/v1/health"
+          for i in 1 2; do
+            code=$(curl -s -o body.txt -w "%{http_code}" --max-time 20 "$URL" || echo 000)
+            [ "$code" = "200" ] && { echo "up=1" >> "$GITHUB_OUTPUT"; echo "OK"; exit 0; }
+            sleep 60
+          done
+          echo "up=0" >> "$GITHUB_OUTPUT"; echo "code=$code" >> "$GITHUB_OUTPUT"; echo "Server did not answer (HTTP $code)"
+      - name: Open or close the "Server down" issue
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          open=$(gh issue list --state open --search '"Server down" in:title' --json number -q '.[0].number')
+          if [ "${{ steps.check.outputs.up }}" = "1" ]; then
+            [ -n "$open" ] && gh issue close "$open" --comment "Server answering again at $(date -u '+%Y-%m-%d %H:%M UTC')."
+            exit 0
+          fi
+          msg="The PatrolAssist server didn't answer the health check (HTTP ${{ steps.check.outputs.code }}) at $(date -u '+%Y-%m-%d %H:%M UTC'). Check Railway: project patrolassist-ai, service api, Deployments and Logs."
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$msg"; else gh issue create --title "Server down" --body "$msg"; fi
+          exit 1
