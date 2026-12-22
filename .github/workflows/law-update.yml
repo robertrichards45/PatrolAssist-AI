@@ -58,6 +58,16 @@ jobs:
           for k in ("changed", "added", "missing", "held"):
               if r[k]: print(f"- **{k}** ({len(r[k])}): " + ", ".join(r[k][:40]) + (" …" if len(r[k]) > 40 else ""))
           PY
+      - name: Stage an unpublished single-pack build on the law-staging branch (for review)
+        if: github.event_name == 'workflow_dispatch' && inputs.pack != '' && !inputs.publish
+        working-directory: .
+        run: |
+          git config user.name "law-staging"; git config user.email "actions@users.noreply.github.com"
+          git fetch --depth 1 origin law-staging 2>/dev/null && git checkout -q -B law-staging FETCH_HEAD || git checkout -q --orphan law-staging
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p staging && cp work/out/* staging/
+          git add -f staging/${{ matrix.pack }}.lawpack staging/${{ matrix.pack }}.json
+          git commit -qm "Staged ${{ matrix.pack }} pack for review" && git push -q origin HEAD:law-staging
       - uses: actions/upload-artifact@v4
         with:
           name: pack-${{ matrix.pack }}
