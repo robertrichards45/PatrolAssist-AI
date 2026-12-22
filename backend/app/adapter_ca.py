@@ -45,7 +45,9 @@ def _num(sec: str) -> float:
 def _caml_text(xml: str) -> str:
     t = re.sub(r"</p>|<br\s*/?>|</caml:\w+>(?=\s*<)", "\n", xml)
     t = html.unescape(re.sub(r"<[^>]+>", "", t))
-    lines = [re.sub(r"[ \t\u00a0]+", " ", ln).strip() for ln in t.split("\n")]
+    lines = [re.sub(r"[ \t\u00a0\u2002\u2003]+", " ", ln).strip() for ln in t.split("\n")]
+    # "(a)(1)Every person" -> "(a)(1) Every person": the CAML spacing element between label and text is dropped above.
+    lines = [re.sub(r"^((?:\([0-9A-Za-z.]{1,6}\))+)(?=[^\s(])", r"\1 ", ln) for ln in lines]
     return "\n".join(ln for ln in lines if ln)
 
 
@@ -65,13 +67,17 @@ def _load(zbytes: bytes) -> dict:
     if "LAW_SECTION_TBL.dat" not in names:
         raise AdapterError("The California download has no LAW_SECTION_TBL.dat")
     sections: dict[tuple[str, str], list[list]] = {}
+    inactive: dict[tuple[str, str], list[list]] = {}
     updated = ""
     with z.open("LAW_SECTION_TBL.dat") as f:
         for raw in io.TextIOWrapper(f, encoding="utf-8", errors="replace"):
             r = _fields(raw)
-            if len(r) < 16 or r[15] != "Y" or not r[1] or not r[2]:
+            if len(r) < 16 or not r[1] or not r[2]:
                 continue
-            sections.setdefault((r[1], r[2].rstrip(".")), []).append(r)
+            if r[2].startswith("["):  # bracketed numbers are historical text no longer in the code
+                continue
+            # Inactive rows can hold the version in force today when the active one takes effect later.
+            (sections if r[15] == "Y" else inactive).setdefault((r[1], r[2].rstrip(".")), []).append(r)
             if r[17] and r[17] > updated:
                 updated = r[17]
     toc: dict[tuple, str] = {}
@@ -81,7 +87,7 @@ def _load(zbytes: bytes) -> dict:
                 r = _fields(raw)
                 if len(r) >= 8 and r[7] == "Y":
                     toc[tuple(r[0:6])] = _heading(r[6] or "")
-    data = {"zip": z, "sections": sections, "toc": toc, "updated": updated[:10]}
+    data = {"zip": z, "sections": sections, "inactive": inactive, "toc": toc, "updated": updated[:10]}
     _loaded[key] = data
     return data
 
@@ -95,6 +101,10 @@ def _title_for(toc: dict, code: str, row: list) -> str:
         if path[depth - 1] is not None and toc.get(k):
             return toc[k]
     return ""
+
+
+def _eff(r) -> date | None:
+    return datetime.strptime(r[6][:10], "%Y-%m-%d").date() if r and r[6] else None
 
 
 def _current(rows: list[list], today: date) -> list:
@@ -127,6 +137,13 @@ def ca_codes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, option
     today = today or date.today()
     release = f"California Legislative Counsel database ({zname}), updated {data['updated']}"
     out: list[Provision] = []
+    stats = {"two_versions": 0, "future_only": 0}
+
+    def read(row) -> str:
+        try:
+            return _caml_text(data["zip"].read(row[14]).decode("utf-8", errors="replace")) if row and row[14] else ""
+        except KeyError:
+            return ""
     for (c, num), rows in data["sections"].items():
         if c != code:
             continue
@@ -134,19 +151,28 @@ def ca_codes(body: bytes, *, fetch: Callable[[str], bytes] | None = None, option
         if ranges and not any(a <= n <= b for a, b in ranges):
             continue
         r = _current(rows, today)
-        lob = r[14]
-        try:
-            xml = data["zip"].read(lob).decode("utf-8", errors="replace") if lob else ""
-        except KeyError:
-            continue
-        text = _caml_text(xml)
+        text = read(r)
         if not text:
             continue
-        eff = datetime.strptime(r[6][:10], "%Y-%m-%d").date() if r[6] else None
+        eff = _eff(r)
+        status = "in_effect"
+        if eff and eff > today:
+            # The code as the Legislature now prints it takes effect later. Show today's version first if the file has it.
+            older = [o for o in data["inactive"].get((c, num), []) if (_eff(o) or date.min) <= today]
+            prev = max(older, key=lambda o: _eff(o) or date.min) if older else None
+            prev_text = read(prev) if prev else ""
+            if prev_text:
+                text = f"{prev_text}\n\n[Amended version, effective {eff:%B} {eff.day}, {eff.year}]\n{text}"
+                eff = _eff(prev)
+                stats["two_versions"] += 1
+            else:
+                text = f"[This text takes effect {eff:%B} {eff.day}, {eff.year}. The version in force before then isn't in the Legislature's database; check the official code until that date.]\n{text}"
+                stats["future_only"] += 1
         out.append(Provision(citation=f"{CA_NAMES[code]} § {num}", title=_title_for(data["toc"], code, r) or f"Section {num}", text=text,
-                             effective_date=eff, legal_status="in_effect" if not eff or eff <= today else "future_effective",
+                             effective_date=eff, legal_status=status,
                              release_point=release, source_url=CA_SECTION_URL.format(code=code, num=f"{num}.")))
     if not out:
         raise AdapterError(f"No California {code} sections in the requested ranges")
+    print(f"California {code}: {len(out)} sections; {stats['two_versions']} with today's version plus a later amendment, {stats['future_only']} with only a later version in the database")
     out.sort(key=lambda p: _num(p.citation.rsplit("§ ", 1)[1]))
     return out

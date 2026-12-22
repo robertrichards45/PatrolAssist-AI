@@ -902,7 +902,7 @@
   "adapter": "ca_codes",
   "pack": "ca",
   "interval_minutes": 1440,
-  "title_hint": "Vehicle Code: definitions, registration, licenses, insurance, accidents, rules of the road, DUI, equipment, offenses",
+  "title_hint": "Vehicle Code: definitions, evading, registration, vehicle theft, licenses, insurance, accidents, rules of the road, DUI, equipment, offenses",
   "options": {
    "code": "VEH",
    "ranges": [
@@ -911,8 +911,16 @@
      680.99
     ],
     [
+     2800,
+     2818.99
+    ],
+    [
      4000,
      4465.99
+    ],
+    [
+     10500,
+     10900.99
     ],
     [
      12500,

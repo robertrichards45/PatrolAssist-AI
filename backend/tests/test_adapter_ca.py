@@ -26,10 +26,14 @@ def make_zip():
         z.writestr("LAW_SECTION_TBL.dat", "\n".join([
             row("PEN", "459.", "1983-01-01", None, "13.", "1.", "2.", None, "L1.lob"),
             row("PEN", "460.", "2000-01-01", None, "13.", "1.", "2.", None, "L2.lob"),
-            row("PEN", "460.", "2031-01-01", None, "13.", "1.", "2.", None, "L3.lob"),   # future version
+            row("PEN", "460.", "2031-01-01", None, "13.", "1.", "2.", None, "L3.lob", active="N"),   # future version, not active
+            row("PEN", "243.", "2027-01-01", None, "13.", "1.", "2.", None, "L7.lob"),               # active version takes effect later
+            row("PEN", "243.", "2020-01-01", None, "13.", "1.", "2.", None, "L8.lob", active="N"),   # today's version
+            row("PEN", "422.", "2027-01-01", None, "13.", "1.", "2.", None, "L9.lob"),               # later version only
             row("PEN", "602.", None, None, "13.", "1.", "4.", None, "L4.lob"),
             row("PEN", "999.", None, None, "13.", "1.", "2.", None, "L5.lob", active="N"),  # inactive
             row("VEH", "23152.", "2017-01-01", "11.5.", None, None, "1.", None, "L6.lob"),
+            row("PEN", "[370.]", None, None, "13.", "1.", "2.", None, "L5.lob"),
         ]) + "\n")
         z.writestr("LAW_TOC_TBL.dat", "\n".join([
             toc("PEN", None, "13.", None, None, None, "TITLE 13. OF CRIMES AGAINST PROPERTY [450. - 593d.]"),
@@ -38,10 +42,13 @@ def make_zip():
         ]) + "\n")
         cm = '<caml:Content xmlns:caml="http://lc.ca.gov/legalservices/schemas/caml.1#"><p>{}</p></caml:Content>'
         z.writestr("L1.lob", cm.format("Every person who enters any house &amp; room … with intent to commit grand or petit larceny is guilty of burglary."))
-        z.writestr("L2.lob", cm.format("(a) Every burglary of an inhabited dwelling house is burglary of the first degree.</p><p>(b) All other kinds are second degree."))
+        z.writestr("L2.lob", cm.format("(a)Every burglary of an inhabited dwelling house is burglary of the first degree.</p><p>(b)(1)All other kinds are second degree."))
         z.writestr("L3.lob", cm.format("FUTURE TEXT"))
         z.writestr("L4.lob", cm.format("Except as provided, every person who willfully commits a trespass is guilty of a misdemeanor."))
         z.writestr("L5.lob", cm.format("old"))
+        z.writestr("L7.lob", cm.format("NEW battery text"))
+        z.writestr("L8.lob", cm.format("OLD battery text"))
+        z.writestr("L9.lob", cm.format("NEW threats text"))
         z.writestr("L6.lob", cm.format("It is unlawful for a person who is under the influence of any alcoholic beverage to drive a vehicle."))
     return buf.getvalue()
 
@@ -55,10 +62,15 @@ def test_penal_code_sections_titles_and_current_versions():
     out = ca_codes(LISTING, fetch=lambda u: fetched.append(u) or ZIP, options={"code": "PEN"}, today=date(2026, 12, 22))
     assert fetched == ["https://downloads.leginfo.legislature.ca.gov/pubinfo_2027.zip"]
     by = {p.citation: p for p in out}
-    assert list(by) == ["Cal. Penal Code § 459", "Cal. Penal Code § 460", "Cal. Penal Code § 602"]
+    assert list(by) == ["Cal. Penal Code § 243", "Cal. Penal Code § 422", "Cal. Penal Code § 459", "Cal. Penal Code § 460", "Cal. Penal Code § 602"]
+    b = by["Cal. Penal Code § 243"]
+    assert b.text.startswith("OLD battery text\n\n[Amended version, effective January 1, 2027]\nNEW battery text")
+    assert b.effective_date == date(2020, 1, 1) and b.legal_status == "in_effect"
+    t = by["Cal. Penal Code § 422"]
+    assert t.text.startswith("[This text takes effect January 1, 2027.") and t.text.endswith("NEW threats text") and t.legal_status == "in_effect"
     assert by["Cal. Penal Code § 459"].title == "Burglary"
     assert "& room" in by["Cal. Penal Code § 459"].text
-    assert by["Cal. Penal Code § 460"].text == "(a) Every burglary of an inhabited dwelling house is burglary of the first degree.\n(b) All other kinds are second degree."
+    assert by["Cal. Penal Code § 460"].text == "(a) Every burglary of an inhabited dwelling house is burglary of the first degree.\n(b)(1) All other kinds are second degree."
     assert by["Cal. Penal Code § 460"].effective_date == date(2000, 1, 1)
     assert by["Cal. Penal Code § 602"].title == "Of Crimes Against Property"     # falls back to the title heading
     assert by["Cal. Penal Code § 459"].source_url.endswith("lawCode=PEN&sectionNum=459.")
