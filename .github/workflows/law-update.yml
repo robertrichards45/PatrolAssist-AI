@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "23 8 * * 1,4"   # Monday and Thursday, 08:23 UTC
   workflow_dispatch:
+    inputs:
+      packs: { description: "Only these packs, comma-separated (blank = all)", required: false, default: "" }
+      publish: { description: "Publish to the app's update feed", type: boolean, required: false, default: true }
 
 permissions:
   contents: write
@@ -20,7 +23,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        pack: [us-code, tx, fl, nc, va, wa, az, mn, wi, mi, mo, pa, co, oh, ga]
+        pack: ${{ fromJSON(inputs.packs != '' && inputs.packs != null && format('["{0}"]', replace(inputs.packs, ',', '","')) || '["us-code","tx","fl","nc","va","wa","az","mn","wi","mi","mo","pa","co","oh","ga","ca"]') }}
     defaults: { run: { working-directory: backend } }
     steps:
       - uses: actions/checkout@v4
@@ -33,8 +36,13 @@ jobs:
           if git fetch --depth 1 origin law-data 2>/dev/null && git show "origin/law-data:packs/${{ matrix.pack }}.lawpack" > ../work/prev.lawpack 2>/dev/null; then
             echo "Comparing with the last published pack"
           else
-            cp "../mobile/assets/law/${{ matrix.pack }}.lawpack" ../work/prev.lawpack
-            echo "First publication: comparing with the bundled pack"
+            if [ -f "../mobile/assets/law/${{ matrix.pack }}.lawpack" ]; then
+              cp "../mobile/assets/law/${{ matrix.pack }}.lawpack" ../work/prev.lawpack
+              echo "First publication: comparing with the bundled pack"
+            else
+              echo '{"format":1,"versions":[]}' > ../work/prev.lawpack
+              echo "New pack: nothing to compare with"
+            fi
           fi
       - name: Download current official text
         env: { LAWPACK_PAUSE: "${{ matrix.pack == 'fl' && '1.5' || '0.4' }}" }
@@ -58,7 +66,7 @@ jobs:
 
   publish:
     needs: build
-    if: always()
+    if: always() && (github.event_name == 'schedule' || inputs.publish)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -71,14 +79,16 @@ jobs:
         run: |
           mkdir -p site/packs reports
           git fetch --depth 1 origin law-data 2>/dev/null || true
-          for p in us-code tx fl nc va wa az mn wi mi mo pa co oh ga; do
+          for p in us-code tx fl nc va wa az mn wi mi mo pa co oh ga ca; do
             if [ -f "fresh/$p.lawpack" ]; then
               cp "fresh/$p.lawpack" site/packs/; cp "fresh/$p.json" reports/
             elif git show "origin/law-data:packs/$p.lawpack" > "site/packs/$p.lawpack" 2>/dev/null; then
               echo "::warning::$p was not refreshed this run; keeping the last published pack"
-            else
+            elif [ -f "mobile/assets/law/$p.lawpack" ]; then
               cp "mobile/assets/law/$p.lawpack" site/packs/
               echo "::warning::$p was not refreshed this run; publishing the bundled pack"
+            else
+              echo "::warning::$p has no pack yet; skipped"
             fi
           done
           cd backend && python -m scripts.law_manifest --dir ../site/packs --reports ../reports --out ../site/manifest.json
