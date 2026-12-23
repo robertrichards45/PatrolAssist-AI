@@ -123,7 +123,22 @@
     "brandished a gun",
     "hit with a bottle",
     "ran him over on purpose",
-    "tried to run him over"
+    "tried to run him over",
+    "pulled a knife",
+    "pulled a knife on",
+    "pulled out a knife",
+    "pulled a gun",
+    "pulled a gun on",
+    "pulled out a gun",
+    "brandished a knife",
+    "waved a knife",
+    "pulled a knife during an argument",
+    "exhibiting a deadly weapon",
+    "exhibiting a deadly weapon in a threatening manner",
+    "brandishing",
+    "brandished",
+    "waved a machete",
+    "threatened with a weapon"
    ],
    "title": "aggravated (assault|battery)|felonious assault|assault (in the )?(first|second)|deadly weapon"
   },
@@ -519,7 +534,23 @@
     "grand theft auto",
     "motor vehicle theft",
     "vehicle theft",
-    "carjacking"
+    "carjacking",
+    "took car without asking",
+    "took the car without asking",
+    "took his moms car",
+    "took his mom's car",
+    "took her moms car",
+    "took my car without permission",
+    "took the car without permission",
+    "drove off in my car",
+    "took car without permission",
+    "unauthorized taking or driving of a vehicle",
+    "taking or driving a vehicle without consent",
+    "unauthorized taking of a vehicle",
+    "unlawful taking of a vehicle",
+    "borrowed the truck without permission",
+    "borrowed the car without permission",
+    "borrowed a car without permission"
    ],
    "title": "unauthorized use of (a )?(motor )?vehicle|motor vehicle theft|vehicle theft|auto theft|taking (a )?(motor )?vehicle|without owner'?s consent|unauthorized (use|operation)"
   },
@@ -671,7 +702,14 @@
     "stiffened his arms",
     "wouldn't give me his hands",
     "pushed me away",
-    "pulled away when i tried to cuff"
+    "pulled away when i tried to cuff",
+    "pushed the officer",
+    "shoved the officer",
+    "pushed an officer",
+    "pushed the officer during the arrest",
+    "fought the officer",
+    "hit the officer",
+    "struck the officer"
    ],
    "title": "resist\\w*|obstruct\\w*|interfer\\w* with (a |an )?(public )?(officer|duties|police)"
   },
@@ -855,7 +893,12 @@
     "too drunk to walk",
     "falling down drunk",
     "drunk in the street",
-    "wasted in public"
+    "wasted in public",
+    "sleeping it off",
+    "drunk on a bench",
+    "can't stand up drunk",
+    "too drunk to stand",
+    "protective custody for public intoxication"
    ],
    "title": "public (intoxicat|drunk)|drunk in public|intoxicat\\w* in public|disorderly intoxication"
   },
@@ -930,7 +973,16 @@
     "crack pipe",
     "meth pipe",
     "syringe",
-    "needle"
+    "needle",
+    "pipe with residue",
+    "residue",
+    "pipe residue",
+    "glass pipe",
+    "residue in pipe",
+    "pipe in his pocket",
+    "meth pipe in",
+    "pipe in the cup holder",
+    "found a pipe"
    ],
    "title": "paraphernalia"
   },
@@ -1004,7 +1056,21 @@
     "threatened to blow up",
     "threatened to shoot up",
     "said he will kill",
-    "i'll kill you"
+    "i'll kill you",
+    "would shoot",
+    "said he would shoot",
+    "told the clerk he would shoot",
+    "he would shoot her",
+    "told her he would shoot",
+    "would kill her",
+    "told him he would kill",
+    "threatened the clerk",
+    "going to come burn her house down",
+    "going to burn her house down",
+    "threatened to burn her house",
+    "said he would burn",
+    "going to come kill",
+    "domestic violence threats"
    ],
    "title": "threat|menacing|intimidat"
   },
@@ -1365,7 +1431,22 @@
     "minor with alcohol",
     "under 21 alcohol",
     "selling alcohol to minor",
-    "minor consuming"
+    "minor consuming",
+    "teenager had a beer",
+    "teenager drinking",
+    "teen drinking",
+    "teen with beer",
+    "teen with alcohol",
+    "kid drinking beer",
+    "minor drinking",
+    "underage with beer",
+    "minor with beer",
+    "teens drinking",
+    "high schoolers drinking",
+    "alcoholic beverage by a person under 21",
+    "person under 21 alcohol",
+    "consumption of alcohol by a minor",
+    "possession of alcohol by a minor"
    ],
    "title": "minor|under (21|twenty-one|the age)|underage"
   },
@@ -1494,7 +1575,13 @@
     "vicious dog",
     "loose dog",
     "dog running loose",
-    "vicious animal"
+    "vicious animal",
+    "dog bit a kid",
+    "dog bit someone",
+    "dog bit a child",
+    "dog attacked",
+    "dog bit",
+    "bit by a dog"
    ],
    "title": "dog|animal at large|dangerous"
   },
@@ -1616,7 +1703,20 @@
     "ran over a mailbox",
     "hit a fence",
     "struck a fixture",
-    "hit a light pole"
+    "hit a light pole",
+    "took off after hitting a parked car",
+    "left after hitting a parked car",
+    "drove off after hitting a parked car",
+    "hit a parked car and left",
+    "hit a parked car and drove off",
+    "duty to stop after a property-damage accident",
+    "duty to stop after a property damage accident",
+    "property damage accident",
+    "duty to notify the owner of unattended property",
+    "duty on striking unattended vehicle",
+    "backed into a car and drove away",
+    "backed into a car and left",
+    "hit a car in the lot and left"
    ],
    "title": "unattended|fixture|landscaping|property adjacent|unattended vehicle|damage to (unattended|property)"
   },
@@ -4916,7 +5016,8 @@
   },
   "US-CA": {
    "aggravated assault": [
-    "Cal. Penal Code § 245"
+    "Cal. Penal Code § 245",
+    "Cal. Penal Code § 417"
    ],
    "animal cruelty": [
     "Cal. Penal Code § 597",
@@ -5168,6 +5269,9 @@
    ],
    "window tint": [
     "Cal. Veh. Code § 26708"
+   ],
+   "animal at large": [
+    "Cal. Penal Code § 399"
    ]
   }
  }
